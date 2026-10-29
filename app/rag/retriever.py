@@ -7,7 +7,7 @@ import numpy as np
 from numpy.typing import NDArray
 from rank_bm25 import BM25Okapi
 
-from app.models import Chunk, SearchMethod, SearchResult
+from app.models import Chunk, ConceptLinkingMethod, SearchMethod, SearchResult
 from app.ontology.service import OntologyService
 
 _TOKEN = re.compile(r"\w+", re.UNICODE)
@@ -204,6 +204,7 @@ class InMemoryHybridRetriever:
         cross_encoder_reranker: ResultReranker | None = None,
         rrf_k: int = 60,
         ontology_weight: float = 0.05,
+        selective_ontology_threshold: float = 0.70,
         graph_candidate_weight: float = 1.0,
         graph_include_related: bool = False,
     ) -> None:
@@ -213,6 +214,7 @@ class InMemoryHybridRetriever:
         self.cross_encoder_reranker = cross_encoder_reranker
         self.rrf_k = rrf_k
         self.ontology_weight = ontology_weight
+        self.selective_ontology_threshold = selective_ontology_threshold
         self.graph_candidate_weight = graph_candidate_weight
         self.graph_include_related = graph_include_related
         self._chunks_by_id: dict[str, Chunk] = {}
@@ -261,6 +263,30 @@ class InMemoryHybridRetriever:
                 use_reranking=True,
                 document_id=document_id,
             )
+        if method == SearchMethod.HYBRID_SELECTIVE_ONTOLOGY:
+            return self._search_with_ontology(
+                query,
+                limit,
+                method=method,
+                use_expansion=False,
+                use_reranking=True,
+                selective=True,
+                document_id=document_id,
+            )
+        if method == SearchMethod.RESULT_GRAPH:
+            return self._search_result_graph(
+                query,
+                limit,
+                document_id,
+                fuse_hybrid=False,
+            )
+        if method == SearchMethod.HYBRID_RESULT_GRAPH:
+            return self._search_result_graph(
+                query,
+                limit,
+                document_id,
+                fuse_hybrid=True,
+            )
         if method == SearchMethod.HYBRID_ONTOLOGY_GRAPH:
             return self._search_with_graph_candidates(query, limit, document_id)
         if method == SearchMethod.HYBRID_ONTOLOGY_CROSS_ENCODER:
@@ -282,6 +308,113 @@ class InMemoryHybridRetriever:
             ]
 
         return self._search_hybrid(query, limit, document_id)
+
+    def _search_result_graph(
+        self,
+        query: str,
+        limit: int,
+        document_id: str | None,
+        *,
+        fuse_hybrid: bool,
+    ) -> list[SearchResult]:
+        method = (
+            SearchMethod.HYBRID_RESULT_GRAPH
+            if fuse_hybrid
+            else SearchMethod.RESULT_GRAPH
+        )
+        if self.ontology is None:
+            return (
+                [
+                    result.model_copy(update={"method": method})
+                    for result in self._search_hybrid(query, limit, document_id)
+                ]
+                if fuse_hybrid
+                else []
+            )
+
+        candidate_limit = max(limit * 4, 20)
+        graph = self.ontology.result_evidence_candidates(
+            query,
+            document_id=document_id,
+            limit=candidate_limit,
+        )
+        graph_by_id = {candidate.chunk_id: candidate for candidate in graph}
+        if not fuse_hybrid:
+            results = []
+            for candidate in graph[:limit]:
+                chunk = self._chunks_by_id.get(candidate.chunk_id)
+                if chunk is None:
+                    continue
+                results.append(
+                    SearchResult(
+                        chunk_id=chunk.id,
+                        document_id=chunk.document_id,
+                        filename=chunk.filename,
+                        page=chunk.page,
+                        text=chunk.text,
+                        method=method,
+                        score=candidate.score,
+                        ontology_score=candidate.score,
+                        query_concepts=candidate.query_concepts,
+                        chunk_concepts=chunk.concepts,
+                        ontology_explanation=candidate.explanation,
+                        evidence_path=candidate.evidence_path,
+                    )
+                )
+            return results
+
+        hybrid = self._rank_hybrid_candidates(query, candidate_limit, document_id)
+        if not graph:
+            return [
+                result.model_copy(update={"method": method})
+                for result in hybrid[:limit]
+            ]
+
+        by_id = {result.chunk_id: result for result in hybrid}
+        fused = {
+            result.chunk_id: 1.0 / (self.rrf_k + rank)
+            for rank, result in enumerate(hybrid, start=1)
+        }
+        for rank, candidate in enumerate(graph, start=1):
+            chunk = self._chunks_by_id.get(candidate.chunk_id)
+            if chunk is None:
+                continue
+            by_id.setdefault(
+                chunk.id,
+                SearchResult(
+                    chunk_id=chunk.id,
+                    document_id=chunk.document_id,
+                    filename=chunk.filename,
+                    page=chunk.page,
+                    text=chunk.text,
+                    method=method,
+                    score=0.0,
+                    chunk_concepts=chunk.concepts,
+                ),
+            )
+            fused[chunk.id] = fused.get(chunk.id, 0.0) + (
+                self.graph_candidate_weight / (self.rrf_k + rank)
+            )
+
+        ranked_ids = sorted(fused, key=fused.get, reverse=True)[:limit]
+        results = []
+        for chunk_id in ranked_ids:
+            candidate = graph_by_id.get(chunk_id)
+            update: dict[str, object] = {
+                "method": method,
+                "score": fused[chunk_id],
+            }
+            if candidate is not None:
+                update.update(
+                    {
+                        "ontology_score": candidate.score,
+                        "query_concepts": candidate.query_concepts,
+                        "ontology_explanation": candidate.explanation,
+                        "evidence_path": candidate.evidence_path,
+                    }
+                )
+            results.append(by_id[chunk_id].model_copy(update=update))
+        return results
 
     def _search_with_graph_candidates(
         self,
@@ -405,6 +538,7 @@ class InMemoryHybridRetriever:
         method: SearchMethod,
         use_expansion: bool,
         use_reranking: bool,
+        selective: bool = False,
         document_id: str | None,
     ) -> list[SearchResult]:
         if self.ontology is None:
@@ -434,7 +568,7 @@ class InMemoryHybridRetriever:
 
         max_rrf = max(candidate.score for candidate in candidates) or 1.0
         query_concepts = expansion.query_concepts
-        reranked: list[SearchResult] = []
+        candidate_matches = []
         for candidate in candidates:
             if candidate.chunk_concepts or self.ontology.is_chunk_indexed(
                 candidate.chunk_id
@@ -455,12 +589,83 @@ class InMemoryHybridRetriever:
                     candidate.text,
                     chunk_id=candidate.chunk_id,
                 )
+            candidate_matches.append((candidate, match))
+
+        gate_features: dict[str, float] = {}
+        ontology_confidence = 1.0
+        gate_applied = True
+        effective_weight = self.ontology_weight
+        if selective:
+            links = self.ontology.link_query_concepts(
+                query,
+                document_id=document_id,
+            )
+            best_link = links[0] if links else None
+            second_score = links[1].score if len(links) > 1 else 0.0
+            link_confidence = best_link.score if best_link is not None else 0.0
+            if best_link is None:
+                ambiguity_margin = 0.0
+                source_reliability = 0.0
+            elif best_link.source == ConceptLinkingMethod.ALIAS:
+                ambiguity_margin = 1.0 if len(links) == 1 else max(
+                    best_link.score - second_score, 0.0
+                )
+                source_reliability = 1.0
+            else:
+                ambiguity_margin = (
+                    max(best_link.score - second_score, 0.0)
+                    if len(links) > 1
+                    else max(
+                        (best_link.score - self.ontology.query_linking_threshold)
+                        / max(1.0 - self.ontology.query_linking_threshold, 1e-9),
+                        0.0,
+                    )
+                )
+                source_reliability = 0.75
+
+            specificity = max(
+                (match.specificity for _, match in candidate_matches),
+                default=0.0,
+            )
+            relation_strength = max(
+                (match.relation_score for _, match in candidate_matches),
+                default=0.0,
+            )
+            result_context = max(
+                (match.result_context_score for _, match in candidate_matches),
+                default=0.0,
+            )
+            gate_features = {
+                "link_confidence": link_confidence,
+                "ambiguity_margin": ambiguity_margin,
+                "source_reliability": source_reliability,
+                "specificity": specificity,
+                "relation_strength": relation_strength,
+                "result_context": result_context,
+            }
+            ontology_confidence = min(
+                max(
+                    (0.30 * link_confidence)
+                    + (0.15 * ambiguity_margin)
+                    + (0.15 * source_reliability)
+                    + (0.15 * specificity)
+                    + (0.15 * relation_strength)
+                    + (0.10 * result_context),
+                    0.0,
+                ),
+                1.0,
+            )
+            gate_applied = ontology_confidence >= self.selective_ontology_threshold
+            effective_weight = self.ontology_weight if gate_applied else 0.0
+
+        reranked: list[SearchResult] = []
+        for candidate, match in candidate_matches:
             normalized_rrf = candidate.score / max_rrf
             # Ontology is a context-dependent bonus on top of retrieval evidence.
             # Multiplicative fusion prevents a weak candidate from jumping to the
             # top solely because it mentions a broad ontology concept.
             final_score = normalized_rrf * (
-                1.0 + (self.ontology_weight * match.score)
+                1.0 + (effective_weight * match.score)
             )
             reranked.append(
                 candidate.model_copy(
@@ -468,10 +673,24 @@ class InMemoryHybridRetriever:
                         "method": method,
                         "score": final_score,
                         "ontology_score": match.score,
+                        "ontology_confidence": ontology_confidence if selective else None,
+                        "ontology_gate_applied": gate_applied if selective else None,
+                        "effective_ontology_weight": effective_weight if selective else None,
+                        "ontology_gate_features": gate_features if selective else {},
                         "query_concepts": match.query_concepts,
                         "chunk_concepts": match.chunk_concepts,
                         "expanded_query": expansion.expanded_query if use_expansion else None,
-                        "ontology_explanation": match.explanation,
+                        "ontology_explanation": (
+                            (
+                                f"Selective gate {'applied' if gate_applied else 'skipped'} "
+                                f"(confidence={ontology_confidence:.3f}, "
+                                f"threshold={self.selective_ontology_threshold:.3f}, "
+                                f"lambda={effective_weight:.3f}). "
+                            )
+                            if selective
+                            else ""
+                        )
+                        + match.explanation,
                     }
                 )
             )

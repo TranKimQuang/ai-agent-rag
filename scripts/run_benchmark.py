@@ -3,7 +3,11 @@ import csv
 import json
 from pathlib import Path
 
-from app.evaluation.benchmark import BenchmarkQuestion, run_detailed_benchmark
+from app.evaluation.benchmark import (
+    BenchmarkQuestion,
+    run_detailed_benchmark,
+    summarize_selective_interventions,
+)
 from app.models import Chunk, ConceptLinkingMethod, SearchMethod
 from app.ontology.service import OntologyService
 from app.rag.retriever import InMemoryHybridRetriever, SentenceTransformerEncoder
@@ -15,6 +19,7 @@ METHODS = [
     SearchMethod.HYBRID_ONTOLOGY_EXPANSION,
     SearchMethod.HYBRID_ONTOLOGY_RERANK,
     SearchMethod.HYBRID_ONTOLOGY,
+    SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
 ]
 
 
@@ -53,6 +58,10 @@ def write_details_csv(details: list[dict[str, object]], path: Path) -> None:
         "top_chunk_id",
         "gold_chunk_ids",
         "retrieved_chunk_ids",
+        "ontology_confidence",
+        "ontology_gate_applied",
+        "effective_ontology_weight",
+        "ontology_gate_features",
     ]
     with path.open("w", encoding="utf-8-sig", newline="") as output:
         writer = csv.DictWriter(output, fieldnames=fields)
@@ -60,9 +69,24 @@ def write_details_csv(details: list[dict[str, object]], path: Path) -> None:
         for row in details:
             writer.writerow(
                 {
-                    **row,
+                    "question_id": row["question_id"],
+                    "category": row["category"],
+                    "query": row["query"],
+                    "method": row["method"],
+                    "gold_rank": row["gold_rank"],
+                    "top_chunk_id": row["top_chunk_id"],
                     "gold_chunk_ids": " | ".join(row["gold_chunk_ids"]),
                     "retrieved_chunk_ids": " | ".join(row["retrieved_chunk_ids"]),
+                    "ontology_confidence": row.get("ontology_confidence"),
+                    "ontology_gate_applied": row.get("ontology_gate_applied"),
+                    "effective_ontology_weight": row.get(
+                        "effective_ontology_weight"
+                    ),
+                    "ontology_gate_features": json.dumps(
+                        row.get("ontology_gate_features", {}),
+                        ensure_ascii=False,
+                        sort_keys=True,
+                    ),
                 }
             )
 
@@ -147,9 +171,17 @@ def main() -> None:
         default=0.05,
         help="Ontology bonus weight used by re-ranking configurations",
     )
+    parser.add_argument(
+        "--selective-ontology-threshold",
+        type=float,
+        default=0.70,
+        help="Development/validation threshold for enabling Ontology re-ranking",
+    )
     args = parser.parse_args()
     if not 0.0 <= args.ontology_weight <= 1.0:
         raise ValueError("Ontology weight must be between 0 and 1")
+    if not 0.0 <= args.selective_ontology_threshold <= 1.0:
+        raise ValueError("Selective Ontology threshold must be between 0 and 1")
 
     chunks, questions = load_dataset(args.dataset)
     encoder = SentenceTransformerEncoder()
@@ -164,6 +196,7 @@ def main() -> None:
         semantic_encoder=encoder,
         ontology_service=ontology,
         ontology_weight=args.ontology_weight,
+        selective_ontology_threshold=args.selective_ontology_threshold,
     )
     retriever.add(chunks)
 
@@ -179,6 +212,7 @@ def main() -> None:
     details_json_path = args.output_dir / "retrieval_benchmark_details.json"
     details_csv_path = args.output_dir / "retrieval_benchmark_details.csv"
     rank_changes_path = args.output_dir / "ontology_rank_changes.csv"
+    selective_path = args.output_dir / "selective_ontology_interventions.json"
     json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     write_csv(report, csv_path)
     details_json_path.write_text(
@@ -186,6 +220,14 @@ def main() -> None:
     )
     write_details_csv(details, details_csv_path)
     write_ontology_rank_changes(details, rank_changes_path)
+    selective_summary = summarize_selective_interventions(
+        details,
+        k=max(args.k_values),
+    )
+    selective_path.write_text(
+        json.dumps(selective_summary, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
 
     print(f"Indexed {len(chunks)} chunks with {concept_links} concept links")
     print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -194,6 +236,7 @@ def main() -> None:
     print(f"Saved details: {details_json_path}")
     print(f"Saved details CSV: {details_csv_path}")
     print(f"Saved Ontology rank changes: {rank_changes_path}")
+    print(f"Saved Selective Ontology interventions: {selective_path}")
 
 
 if __name__ == "__main__":

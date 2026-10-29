@@ -10,6 +10,9 @@ class SearchMethod(str, Enum):
     HYBRID_ONTOLOGY_EXPANSION = "hybrid_ontology_expansion"
     HYBRID_ONTOLOGY_RERANK = "hybrid_ontology_rerank"
     HYBRID_ONTOLOGY = "hybrid_ontology"
+    HYBRID_SELECTIVE_ONTOLOGY = "hybrid_selective_ontology"
+    RESULT_GRAPH = "result_graph"
+    HYBRID_RESULT_GRAPH = "hybrid_result_graph"
     HYBRID_ONTOLOGY_GRAPH = "hybrid_ontology_graph"
     HYBRID_ONTOLOGY_CROSS_ENCODER = "hybrid_ontology_cross_encoder"
 
@@ -35,6 +38,12 @@ class Chunk(BaseModel):
     concepts: list[str] = Field(default_factory=list)
 
 
+class OntologyRelation(BaseModel):
+    subject: str
+    predicate: str
+    object: str
+
+
 class IngestResponse(BaseModel):
     document_id: str
     filename: str
@@ -54,6 +63,11 @@ class SearchResult(BaseModel):
     bm25_score: float | None = Field(default=None, ge=0)
     semantic_score: float | None = Field(default=None, ge=0, le=1)
     ontology_score: float | None = Field(default=None, ge=0, le=1)
+    ontology_confidence: float | None = Field(default=None, ge=0, le=1)
+    ontology_gate_applied: bool | None = None
+    effective_ontology_weight: float | None = Field(default=None, ge=0, le=1)
+    ontology_gate_features: dict[str, float] = Field(default_factory=dict)
+    evidence_path: list[OntologyRelation] = Field(default_factory=list)
     query_concepts: list[str] = Field(default_factory=list)
     chunk_concepts: list[str] = Field(default_factory=list)
     expanded_query: str | None = None
@@ -71,12 +85,6 @@ class OntologySummary(BaseModel):
     object_properties: int
     data_properties: int
     individuals: int
-
-
-class OntologyRelation(BaseModel):
-    subject: str
-    predicate: str
-    object: str
 
 
 class OntologyQueryResponse(BaseModel):

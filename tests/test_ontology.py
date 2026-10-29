@@ -740,6 +740,46 @@ def test_index_chunks_creates_paper_scoped_result_facts() -> None:
     ) in service.graph
 
 
+def test_result_evidence_candidates_return_verified_graph_path() -> None:
+    service = OntologyService(query_type_intent=True)
+    service.index_chunks(
+        [
+            Chunk(
+                id="paper:p2:c1",
+                document_id="paper",
+                filename="paper.pdf",
+                page=2,
+                text="RAG achieved an Evidence F1 score of 72% on QASPER.",
+            )
+        ]
+    )
+
+    candidates = service.result_evidence_candidates(
+        "What Evidence F1 did RAG achieve on QASPER?",
+        document_id="paper",
+    )
+
+    assert candidates
+    candidate = candidates[0]
+    assert candidate.chunk_id == "paper:p2:c1"
+    assert candidate.score > 0.0
+    assert candidate.evidence_path
+    assert any(edge.predicate.endswith("hasEvidence") for edge in candidate.evidence_path)
+    assert all(
+        (URIRef(edge.subject), URIRef(edge.predicate), URIRef(edge.object))
+        in service.graph
+        if edge.object.startswith("http")
+        else True
+        for edge in candidate.evidence_path
+    )
+
+
+def test_result_evidence_candidates_ignore_general_questions() -> None:
+    service = OntologyService()
+
+    assert service.result_evidence_candidates("Explain retrieval in general") == []
+
+
 def test_result_context_scores_only_evidence_linked_to_a_result() -> None:
     service = OntologyService()
     service.index_chunks(

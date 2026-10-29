@@ -144,6 +144,18 @@ def run_detailed_benchmark(
                     "gold_rank": gold_rank,
                     "top_chunk_id": retrieved_ids[0] if retrieved_ids else None,
                     "retrieved_chunk_ids": retrieved_ids,
+                    "ontology_confidence": (
+                        results[0].ontology_confidence if results else None
+                    ),
+                    "ontology_gate_applied": (
+                        results[0].ontology_gate_applied if results else None
+                    ),
+                    "effective_ontology_weight": (
+                        results[0].effective_ontology_weight if results else None
+                    ),
+                    "ontology_gate_features": (
+                        results[0].ontology_gate_features if results else {}
+                    ),
                 }
             )
             for k in k_values:
@@ -164,3 +176,59 @@ def run_detailed_benchmark(
         summary[method.value] = method_summary
 
     return summary, details
+
+
+def summarize_selective_interventions(
+    details: list[dict[str, object]],
+    *,
+    k: int = 5,
+) -> dict[str, float | int]:
+    """Explain how often Selective Ontology changes Hybrid at Top-k."""
+    if k <= 0:
+        raise ValueError("k must be greater than zero")
+
+    by_question_method = {
+        (str(row["question_id"]), str(row["method"])): row for row in details
+    }
+    question_ids = sorted({str(row["question_id"]) for row in details})
+    compared = intervened = rescued = worsened = lost = improved = unchanged = 0
+    for question_id in question_ids:
+        hybrid = by_question_method.get((question_id, SearchMethod.HYBRID.value))
+        selective = by_question_method.get(
+            (question_id, SearchMethod.HYBRID_SELECTIVE_ONTOLOGY.value)
+        )
+        if hybrid is None or selective is None:
+            continue
+        compared += 1
+        if selective.get("ontology_gate_applied") is True:
+            intervened += 1
+
+        hybrid_rank = hybrid.get("gold_rank")
+        selective_rank = selective.get("gold_rank")
+        hybrid_hit = isinstance(hybrid_rank, int) and hybrid_rank <= k
+        selective_hit = isinstance(selective_rank, int) and selective_rank <= k
+        if not hybrid_hit and selective_hit:
+            rescued += 1
+        elif hybrid_hit and not selective_hit:
+            lost += 1
+        elif hybrid_hit and selective_hit:
+            if selective_rank < hybrid_rank:
+                improved += 1
+            elif selective_rank > hybrid_rank:
+                worsened += 1
+            else:
+                unchanged += 1
+        else:
+            unchanged += 1
+
+    return {
+        "questions_compared": compared,
+        "questions_intervened": intervened,
+        "intervention_rate": intervened / compared if compared else 0.0,
+        "rescued_into_top_k": rescued,
+        "improved_within_top_k": improved,
+        "worsened_within_top_k": worsened,
+        "lost_from_top_k": lost,
+        "unchanged_or_missed": unchanged,
+        "k": k,
+    }

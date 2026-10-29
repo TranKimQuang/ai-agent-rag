@@ -5,6 +5,7 @@ from app.evaluation.benchmark import (
     evaluate_ranking,
     run_benchmark,
     run_detailed_benchmark,
+    summarize_selective_interventions,
 )
 from app.models import Chunk, SearchMethod
 from app.ontology.service import OntologyService
@@ -265,3 +266,50 @@ def test_locked_evaluation_summarizes_each_ontology_ablation() -> None:
     assert changes["hybrid_ontology_expansion"]["worsened"] == 1
     assert changes["hybrid_ontology_rerank"]["improved"] == 1
     assert changes["hybrid_ontology"]["improved"] == 1
+
+
+def test_selective_intervention_summary_reports_gate_and_top_k_effects() -> None:
+    details = [
+        {
+            "question_id": "rescued",
+            "method": SearchMethod.HYBRID.value,
+            "gold_rank": None,
+        },
+        {
+            "question_id": "rescued",
+            "method": SearchMethod.HYBRID_SELECTIVE_ONTOLOGY.value,
+            "gold_rank": 4,
+            "ontology_gate_applied": True,
+        },
+        {
+            "question_id": "lost",
+            "method": SearchMethod.HYBRID.value,
+            "gold_rank": 5,
+        },
+        {
+            "question_id": "lost",
+            "method": SearchMethod.HYBRID_SELECTIVE_ONTOLOGY.value,
+            "gold_rank": None,
+            "ontology_gate_applied": True,
+        },
+        {
+            "question_id": "skipped",
+            "method": SearchMethod.HYBRID.value,
+            "gold_rank": 2,
+        },
+        {
+            "question_id": "skipped",
+            "method": SearchMethod.HYBRID_SELECTIVE_ONTOLOGY.value,
+            "gold_rank": 2,
+            "ontology_gate_applied": False,
+        },
+    ]
+
+    summary = summarize_selective_interventions(details, k=5)
+
+    assert summary["questions_compared"] == 3
+    assert summary["questions_intervened"] == 2
+    assert summary["intervention_rate"] == 2 / 3
+    assert summary["rescued_into_top_k"] == 1
+    assert summary["lost_from_top_k"] == 1
+    assert summary["unchanged_or_missed"] == 1

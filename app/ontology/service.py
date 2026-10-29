@@ -220,6 +220,11 @@ class OntologyMatch:
     query_concepts: list[str]
     chunk_concepts: list[str]
     explanation: str
+    relation_score: float = 0.0
+    result_context_score: float = 0.0
+    specificity: float = 0.0
+    query_support: float = 0.0
+    chunk_support: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -228,6 +233,16 @@ class GraphChunkCandidate:
     score: float
     query_concepts: list[str]
     matched_concepts: list[str]
+    explanation: str
+
+
+@dataclass(frozen=True)
+class ResultEvidenceCandidate:
+    chunk_id: str
+    score: float
+    query_concepts: list[str]
+    result: str
+    evidence_path: list[OntologyRelation]
     explanation: str
 
 
@@ -1030,6 +1045,137 @@ class OntologyService:
             )
         return candidates
 
+    def is_result_centric_query(self, query: str) -> bool:
+        """Return whether a question asks for structured experimental results."""
+        return bool(
+            _DIRECT_RESULT_QUERY_CUE.search(query)
+            or _RESULT_VALUE_CUE.search(query)
+            or self.identify_query_type_concepts(query)
+        )
+
+    def result_evidence_candidates(
+        self,
+        query: str,
+        *,
+        document_id: str | None = None,
+        limit: int = 20,
+    ) -> list[ResultEvidenceCandidate]:
+        """Retrieve evidence chunks through verified Result graph paths."""
+        if limit < 1:
+            raise ValueError("limit must be at least 1")
+        if not self.is_result_centric_query(query):
+            return []
+
+        query_concepts = self.configured_query_concepts(
+            query,
+            document_id=document_id,
+        )
+        requested_types = self.identify_query_type_concepts(query)
+        asks_for_value = bool(_RESULT_VALUE_CUE.search(query))
+        relation_predicates = {
+            SKOS.broader,
+            SKOS.narrower,
+            SKOS.related,
+            QA.relatedTo,
+        }
+        result_predicates = (
+            QA.resultUsesMethod,
+            QA.resultUsesModel,
+            QA.resultUsesDataset,
+            QA.measuredBy,
+        )
+        rows: list[ResultEvidenceCandidate] = []
+        for result in self.graph.subjects(RDF.type, QA.Result):
+            if not isinstance(result, URIRef):
+                continue
+            paper = next(self.graph.objects(result, QA.resultOf), None)
+            if document_id is not None and paper != URIRef(
+                f"{QA}document-{document_id}"
+            ):
+                continue
+
+            entity_triples = [
+                (result, predicate, entity)
+                for predicate in result_predicates
+                for entity in self.graph.objects(result, predicate)
+                if isinstance(entity, URIRef)
+            ]
+            entities = {entity for _, _, entity in entity_triples}
+            exact_matches = {
+                concept for concept in query_concepts if concept in entities
+            }
+            related_edges: list[tuple[URIRef, URIRef, URIRef]] = []
+            for concept in query_concepts:
+                for predicate in relation_predicates:
+                    related_edges.extend(
+                        (concept, predicate, entity)
+                        for entity in self.graph.objects(concept, predicate)
+                        if isinstance(entity, URIRef) and entity in entities
+                    )
+                    related_edges.extend(
+                        (entity, predicate, concept)
+                        for entity in self.graph.subjects(predicate, concept)
+                        if isinstance(entity, URIRef) and entity in entities
+                    )
+
+            anchor_score = 1.0 if exact_matches else 0.5 if related_edges else 0.0
+            matched_dimensions = sum(
+                any(self._is_instance_of(entity, requested) for entity in entities)
+                for requested in requested_types
+            )
+            dimension_score = (
+                matched_dimensions / len(requested_types)
+                if requested_types
+                else 0.0
+            )
+            value_triples = [
+                (result, QA.metricValue, value)
+                for value in self.graph.objects(result, QA.metricValue)
+            ]
+            value_score = 1.0 if asks_for_value and value_triples else 0.0
+            if anchor_score == 0.0 and dimension_score == 0.0 and value_score == 0.0:
+                continue
+
+            score = min(
+                (0.60 * anchor_score)
+                + (0.25 * dimension_score)
+                + (0.15 * value_score),
+                1.0,
+            )
+            for chunk in self.graph.objects(result, QA.hasEvidence):
+                if not isinstance(chunk, URIRef):
+                    continue
+                path_triples = [*related_edges, *entity_triples, *value_triples]
+                path_triples.append((result, QA.hasEvidence, chunk))
+                evidence_path = [
+                    OntologyRelation(
+                        subject=str(subject),
+                        predicate=str(predicate),
+                        object=str(object_value),
+                    )
+                    for subject, predicate, object_value in path_triples
+                    if (subject, predicate, object_value) in self.graph
+                ]
+                rows.append(
+                    ResultEvidenceCandidate(
+                        chunk_id=local_name(chunk).removeprefix("chunk-"),
+                        score=score,
+                        query_concepts=[local_name(value) for value in query_concepts],
+                        result=local_name(result),
+                        evidence_path=evidence_path,
+                        explanation=(
+                            f"Result evidence path {local_name(result)} with "
+                            f"anchor={anchor_score:.2f}, dimensions={dimension_score:.2f}, "
+                            f"value={value_score:.2f}; {len(evidence_path)} verified edges."
+                        ),
+                    )
+                )
+
+        return sorted(
+            rows,
+            key=lambda item: (-item.score, item.chunk_id),
+        )[:limit]
+
     def _neighbors(self, concept: URIRef) -> set[URIRef]:
         predicates = {SKOS.broader, SKOS.narrower, SKOS.related, QA.relatedTo}
         neighbors: set[URIRef] = set()
@@ -1168,6 +1314,11 @@ class OntologyService:
             query_concepts=list(dict.fromkeys(displayed_query)),
             chunk_concepts=[local_name(value) for value in resolved_chunks],
             explanation=" ".join(reasons),
+            relation_score=topical.score,
+            result_context_score=result_score,
+            specificity=specificity,
+            query_support=query_support,
+            chunk_support=chunk_support,
         )
 
     def _score_result_context(

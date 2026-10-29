@@ -1051,3 +1051,33 @@ Mỗi khi hoàn thành một phần:
 3. Cập nhật ngày ở đầu file.
 4. Ghi rõ milestone đang làm và bước tiếp theo.
 5. Commit và push file cùng source code lên GitHub.
+# Mốc 20/10/2026: chuyển trọng tâm sang báo cáo đồ án
+
+- [x] Khóa phạm vi phát triển pipeline cốt lõi; không ưu tiên giao diện, PostgreSQL,
+  pgvector, OCR hoặc framework Agent mới.
+- [x] Lập cấu trúc chuyển báo cáo tiến độ thành báo cáo đồ án tại
+  `THESIS_REPORT_REBUILD_PLAN.md`, gồm bốn câu hỏi nghiên cứu và bản đồ thí nghiệm.
+- [ ] Chuyển nội dung hiện có sang mẫu báo cáo đồ án của khoa và bổ sung Related Work.
+- [ ] Chuẩn bị validation/test cuối chưa xem nếu tiếp tục thay đổi phương pháp.
+- [ ] Mở rộng natural unanswerable và hoàn thành human evaluation bởi hai người thật.
+
+# Mốc 29/10/2026: Selective Ontology-aware Retrieval
+
+- [x] Thêm phương thức `hybrid_selective_ontology`: Ontology chỉ re-rank khi
+  confidence vượt threshold; confidence thấp giữ nguyên thứ hạng Hybrid với
+  `lambda = 0`.
+- [x] Công khai score breakdown gồm link confidence, ambiguity margin, nguồn
+  linking, specificity, relation strength và Result context.
+- [x] Bổ sung intervention metrics: tỷ lệ can thiệp, rescued, improved, worsened
+  và lost tại Top-k.
+- [x] Viết công thức, pseudo-code và protocol khóa test trong
+  `SELECTIVE_ONTOLOGY_METHOD.md`.
+- [x] Tạo prototype Result-centric `result_graph` và `hybrid_result_graph`, trả
+  về evidence path gồm các cạnh thật tồn tại trong Knowledge Graph.
+- [x] Lập bảng thiết kế thực nghiệm cuối tại `FINAL_EXPERIMENT_DESIGN_V2.md`.
+- [x] Chạy smoke test trên bộ mẫu 10 câu; đây chỉ là kiểm tra pipeline, không
+  phải kết quả nghiên cứu và không sử dụng final test.
+- [ ] Chọn/tạo validation chưa dùng để tuning, khóa threshold và trọng số.
+- [ ] Xác định trước tập câu hỏi Result-centric rồi chạy ablation
+  Hybrid / Graph-only / Hybrid + Graph.
+- [ ] Giữ final test niêm phong cho đến khi hai cấu hình trên được khóa.

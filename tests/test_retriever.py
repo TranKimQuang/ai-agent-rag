@@ -375,6 +375,86 @@ def test_ontology_reranking_without_concepts_preserves_hybrid_ranking(
     ]
 
 
+def test_selective_ontology_applies_for_reliable_exact_concept() -> None:
+    retriever = InMemoryHybridRetriever(
+        semantic_encoder=OntologyRerankEncoder(),
+        ontology_service=OntologyService(),
+        ontology_weight=0.05,
+        selective_ontology_threshold=0.70,
+    )
+    retriever.add(
+        [
+            Chunk(
+                id="distractor",
+                document_id="doc",
+                filename="paper.pdf",
+                page=1,
+                text="An unrelated surface match used only by the fake encoder.",
+            ),
+            Chunk(
+                id="rag",
+                document_id="doc",
+                filename="paper.pdf",
+                page=2,
+                text="RAG retrieves evidence before generating an answer.",
+            ),
+        ]
+    )
+
+    results = retriever.search(
+        "information retrieval",
+        method=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+    )
+
+    assert results[0].method == SearchMethod.HYBRID_SELECTIVE_ONTOLOGY
+    assert results[0].ontology_gate_applied is True
+    assert results[0].ontology_confidence is not None
+    assert results[0].ontology_confidence >= 0.70
+    assert results[0].effective_ontology_weight == 0.05
+    assert results[0].ontology_gate_features["link_confidence"] == 1.0
+
+
+def test_selective_ontology_skips_unreliable_query_and_preserves_hybrid() -> None:
+    ontology = OntologyService()
+    retriever = InMemoryHybridRetriever(
+        semantic_encoder=FakeEncoder(),
+        ontology_service=ontology,
+        selective_ontology_threshold=0.70,
+    )
+    chunks, _ = ontology.index_chunks(
+        [
+            Chunk(
+                id=f"chunk-{index}",
+                document_id="doc",
+                filename="paper.pdf",
+                page=index,
+                text=f"Python programming generic passage {index}.",
+            )
+            for index in range(1, 8)
+        ]
+    )
+    retriever.add(chunks)
+
+    hybrid = retriever.search(
+        "generic passage",
+        limit=5,
+        method=SearchMethod.HYBRID,
+    )
+    selective = retriever.search(
+        "generic passage",
+        limit=5,
+        method=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+    )
+
+    assert [result.chunk_id for result in selective] == [
+        result.chunk_id for result in hybrid
+    ]
+    assert selective[0].ontology_gate_applied is False
+    assert selective[0].effective_ontology_weight == 0.0
+    assert selective[0].ontology_confidence is not None
+    assert selective[0].ontology_confidence < 0.70
+
+
 def test_cross_encoder_is_a_separate_retrieval_method() -> None:
     class ReverseReranker:
         def rerank(self, query, candidates):
@@ -463,3 +543,51 @@ def test_graph_search_can_add_related_concept_chunk_to_hybrid_candidates() -> No
     assert "RetrievalAugmentedGeneration" in (
         graph_evidence.ontology_explanation or ""
     )
+
+
+def test_result_graph_retrieval_returns_evidence_path() -> None:
+    ontology = OntologyService(query_type_intent=True)
+    retriever = InMemoryHybridRetriever(
+        semantic_encoder=FakeEncoder(),
+        ontology_service=ontology,
+    )
+    chunks, _ = ontology.index_chunks(
+        [
+            Chunk(
+                id="paper:p2:c1",
+                document_id="paper",
+                filename="paper.pdf",
+                page=2,
+                text="RAG achieved an Evidence F1 score of 72% on QASPER.",
+            ),
+            Chunk(
+                id="paper:p1:c1",
+                document_id="paper",
+                filename="paper.pdf",
+                page=1,
+                text="Python programming background.",
+            ),
+        ]
+    )
+    retriever.add(chunks)
+
+    graph = retriever.search(
+        "What Evidence F1 did RAG achieve on QASPER?",
+        method=SearchMethod.RESULT_GRAPH,
+        document_id="paper",
+    )
+    hybrid_graph = retriever.search(
+        "What Evidence F1 did RAG achieve on QASPER?",
+        method=SearchMethod.HYBRID_RESULT_GRAPH,
+        document_id="paper",
+    )
+
+    assert graph[0].chunk_id == "paper:p2:c1"
+    assert graph[0].method == SearchMethod.RESULT_GRAPH
+    assert graph[0].evidence_path
+    assert any(
+        edge.predicate.endswith("hasEvidence") for edge in graph[0].evidence_path
+    )
+    fused = next(result for result in hybrid_graph if result.chunk_id == "paper:p2:c1")
+    assert fused.method == SearchMethod.HYBRID_RESULT_GRAPH
+    assert fused.evidence_path
