@@ -30,6 +30,15 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def project_relative(path: Path) -> str:
+    """Record reproducible repository-relative paths when possible."""
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(PROJECT_ROOT.resolve()).as_posix()
+    except ValueError:
+        return resolved.as_posix()
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Create a paper-disjoint QASPER protocol with a sealed final test."
@@ -38,6 +47,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output-dir", type=Path, default=Path("evaluation/qasper_protocol_v4")
     )
+    parser.add_argument("--protocol-name", default="QASPER protocol v4")
+    parser.add_argument("--split-prefix", default="protocol_v4")
+    parser.add_argument("--created-on", default="2026-10-03")
     parser.add_argument("--exclude-dataset", type=Path, action="append", default=[])
     parser.add_argument("--development-papers", type=int, default=20)
     parser.add_argument("--validation-papers", type=int, default=10)
@@ -88,7 +100,7 @@ def main() -> None:
     manifest_splits: dict[str, object] = {}
     for name, selected in splits.items():
         filename = f"qasper_{name}.json"
-        content = serialize_split(selected, split=f"protocol_v4_{name}")
+        content = serialize_split(selected, split=f"{args.split_prefix}_{name}")
         path = args.output_dir / filename
         path.write_bytes(content)
         payload_count = json.loads(content)
@@ -104,12 +116,22 @@ def main() -> None:
         }
 
     manifest = {
-        "protocol": "QASPER protocol v4",
-        "created_on": "2026-10-03",
+        "protocol": args.protocol_name,
+        "created_on": args.created_on,
         "source": "allenai/qasper qasper/train/0000.parquet",
         "source_sha256": source_hash,
         "selection_seed": args.seed,
-        "excluded_dataset_files": [path.as_posix() for path in args.exclude_dataset],
+        "selection_policy": {
+            "minimum_evidence_questions_per_paper": args.min_questions_per_paper,
+            "maximum_questions_per_paper": args.max_questions_per_paper,
+            "note": (
+                "Paper eligibility uses QASPER evidence-labelled questions only; "
+                "selection never uses retrieval results."
+            ),
+        },
+        "excluded_dataset_files": [
+            project_relative(path) for path in args.exclude_dataset
+        ],
         "excluded_unique_papers": len(excluded),
         "paper_disjoint": True,
         "final_test_policy": (
@@ -124,10 +146,25 @@ def main() -> None:
         encoding="utf-8",
     )
     readme = args.output_dir / "README.md"
+    split_lines = "\n".join(
+        f"- {name}: {values['papers']} papers, {values['chunks']} chunks, "
+        f"{values['questions']} evidence-labelled questions; "
+        f"status `{values['evaluation_status']}`."
+        for name, values in manifest_splits.items()
+    )
     readme.write_text(
-        "# QASPER protocol v4\n\n"
+        f"# {args.protocol_name}\n\n"
         "This protocol excludes every paper used by the earlier QASPER protocols. "
         "Paper selection is deterministic and paper-disjoint.\n\n"
+        f"- Selection seed: `{args.seed}`.\n"
+        f"- Excluded prior papers: {len(excluded)}.\n"
+        f"- Evidence-labelled questions per paper: minimum "
+        f"{args.min_questions_per_paper}, maximum {args.max_questions_per_paper}.\n"
+        "- The minimum is one because only five unseen train papers still had at "
+        "least three evidence-labelled questions after all prior datasets were excluded.\n\n"
+        "## Split summary\n\n"
+        f"{split_lines}\n\n"
+        "## Usage policy\n\n"
         "- Development may be used for error analysis and method development.\n"
         "- Validation may be used for selecting thresholds and configurations.\n"
         "- Final test is sealed and has not been evaluated. Commit the frozen "

@@ -1,0 +1,27 @@
+{
+  "protocol": "result_graph_ablation_v1",
+  "configuration_status": "locked_before_validation",
+  "selection_rule": "question_text_only_result_centric_v1",
+  "selection_forbidden_inputs": [
+    "answers",
+    "gold_evidence",
+    "retrieval_results"
+  ],
+  "methods": [
+    "hybrid",
+    "result_graph",
+    "hybrid_result_graph"
+  ],
+  "graph_candidate_weight": 1.0,
+  "concept_linking_method": "hybrid",
+  "concept_linking_threshold": 0.65,
+  "query_linking_threshold": 0.55,
+  "query_phrase_linking": true,
+  "query_phrase_margin": 0.03,
+  "query_type_intent": true,
+  "k_values": [1, 3, 5],
+  "development_observation": "Hybrid+Graph increased Recall@5 from 0.4786 to 0.5143 but reduced MRR@5 and nDCG@5; no parameter was changed after this observation.",
+  "validation_status": "evaluated_once_2026-10-30",
+  "validation_result_file": "validation_ablation_once.json",
+  "final_test_status": "sealed_not_evaluated"
+}

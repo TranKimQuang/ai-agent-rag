@@ -1,6 +1,6 @@
 # THEO DÕI TIẾN ĐỘ ĐỒ ÁN AI AGENT + RAG
 
-Cập nhật gần nhất: 20/10/2026
+Cập nhật gần nhất: 30/10/2026
 
 ### Mới nhất: Khóa phạm vi và chuẩn bị đóng mốc báo cáo
 
@@ -1077,7 +1077,15 @@ Mỗi khi hoàn thành một phần:
 - [x] Lập bảng thiết kế thực nghiệm cuối tại `FINAL_EXPERIMENT_DESIGN_V2.md`.
 - [x] Chạy smoke test trên bộ mẫu 10 câu; đây chỉ là kiểm tra pipeline, không
   phải kết quả nghiên cứu và không sử dụng final test.
-- [ ] Chọn/tạo validation chưa dùng để tuning, khóa threshold và trọng số.
-- [ ] Xác định trước tập câu hỏi Result-centric rồi chạy ablation
+- [x] Tạo validation mới, loại 470 paper từng dùng; ba split development,
+  validation và final test không trùng paper. Khóa Selective Ontology threshold
+  `0.85` bằng tie-break bảo thủ trên 31 câu validation; final test chưa chạy.
+- [x] Xác định trước tập câu hỏi Result-centric chỉ từ question text rồi chạy ablation
   Hybrid / Graph-only / Hybrid + Graph.
-- [ ] Giữ final test niêm phong cho đến khi hai cấu hình trên được khóa.
+- [x] Validation Graph chạy đúng một lần với trọng số khóa `1.0`: Hybrid + Graph
+  hòa Hybrid ở Recall@5 (`0.4107`) nhưng thấp hơn ở MRR@5 và nDCG@5; Graph path
+  chạm gold ở 1/14 câu. Kết quả được giữ như negative result.
+- [x] Giữ final test niêm phong; hash và trạng thái nằm trong
+  `evaluation/qasper_selective_protocol_v1/protocol_manifest.json`.
+- [x] Kiểm tra toàn bộ sau mốc mới: `214 passed`, Ruff sạch; còn một cảnh báo
+  deprecation Starlette/httpx đã biết và không ảnh hưởng kết quả.

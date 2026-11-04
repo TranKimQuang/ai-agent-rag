@@ -1,0 +1,148 @@
+{
+  "protocol": "result_centric_question_preselection_v1",
+  "source_dataset": "evaluation/qasper_selective_protocol_v1/qasper_validation.json",
+  "source_sha256": "b25969ce254705fd7ff9a32da6d94ccb6c15948a89d44c1530b23858769b8991",
+  "selection_inputs": [
+    "question_text"
+  ],
+  "forbidden_selection_inputs": [
+    "answers",
+    "gold_evidence",
+    "retrieval_results"
+  ],
+  "questions_selected": 14,
+  "papers_selected": 14,
+  "rows": [
+    {
+      "question_id": "1192e9a265956aa08177caea7d3c38d501707809",
+      "paper_id": "1708.07241",
+      "query": "What datasets do they use for the tasks?",
+      "category": "structured_experiment_dimension",
+      "selection_reasons": [
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "5712a0b1e33484ebc6d71c70ae222109c08dede2",
+      "paper_id": "1601.01705",
+      "query": "What benchmark datasets they use?",
+      "category": "structured_experiment_dimension",
+      "selection_reasons": [
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "e8e00b4c0673af5ab02ec82563105e4157cc54bb",
+      "paper_id": "1909.09779",
+      "query": "How were their results compared to state-of-the-art?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue",
+        "comparison_cue"
+      ]
+    },
+    {
+      "question_id": "dcb18516369c3cf9838e83168357aed6643ae1b8",
+      "paper_id": "1707.03904",
+      "query": "Which retrieval system was used for baselines?",
+      "category": "structured_experiment_dimension",
+      "selection_reasons": [
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "74cd51a5528c6c8e0b634f3ad7a9ce366dfa5706",
+      "paper_id": "1711.00331",
+      "query": "What advantages does their proposed method of quantifying interpretability have over the human-in-the-loop evaluation they compare to?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "comparison_cue",
+        "evaluation_cue"
+      ]
+    },
+    {
+      "question_id": "de015276dcde4e7d1d648c6e31100ec80f61960f",
+      "paper_id": "1908.11279",
+      "query": "Do the authors perform experiments using their proposed method?",
+      "category": "evaluation_metric",
+      "selection_reasons": [
+        "evaluation_cue"
+      ]
+    },
+    {
+      "question_id": "d6a27c41c81f12028529e97e255789ec2ba39eaa",
+      "paper_id": "1908.06809",
+      "query": "How much does the standard metrics for style accuracy vary on different re-runs?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue",
+        "evaluation_cue"
+      ]
+    },
+    {
+      "question_id": "8e9de181fa7d96df9686d0eb2a5c43841e6400fa",
+      "paper_id": "2003.05995",
+      "query": "Is CRWIZ already used for data collection, what are the results?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue"
+      ]
+    },
+    {
+      "question_id": "ee279ace5bc69d15e640da967bd4214fe264aa1a",
+      "paper_id": "1906.08382",
+      "query": "what was the evaluation metrics studied in this work?",
+      "category": "evaluation_metric",
+      "selection_reasons": [
+        "evaluation_cue"
+      ]
+    },
+    {
+      "question_id": "090fd9ce9a21438cdec1ea51ed216941d52eb3b6",
+      "paper_id": "1909.13717",
+      "query": "what semantically conditioned models did they compare with?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "comparison_cue",
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "7182f6ed12fa990835317c57ad1ff486282594ee",
+      "paper_id": "1904.09708",
+      "query": "How does the SCAN dataset evaluate compositional generalization?",
+      "category": "evaluation_metric",
+      "selection_reasons": [
+        "evaluation_cue"
+      ]
+    },
+    {
+      "question_id": "bb169a0624aefe66d3b4b1116bbd152d54f9e31b",
+      "paper_id": "1909.01247",
+      "query": "Did they experiment with the corpus?",
+      "category": "evaluation_metric",
+      "selection_reasons": [
+        "evaluation_cue"
+      ]
+    },
+    {
+      "question_id": "b9025c39838ccc2a79c545bec4a676f7cc4600eb",
+      "paper_id": "1905.11037",
+      "query": "Why do they think this task is hard?  What is the baseline performance?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue",
+        "comparison_cue"
+      ]
+    },
+    {
+      "question_id": "515e10a71d78ccd9c7dc93cd942924a4c85d3a30",
+      "paper_id": "1912.00159",
+      "query": "How is language modelling evaluated?",
+      "category": "evaluation_metric",
+      "selection_reasons": [
+        "evaluation_cue"
+      ]
+    }
+  ]
+}

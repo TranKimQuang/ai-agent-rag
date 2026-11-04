@@ -1,0 +1,19 @@
+{
+  "method": "hybrid_selective_ontology",
+  "selected_on": "validation_only",
+  "dataset_sha256": "b25969ce254705fd7ff9a32da6d94ccb6c15948a89d44c1530b23858769b8991",
+  "code_commit": "a5c7c001f44db5af8d81cb690016284d75129808",
+  "ontology_weight": 0.05,
+  "ontology_confidence_threshold": 0.85,
+  "query_linking_threshold": 0.55,
+  "query_phrase_margin": 0.03,
+  "feature_weights": {
+    "link_confidence": 0.3,
+    "ambiguity_margin": 0.15,
+    "source_reliability": 0.15,
+    "specificity": 0.15,
+    "relation_strength": 0.15,
+    "result_context": 0.1
+  },
+  "final_test_status": "sealed_not_evaluated"
+}

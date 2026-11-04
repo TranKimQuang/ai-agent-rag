@@ -1,0 +1,147 @@
+{
+  "protocol": "result_centric_question_preselection_v1",
+  "source_dataset": "evaluation/qasper_selective_protocol_v1/qasper_development.json",
+  "source_sha256": "5c8e685e569f5f9e5538e1a33fc0a91dbf5006390ce66fa84e094cb3b0767a71",
+  "selection_inputs": [
+    "question_text"
+  ],
+  "forbidden_selection_inputs": [
+    "answers",
+    "gold_evidence",
+    "retrieval_results"
+  ],
+  "questions_selected": 14,
+  "papers_selected": 10,
+  "rows": [
+    {
+      "question_id": "8b43201e7e648c670c02e16ba189230820879228",
+      "paper_id": "1908.06138",
+      "query": "Does the use of out-of-domain data improve the performance of the method?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue",
+        "comparison_cue"
+      ]
+    },
+    {
+      "question_id": "1951cde612751410355610074c3c69cec94824c2",
+      "paper_id": "1808.05077",
+      "query": "Which deep learning model performed better?",
+      "category": "structured_experiment_dimension",
+      "selection_reasons": [
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "61272b1d0338ed7708cf9ed9c63060a6a53e97a2",
+      "paper_id": "1808.05077",
+      "query": "What was their performance on the dataset?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue"
+      ]
+    },
+    {
+      "question_id": "b8d5e9fa08247cb4eea835b19377262d86107a9d",
+      "paper_id": "1902.10525",
+      "query": "What datasets did they use?",
+      "category": "structured_experiment_dimension",
+      "selection_reasons": [
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "7633be56ae46c163fb21cd1afd018f989eb6b524",
+      "paper_id": "1809.08298",
+      "query": "Which machine learning models do they use to correct run-on sentences?",
+      "category": "structured_experiment_dimension",
+      "selection_reasons": [
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "c5171daf82107fce0f285fa18f19e91fbd1215c5",
+      "paper_id": "1809.07629",
+      "query": "What evaluation metrics are used?",
+      "category": "evaluation_metric",
+      "selection_reasons": [
+        "evaluation_cue"
+      ]
+    },
+    {
+      "question_id": "baeb6785077931e842079e9d0c9c9040947ffa4e",
+      "paper_id": "1809.07629",
+      "query": "What datasets did they use?",
+      "category": "structured_experiment_dimension",
+      "selection_reasons": [
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "7772cb23b7609f1d4cfd6511ac3fcdc20f8481ba",
+      "paper_id": "1909.03544",
+      "query": "What previous approaches did this method outperform?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "comparison_cue"
+      ]
+    },
+    {
+      "question_id": "72ceeb58e783e3981055c70a3483ea706511fac3",
+      "paper_id": "1909.00754",
+      "query": "What are the performance metrics used?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue",
+        "evaluation_cue"
+      ]
+    },
+    {
+      "question_id": "9bfa46ad55136f2a365e090ce585fc012495393c",
+      "paper_id": "1909.00754",
+      "query": "Which datasets are used to evaluate performance?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue",
+        "evaluation_cue",
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "2b78052314cb730824836ea69bc968df7964b4e4",
+      "paper_id": "1803.03664",
+      "query": "Which datasets are used to train this model?",
+      "category": "structured_experiment_dimension",
+      "selection_reasons": [
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "5be62428f973a08c303c66018b081ad140c559c8",
+      "paper_id": "2001.02214",
+      "query": "What is the model accuracy?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue"
+      ]
+    },
+    {
+      "question_id": "64b65687b82ddb17c3d068381aaee56eb7fc02cd",
+      "paper_id": "2001.02214",
+      "query": "What dataset is used?",
+      "category": "structured_experiment_dimension",
+      "selection_reasons": [
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "6f2118a0c64d5d2f49eee004d35b956cb330a10e",
+      "paper_id": "1908.11546",
+      "query": "What datasets are used for training/testing models? ",
+      "category": "structured_experiment_dimension",
+      "selection_reasons": [
+        "structured_experiment_dimension"
+      ]
+    }
+  ]
+}
