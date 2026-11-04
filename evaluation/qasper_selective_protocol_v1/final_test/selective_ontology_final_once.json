@@ -1,0 +1,2258 @@
+{
+  "protocol": "selective_ontology_final_test_once_v1",
+  "execution_commit": "e11124f7f1542916ff6092c7e62b830d812bf421",
+  "dataset": "evaluation/qasper_selective_protocol_v1/qasper_final_test.json",
+  "dataset_sha256": "6e58cc34d43d86b14c0ada01190b35991ea3d54ceaf51b1693aad9d4048ddffc",
+  "locked_config": {
+    "method": "hybrid_selective_ontology",
+    "selected_on": "validation_only",
+    "dataset_sha256": "b25969ce254705fd7ff9a32da6d94ccb6c15948a89d44c1530b23858769b8991",
+    "code_commit": "a5c7c001f44db5af8d81cb690016284d75129808",
+    "ontology_weight": 0.05,
+    "ontology_confidence_threshold": 0.85,
+    "query_linking_threshold": 0.55,
+    "query_phrase_margin": 0.03,
+    "feature_weights": {
+      "link_confidence": 0.3,
+      "ambiguity_margin": 0.15,
+      "source_reliability": 0.15,
+      "specificity": 0.15,
+      "relation_strength": 0.15,
+      "result_context": 0.1
+    },
+    "final_test_status": "sealed_not_evaluated"
+  },
+  "questions": 28,
+  "chunks": 1039,
+  "concept_links": 481,
+  "summary": {
+    "hybrid": {
+      "questions": 28.0,
+      "precision@1": 0.25,
+      "recall@1": 0.1875,
+      "mrr@1": 0.25,
+      "ndcg@1": 0.25,
+      "precision@3": 0.13095238095238096,
+      "recall@3": 0.2767857142857143,
+      "mrr@3": 0.2857142857142857,
+      "ndcg@3": 0.267434067595494,
+      "precision@5": 0.12142857142857144,
+      "recall@5": 0.42857142857142855,
+      "mrr@5": 0.32857142857142857,
+      "ndcg@5": 0.33026386225560816
+    },
+    "hybrid_ontology_rerank": {
+      "questions": 28.0,
+      "precision@1": 0.25,
+      "recall@1": 0.1875,
+      "mrr@1": 0.25,
+      "ndcg@1": 0.25,
+      "precision@3": 0.14285714285714285,
+      "recall@3": 0.29464285714285715,
+      "mrr@3": 0.2976190476190476,
+      "ndcg@3": 0.27838312460916287,
+      "precision@5": 0.12142857142857144,
+      "recall@5": 0.42857142857142855,
+      "mrr@5": 0.33154761904761904,
+      "ndcg@5": 0.33178191489168457
+    },
+    "hybrid_selective_ontology": {
+      "questions": 28.0,
+      "precision@1": 0.25,
+      "recall@1": 0.1875,
+      "mrr@1": 0.25,
+      "ndcg@1": 0.25,
+      "precision@3": 0.14285714285714285,
+      "recall@3": 0.29464285714285715,
+      "mrr@3": 0.2976190476190476,
+      "ndcg@3": 0.27838312460916287,
+      "precision@5": 0.12142857142857144,
+      "recall@5": 0.42857142857142855,
+      "mrr@5": 0.33154761904761904,
+      "ndcg@5": 0.33178191489168457
+    }
+  },
+  "selective_interventions": {
+    "questions_compared": 28,
+    "questions_intervened": 2,
+    "intervention_rate": 0.07142857142857142,
+    "rescued_into_top_k": 0,
+    "improved_within_top_k": 1,
+    "worsened_within_top_k": 0,
+    "lost_from_top_k": 0,
+    "unchanged_or_missed": 27,
+    "k": 5
+  },
+  "details": [
+    {
+      "question_id": "0e510d918456f3d2b390b501a145d92c4f125835",
+      "category": "qasper_real",
+      "query": "How they prove that multi-head self-attention is at least as powerful as convolution layer? ",
+      "document_id": "1911.03584",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1911.03584:s6:p2"
+      ],
+      "gold_rank": 2,
+      "top_chunk_id": "qasper:1911.03584:s6:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.03584:s6:p0",
+        "qasper:1911.03584:s6:p2",
+        "qasper:1911.03584:s8:p1",
+        "qasper:1911.03584:s3:p1",
+        "qasper:1911.03584:s8:p3"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "5367f8979488aaa420d8a69fec656851095ecacb",
+      "category": "qasper_real",
+      "query": "What numerical experiments they perform?",
+      "document_id": "1911.03584",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1911.03584:s10:p0",
+        "qasper:1911.03584:s11:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1911.03584:s10:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.03584:s10:p0",
+        "qasper:1911.03584:s11:p1",
+        "qasper:1911.03584:s12:p3",
+        "qasper:1911.03584:s13:p2",
+        "qasper:1911.03584:s1:p3"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "80b9600e51a823f32bbce12fc52cba9700e2b8d2",
+      "category": "qasper_real",
+      "query": "Does the dataset contain non-English reviews?",
+      "document_id": "1909.11879",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1909.11879:s1:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1909.11879:s1:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1909.11879:s1:p0",
+        "qasper:1909.11879:s0:p1",
+        "qasper:1909.11879:s0:p2",
+        "qasper:1909.11879:s2:p1",
+        "qasper:1909.11879:s2:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "d353a6bbdc66be9298494d0c853e0d8d752dec4b",
+      "category": "qasper_real",
+      "query": "How is correctness of automatic derivation proved?",
+      "document_id": "2004.04435",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2004.04435:s5:p0"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:2004.04435:s6:p7",
+      "retrieved_chunk_ids": [
+        "qasper:2004.04435:s6:p7",
+        "qasper:2004.04435:s0:p0",
+        "qasper:2004.04435:s9:p0",
+        "qasper:2004.04435:s5:p0",
+        "qasper:2004.04435:s0:p5"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "33f72c8da22dd7d1378d004cbd8d2dcd814a5291",
+      "category": "qasper_real",
+      "query": "What is the metric that is measures in this paper?",
+      "document_id": "1804.11297",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1804.11297:s5:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1804.11297:s0:p2",
+      "retrieved_chunk_ids": [
+        "qasper:1804.11297:s0:p2",
+        "qasper:1804.11297:s4:p2",
+        "qasper:1804.11297:s6:p0",
+        "qasper:1804.11297:s7:p1",
+        "qasper:1804.11297:s6:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "6f2f304ef292d8bcd521936f93afeec917cbe28a",
+      "category": "qasper_real",
+      "query": "How much improvement is gained from the proposed approaches?",
+      "document_id": "2002.02492",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2002.02492:s21:p0",
+        "qasper:2002.02492:s22:p1"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:2002.02492:s23:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2002.02492:s23:p0",
+        "qasper:2002.02492:s12:p0",
+        "qasper:2002.02492:s20:p0",
+        "qasper:2002.02492:s21:p0",
+        "qasper:2002.02492:s0:p3"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "61fb982b2c67541725d6db76b9c710dd169b533d",
+      "category": "qasper_real",
+      "query": "Is infinite-length sequence generation a result of training with maximum likelihood?",
+      "document_id": "2002.02492",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2002.02492:s23:p3",
+        "qasper:2002.02492:s24:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:2002.02492:s23:p3",
+      "retrieved_chunk_ids": [
+        "qasper:2002.02492:s23:p3",
+        "qasper:2002.02492:s23:p1",
+        "qasper:2002.02492:s17:p0",
+        "qasper:2002.02492:s0:p0",
+        "qasper:2002.02492:s16:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "529dabe7b4a8a01b20ee099701834b60fb0c43b0",
+      "category": "qasper_real",
+      "query": "What kind of settings do the utterances come from?",
+      "document_id": "1911.01799",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1911.01799:s0:p5",
+        "qasper:1911.01799:s0:p6"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1911.01799:s2:p3",
+      "retrieved_chunk_ids": [
+        "qasper:1911.01799:s2:p3",
+        "qasper:1911.01799:s2:p2",
+        "qasper:1911.01799:s6:p0",
+        "qasper:1911.01799:s2:p1",
+        "qasper:1911.01799:s2:p5"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "405964517f372629cda4326d8efadde0206b7751",
+      "category": "qasper_real",
+      "query": "How is performance measured?",
+      "document_id": "1904.06941",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1904.06941:s8:p4",
+        "qasper:1904.06941:s8:p5"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1904.06941:s8:p8",
+      "retrieved_chunk_ids": [
+        "qasper:1904.06941:s8:p8",
+        "qasper:1904.06941:s8:p6",
+        "qasper:1904.06941:s9:p5",
+        "qasper:1904.06941:s8:p11",
+        "qasper:1904.06941:s4:p11"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "827b5bd215599623a3125afe331b56b89b42bf09",
+      "category": "qasper_real",
+      "query": "What large corpus is used for experiments?",
+      "document_id": "2001.00582",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2001.00582:s1:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2001.00582:s7:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2001.00582:s7:p0",
+        "qasper:2001.00582:s8:p0",
+        "qasper:2001.00582:s2:p0",
+        "qasper:2001.00582:s0:p1",
+        "qasper:2001.00582:s7:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "73bbe0b6457423f08d9297a0951381098bd89a2b",
+      "category": "qasper_real",
+      "query": "what were the baselines?",
+      "document_id": "1901.05280",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1901.05280:s2:p3"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1901.05280:s7:p2",
+      "retrieved_chunk_ids": [
+        "qasper:1901.05280:s7:p2",
+        "qasper:1901.05280:s17:p1",
+        "qasper:1901.05280:s1:p0",
+        "qasper:1901.05280:s14:p2",
+        "qasper:1901.05280:s14:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "ad7b13579823cbc7825421c84d16f23ed863f6ee",
+      "category": "qasper_real",
+      "query": "What datasets are used for experiments on three other tasks?",
+      "document_id": "2003.08897",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2003.08897:s0:p6"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2003.08897:s28:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2003.08897:s28:p0",
+        "qasper:2003.08897:s27:p0",
+        "qasper:2003.08897:s28:p1",
+        "qasper:2003.08897:s27:p1",
+        "qasper:2003.08897:s25:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "eae13c9693ace504eab1f96c91b16a0627cd1f75",
+      "category": "qasper_real",
+      "query": "Do they repot results only on English data?",
+      "document_id": "2002.06424",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2002.06424:s0:p6"
+      ],
+      "gold_rank": 5,
+      "top_chunk_id": "qasper:2002.06424:s8:p1",
+      "retrieved_chunk_ids": [
+        "qasper:2002.06424:s8:p1",
+        "qasper:2002.06424:s10:p0",
+        "qasper:2002.06424:s9:p3",
+        "qasper:2002.06424:s9:p1",
+        "qasper:2002.06424:s0:p6"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "bcec22a75c1f899e9fcea4996457cf177c50c4c5",
+      "category": "qasper_real",
+      "query": "What were the variables in the ablation study?",
+      "document_id": "2002.06424",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2002.06424:s11:p0",
+        "qasper:2002.06424:s11:p1",
+        "qasper:2002.06424:s11:p2",
+        "qasper:2002.06424:s11:p3"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:2002.06424:s11:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2002.06424:s11:p0",
+        "qasper:2002.06424:s11:p3",
+        "qasper:2002.06424:s11:p2",
+        "qasper:2002.06424:s11:p4",
+        "qasper:2002.06424:s11:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "1a7d2ade16149630c0028339a816fcafa8192408",
+      "category": "qasper_real",
+      "query": "how many speeches are in the dataset?",
+      "document_id": "1906.01946",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1906.01946:s3:p1"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1906.01946:s3:p1",
+      "retrieved_chunk_ids": [
+        "qasper:1906.01946:s3:p1",
+        "qasper:1906.01946:s2:p0",
+        "qasper:1906.01946:s4:p2",
+        "qasper:1906.01946:s4:p0",
+        "qasper:1906.01946:s0:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "57388bf2693d71eb966d42fa58ab66d7f595e55f",
+      "category": "qasper_real",
+      "query": "How is morphology knowledge implemented in the method?",
+      "document_id": "2001.01589",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2001.01589:s6:p0",
+        "qasper:2001.01589:s6:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2001.01589:s17:p1",
+      "retrieved_chunk_ids": [
+        "qasper:2001.01589:s17:p1",
+        "qasper:2001.01589:s0:p2",
+        "qasper:2001.01589:s16:p1",
+        "qasper:2001.01589:s17:p0",
+        "qasper:2001.01589:s7:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "47796c7f0a7de76ccb97ccbd43dc851bb8a613d5",
+      "category": "qasper_real",
+      "query": "How does the word segmentation method work?",
+      "document_id": "2001.01589",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2001.01589:s11:p0",
+        "qasper:2001.01589:s1:p0"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:2001.01589:s3:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2001.01589:s3:p0",
+        "qasper:2001.01589:s0:p2",
+        "qasper:2001.01589:s0:p8",
+        "qasper:2001.01589:s1:p0",
+        "qasper:2001.01589:s17:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "acc8d9918d19c212ec256181e51292f2957b37d7",
+      "category": "qasper_real",
+      "query": "What are the differences with previous applications of neural networks for this task?",
+      "document_id": "1710.01507",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1710.01507:s1:p2"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1710.01507:s3:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1710.01507:s3:p0",
+        "qasper:1710.01507:s2:p9",
+        "qasper:1710.01507:s0:p3",
+        "qasper:1710.01507:s10:p0",
+        "qasper:1710.01507:s1:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "91c81807374f2459990e5f9f8103906401abc5c2",
+      "category": "qasper_real",
+      "query": "What is barycentric Newton diagram?",
+      "document_id": "1705.03487",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1705.03487:s2:p4"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1705.03487:s2:p4",
+      "retrieved_chunk_ids": [
+        "qasper:1705.03487:s2:p4",
+        "qasper:1705.03487:s0:p3",
+        "qasper:1705.03487:s5:p6",
+        "qasper:1705.03487:s3:p18",
+        "qasper:1705.03487:s3:p11"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "5d5a571ff04a5fdd656ca87f6525a60e917d6558",
+      "category": "qasper_real",
+      "query": "Do they impose any grammatical constraints over the generated output?",
+      "document_id": "1801.09030",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1801.09030:s0:p6"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1801.09030:s0:p6",
+      "retrieved_chunk_ids": [
+        "qasper:1801.09030:s0:p6",
+        "qasper:1801.09030:s11:p3",
+        "qasper:1801.09030:s0:p4",
+        "qasper:1801.09030:s11:p5",
+        "qasper:1801.09030:s3:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "3c362bfa11c60bad6c7ea83f8753d427cda77de0",
+      "category": "qasper_real",
+      "query": "Why did they think this was a good idea?",
+      "document_id": "1801.09030",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1801.09030:s0:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1801.09030:s11:p6",
+      "retrieved_chunk_ids": [
+        "qasper:1801.09030:s11:p6",
+        "qasper:1801.09030:s4:p0",
+        "qasper:1801.09030:s5:p1",
+        "qasper:1801.09030:s11:p5",
+        "qasper:1801.09030:s6:p4"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "8fc14714eb83817341ada708b9a0b6b4c6ab5023",
+      "category": "qasper_real",
+      "query": "what sentiment sources do they compare with?",
+      "document_id": "1904.09678",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1904.09678:s2:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1904.09678:s0:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1904.09678:s0:p0",
+        "qasper:1904.09678:s2:p0",
+        "qasper:1904.09678:s1:p0",
+        "qasper:1904.09678:s4:p0",
+        "qasper:1904.09678:s2:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "13149342ccbb7a6df9b4b1bed890cfbdc1331c1f",
+      "category": "qasper_real",
+      "query": "How big is dataset used for fine-tuning model for detection of red flag medical symptoms in individual statements?",
+      "document_id": "1910.04519",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1910.04519:s2:p0"
+      ],
+      "gold_rank": 2,
+      "top_chunk_id": "qasper:1910.04519:s0:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1910.04519:s0:p0",
+        "qasper:1910.04519:s2:p0",
+        "qasper:1910.04519:s11:p0",
+        "qasper:1910.04519:s0:p1",
+        "qasper:1910.04519:s8:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "fbe149bd76863575b98fafb3679f411d3d21b4a3",
+      "category": "qasper_real",
+      "query": "Is there any explanation why some choice of language pair is better than the other?",
+      "document_id": "1910.04519",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1910.04519:s12:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1910.04519:s9:p2",
+      "retrieved_chunk_ids": [
+        "qasper:1910.04519:s9:p2",
+        "qasper:1910.04519:s9:p1",
+        "qasper:1910.04519:s8:p0",
+        "qasper:1910.04519:s0:p1",
+        "qasper:1910.04519:s10:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "7b44bee49b7cb39cb7d5eec79af5773178c27d4d",
+      "category": "qasper_real",
+      "query": "How is the data in RAFAEL labelled?",
+      "document_id": "1605.08675",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1605.08675:s4:p1",
+        "qasper:1605.08675:s4:p2",
+        "qasper:1605.08675:s4:p3",
+        "qasper:1605.08675:s4:p4",
+        "qasper:1605.08675:s4:p5"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1605.08675:s1:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1605.08675:s1:p0",
+        "qasper:1605.08675:s19:p3",
+        "qasper:1605.08675:s17:p5",
+        "qasper:1605.08675:s11:p0",
+        "qasper:1605.08675:s19:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "6d54bad91b6ccd1108d1ddbff1d217c6806e0842",
+      "category": "qasper_real",
+      "query": "How do they handle polysemous words in their entity library?",
+      "document_id": "1605.08675",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1605.08675:s10:p14"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1605.08675:s0:p5",
+      "retrieved_chunk_ids": [
+        "qasper:1605.08675:s0:p5",
+        "qasper:1605.08675:s10:p32",
+        "qasper:1605.08675:s2:p13",
+        "qasper:1605.08675:s9:p1",
+        "qasper:1605.08675:s7:p7"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "2c88b46c7e3a632cfa10b7574276d84ecec7a0af",
+      "category": "qasper_real",
+      "query": "What is their baseline model?",
+      "document_id": "1911.13066",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1911.13066:s7:p2"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:1911.13066:s9:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.13066:s9:p0",
+        "qasper:1911.13066:s9:p1",
+        "qasper:1911.13066:s8:p0",
+        "qasper:1911.13066:s7:p2",
+        "qasper:1911.13066:s4:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "6ff240d985bbe96b9d5042c9b372b4e8f498f264",
+      "category": "qasper_real",
+      "query": "What is the size of the dataset?",
+      "document_id": "1911.13066",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1911.13066:s0:p3"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1911.13066:s1:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.13066:s1:p0",
+        "qasper:1911.13066:s2:p1",
+        "qasper:1911.13066:s0:p4",
+        "qasper:1911.13066:s3:p0",
+        "qasper:1911.13066:s9:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "0e510d918456f3d2b390b501a145d92c4f125835",
+      "category": "qasper_real",
+      "query": "How they prove that multi-head self-attention is at least as powerful as convolution layer? ",
+      "document_id": "1911.03584",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1911.03584:s6:p2"
+      ],
+      "gold_rank": 2,
+      "top_chunk_id": "qasper:1911.03584:s6:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.03584:s6:p0",
+        "qasper:1911.03584:s6:p2",
+        "qasper:1911.03584:s8:p1",
+        "qasper:1911.03584:s3:p1",
+        "qasper:1911.03584:s8:p3"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "5367f8979488aaa420d8a69fec656851095ecacb",
+      "category": "qasper_real",
+      "query": "What numerical experiments they perform?",
+      "document_id": "1911.03584",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1911.03584:s10:p0",
+        "qasper:1911.03584:s11:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1911.03584:s10:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.03584:s10:p0",
+        "qasper:1911.03584:s11:p1",
+        "qasper:1911.03584:s12:p3",
+        "qasper:1911.03584:s13:p2",
+        "qasper:1911.03584:s1:p3"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "80b9600e51a823f32bbce12fc52cba9700e2b8d2",
+      "category": "qasper_real",
+      "query": "Does the dataset contain non-English reviews?",
+      "document_id": "1909.11879",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1909.11879:s1:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1909.11879:s1:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1909.11879:s1:p0",
+        "qasper:1909.11879:s0:p1",
+        "qasper:1909.11879:s0:p2",
+        "qasper:1909.11879:s2:p1",
+        "qasper:1909.11879:s2:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "d353a6bbdc66be9298494d0c853e0d8d752dec4b",
+      "category": "qasper_real",
+      "query": "How is correctness of automatic derivation proved?",
+      "document_id": "2004.04435",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:2004.04435:s5:p0"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:2004.04435:s6:p7",
+      "retrieved_chunk_ids": [
+        "qasper:2004.04435:s6:p7",
+        "qasper:2004.04435:s0:p0",
+        "qasper:2004.04435:s9:p0",
+        "qasper:2004.04435:s5:p0",
+        "qasper:2004.04435:s0:p5"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "33f72c8da22dd7d1378d004cbd8d2dcd814a5291",
+      "category": "qasper_real",
+      "query": "What is the metric that is measures in this paper?",
+      "document_id": "1804.11297",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1804.11297:s5:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1804.11297:s0:p2",
+      "retrieved_chunk_ids": [
+        "qasper:1804.11297:s0:p2",
+        "qasper:1804.11297:s4:p2",
+        "qasper:1804.11297:s6:p0",
+        "qasper:1804.11297:s7:p1",
+        "qasper:1804.11297:s6:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "6f2f304ef292d8bcd521936f93afeec917cbe28a",
+      "category": "qasper_real",
+      "query": "How much improvement is gained from the proposed approaches?",
+      "document_id": "2002.02492",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:2002.02492:s21:p0",
+        "qasper:2002.02492:s22:p1"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:2002.02492:s23:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2002.02492:s23:p0",
+        "qasper:2002.02492:s12:p0",
+        "qasper:2002.02492:s20:p0",
+        "qasper:2002.02492:s21:p0",
+        "qasper:2002.02492:s0:p3"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "61fb982b2c67541725d6db76b9c710dd169b533d",
+      "category": "qasper_real",
+      "query": "Is infinite-length sequence generation a result of training with maximum likelihood?",
+      "document_id": "2002.02492",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:2002.02492:s23:p3",
+        "qasper:2002.02492:s24:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:2002.02492:s23:p3",
+      "retrieved_chunk_ids": [
+        "qasper:2002.02492:s23:p3",
+        "qasper:2002.02492:s23:p1",
+        "qasper:2002.02492:s17:p0",
+        "qasper:2002.02492:s0:p0",
+        "qasper:2002.02492:s16:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "529dabe7b4a8a01b20ee099701834b60fb0c43b0",
+      "category": "qasper_real",
+      "query": "What kind of settings do the utterances come from?",
+      "document_id": "1911.01799",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1911.01799:s0:p5",
+        "qasper:1911.01799:s0:p6"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1911.01799:s2:p3",
+      "retrieved_chunk_ids": [
+        "qasper:1911.01799:s2:p3",
+        "qasper:1911.01799:s2:p2",
+        "qasper:1911.01799:s6:p0",
+        "qasper:1911.01799:s2:p1",
+        "qasper:1911.01799:s2:p5"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "405964517f372629cda4326d8efadde0206b7751",
+      "category": "qasper_real",
+      "query": "How is performance measured?",
+      "document_id": "1904.06941",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1904.06941:s8:p4",
+        "qasper:1904.06941:s8:p5"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1904.06941:s8:p8",
+      "retrieved_chunk_ids": [
+        "qasper:1904.06941:s8:p8",
+        "qasper:1904.06941:s8:p6",
+        "qasper:1904.06941:s9:p5",
+        "qasper:1904.06941:s8:p11",
+        "qasper:1904.06941:s4:p11"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "827b5bd215599623a3125afe331b56b89b42bf09",
+      "category": "qasper_real",
+      "query": "What large corpus is used for experiments?",
+      "document_id": "2001.00582",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:2001.00582:s1:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2001.00582:s7:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2001.00582:s7:p0",
+        "qasper:2001.00582:s8:p0",
+        "qasper:2001.00582:s2:p0",
+        "qasper:2001.00582:s0:p1",
+        "qasper:2001.00582:s7:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "73bbe0b6457423f08d9297a0951381098bd89a2b",
+      "category": "qasper_real",
+      "query": "what were the baselines?",
+      "document_id": "1901.05280",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1901.05280:s2:p3"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1901.05280:s7:p2",
+      "retrieved_chunk_ids": [
+        "qasper:1901.05280:s7:p2",
+        "qasper:1901.05280:s17:p1",
+        "qasper:1901.05280:s1:p0",
+        "qasper:1901.05280:s14:p2",
+        "qasper:1901.05280:s14:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "ad7b13579823cbc7825421c84d16f23ed863f6ee",
+      "category": "qasper_real",
+      "query": "What datasets are used for experiments on three other tasks?",
+      "document_id": "2003.08897",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:2003.08897:s0:p6"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2003.08897:s28:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2003.08897:s28:p0",
+        "qasper:2003.08897:s27:p0",
+        "qasper:2003.08897:s28:p1",
+        "qasper:2003.08897:s27:p1",
+        "qasper:2003.08897:s25:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "eae13c9693ace504eab1f96c91b16a0627cd1f75",
+      "category": "qasper_real",
+      "query": "Do they repot results only on English data?",
+      "document_id": "2002.06424",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:2002.06424:s0:p6"
+      ],
+      "gold_rank": 5,
+      "top_chunk_id": "qasper:2002.06424:s10:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2002.06424:s10:p0",
+        "qasper:2002.06424:s8:p1",
+        "qasper:2002.06424:s9:p3",
+        "qasper:2002.06424:s9:p1",
+        "qasper:2002.06424:s0:p6"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "bcec22a75c1f899e9fcea4996457cf177c50c4c5",
+      "category": "qasper_real",
+      "query": "What were the variables in the ablation study?",
+      "document_id": "2002.06424",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:2002.06424:s11:p0",
+        "qasper:2002.06424:s11:p1",
+        "qasper:2002.06424:s11:p2",
+        "qasper:2002.06424:s11:p3"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:2002.06424:s11:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2002.06424:s11:p0",
+        "qasper:2002.06424:s11:p3",
+        "qasper:2002.06424:s11:p2",
+        "qasper:2002.06424:s11:p4",
+        "qasper:2002.06424:s11:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "1a7d2ade16149630c0028339a816fcafa8192408",
+      "category": "qasper_real",
+      "query": "how many speeches are in the dataset?",
+      "document_id": "1906.01946",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1906.01946:s3:p1"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1906.01946:s3:p1",
+      "retrieved_chunk_ids": [
+        "qasper:1906.01946:s3:p1",
+        "qasper:1906.01946:s2:p0",
+        "qasper:1906.01946:s4:p2",
+        "qasper:1906.01946:s4:p0",
+        "qasper:1906.01946:s0:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "57388bf2693d71eb966d42fa58ab66d7f595e55f",
+      "category": "qasper_real",
+      "query": "How is morphology knowledge implemented in the method?",
+      "document_id": "2001.01589",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:2001.01589:s6:p0",
+        "qasper:2001.01589:s6:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2001.01589:s17:p1",
+      "retrieved_chunk_ids": [
+        "qasper:2001.01589:s17:p1",
+        "qasper:2001.01589:s0:p2",
+        "qasper:2001.01589:s16:p1",
+        "qasper:2001.01589:s17:p0",
+        "qasper:2001.01589:s7:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "47796c7f0a7de76ccb97ccbd43dc851bb8a613d5",
+      "category": "qasper_real",
+      "query": "How does the word segmentation method work?",
+      "document_id": "2001.01589",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:2001.01589:s11:p0",
+        "qasper:2001.01589:s1:p0"
+      ],
+      "gold_rank": 3,
+      "top_chunk_id": "qasper:2001.01589:s0:p2",
+      "retrieved_chunk_ids": [
+        "qasper:2001.01589:s0:p2",
+        "qasper:2001.01589:s0:p8",
+        "qasper:2001.01589:s1:p0",
+        "qasper:2001.01589:s17:p0",
+        "qasper:2001.01589:s16:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "acc8d9918d19c212ec256181e51292f2957b37d7",
+      "category": "qasper_real",
+      "query": "What are the differences with previous applications of neural networks for this task?",
+      "document_id": "1710.01507",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1710.01507:s1:p2"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1710.01507:s3:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1710.01507:s3:p0",
+        "qasper:1710.01507:s2:p9",
+        "qasper:1710.01507:s1:p1",
+        "qasper:1710.01507:s0:p3",
+        "qasper:1710.01507:s5:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "91c81807374f2459990e5f9f8103906401abc5c2",
+      "category": "qasper_real",
+      "query": "What is barycentric Newton diagram?",
+      "document_id": "1705.03487",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1705.03487:s2:p4"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1705.03487:s2:p4",
+      "retrieved_chunk_ids": [
+        "qasper:1705.03487:s2:p4",
+        "qasper:1705.03487:s0:p3",
+        "qasper:1705.03487:s5:p6",
+        "qasper:1705.03487:s3:p18",
+        "qasper:1705.03487:s3:p11"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "5d5a571ff04a5fdd656ca87f6525a60e917d6558",
+      "category": "qasper_real",
+      "query": "Do they impose any grammatical constraints over the generated output?",
+      "document_id": "1801.09030",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1801.09030:s0:p6"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1801.09030:s0:p6",
+      "retrieved_chunk_ids": [
+        "qasper:1801.09030:s0:p6",
+        "qasper:1801.09030:s11:p3",
+        "qasper:1801.09030:s0:p4",
+        "qasper:1801.09030:s11:p5",
+        "qasper:1801.09030:s3:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "3c362bfa11c60bad6c7ea83f8753d427cda77de0",
+      "category": "qasper_real",
+      "query": "Why did they think this was a good idea?",
+      "document_id": "1801.09030",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1801.09030:s0:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1801.09030:s11:p6",
+      "retrieved_chunk_ids": [
+        "qasper:1801.09030:s11:p6",
+        "qasper:1801.09030:s4:p0",
+        "qasper:1801.09030:s5:p1",
+        "qasper:1801.09030:s11:p5",
+        "qasper:1801.09030:s6:p4"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "8fc14714eb83817341ada708b9a0b6b4c6ab5023",
+      "category": "qasper_real",
+      "query": "what sentiment sources do they compare with?",
+      "document_id": "1904.09678",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1904.09678:s2:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1904.09678:s0:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1904.09678:s0:p0",
+        "qasper:1904.09678:s2:p0",
+        "qasper:1904.09678:s1:p0",
+        "qasper:1904.09678:s4:p0",
+        "qasper:1904.09678:s2:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "13149342ccbb7a6df9b4b1bed890cfbdc1331c1f",
+      "category": "qasper_real",
+      "query": "How big is dataset used for fine-tuning model for detection of red flag medical symptoms in individual statements?",
+      "document_id": "1910.04519",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1910.04519:s2:p0"
+      ],
+      "gold_rank": 2,
+      "top_chunk_id": "qasper:1910.04519:s0:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1910.04519:s0:p0",
+        "qasper:1910.04519:s2:p0",
+        "qasper:1910.04519:s11:p0",
+        "qasper:1910.04519:s0:p1",
+        "qasper:1910.04519:s8:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "fbe149bd76863575b98fafb3679f411d3d21b4a3",
+      "category": "qasper_real",
+      "query": "Is there any explanation why some choice of language pair is better than the other?",
+      "document_id": "1910.04519",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1910.04519:s12:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1910.04519:s9:p2",
+      "retrieved_chunk_ids": [
+        "qasper:1910.04519:s9:p2",
+        "qasper:1910.04519:s9:p1",
+        "qasper:1910.04519:s8:p0",
+        "qasper:1910.04519:s0:p1",
+        "qasper:1910.04519:s10:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "7b44bee49b7cb39cb7d5eec79af5773178c27d4d",
+      "category": "qasper_real",
+      "query": "How is the data in RAFAEL labelled?",
+      "document_id": "1605.08675",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1605.08675:s4:p1",
+        "qasper:1605.08675:s4:p2",
+        "qasper:1605.08675:s4:p3",
+        "qasper:1605.08675:s4:p4",
+        "qasper:1605.08675:s4:p5"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1605.08675:s1:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1605.08675:s1:p0",
+        "qasper:1605.08675:s19:p3",
+        "qasper:1605.08675:s17:p5",
+        "qasper:1605.08675:s11:p0",
+        "qasper:1605.08675:s19:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "6d54bad91b6ccd1108d1ddbff1d217c6806e0842",
+      "category": "qasper_real",
+      "query": "How do they handle polysemous words in their entity library?",
+      "document_id": "1605.08675",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1605.08675:s10:p14"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1605.08675:s0:p5",
+      "retrieved_chunk_ids": [
+        "qasper:1605.08675:s0:p5",
+        "qasper:1605.08675:s10:p32",
+        "qasper:1605.08675:s2:p13",
+        "qasper:1605.08675:s9:p1",
+        "qasper:1605.08675:s7:p7"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "2c88b46c7e3a632cfa10b7574276d84ecec7a0af",
+      "category": "qasper_real",
+      "query": "What is their baseline model?",
+      "document_id": "1911.13066",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1911.13066:s7:p2"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:1911.13066:s9:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.13066:s9:p0",
+        "qasper:1911.13066:s9:p1",
+        "qasper:1911.13066:s8:p0",
+        "qasper:1911.13066:s7:p2",
+        "qasper:1911.13066:s4:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "6ff240d985bbe96b9d5042c9b372b4e8f498f264",
+      "category": "qasper_real",
+      "query": "What is the size of the dataset?",
+      "document_id": "1911.13066",
+      "method": "hybrid_ontology_rerank",
+      "gold_chunk_ids": [
+        "qasper:1911.13066:s0:p3"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1911.13066:s1:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.13066:s1:p0",
+        "qasper:1911.13066:s2:p1",
+        "qasper:1911.13066:s0:p4",
+        "qasper:1911.13066:s3:p0",
+        "qasper:1911.13066:s9:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "0e510d918456f3d2b390b501a145d92c4f125835",
+      "category": "qasper_real",
+      "query": "How they prove that multi-head self-attention is at least as powerful as convolution layer? ",
+      "document_id": "1911.03584",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1911.03584:s6:p2"
+      ],
+      "gold_rank": 2,
+      "top_chunk_id": "qasper:1911.03584:s6:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.03584:s6:p0",
+        "qasper:1911.03584:s6:p2",
+        "qasper:1911.03584:s8:p1",
+        "qasper:1911.03584:s3:p1",
+        "qasper:1911.03584:s8:p3"
+      ],
+      "ontology_confidence": 0.6159878849983216,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.6107703447341919,
+        "ambiguity_margin": 0.13504521052042634,
+        "source_reliability": 0.75,
+        "specificity": 1.0,
+        "relation_strength": 1.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "5367f8979488aaa420d8a69fec656851095ecacb",
+      "category": "qasper_real",
+      "query": "What numerical experiments they perform?",
+      "document_id": "1911.03584",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1911.03584:s10:p0",
+        "qasper:1911.03584:s11:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1911.03584:s10:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.03584:s10:p0",
+        "qasper:1911.03584:s11:p1",
+        "qasper:1911.03584:s12:p3",
+        "qasper:1911.03584:s13:p2",
+        "qasper:1911.03584:s1:p3"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "80b9600e51a823f32bbce12fc52cba9700e2b8d2",
+      "category": "qasper_real",
+      "query": "Does the dataset contain non-English reviews?",
+      "document_id": "1909.11879",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1909.11879:s1:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1909.11879:s1:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1909.11879:s1:p0",
+        "qasper:1909.11879:s0:p1",
+        "qasper:1909.11879:s0:p2",
+        "qasper:1909.11879:s2:p1",
+        "qasper:1909.11879:s2:p2"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "d353a6bbdc66be9298494d0c853e0d8d752dec4b",
+      "category": "qasper_real",
+      "query": "How is correctness of automatic derivation proved?",
+      "document_id": "2004.04435",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:2004.04435:s5:p0"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:2004.04435:s6:p7",
+      "retrieved_chunk_ids": [
+        "qasper:2004.04435:s6:p7",
+        "qasper:2004.04435:s0:p0",
+        "qasper:2004.04435:s9:p0",
+        "qasper:2004.04435:s5:p0",
+        "qasper:2004.04435:s0:p5"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "33f72c8da22dd7d1378d004cbd8d2dcd814a5291",
+      "category": "qasper_real",
+      "query": "What is the metric that is measures in this paper?",
+      "document_id": "1804.11297",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1804.11297:s5:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1804.11297:s0:p2",
+      "retrieved_chunk_ids": [
+        "qasper:1804.11297:s0:p2",
+        "qasper:1804.11297:s4:p2",
+        "qasper:1804.11297:s6:p0",
+        "qasper:1804.11297:s7:p1",
+        "qasper:1804.11297:s6:p2"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "6f2f304ef292d8bcd521936f93afeec917cbe28a",
+      "category": "qasper_real",
+      "query": "How much improvement is gained from the proposed approaches?",
+      "document_id": "2002.02492",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:2002.02492:s21:p0",
+        "qasper:2002.02492:s22:p1"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:2002.02492:s23:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2002.02492:s23:p0",
+        "qasper:2002.02492:s12:p0",
+        "qasper:2002.02492:s20:p0",
+        "qasper:2002.02492:s21:p0",
+        "qasper:2002.02492:s0:p3"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "61fb982b2c67541725d6db76b9c710dd169b533d",
+      "category": "qasper_real",
+      "query": "Is infinite-length sequence generation a result of training with maximum likelihood?",
+      "document_id": "2002.02492",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:2002.02492:s23:p3",
+        "qasper:2002.02492:s24:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:2002.02492:s23:p3",
+      "retrieved_chunk_ids": [
+        "qasper:2002.02492:s23:p3",
+        "qasper:2002.02492:s23:p1",
+        "qasper:2002.02492:s17:p0",
+        "qasper:2002.02492:s0:p0",
+        "qasper:2002.02492:s16:p0"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "529dabe7b4a8a01b20ee099701834b60fb0c43b0",
+      "category": "qasper_real",
+      "query": "What kind of settings do the utterances come from?",
+      "document_id": "1911.01799",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1911.01799:s0:p5",
+        "qasper:1911.01799:s0:p6"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1911.01799:s2:p3",
+      "retrieved_chunk_ids": [
+        "qasper:1911.01799:s2:p3",
+        "qasper:1911.01799:s2:p2",
+        "qasper:1911.01799:s6:p0",
+        "qasper:1911.01799:s2:p1",
+        "qasper:1911.01799:s2:p5"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "405964517f372629cda4326d8efadde0206b7751",
+      "category": "qasper_real",
+      "query": "How is performance measured?",
+      "document_id": "1904.06941",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1904.06941:s8:p4",
+        "qasper:1904.06941:s8:p5"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1904.06941:s8:p8",
+      "retrieved_chunk_ids": [
+        "qasper:1904.06941:s8:p8",
+        "qasper:1904.06941:s8:p6",
+        "qasper:1904.06941:s9:p5",
+        "qasper:1904.06941:s8:p11",
+        "qasper:1904.06941:s4:p11"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "827b5bd215599623a3125afe331b56b89b42bf09",
+      "category": "qasper_real",
+      "query": "What large corpus is used for experiments?",
+      "document_id": "2001.00582",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:2001.00582:s1:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2001.00582:s7:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2001.00582:s7:p0",
+        "qasper:2001.00582:s8:p0",
+        "qasper:2001.00582:s2:p0",
+        "qasper:2001.00582:s0:p1",
+        "qasper:2001.00582:s7:p2"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "73bbe0b6457423f08d9297a0951381098bd89a2b",
+      "category": "qasper_real",
+      "query": "what were the baselines?",
+      "document_id": "1901.05280",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1901.05280:s2:p3"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1901.05280:s7:p2",
+      "retrieved_chunk_ids": [
+        "qasper:1901.05280:s7:p2",
+        "qasper:1901.05280:s17:p1",
+        "qasper:1901.05280:s1:p0",
+        "qasper:1901.05280:s14:p2",
+        "qasper:1901.05280:s14:p0"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "ad7b13579823cbc7825421c84d16f23ed863f6ee",
+      "category": "qasper_real",
+      "query": "What datasets are used for experiments on three other tasks?",
+      "document_id": "2003.08897",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:2003.08897:s0:p6"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2003.08897:s28:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2003.08897:s28:p0",
+        "qasper:2003.08897:s27:p0",
+        "qasper:2003.08897:s28:p1",
+        "qasper:2003.08897:s27:p1",
+        "qasper:2003.08897:s25:p0"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "eae13c9693ace504eab1f96c91b16a0627cd1f75",
+      "category": "qasper_real",
+      "query": "Do they repot results only on English data?",
+      "document_id": "2002.06424",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:2002.06424:s0:p6"
+      ],
+      "gold_rank": 5,
+      "top_chunk_id": "qasper:2002.06424:s8:p1",
+      "retrieved_chunk_ids": [
+        "qasper:2002.06424:s8:p1",
+        "qasper:2002.06424:s10:p0",
+        "qasper:2002.06424:s9:p3",
+        "qasper:2002.06424:s9:p1",
+        "qasper:2002.06424:s0:p6"
+      ],
+      "ontology_confidence": 0.20500000000000002,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.55
+      }
+    },
+    {
+      "question_id": "bcec22a75c1f899e9fcea4996457cf177c50c4c5",
+      "category": "qasper_real",
+      "query": "What were the variables in the ablation study?",
+      "document_id": "2002.06424",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:2002.06424:s11:p0",
+        "qasper:2002.06424:s11:p1",
+        "qasper:2002.06424:s11:p2",
+        "qasper:2002.06424:s11:p3"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:2002.06424:s11:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2002.06424:s11:p0",
+        "qasper:2002.06424:s11:p3",
+        "qasper:2002.06424:s11:p2",
+        "qasper:2002.06424:s11:p4",
+        "qasper:2002.06424:s11:p1"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "1a7d2ade16149630c0028339a816fcafa8192408",
+      "category": "qasper_real",
+      "query": "how many speeches are in the dataset?",
+      "document_id": "1906.01946",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1906.01946:s3:p1"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1906.01946:s3:p1",
+      "retrieved_chunk_ids": [
+        "qasper:1906.01946:s3:p1",
+        "qasper:1906.01946:s2:p0",
+        "qasper:1906.01946:s4:p2",
+        "qasper:1906.01946:s4:p0",
+        "qasper:1906.01946:s0:p1"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "57388bf2693d71eb966d42fa58ab66d7f595e55f",
+      "category": "qasper_real",
+      "query": "How is morphology knowledge implemented in the method?",
+      "document_id": "2001.01589",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:2001.01589:s6:p0",
+        "qasper:2001.01589:s6:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2001.01589:s17:p1",
+      "retrieved_chunk_ids": [
+        "qasper:2001.01589:s17:p1",
+        "qasper:2001.01589:s0:p2",
+        "qasper:2001.01589:s16:p1",
+        "qasper:2001.01589:s17:p0",
+        "qasper:2001.01589:s7:p0"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "47796c7f0a7de76ccb97ccbd43dc851bb8a613d5",
+      "category": "qasper_real",
+      "query": "How does the word segmentation method work?",
+      "document_id": "2001.01589",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:2001.01589:s11:p0",
+        "qasper:2001.01589:s1:p0"
+      ],
+      "gold_rank": 3,
+      "top_chunk_id": "qasper:2001.01589:s0:p2",
+      "retrieved_chunk_ids": [
+        "qasper:2001.01589:s0:p2",
+        "qasper:2001.01589:s0:p8",
+        "qasper:2001.01589:s1:p0",
+        "qasper:2001.01589:s17:p0",
+        "qasper:2001.01589:s16:p1"
+      ],
+      "ontology_confidence": 0.9550000000000001,
+      "ontology_gate_applied": true,
+      "effective_ontology_weight": 0.05,
+      "ontology_gate_features": {
+        "link_confidence": 1.0,
+        "ambiguity_margin": 1.0,
+        "source_reliability": 1.0,
+        "specificity": 1.0,
+        "relation_strength": 1.0,
+        "result_context": 0.55
+      }
+    },
+    {
+      "question_id": "acc8d9918d19c212ec256181e51292f2957b37d7",
+      "category": "qasper_real",
+      "query": "What are the differences with previous applications of neural networks for this task?",
+      "document_id": "1710.01507",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1710.01507:s1:p2"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1710.01507:s3:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1710.01507:s3:p0",
+        "qasper:1710.01507:s2:p9",
+        "qasper:1710.01507:s1:p1",
+        "qasper:1710.01507:s0:p3",
+        "qasper:1710.01507:s5:p0"
+      ],
+      "ontology_confidence": 0.9,
+      "ontology_gate_applied": true,
+      "effective_ontology_weight": 0.05,
+      "ontology_gate_features": {
+        "link_confidence": 1.0,
+        "ambiguity_margin": 1.0,
+        "source_reliability": 1.0,
+        "specificity": 1.0,
+        "relation_strength": 1.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "91c81807374f2459990e5f9f8103906401abc5c2",
+      "category": "qasper_real",
+      "query": "What is barycentric Newton diagram?",
+      "document_id": "1705.03487",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1705.03487:s2:p4"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1705.03487:s2:p4",
+      "retrieved_chunk_ids": [
+        "qasper:1705.03487:s2:p4",
+        "qasper:1705.03487:s0:p3",
+        "qasper:1705.03487:s5:p6",
+        "qasper:1705.03487:s3:p18",
+        "qasper:1705.03487:s3:p11"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "5d5a571ff04a5fdd656ca87f6525a60e917d6558",
+      "category": "qasper_real",
+      "query": "Do they impose any grammatical constraints over the generated output?",
+      "document_id": "1801.09030",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1801.09030:s0:p6"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1801.09030:s0:p6",
+      "retrieved_chunk_ids": [
+        "qasper:1801.09030:s0:p6",
+        "qasper:1801.09030:s11:p3",
+        "qasper:1801.09030:s0:p4",
+        "qasper:1801.09030:s11:p5",
+        "qasper:1801.09030:s3:p1"
+      ],
+      "ontology_confidence": 0.4273294530709584,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.5592043995857239,
+        "ambiguity_margin": 0.020454221301608518,
+        "source_reliability": 0.75,
+        "specificity": 0.96,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "3c362bfa11c60bad6c7ea83f8753d427cda77de0",
+      "category": "qasper_real",
+      "query": "Why did they think this was a good idea?",
+      "document_id": "1801.09030",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1801.09030:s0:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1801.09030:s11:p6",
+      "retrieved_chunk_ids": [
+        "qasper:1801.09030:s11:p6",
+        "qasper:1801.09030:s4:p0",
+        "qasper:1801.09030:s5:p1",
+        "qasper:1801.09030:s11:p5",
+        "qasper:1801.09030:s6:p4"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "8fc14714eb83817341ada708b9a0b6b4c6ab5023",
+      "category": "qasper_real",
+      "query": "what sentiment sources do they compare with?",
+      "document_id": "1904.09678",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1904.09678:s2:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1904.09678:s0:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1904.09678:s0:p0",
+        "qasper:1904.09678:s2:p0",
+        "qasper:1904.09678:s1:p0",
+        "qasper:1904.09678:s4:p0",
+        "qasper:1904.09678:s2:p2"
+      ],
+      "ontology_confidence": 0.6813063343365987,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.7139047384262085,
+        "ambiguity_margin": 0.364232752058241,
+        "source_reliability": 0.75,
+        "specificity": 1.0,
+        "relation_strength": 1.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "13149342ccbb7a6df9b4b1bed890cfbdc1331c1f",
+      "category": "qasper_real",
+      "query": "How big is dataset used for fine-tuning model for detection of red flag medical symptoms in individual statements?",
+      "document_id": "1910.04519",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1910.04519:s2:p0"
+      ],
+      "gold_rank": 2,
+      "top_chunk_id": "qasper:1910.04519:s0:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1910.04519:s0:p0",
+        "qasper:1910.04519:s2:p0",
+        "qasper:1910.04519:s11:p0",
+        "qasper:1910.04519:s0:p1",
+        "qasper:1910.04519:s8:p1"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "fbe149bd76863575b98fafb3679f411d3d21b4a3",
+      "category": "qasper_real",
+      "query": "Is there any explanation why some choice of language pair is better than the other?",
+      "document_id": "1910.04519",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1910.04519:s12:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1910.04519:s9:p2",
+      "retrieved_chunk_ids": [
+        "qasper:1910.04519:s9:p2",
+        "qasper:1910.04519:s9:p1",
+        "qasper:1910.04519:s8:p0",
+        "qasper:1910.04519:s0:p1",
+        "qasper:1910.04519:s10:p0"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "7b44bee49b7cb39cb7d5eec79af5773178c27d4d",
+      "category": "qasper_real",
+      "query": "How is the data in RAFAEL labelled?",
+      "document_id": "1605.08675",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1605.08675:s4:p1",
+        "qasper:1605.08675:s4:p2",
+        "qasper:1605.08675:s4:p3",
+        "qasper:1605.08675:s4:p4",
+        "qasper:1605.08675:s4:p5"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1605.08675:s1:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1605.08675:s1:p0",
+        "qasper:1605.08675:s19:p3",
+        "qasper:1605.08675:s17:p5",
+        "qasper:1605.08675:s11:p0",
+        "qasper:1605.08675:s19:p2"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "6d54bad91b6ccd1108d1ddbff1d217c6806e0842",
+      "category": "qasper_real",
+      "query": "How do they handle polysemous words in their entity library?",
+      "document_id": "1605.08675",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1605.08675:s10:p14"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1605.08675:s0:p5",
+      "retrieved_chunk_ids": [
+        "qasper:1605.08675:s0:p5",
+        "qasper:1605.08675:s10:p32",
+        "qasper:1605.08675:s2:p13",
+        "qasper:1605.08675:s9:p1",
+        "qasper:1605.08675:s7:p7"
+      ],
+      "ontology_confidence": 0.41717287794748936,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.5715887546539307,
+        "ambiguity_margin": 0.047975010342068046,
+        "source_reliability": 0.75,
+        "specificity": 0.84,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "2c88b46c7e3a632cfa10b7574276d84ecec7a0af",
+      "category": "qasper_real",
+      "query": "What is their baseline model?",
+      "document_id": "1911.13066",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1911.13066:s7:p2"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:1911.13066:s9:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.13066:s9:p0",
+        "qasper:1911.13066:s9:p1",
+        "qasper:1911.13066:s8:p0",
+        "qasper:1911.13066:s7:p2",
+        "qasper:1911.13066:s4:p1"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    },
+    {
+      "question_id": "6ff240d985bbe96b9d5042c9b372b4e8f498f264",
+      "category": "qasper_real",
+      "query": "What is the size of the dataset?",
+      "document_id": "1911.13066",
+      "method": "hybrid_selective_ontology",
+      "gold_chunk_ids": [
+        "qasper:1911.13066:s0:p3"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1911.13066:s1:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.13066:s1:p0",
+        "qasper:1911.13066:s2:p1",
+        "qasper:1911.13066:s0:p4",
+        "qasper:1911.13066:s3:p0",
+        "qasper:1911.13066:s9:p0"
+      ],
+      "ontology_confidence": 0.15,
+      "ontology_gate_applied": false,
+      "effective_ontology_weight": 0.0,
+      "ontology_gate_features": {
+        "link_confidence": 0.0,
+        "ambiguity_margin": 0.0,
+        "source_reliability": 0.0,
+        "specificity": 1.0,
+        "relation_strength": 0.0,
+        "result_context": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,893 @@
+{
+  "protocol": "result_graph_ablation_v1",
+  "dataset": "evaluation/qasper_selective_protocol_v1/final_test/qasper_final_result_centric.json",
+  "questions": 9,
+  "chunks": 441,
+  "concept_links": 230,
+  "graph_candidate_weight": 1.0,
+  "methods": [
+    "hybrid",
+    "result_graph",
+    "hybrid_result_graph"
+  ],
+  "summary": {
+    "hybrid": {
+      "questions": 9.0,
+      "precision@1": 0.2222222222222222,
+      "recall@1": 0.1111111111111111,
+      "mrr@1": 0.2222222222222222,
+      "ndcg@1": 0.2222222222222222,
+      "precision@3": 0.07407407407407407,
+      "recall@3": 0.1111111111111111,
+      "mrr@3": 0.2222222222222222,
+      "ndcg@3": 0.13625493172565742,
+      "precision@5": 0.08888888888888889,
+      "recall@5": 0.2777777777777778,
+      "mrr@5": 0.2777777777777778,
+      "ndcg@5": 0.21344878513076676
+    },
+    "result_graph": {
+      "questions": 9.0,
+      "precision@1": 0.0,
+      "recall@1": 0.0,
+      "mrr@1": 0.0,
+      "ndcg@1": 0.0,
+      "precision@3": 0.0,
+      "recall@3": 0.0,
+      "mrr@3": 0.0,
+      "ndcg@3": 0.0,
+      "precision@5": 0.0,
+      "recall@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0
+    },
+    "hybrid_result_graph": {
+      "questions": 9.0,
+      "precision@1": 0.2222222222222222,
+      "recall@1": 0.1111111111111111,
+      "mrr@1": 0.2222222222222222,
+      "ndcg@1": 0.2222222222222222,
+      "precision@3": 0.07407407407407407,
+      "recall@3": 0.1111111111111111,
+      "mrr@3": 0.2222222222222222,
+      "ndcg@3": 0.13625493172565742,
+      "precision@5": 0.06666666666666668,
+      "recall@5": 0.2222222222222222,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.18410788262270109
+    }
+  },
+  "graph_coverage": {
+    "questions_with_verified_path": 3,
+    "verified_path_rate": 0.3333333333333333,
+    "questions_with_gold_path_at_5": 0,
+    "gold_path_rate_at_5": 0.0
+  },
+  "diagnostics": [
+    {
+      "question_id": "5367f8979488aaa420d8a69fec656851095ecacb",
+      "query": "What numerical experiments they perform?",
+      "category": "evaluation_metric",
+      "graph_candidates": 0,
+      "has_verified_evidence_path": false,
+      "gold_reached_by_graph_at_5": false,
+      "graph_chunk_ids": [],
+      "evidence_paths": []
+    },
+    {
+      "question_id": "33f72c8da22dd7d1378d004cbd8d2dcd814a5291",
+      "query": "What is the metric that is measures in this paper?",
+      "category": "evaluation_metric",
+      "graph_candidates": 0,
+      "has_verified_evidence_path": false,
+      "gold_reached_by_graph_at_5": false,
+      "graph_chunk_ids": [],
+      "evidence_paths": []
+    },
+    {
+      "question_id": "6f2f304ef292d8bcd521936f93afeec917cbe28a",
+      "query": "How much improvement is gained from the proposed approaches?",
+      "category": "result_value_or_comparison",
+      "graph_candidates": 2,
+      "has_verified_evidence_path": true,
+      "gold_reached_by_graph_at_5": false,
+      "graph_chunk_ids": [
+        "qasper:2002.02492:s19:p1",
+        "qasper:2002.02492:s19:p2"
+      ],
+      "evidence_paths": [
+        [
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.02492:s19:p1",
+            "predicate": "https://example.org/document-qa#resultUsesModel",
+            "object": "https://example.org/document-qa#LanguageModel"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.02492:s19:p1",
+            "predicate": "https://example.org/document-qa#hasEvidence",
+            "object": "https://example.org/document-qa#chunk-qasper:2002.02492:s19:p1"
+          }
+        ],
+        [
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.02492:s19:p2",
+            "predicate": "https://example.org/document-qa#resultUsesMethod",
+            "object": "https://example.org/document-qa#BeamSearch"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.02492:s19:p2",
+            "predicate": "https://example.org/document-qa#resultUsesModel",
+            "object": "https://example.org/document-qa#LanguageModel"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.02492:s19:p2",
+            "predicate": "https://example.org/document-qa#resultUsesModel",
+            "object": "https://example.org/document-qa#LongShortTermMemory"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.02492:s19:p2",
+            "predicate": "https://example.org/document-qa#resultUsesModel",
+            "object": "https://example.org/document-qa#RecurrentNeuralNetwork"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.02492:s19:p2",
+            "predicate": "https://example.org/document-qa#hasEvidence",
+            "object": "https://example.org/document-qa#chunk-qasper:2002.02492:s19:p2"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "61fb982b2c67541725d6db76b9c710dd169b533d",
+      "query": "Is infinite-length sequence generation a result of training with maximum likelihood?",
+      "category": "result_value_or_comparison",
+      "graph_candidates": 0,
+      "has_verified_evidence_path": false,
+      "gold_reached_by_graph_at_5": false,
+      "graph_chunk_ids": [],
+      "evidence_paths": []
+    },
+    {
+      "question_id": "405964517f372629cda4326d8efadde0206b7751",
+      "query": "How is performance measured?",
+      "category": "result_value_or_comparison",
+      "graph_candidates": 2,
+      "has_verified_evidence_path": true,
+      "gold_reached_by_graph_at_5": false,
+      "graph_chunk_ids": [
+        "qasper:1904.06941:s9:p0",
+        "qasper:1904.06941:s9:p1"
+      ],
+      "evidence_paths": [
+        [
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:1904.06941:s9:p0",
+            "predicate": "https://example.org/document-qa#resultUsesModel",
+            "object": "https://example.org/document-qa#LatentDirichletAllocation"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:1904.06941:s9:p0",
+            "predicate": "https://example.org/document-qa#resultUsesModel",
+            "object": "https://example.org/document-qa#paper-entity-document-1904.06941-Model-regression"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:1904.06941:s9:p0",
+            "predicate": "https://example.org/document-qa#measuredBy",
+            "object": "https://example.org/document-qa#paper-entity-document-1904.06941-Metric-auc"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:1904.06941:s9:p0",
+            "predicate": "https://example.org/document-qa#metricValue",
+            "object": "0.8913"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:1904.06941:s9:p0",
+            "predicate": "https://example.org/document-qa#hasEvidence",
+            "object": "https://example.org/document-qa#chunk-qasper:1904.06941:s9:p0"
+          }
+        ],
+        [
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:1904.06941:s9:p1",
+            "predicate": "https://example.org/document-qa#resultUsesModel",
+            "object": "https://example.org/document-qa#LatentDirichletAllocation"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:1904.06941:s9:p1",
+            "predicate": "https://example.org/document-qa#resultUsesModel",
+            "object": "https://example.org/document-qa#paper-entity-document-1904.06941-Model-lda"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:1904.06941:s9:p1",
+            "predicate": "https://example.org/document-qa#measuredBy",
+            "object": "https://example.org/document-qa#paper-entity-document-1904.06941-Metric-auc"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:1904.06941:s9:p1",
+            "predicate": "https://example.org/document-qa#metricValue",
+            "object": "0.8588"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:1904.06941:s9:p1",
+            "predicate": "https://example.org/document-qa#metricValue",
+            "object": "0.903"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:1904.06941:s9:p1",
+            "predicate": "https://example.org/document-qa#hasEvidence",
+            "object": "https://example.org/document-qa#chunk-qasper:1904.06941:s9:p1"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "827b5bd215599623a3125afe331b56b89b42bf09",
+      "query": "What large corpus is used for experiments?",
+      "category": "evaluation_metric",
+      "graph_candidates": 0,
+      "has_verified_evidence_path": false,
+      "gold_reached_by_graph_at_5": false,
+      "graph_chunk_ids": [],
+      "evidence_paths": []
+    },
+    {
+      "question_id": "ad7b13579823cbc7825421c84d16f23ed863f6ee",
+      "query": "What datasets are used for experiments on three other tasks?",
+      "category": "evaluation_metric",
+      "graph_candidates": 0,
+      "has_verified_evidence_path": false,
+      "gold_reached_by_graph_at_5": false,
+      "graph_chunk_ids": [],
+      "evidence_paths": []
+    },
+    {
+      "question_id": "eae13c9693ace504eab1f96c91b16a0627cd1f75",
+      "query": "Do they repot results only on English data?",
+      "category": "result_value_or_comparison",
+      "graph_candidates": 1,
+      "has_verified_evidence_path": true,
+      "gold_reached_by_graph_at_5": false,
+      "graph_chunk_ids": [
+        "qasper:2002.06424:s10:p0"
+      ],
+      "evidence_paths": [
+        [
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.06424:s10:p0",
+            "predicate": "https://example.org/document-qa#resultUsesDataset",
+            "object": "https://example.org/document-qa#paper-entity-document-2002.06424-Dataset-ade"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.06424:s10:p0",
+            "predicate": "https://example.org/document-qa#resultUsesDataset",
+            "object": "https://example.org/document-qa#paper-entity-document-2002.06424-Dataset-conll04"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.06424:s10:p0",
+            "predicate": "https://example.org/document-qa#measuredBy",
+            "object": "https://example.org/document-qa#paper-entity-document-2002.06424-Metric-f1"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.06424:s10:p0",
+            "predicate": "https://example.org/document-qa#measuredBy",
+            "object": "https://example.org/document-qa#paper-entity-document-2002.06424-Metric-precision"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.06424:s10:p0",
+            "predicate": "https://example.org/document-qa#measuredBy",
+            "object": "https://example.org/document-qa#paper-entity-document-2002.06424-Metric-recall"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.06424:s10:p0",
+            "predicate": "https://example.org/document-qa#metricValue",
+            "object": "4.5"
+          },
+          {
+            "subject": "https://example.org/document-qa#result-chunk-qasper:2002.06424:s10:p0",
+            "predicate": "https://example.org/document-qa#hasEvidence",
+            "object": "https://example.org/document-qa#chunk-qasper:2002.06424:s10:p0"
+          }
+        ]
+      ]
+    },
+    {
+      "question_id": "8fc14714eb83817341ada708b9a0b6b4c6ab5023",
+      "query": "what sentiment sources do they compare with?",
+      "category": "result_value_or_comparison",
+      "graph_candidates": 0,
+      "has_verified_evidence_path": false,
+      "gold_reached_by_graph_at_5": false,
+      "graph_chunk_ids": [],
+      "evidence_paths": []
+    }
+  ],
+  "details": [
+    {
+      "question_id": "5367f8979488aaa420d8a69fec656851095ecacb",
+      "category": "evaluation_metric",
+      "query": "What numerical experiments they perform?",
+      "document_id": "1911.03584",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1911.03584:s10:p0",
+        "qasper:1911.03584:s11:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1911.03584:s10:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.03584:s10:p0",
+        "qasper:1911.03584:s11:p1",
+        "qasper:1911.03584:s12:p3",
+        "qasper:1911.03584:s13:p2",
+        "qasper:1911.03584:s1:p3"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "33f72c8da22dd7d1378d004cbd8d2dcd814a5291",
+      "category": "evaluation_metric",
+      "query": "What is the metric that is measures in this paper?",
+      "document_id": "1804.11297",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1804.11297:s5:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1804.11297:s0:p2",
+      "retrieved_chunk_ids": [
+        "qasper:1804.11297:s0:p2",
+        "qasper:1804.11297:s4:p2",
+        "qasper:1804.11297:s6:p0",
+        "qasper:1804.11297:s7:p1",
+        "qasper:1804.11297:s6:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "6f2f304ef292d8bcd521936f93afeec917cbe28a",
+      "category": "result_value_or_comparison",
+      "query": "How much improvement is gained from the proposed approaches?",
+      "document_id": "2002.02492",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2002.02492:s21:p0",
+        "qasper:2002.02492:s22:p1"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:2002.02492:s23:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2002.02492:s23:p0",
+        "qasper:2002.02492:s12:p0",
+        "qasper:2002.02492:s20:p0",
+        "qasper:2002.02492:s21:p0",
+        "qasper:2002.02492:s0:p3"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "61fb982b2c67541725d6db76b9c710dd169b533d",
+      "category": "result_value_or_comparison",
+      "query": "Is infinite-length sequence generation a result of training with maximum likelihood?",
+      "document_id": "2002.02492",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2002.02492:s23:p3",
+        "qasper:2002.02492:s24:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:2002.02492:s23:p3",
+      "retrieved_chunk_ids": [
+        "qasper:2002.02492:s23:p3",
+        "qasper:2002.02492:s23:p1",
+        "qasper:2002.02492:s17:p0",
+        "qasper:2002.02492:s0:p0",
+        "qasper:2002.02492:s16:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "405964517f372629cda4326d8efadde0206b7751",
+      "category": "result_value_or_comparison",
+      "query": "How is performance measured?",
+      "document_id": "1904.06941",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1904.06941:s8:p4",
+        "qasper:1904.06941:s8:p5"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1904.06941:s8:p8",
+      "retrieved_chunk_ids": [
+        "qasper:1904.06941:s8:p8",
+        "qasper:1904.06941:s8:p6",
+        "qasper:1904.06941:s9:p5",
+        "qasper:1904.06941:s8:p11",
+        "qasper:1904.06941:s4:p11"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "827b5bd215599623a3125afe331b56b89b42bf09",
+      "category": "evaluation_metric",
+      "query": "What large corpus is used for experiments?",
+      "document_id": "2001.00582",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2001.00582:s1:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2001.00582:s7:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2001.00582:s7:p0",
+        "qasper:2001.00582:s8:p0",
+        "qasper:2001.00582:s2:p0",
+        "qasper:2001.00582:s0:p1",
+        "qasper:2001.00582:s7:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "ad7b13579823cbc7825421c84d16f23ed863f6ee",
+      "category": "evaluation_metric",
+      "query": "What datasets are used for experiments on three other tasks?",
+      "document_id": "2003.08897",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2003.08897:s0:p6"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2003.08897:s28:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2003.08897:s28:p0",
+        "qasper:2003.08897:s27:p0",
+        "qasper:2003.08897:s27:p1",
+        "qasper:2003.08897:s28:p1",
+        "qasper:2003.08897:s25:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "eae13c9693ace504eab1f96c91b16a0627cd1f75",
+      "category": "result_value_or_comparison",
+      "query": "Do they repot results only on English data?",
+      "document_id": "2002.06424",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:2002.06424:s0:p6"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:2002.06424:s8:p1",
+      "retrieved_chunk_ids": [
+        "qasper:2002.06424:s8:p1",
+        "qasper:2002.06424:s10:p0",
+        "qasper:2002.06424:s9:p1",
+        "qasper:2002.06424:s0:p6",
+        "qasper:2002.06424:s9:p3"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "8fc14714eb83817341ada708b9a0b6b4c6ab5023",
+      "category": "result_value_or_comparison",
+      "query": "what sentiment sources do they compare with?",
+      "document_id": "1904.09678",
+      "method": "hybrid",
+      "gold_chunk_ids": [
+        "qasper:1904.09678:s2:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1904.09678:s0:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1904.09678:s0:p0",
+        "qasper:1904.09678:s2:p0",
+        "qasper:1904.09678:s1:p0",
+        "qasper:1904.09678:s4:p0",
+        "qasper:1904.09678:s2:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "5367f8979488aaa420d8a69fec656851095ecacb",
+      "category": "evaluation_metric",
+      "query": "What numerical experiments they perform?",
+      "document_id": "1911.03584",
+      "method": "result_graph",
+      "gold_chunk_ids": [
+        "qasper:1911.03584:s10:p0",
+        "qasper:1911.03584:s11:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": null,
+      "retrieved_chunk_ids": [],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "33f72c8da22dd7d1378d004cbd8d2dcd814a5291",
+      "category": "evaluation_metric",
+      "query": "What is the metric that is measures in this paper?",
+      "document_id": "1804.11297",
+      "method": "result_graph",
+      "gold_chunk_ids": [
+        "qasper:1804.11297:s5:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": null,
+      "retrieved_chunk_ids": [],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "6f2f304ef292d8bcd521936f93afeec917cbe28a",
+      "category": "result_value_or_comparison",
+      "query": "How much improvement is gained from the proposed approaches?",
+      "document_id": "2002.02492",
+      "method": "result_graph",
+      "gold_chunk_ids": [
+        "qasper:2002.02492:s21:p0",
+        "qasper:2002.02492:s22:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2002.02492:s19:p1",
+      "retrieved_chunk_ids": [
+        "qasper:2002.02492:s19:p1",
+        "qasper:2002.02492:s19:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "61fb982b2c67541725d6db76b9c710dd169b533d",
+      "category": "result_value_or_comparison",
+      "query": "Is infinite-length sequence generation a result of training with maximum likelihood?",
+      "document_id": "2002.02492",
+      "method": "result_graph",
+      "gold_chunk_ids": [
+        "qasper:2002.02492:s23:p3",
+        "qasper:2002.02492:s24:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": null,
+      "retrieved_chunk_ids": [],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "405964517f372629cda4326d8efadde0206b7751",
+      "category": "result_value_or_comparison",
+      "query": "How is performance measured?",
+      "document_id": "1904.06941",
+      "method": "result_graph",
+      "gold_chunk_ids": [
+        "qasper:1904.06941:s8:p4",
+        "qasper:1904.06941:s8:p5"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1904.06941:s9:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1904.06941:s9:p0",
+        "qasper:1904.06941:s9:p1"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "827b5bd215599623a3125afe331b56b89b42bf09",
+      "category": "evaluation_metric",
+      "query": "What large corpus is used for experiments?",
+      "document_id": "2001.00582",
+      "method": "result_graph",
+      "gold_chunk_ids": [
+        "qasper:2001.00582:s1:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": null,
+      "retrieved_chunk_ids": [],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "ad7b13579823cbc7825421c84d16f23ed863f6ee",
+      "category": "evaluation_metric",
+      "query": "What datasets are used for experiments on three other tasks?",
+      "document_id": "2003.08897",
+      "method": "result_graph",
+      "gold_chunk_ids": [
+        "qasper:2003.08897:s0:p6"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": null,
+      "retrieved_chunk_ids": [],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "eae13c9693ace504eab1f96c91b16a0627cd1f75",
+      "category": "result_value_or_comparison",
+      "query": "Do they repot results only on English data?",
+      "document_id": "2002.06424",
+      "method": "result_graph",
+      "gold_chunk_ids": [
+        "qasper:2002.06424:s0:p6"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2002.06424:s10:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2002.06424:s10:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "8fc14714eb83817341ada708b9a0b6b4c6ab5023",
+      "category": "result_value_or_comparison",
+      "query": "what sentiment sources do they compare with?",
+      "document_id": "1904.09678",
+      "method": "result_graph",
+      "gold_chunk_ids": [
+        "qasper:1904.09678:s2:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": null,
+      "retrieved_chunk_ids": [],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "5367f8979488aaa420d8a69fec656851095ecacb",
+      "category": "evaluation_metric",
+      "query": "What numerical experiments they perform?",
+      "document_id": "1911.03584",
+      "method": "hybrid_result_graph",
+      "gold_chunk_ids": [
+        "qasper:1911.03584:s10:p0",
+        "qasper:1911.03584:s11:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:1911.03584:s10:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1911.03584:s10:p0",
+        "qasper:1911.03584:s11:p1",
+        "qasper:1911.03584:s12:p3",
+        "qasper:1911.03584:s13:p2",
+        "qasper:1911.03584:s1:p3"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "33f72c8da22dd7d1378d004cbd8d2dcd814a5291",
+      "category": "evaluation_metric",
+      "query": "What is the metric that is measures in this paper?",
+      "document_id": "1804.11297",
+      "method": "hybrid_result_graph",
+      "gold_chunk_ids": [
+        "qasper:1804.11297:s5:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1804.11297:s0:p2",
+      "retrieved_chunk_ids": [
+        "qasper:1804.11297:s0:p2",
+        "qasper:1804.11297:s4:p2",
+        "qasper:1804.11297:s6:p0",
+        "qasper:1804.11297:s7:p1",
+        "qasper:1804.11297:s6:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "6f2f304ef292d8bcd521936f93afeec917cbe28a",
+      "category": "result_value_or_comparison",
+      "query": "How much improvement is gained from the proposed approaches?",
+      "document_id": "2002.02492",
+      "method": "hybrid_result_graph",
+      "gold_chunk_ids": [
+        "qasper:2002.02492:s21:p0",
+        "qasper:2002.02492:s22:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2002.02492:s23:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2002.02492:s23:p0",
+        "qasper:2002.02492:s19:p1",
+        "qasper:2002.02492:s12:p0",
+        "qasper:2002.02492:s19:p2",
+        "qasper:2002.02492:s20:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "61fb982b2c67541725d6db76b9c710dd169b533d",
+      "category": "result_value_or_comparison",
+      "query": "Is infinite-length sequence generation a result of training with maximum likelihood?",
+      "document_id": "2002.02492",
+      "method": "hybrid_result_graph",
+      "gold_chunk_ids": [
+        "qasper:2002.02492:s23:p3",
+        "qasper:2002.02492:s24:p0"
+      ],
+      "gold_rank": 1,
+      "top_chunk_id": "qasper:2002.02492:s23:p3",
+      "retrieved_chunk_ids": [
+        "qasper:2002.02492:s23:p3",
+        "qasper:2002.02492:s23:p1",
+        "qasper:2002.02492:s17:p0",
+        "qasper:2002.02492:s0:p0",
+        "qasper:2002.02492:s16:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "405964517f372629cda4326d8efadde0206b7751",
+      "category": "result_value_or_comparison",
+      "query": "How is performance measured?",
+      "document_id": "1904.06941",
+      "method": "hybrid_result_graph",
+      "gold_chunk_ids": [
+        "qasper:1904.06941:s8:p4",
+        "qasper:1904.06941:s8:p5"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1904.06941:s8:p8",
+      "retrieved_chunk_ids": [
+        "qasper:1904.06941:s8:p8",
+        "qasper:1904.06941:s9:p0",
+        "qasper:1904.06941:s8:p6",
+        "qasper:1904.06941:s9:p1",
+        "qasper:1904.06941:s9:p5"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "827b5bd215599623a3125afe331b56b89b42bf09",
+      "category": "evaluation_metric",
+      "query": "What large corpus is used for experiments?",
+      "document_id": "2001.00582",
+      "method": "hybrid_result_graph",
+      "gold_chunk_ids": [
+        "qasper:2001.00582:s1:p0"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2001.00582:s7:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2001.00582:s7:p0",
+        "qasper:2001.00582:s8:p0",
+        "qasper:2001.00582:s2:p0",
+        "qasper:2001.00582:s0:p1",
+        "qasper:2001.00582:s7:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "ad7b13579823cbc7825421c84d16f23ed863f6ee",
+      "category": "evaluation_metric",
+      "query": "What datasets are used for experiments on three other tasks?",
+      "document_id": "2003.08897",
+      "method": "hybrid_result_graph",
+      "gold_chunk_ids": [
+        "qasper:2003.08897:s0:p6"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:2003.08897:s28:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2003.08897:s28:p0",
+        "qasper:2003.08897:s27:p0",
+        "qasper:2003.08897:s27:p1",
+        "qasper:2003.08897:s28:p1",
+        "qasper:2003.08897:s25:p0"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "eae13c9693ace504eab1f96c91b16a0627cd1f75",
+      "category": "result_value_or_comparison",
+      "query": "Do they repot results only on English data?",
+      "document_id": "2002.06424",
+      "method": "hybrid_result_graph",
+      "gold_chunk_ids": [
+        "qasper:2002.06424:s0:p6"
+      ],
+      "gold_rank": 4,
+      "top_chunk_id": "qasper:2002.06424:s10:p0",
+      "retrieved_chunk_ids": [
+        "qasper:2002.06424:s10:p0",
+        "qasper:2002.06424:s8:p1",
+        "qasper:2002.06424:s9:p1",
+        "qasper:2002.06424:s0:p6",
+        "qasper:2002.06424:s9:p3"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    },
+    {
+      "question_id": "8fc14714eb83817341ada708b9a0b6b4c6ab5023",
+      "category": "result_value_or_comparison",
+      "query": "what sentiment sources do they compare with?",
+      "document_id": "1904.09678",
+      "method": "hybrid_result_graph",
+      "gold_chunk_ids": [
+        "qasper:1904.09678:s2:p1"
+      ],
+      "gold_rank": null,
+      "top_chunk_id": "qasper:1904.09678:s0:p0",
+      "retrieved_chunk_ids": [
+        "qasper:1904.09678:s0:p0",
+        "qasper:1904.09678:s2:p0",
+        "qasper:1904.09678:s1:p0",
+        "qasper:1904.09678:s4:p0",
+        "qasper:1904.09678:s2:p2"
+      ],
+      "ontology_confidence": null,
+      "ontology_gate_applied": null,
+      "effective_ontology_weight": null,
+      "ontology_gate_features": {}
+    }
+  ]
+}

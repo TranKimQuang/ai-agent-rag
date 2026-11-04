@@ -23,5 +23,7 @@
   "development_observation": "Hybrid+Graph increased Recall@5 from 0.4786 to 0.5143 but reduced MRR@5 and nDCG@5; no parameter was changed after this observation.",
   "validation_status": "evaluated_once_2026-10-30",
   "validation_result_file": "validation_ablation_once.json",
-  "final_test_status": "sealed_not_evaluated"
+  "final_test_status": "evaluated_once_2026-11-04",
+  "final_result_file": "../final_test/result_graph_final_once.json",
+  "final_result_sha256": "b6a92404a56324c62b9197d1e23472ceaeb269485c66eb40a78b02d75b075860"
 }

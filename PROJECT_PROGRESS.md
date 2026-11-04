@@ -1,6 +1,6 @@
 # THEO DÕI TIẾN ĐỘ ĐỒ ÁN AI AGENT + RAG
 
-Cập nhật gần nhất: 30/10/2026
+Cập nhật gần nhất: 04/11/2026
 
 ### Mới nhất: Khóa phạm vi và chuẩn bị đóng mốc báo cáo
 
@@ -1087,5 +1087,21 @@ Mỗi khi hoàn thành một phần:
   chạm gold ở 1/14 câu. Kết quả được giữ như negative result.
 - [x] Giữ final test niêm phong; hash và trạng thái nằm trong
   `evaluation/qasper_selective_protocol_v1/protocol_manifest.json`.
-- [x] Kiểm tra toàn bộ sau mốc mới: `214 passed`, Ruff sạch; còn một cảnh báo
+- [x] Kiểm tra toàn bộ sau mốc final: `215 passed`, Ruff sạch; còn một cảnh báo
   deprecation Starlette/httpx đã biết và không ảnh hưởng kết quả.
+
+# Mốc 04/11/2026: chạy final test đúng một lần
+
+- [x] Push mốc validation `f707357` lên `origin/main` trước khi mở final test.
+- [x] Khóa runner có kiểm tra SHA-256 và từ chối ghi đè tại commit `e11124f`.
+- [x] Chạy final test 20 paper/1.039 chunk/28 câu đúng một lần. Hash dataset khớp
+  manifest niêm phong.
+- [x] Selective Ontology `tau=0.85` can thiệp 2/28 câu, cải thiện một gold rank,
+  không làm xấu hoặc mất câu Top-5. Recall@5 giữ `0.4286`; MRR@5 tăng từ
+  `0.3286` lên `0.3315`; nDCG@5 tăng từ `0.3303` lên `0.3318`.
+- [x] Result Graph final trên 9 câu preselected: graph path có ở 3/9 nhưng không
+  chạm gold evidence; Hybrid + Graph thấp hơn Hybrid. Giữ đây là prototype giải
+  thích và negative result, không chọn làm retriever cuối.
+- [x] Lưu kết quả và hash trong
+  `evaluation/qasper_selective_protocol_v1/final_test/FINAL_TEST_SUMMARY.md`;
+  không tiếp tục tuning hoặc chạy lại trên final split.

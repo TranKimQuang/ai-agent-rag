@@ -1,0 +1,101 @@
+{
+  "protocol": "result_centric_question_preselection_v1",
+  "source_dataset": "evaluation/qasper_selective_protocol_v1/qasper_final_test.json",
+  "source_sha256": "6e58cc34d43d86b14c0ada01190b35991ea3d54ceaf51b1693aad9d4048ddffc",
+  "selection_inputs": [
+    "question_text"
+  ],
+  "forbidden_selection_inputs": [
+    "answers",
+    "gold_evidence",
+    "retrieval_results"
+  ],
+  "questions_selected": 9,
+  "papers_selected": 8,
+  "rows": [
+    {
+      "question_id": "5367f8979488aaa420d8a69fec656851095ecacb",
+      "paper_id": "1911.03584",
+      "query": "What numerical experiments they perform?",
+      "category": "evaluation_metric",
+      "selection_reasons": [
+        "evaluation_cue"
+      ]
+    },
+    {
+      "question_id": "33f72c8da22dd7d1378d004cbd8d2dcd814a5291",
+      "paper_id": "1804.11297",
+      "query": "What is the metric that is measures in this paper?",
+      "category": "evaluation_metric",
+      "selection_reasons": [
+        "evaluation_cue"
+      ]
+    },
+    {
+      "question_id": "6f2f304ef292d8bcd521936f93afeec917cbe28a",
+      "paper_id": "2002.02492",
+      "query": "How much improvement is gained from the proposed approaches?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue",
+        "comparison_cue"
+      ]
+    },
+    {
+      "question_id": "61fb982b2c67541725d6db76b9c710dd169b533d",
+      "paper_id": "2002.02492",
+      "query": "Is infinite-length sequence generation a result of training with maximum likelihood?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue"
+      ]
+    },
+    {
+      "question_id": "405964517f372629cda4326d8efadde0206b7751",
+      "paper_id": "1904.06941",
+      "query": "How is performance measured?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue"
+      ]
+    },
+    {
+      "question_id": "827b5bd215599623a3125afe331b56b89b42bf09",
+      "paper_id": "2001.00582",
+      "query": "What large corpus is used for experiments?",
+      "category": "evaluation_metric",
+      "selection_reasons": [
+        "evaluation_cue",
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "ad7b13579823cbc7825421c84d16f23ed863f6ee",
+      "paper_id": "2003.08897",
+      "query": "What datasets are used for experiments on three other tasks?",
+      "category": "evaluation_metric",
+      "selection_reasons": [
+        "evaluation_cue",
+        "structured_experiment_dimension"
+      ]
+    },
+    {
+      "question_id": "eae13c9693ace504eab1f96c91b16a0627cd1f75",
+      "paper_id": "2002.06424",
+      "query": "Do they repot results only on English data?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "result_or_value_cue"
+      ]
+    },
+    {
+      "question_id": "8fc14714eb83817341ada708b9a0b6b4c6ab5023",
+      "paper_id": "1904.09678",
+      "query": "what sentiment sources do they compare with?",
+      "category": "result_value_or_comparison",
+      "selection_reasons": [
+        "comparison_cue"
+      ]
+    }
+  ]
+}

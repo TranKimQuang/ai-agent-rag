@@ -60,7 +60,12 @@
       "chunks": 1039,
       "questions": 28,
       "sha256": "6e58cc34d43d86b14c0ada01190b35991ea3d54ceaf51b1693aad9d4048ddffc",
-      "evaluation_status": "sealed_not_evaluated"
+      "evaluation_status": "evaluated_once_2026-11-04",
+      "execution_commit": "e11124f7f1542916ff6092c7e62b830d812bf421",
+      "selective_result_file": "final_test/selective_ontology_final_once.json",
+      "selective_result_sha256": "2a69d4709d4d2e2af98ab3cc58a6762f6c6aee8529e81a09a848f52c1b794796",
+      "result_graph_file": "final_test/result_graph_final_once.json",
+      "result_graph_sha256": "b6a92404a56324c62b9197d1e23472ceaeb269485c66eb40a78b02d75b075860"
     }
   }
 }
