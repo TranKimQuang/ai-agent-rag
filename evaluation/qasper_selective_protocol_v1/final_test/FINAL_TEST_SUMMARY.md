@@ -1,6 +1,6 @@
 # One-time final-test results
 
-Evaluation date: 2026-11-04  
+Evaluation date: 2026-11-04
 Execution commit: `e11124f7f1542916ff6092c7e62b830d812bf421`
 
 The final split contains 20 papers, 1,039 chunks and 28 evidence-labelled
