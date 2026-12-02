@@ -245,3 +245,32 @@ before this check can be enabled by default.
 Pilot artifacts:
 `results/qasper_answer_evaluation_20260929T034131Z.json` and
 `results/qasper_answer_evaluation_20260929T034449Z.json`.
+
+## Guided human review — 01/12/2026
+
+Two reviewers completed a shared-rubric pilot on 20 answerable and 10 natural
+unanswerable cases. The raw reviewer sheets were preserved and seven disagreements
+were adjudicated separately.
+
+| Agreement metric | Result |
+|---|---:|
+| Citation exact agreement | 23/30 (76.7%) |
+| Citation Cohen's kappa | 0.662 |
+| Answer/refusal decision exact agreement | 29/30 (96.7%) |
+| Decision Cohen's kappa | 0.927 |
+
+After adjudication, 13/18 answered cases had directly or partially supporting
+citations (72.2%), and 20/30 answer/refusal decisions were rated acceptable
+(66.7%). The system refused 6/10 QASPER natural-unanswerable cases. The other four
+answers had supporting citations, which is evidence that missing QASPER gold
+evidence does not always imply an unsupported answer.
+
+Reviewer 2 received explanations of the rubric and terminology. If case-specific
+labels were discussed, this evaluation must be described as guided human review,
+not fully independent double annotation.
+
+Canonical artifacts:
+
+- `evaluation/qasper_human_evaluation_v1/HUMAN_EVALUATION_REPORT.md`
+- `evaluation/qasper_human_evaluation_v1/human_evaluation_summary.json`
+- `evaluation/qasper_human_evaluation_v1/human_evaluation_labels_30.csv`

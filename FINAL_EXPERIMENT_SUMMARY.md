@@ -1,6 +1,6 @@
 # Tổng hợp thực nghiệm cuối
 
-Ngày tổng hợp: 20/10/2026
+Ngày tổng hợp: 01/12/2026
 
 Tài liệu này chọn một nguồn chuẩn cho mỗi kết luận. Nó không chạy lại model và không
 thay đổi cấu hình sau khi đã xem held-out.
@@ -89,7 +89,35 @@ Nguồn chuẩn:
 rộng context từ 3 lên 5 chunk tăng Answer-F1 lên 0,366 nhưng làm tỷ lệ từ chối đúng
 unanswerable giảm từ 2/2 xuống 1/2; vì vậy 3 chunk vẫn là mặc định an toàn.
 
-## 4. Kết luận dùng trong báo cáo
+## 4. Human evaluation có hướng dẫn — 30 câu
+
+Hai người chấm 20 câu answerable và 10 câu natural unanswerable theo cùng rubric.
+Bảy bất đồng được giữ nguyên trong nhãn gốc rồi phân xử ở artifact riêng.
+
+| Chỉ số đồng thuận | Kết quả |
+|---|---:|
+| Citation exact agreement | 23/30 (76,7%) |
+| Cohen’s κ citation | 0,662 |
+| Quyết định exact agreement | 29/30 (96,7%) |
+| Cohen’s κ quyết định | 0,927 |
+
+Sau phân xử, 13/18 câu đã trả lời có citation trực tiếp hoặc hỗ trợ một phần
+(`72,2%`); 20/30 quyết định trả lời/từ chối được chấm Đúng (`66,7%`). Trong 10
+câu natural unanswerable, hệ thống từ chối 6 câu; bốn câu được trả lời đều có
+citation hỗ trợ sau phân xử. Kết quả này cho thấy gold evidence QASPER có thể chưa
+đầy đủ và không nên tự động gán mọi citation của câu unanswerable là không hỗ trợ.
+
+Nguồn chuẩn:
+
+- `evaluation/qasper_human_evaluation_v1/HUMAN_EVALUATION_REPORT.md`
+- `evaluation/qasper_human_evaluation_v1/human_evaluation_summary.json`
+- `evaluation/qasper_human_evaluation_v1/human_evaluation_labels_30.csv`
+
+Vì người chấm 2 được giải thích rubric và thuật ngữ, báo cáo gọi đây là human review
+có hướng dẫn nếu hai người đã trao đổi nhãn cụ thể, không tuyên bố hai lượt annotation
+hoàn toàn độc lập.
+
+## 5. Kết luận dùng trong báo cáo
 
 1. Pipeline Ontology-aware RAG và Agent đã được triển khai end-to-end trên dữ liệu thật.
 2. Ontology re-ranking tạo cải thiện nhỏ trên development nhưng không vượt Hybrid trên
@@ -102,10 +130,11 @@ unanswerable giảm từ 2/2 xuống 1/2; vì vậy 3 chunk vẫn là mặc đ�
    ablation tách thành phần và phân tích failure mode; không tuyên bố Ontology luôn cải
    thiện RAG.
 
-## 5. Giới hạn
+## 6. Giới hạn
 
 - Concept-label development chưa phải human gold chính thức.
-- Mẫu unanswerable của Agent chỉ có hai câu, chưa đủ cho ước lượng ổn định.
+- Human evaluation mới có 10 natural unanswerable và 30 câu tổng cộng; đây vẫn là
+  pilot có hướng dẫn, chưa phải nghiên cứu người dùng quy mô lớn.
 - Answer Agent chưa có held-out cuối riêng; kết quả 52 case chỉ dùng cho prototype.
 - QASPER gold evidence có thể không đầy đủ và token F1 không đo hết đúng nghĩa.
 

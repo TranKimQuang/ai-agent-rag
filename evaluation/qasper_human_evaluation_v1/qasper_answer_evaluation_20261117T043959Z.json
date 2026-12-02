@@ -1,0 +1,2528 @@
+{
+  "metadata": {
+    "purpose": "development_answer_evaluation_not_heldout",
+    "source": "evaluation\\qasper_human_evaluation_v1\\qasper_human_evaluation_source.json",
+    "retrieval_dataset": "evaluation\\qasper_human_evaluation_v1\\qasper_human_evaluation.json",
+    "split": "human_evaluation_locked_v1",
+    "model": "qwen3:4b",
+    "retrieval_method": "hybrid_ontology_rerank",
+    "generation_evidence_limit": 3,
+    "verify_answer_support": false,
+    "reranker_model": null,
+    "selection": "one question per distinct paper first",
+    "concept_links": 812,
+    "created_at": "2026-11-17T04:39:59.761073+00:00"
+  },
+  "summary": {
+    "questions": 50,
+    "answerable_questions": 35,
+    "unanswerable_questions": 15,
+    "requested_unanswerable_questions": 5,
+    "answer_f1": 0.5,
+    "evidence_f1": 0.3,
+    "citation_precision": 0.3,
+    "citation_recall": 0.3,
+    "answerable_answer_f1": 0.42857142857142855,
+    "answerable_evidence_f1": 0.14285714285714285,
+    "answerable_citation_precision": 0.14285714285714285,
+    "answerable_citation_recall": 0.14285714285714285,
+    "answerable_answered": 24,
+    "unanswerable_refused": 10,
+    "unanswerable_refusal_rate": 0.6666666666666666,
+    "generation_errors": 0,
+    "mean_elapsed_seconds": 9.94012
+  },
+  "cases": [
+    {
+      "question_id": "7aaaf7bff9947c6d3b954ae25be87e6e1c49db6d",
+      "paper_id": "1703.05916",
+      "question": "did they use a crowdsourcing platform for annotations?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1703.05916:s5:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1703.05916:s5:p0"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 232.269,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có concept khớp hoặc liên quan trong Ontology."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "480e10e5a1b9c0ae9f7763b7611eeae9e925096b",
+      "paper_id": "1712.02121",
+      "question": "Did the authors try stacking multiple convolutional layers?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1712.02121:s0:p3"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.102,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "7ff48fe5b7bd6b56553caacc891ce3d7e0070440",
+      "paper_id": "1811.01299",
+      "question": "Does their solution involve connecting images and text?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1811.01299:s5:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1811.01299:s5:p1"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 7.466,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "6a099dfe354a79936b59d651ba0887d9f586eaaf",
+      "paper_id": "1903.08237",
+      "question": "Does the paper describe experiments with real humans?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1903.08237:s7:p7",
+            "qasper:1903.08237:s10:p1"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.113,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "e98d331faacd50f8ec588d2466b5a85da1f37e6f",
+      "paper_id": "1907.00455",
+      "question": "Do they compare results against state-of-the-art language models?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1907.00455:s10:p5"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1907.00455:s10:p7"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 8.069,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "8ea664a72e6d6eca73c1b3e1f75a72a677474ab1",
+      "paper_id": "1908.05763",
+      "question": "Are recurrent neural networks trained on perturbed data?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1908.05763:s9:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1908.05763:s10:p0"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 7.638,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "f9de9ddea0c70630b360167354004ab8cbfff041",
+      "paper_id": "1909.00324",
+      "question": "Is the model evaluated against other Aspect-Based models?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1909.00324:s10:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1909.00324:s11:p0"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 8.8,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "84737d871bde8058d8033e496179f7daec31c2d3",
+      "paper_id": "1910.03467",
+      "question": "Is the supervised morphological learner tested on Japanese?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1910.03467:s11:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1910.03467:s6:p0"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 7.355,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "994ac7aa662d16ea64b86510fcf9efa13d17b478",
+      "paper_id": "1911.03270",
+      "question": "Is the RNN model evaluated against any baseline?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1911.03270:s8:p1"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1911.03270:s9:p1"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 6.697,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có concept khớp hoặc liên quan trong Ontology."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "c34a15f1d113083da431e4157aceb11266e9a1b2",
+      "paper_id": "1911.03705",
+      "question": "Are the models required to also generate rationales?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1911.03705:s10:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1911.03705:s10:p0"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 8.951,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "a4422019d19f9c3d95ce8dc1d529bf3da5edcfb1",
+      "paper_id": "1912.06927",
+      "question": "Do the tweets come from a specific region?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1912.06927:s2:p3"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1912.06927:s11:p0",
+        "qasper:1912.06927:s0:p3"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 9.295,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "aa979aed5a454b6705d0085ba2777859feb6fc62",
+      "paper_id": "2002.02800",
+      "question": "Do they report results only on English datasets?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:2002.02800:s8:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.098,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "0bd992a6a218331aa771d922e3c7bb60b653949a",
+      "paper_id": "2002.09637",
+      "question": "Is the proposed method compared to previous methods?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:2002.09637:s5:p1"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.091,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "7b47aa6ba247874eaa8ab74d7cb6205251c01eb5",
+      "paper_id": "2004.00139",
+      "question": "Is the model evaluated on the graphemes-to-phonemes task?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:2004.00139:s10:p1"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:2004.00139:s8:p1"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 10.627,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "e09dcb6fc163bba7d704178e7edba2e630b573c2",
+      "paper_id": "2004.04228",
+      "question": "Do they use crowdsourcing to collect human judgements?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:2004.04228:s10:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.123,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "4670e1be9d6a260140d055c7685bce365781d82b",
+      "paper_id": "1702.02363",
+      "question": "Did they experiment with the dataset on some tasks?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1702.02363:s0:p2"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.091,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "2a1069ae3629ae8ecc19d2305f23445c0231dc39",
+      "paper_id": "1707.06878",
+      "question": "Do they use a neural model for their task?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1707.06878:s3:p0",
+            "qasper:1707.06878:s3:p1",
+            "qasper:1707.06878:s3:p2",
+            "qasper:1707.06878:s3:p3"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.084,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "9d016eb3913b41f7a18c6fa865897c12b5fe0212",
+      "paper_id": "1711.11221",
+      "question": "Did the authors evaluate their system output for coherence?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1711.11221:s15:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1711.11221:s15:p0"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 7.159,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "af82043e7d046c2fb1ed86ef9b48c35492e6a48c",
+      "paper_id": "1805.11535",
+      "question": "Is this a task other people have worked on?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1805.11535:s1:p1"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.113,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "e28a6e3d8f3aa303e1e0daff26b659a842aba97b",
+      "paper_id": "1808.10113",
+      "question": "Did they compare to Transformer based large language models?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1808.10113:s9:p0",
+            "qasper:1808.10113:s9:p1",
+            "qasper:1808.10113:s9:p2",
+            "qasper:1808.10113:s9:p3",
+            "qasper:1808.10113:s9:p4",
+            "qasper:1808.10113:s9:p5"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.095,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "6cd01609c8afb425fbed941441a2528123352940",
+      "paper_id": "1810.07091",
+      "question": "Do they show an example of usage for INFODENS?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1810.07091:s4:p0",
+            "qasper:1810.07091:s6:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1810.07091:s5:p0"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 7.516,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "975085e3b6679cc644fdd6ad11b7c2d1261a2dc6",
+      "paper_id": "1908.06006",
+      "question": "Do they compare to other models appart from HAN?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1908.06006:s15:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1908.06006:s25:p0"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 11.186,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "70afd28b0ecc02eb8e404e7ff9f89879bf71a670",
+      "paper_id": "1909.04556",
+      "question": "Is this auto translation tool based on neural networks?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1909.04556:s0:p3"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1909.04556:s1:p1"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 11.137,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "d51069595f67a3a53c044c8a37bae23facbfa45d",
+      "paper_id": "1608.06111",
+      "question": "Do they use pretrained models as part of their parser?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1608.06111:s5:p1"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1608.06111:s10:p0"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 10.723,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "40f87db3a8d1ac49b888ce3358200f7d52903ce7",
+      "paper_id": "1702.06700",
+      "question": "Does the new system utilize pre-extracted bounding boxes and/or features?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1702.06700:s4:p0",
+            "qasper:1702.06700:s4:p3"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1702.06700:s10:p0"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 7.205,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "0be0c8106df5fde4b544af766ec3d4a3d7a6c8a2",
+      "paper_id": "1711.06288",
+      "question": "Is there any human evaluation involved in evaluating this famework?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1711.06288:s8:p2"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.119,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "9e9e9e0a52563b42e96b8c89ea12f5a916daa7f0",
+      "paper_id": "1809.01500",
+      "question": "Was the system only evaluated over the second shared task?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1809.01500:s0:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1809.01500:s4:p0"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 7.543,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "46bca122a87269b20e252838407a2f88f644ded8",
+      "paper_id": "1901.10826",
+      "question": "Do they visualize the difference between AM-Softmax and regular softmax?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1901.10826:s4:p3"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1901.10826:s2:p0"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 7.948,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "479d334b79c1eae3f2aa3701d28aa0d8dd46036a",
+      "paper_id": "1909.04453",
+      "question": "Does the performance necessarily drop when more control is desired?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1909.04453:s11:p9"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1909.04453:s14:p1"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 9.75,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "7f5ab9a53aef7ea1a1c2221967057ee71abb27cb",
+      "paper_id": "1911.02086",
+      "question": "Do they compare executionttime of their model against other models?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1911.02086:s7:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1911.02086:s7:p0"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 8.967,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "948327d7aa9f85943aac59e3f8613765861f97ff",
+      "paper_id": "1804.08050",
+      "question": "Does each attention head in the decoder calculate the same output?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1804.08050:s4:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1804.08050:s4:p0"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 7.643,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "d151327c93b67928313f8fad8079a4ff9ef89314",
+      "paper_id": "1906.01840",
+      "question": "Do they measure how well they perform on longer sequences specifically?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1906.01840:s9:p6"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.133,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "1afd550cbee15b753db45d7db2c969fc3d12a7d9",
+      "paper_id": "1909.11297",
+      "question": "Is the model evaluated against the baseline also on single-aspect sentences?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1909.11297:s13:p2"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1909.11297:s14:p2"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 8.644,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "a91abc7983fffa6b2e1e46133f559cec3d7d9438",
+      "paper_id": "1811.01088",
+      "question": "Does the additional training on supervised tasks hurt performance in some tasks?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1811.01088:s2:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1811.01088:s3:p2"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 8.259,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "58c1b162a4491d4a5ae0ff86cc8bd64e98739620",
+      "paper_id": "1908.00153",
+      "question": "Do they propose a new model to better detect Arabic bots specifically?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1908.00153:s0:p4"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1908.00153:s5:p2"
+      ],
+      "answer_f1": 1.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 11.845,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "e67d2266476abd157fc8c396b3dfb70cb343471e",
+      "paper_id": "1601.02166",
+      "question": "What languages did they experiment with?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.119,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "6f8881e60fdaca7c1b35a5acc7125994bb1206a3",
+      "paper_id": "1601.06081",
+      "question": "How accurate is their predictive model?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.087,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "69e627942dfa7018d2933a88cea9543641d12d0d",
+      "paper_id": "1607.01759",
+      "question": "Which datasets are used for evaluation?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.067,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "e79a5e435fcf5587535f06c9215d19a66caadaff",
+      "paper_id": "1702.00500",
+      "question": "What is the SemEval-2016 task 8?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.077,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "b10632eaa0ca48f86522d8ec38b1d702cb0b8c01",
+      "paper_id": "1707.01890",
+      "question": "What are the categories being extracted?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Workflow\nWordTree\nFeedback\nRe-training",
+      "citation_chunk_ids": [
+        "qasper:1707.01890:s13:p2"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 14.248,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "81686454f215e28987c7ad00ddce5ffe84b37195",
+      "paper_id": "1708.09609",
+      "question": "What supervised models are experimented with?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "supervised learning-based methods\nsemi-supervised approaches",
+      "citation_chunk_ids": [
+        "qasper:1708.09609:s6:p0",
+        "qasper:1708.09609:s0:p3"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 10.28,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "4fa2faa08eeabc09d78d89aaf0ea86bb36328172",
+      "paper_id": "1709.00387",
+      "question": "How do they explore dialect variability?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "They explore dialect variability by studying approaches to address dialect variability and domain mismatches between training and test sets.\nThey use i-vector dimensionality reduction with a Siamese network and interpolated i-vector dialect models to handle dialect variability.\nFusion of audio and linguistic features improves dialect identification performance.",
+      "citation_chunk_ids": [
+        "qasper:1709.00387:s13:p0"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 15.852,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "4fa851d91388f0803e33f6cfae519548598cd37c",
+      "paper_id": "1808.03894",
+      "question": "Did they compare with gradient-based methods?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.099,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "0b24b5a652d674d4694668d889643bc1accf18ef",
+      "paper_id": "1903.00172",
+      "question": "How did they evaluate the system?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.085,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "9368471073c66fefebc04f1820209f563a840240",
+      "paper_id": "1905.01976",
+      "question": "What does the Jensen-Shannon distance measure?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Jensen-Shannon distance measures the difference between the generated sentences and the real sentences in terms of their n-gram distributions",
+      "citation_chunk_ids": [
+        "qasper:1905.01976:s10:p2"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 10.187,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "f197e0f61f7980c64a76a3a9657762f1f0edb65b",
+      "paper_id": "1905.12516",
+      "question": "Any other bias may be detected?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1905.12516:s1:p2"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 11.71,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ]
+    },
+    {
+      "question_id": "2948015c2a5cd6a7f2ad99b4622f7e4278ceb0d4",
+      "paper_id": "1909.03242",
+      "question": "How many expert journalists were there?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.116,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "8816333fbed2bfb1838407df9d6c084ead89751c",
+      "paper_id": "1910.08210",
+      "question": "How is data for RTFM collected?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.085,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "ff8557d93704120b65d9b597a4fab40b49d24b6d",
+      "paper_id": "1911.04952",
+      "question": "How long is the model trained?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.072,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "770b4ec5c9a9706fef89a9aae45bb3e713d6b8ee",
+      "paper_id": "1911.08962",
+      "question": "What was the best team's system?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.068,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_ontology_rerank."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "This is a development sample, not the locked held-out evaluation.",
+    "Answer F1 is token overlap and does not replace human correctness review.",
+    "Page values are paragraph ordinals because QASPER JSON has no PDF pages."
+  ]
+}

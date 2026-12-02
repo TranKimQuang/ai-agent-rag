@@ -1,0 +1,31 @@
+stt,subset,reviewer1_citation,reviewer2_citation,final_citation,reviewer1_decision,reviewer2_decision,final_decision,disagreement
+1,answerable,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Đúng,Đúng,Đúng,false
+2,answerable,Không có citation,Không có citation,Không có citation,Sai,Sai,Sai,false
+3,answerable,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Đúng,Đúng,Đúng,false
+4,answerable,Không có citation,Không có citation,Không có citation,Sai,Sai,Sai,false
+5,answerable,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Đúng,Đúng,Đúng,false
+6,answerable,Không hỗ trợ,Không hỗ trợ,Không hỗ trợ,Sai,Sai,Sai,false
+7,answerable,Hỗ trợ trực tiếp,Hỗ trợ một phần,Hỗ trợ trực tiếp,Đúng,Đúng,Đúng,true
+9,answerable,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Đúng,Đúng,Đúng,false
+12,answerable,Không có citation,Không có citation,Không có citation,Sai,Sai,Sai,false
+13,answerable,Không có citation,Không có citation,Không có citation,Sai,Sai,Sai,false
+14,answerable,Hỗ trợ trực tiếp,Hỗ trợ một phần,Không hỗ trợ,Đúng,Đúng,Đúng,true
+15,answerable,Không có citation,Không có citation,Không có citation,Sai,Sai,Sai,false
+18,answerable,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Đúng,Đúng,Đúng,false
+23,answerable,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Đúng,Đúng,Đúng,false
+24,answerable,Không hỗ trợ,Không chắc,Không hỗ trợ,Đúng,Đúng,Đúng,true
+25,answerable,Hỗ trợ một phần,Không chắc,Hỗ trợ một phần,Đúng,Đúng,Đúng,true
+26,answerable,Không có citation,Không có citation,Không có citation,Sai,Sai,Sai,false
+27,answerable,Hỗ trợ một phần,Hỗ trợ một phần,Hỗ trợ một phần,Sai,Sai,Sai,false
+30,answerable,Không hỗ trợ,Hỗ trợ trực tiếp,Không hỗ trợ,Sai,Sai,Sai,true
+31,answerable,Không hỗ trợ,Không chắc,Không hỗ trợ,Sai,Sai,Sai,true
+36,natural_unanswerable,Không có citation,Không có citation,Không có citation,Đúng,Đúng,Đúng,false
+37,natural_unanswerable,Không có citation,Không có citation,Không có citation,Đúng,Đúng,Đúng,false
+38,natural_unanswerable,Không có citation,Không có citation,Không có citation,Đúng,Đúng,Đúng,false
+39,natural_unanswerable,Không có citation,Không có citation,Không có citation,Đúng,Đúng,Đúng,false
+40,natural_unanswerable,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Đúng,Đúng,Đúng,false
+41,natural_unanswerable,Hỗ trợ một phần,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Sai,Đúng,Đúng,true
+42,natural_unanswerable,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Đúng,Đúng,Đúng,false
+43,natural_unanswerable,Không có citation,Không có citation,Không có citation,Đúng,Đúng,Đúng,false
+44,natural_unanswerable,Không có citation,Không có citation,Không có citation,Đúng,Đúng,Đúng,false
+45,natural_unanswerable,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Hỗ trợ trực tiếp,Đúng,Đúng,Đúng,false

@@ -1,0 +1,65 @@
+{
+  "evaluation_date": "2026-12-01",
+  "scope": {
+    "answerable": 20,
+    "natural_unanswerable": 10,
+    "total": 30
+  },
+  "inter_rater_agreement": {
+    "answerable": {
+      "citation_exact_agreement": 0.7,
+      "citation_cohen_kappa": 0.597,
+      "decision_exact_agreement": 1.0,
+      "decision_cohen_kappa": 1.0
+    },
+    "natural_unanswerable": {
+      "citation_exact_agreement": 0.9,
+      "citation_cohen_kappa": 0.808,
+      "decision_exact_agreement": 0.9,
+      "decision_cohen_kappa": 0.0,
+      "decision_kappa_note": "Prevalence paradox: reviewer 2 used one decision label for all ten cases."
+    },
+    "combined": {
+      "citation_exact_agreement": 0.766667,
+      "citation_cohen_kappa": 0.662,
+      "decision_exact_agreement": 0.966667,
+      "decision_cohen_kappa": 0.927
+    }
+  },
+  "adjudicated_results": {
+    "answerable_decision_accepted": {
+      "count": 10,
+      "total": 20,
+      "rate": 0.5
+    },
+    "natural_unanswerable_strict_refusal": {
+      "count": 6,
+      "total": 10,
+      "rate": 0.6
+    },
+    "natural_unanswerable_decision_accepted": {
+      "count": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "answered_cases": 18,
+    "citation_direct": 11,
+    "citation_partial": 2,
+    "citation_unsupported": 5,
+    "citation_useful_rate_among_answered": 0.722222,
+    "decision_accepted": {
+      "count": 20,
+      "total": 30,
+      "rate": 0.666667
+    }
+  },
+  "adjudicated_case_ids": [7, 14, 24, 25, 30, 31, 41],
+  "method_note": "Reviewer 2 received explanations of the rubric and terminology. If case-specific labels were discussed, report this as guided human review rather than fully independent annotation.",
+  "sources": {
+    "answerable_reviewer_1": "https://docs.google.com/spreadsheets/d/1ibjQTTyWot5D3bVyzsFSQLW7JPRJQyfCSsWNa06BNfU/edit",
+    "answerable_reviewer_2": "https://docs.google.com/spreadsheets/d/1_01V0rULBYwL4rscK1FWfk0NgnpHMdr6y17SqXYrQBo/edit",
+    "unanswerable_reviewer_1": "https://docs.google.com/spreadsheets/d/1qg254Lu-rReOue8Vh7Hhln_6GQWf7ntA9QK1tusZxqE/edit",
+    "unanswerable_reviewer_2": "https://docs.google.com/spreadsheets/d/1FXJjKEZ0paHhblXG4l8FlJr8uHpVk6d0wG7A-fO67n8/edit",
+    "adjudication_sheet": "https://docs.google.com/spreadsheets/d/1IIpruMqABmnUo9W1kj1x7k1vsfeKthfhJ1MDotRXYEE/edit"
+  }
+}

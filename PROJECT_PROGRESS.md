@@ -1,6 +1,6 @@
 # THEO DÕI TIẾN ĐỘ ĐỒ ÁN AI AGENT + RAG
 
-Cập nhật gần nhất: 04/11/2026
+Cập nhật gần nhất: 01/12/2026
 
 ### Mới nhất: Khóa phạm vi và chuẩn bị đóng mốc báo cáo
 
@@ -1105,3 +1105,29 @@ Mỗi khi hoàn thành một phần:
 - [x] Lưu kết quả và hash trong
   `evaluation/qasper_selective_protocol_v1/final_test/FINAL_TEST_SUMMARY.md`;
   không tiếp tục tuning hoặc chạy lại trên final split.
+
+# Mốc 17/11/2026: khóa bộ human evaluation dễ chấm
+
+- [x] Chọn trước 50 câu QASPER theo quy tắc performance-blind, gồm 35 câu có đáp án
+  và 15 natural unanswerable, trải trên 50 paper chưa dùng trong các artifact đánh giá
+  trước đó.
+- [x] Khóa dataset, source và selection manifest tại
+  `evaluation/qasper_human_evaluation_v1/`; mỗi câu có ID ổn định để hai người chấm
+  đối chiếu độc lập.
+- [x] Chạy Answer Agent đúng một lần trên bộ đã khóa bằng Qwen3:4b cục bộ, không lỗi
+  generation. Kết quả tự động ban đầu: Answer-F1 `0.5000`, Evidence-F1 `0.3000`,
+  citation precision/recall `0.3000/0.3000`, natural-unanswerable refusal rate
+  `0.6667`. Đây chưa phải human evaluation cuối.
+- [x] Tạo hai phiếu Google Sheets riêng cho Người chấm 1 và Người chấm 2, gồm ba tab
+  `Hướng dẫn`, `Chấm nhanh`, `Bằng chứng`; có câu hỏi tiếng Việt, evidence tiếng Anh
+  gốc, dropdown nhãn, màu trạng thái, bộ đếm tiến độ và cột `Không chắc` để chuyển
+  sang adjudication.
+- [x] Hai người hoàn thành 20 câu answerable và 10 câu natural unanswerable theo
+  cùng rubric; giữ nguyên bốn phiếu gốc và phân xử bảy bất đồng riêng.
+- [x] Tổng hợp agreement/Kappa: citation trùng `23/30` (`76,7%`, κ `0,662`);
+  quyết định trả lời/từ chối trùng `29/30` (`96,7%`, κ `0,927`).
+- [x] Sau phân xử, citation trực tiếp hoặc hỗ trợ một phần đạt `13/18` câu đã trả
+  lời (`72,2%`); quyết định trả lời/từ chối được chấm Đúng ở `20/30` câu (`66,7%`).
+- [x] Lưu artifact tại `evaluation/qasper_human_evaluation_v1/` và Google Sheet
+  tổng hợp. Ghi rõ đây là human review có hướng dẫn nếu hai người đã trao đổi nhãn
+  cụ thể, không tuyên bố annotation hoàn toàn độc lập.

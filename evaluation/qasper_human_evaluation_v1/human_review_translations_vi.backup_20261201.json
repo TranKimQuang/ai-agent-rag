@@ -1,0 +1,306 @@
+{
+  "model": "qwen3:4b summaries where available; MyMemory question translation fallback",
+  "purpose": "Vietnamese reading aid only; English question and evidence remain authoritative",
+  "cases": [
+    {
+      "question_id": "7aaaf7bff9947c6d3b954ae25be87e6e1c49db6d",
+      "question_vi": "Họ có sử dụng nền tảng crowdsourcing để phân tích nhãn không?",
+      "gold_evidence_vi": "Kết luận. Trong nghiên cứu này, chúng tôi xây dựng bộ dữ liệu từ vựng tiếng Nhật độ tương đồng đầu tiên. Bộ dữ liệu này bao gồm nhiều thể loại từ và chứa cả từ hiếm và từ phổ biến. Các nhà phân tích crowdsourcing đã gán độ tương đồng cho các cặp từ trong nhiệm vụ độ tương đồng từ. Chúng tôi đã cung cấp ví dụ về độ tương đồng trong yêu cầu nhiệm vụ gửi cho các nhà phân tích để giảm biến thiên của từng cặp từ. Tuy nhiên, chúng tôi không giới hạn các thuộc tính của từ, như mức độ cảm xúc, trong quá trình phân tích. Phân tích sai lệch cho thấy rằng khái niệm độ tương đồng cần được định nghĩa cẩn thận khi xây dựng bộ dữ liệu độ tương đồng.",
+      "system_citation_vi": "Kết luận. Trong nghiên cứu này, chúng tôi xây dựng bộ dữ liệu từ vựng tiếng Nhật độ tương đồng đầu tiên. Bộ dữ liệu này bao gồm nhiều thể loại từ và chứa cả từ hiếm và từ phổ biến. Các nhà phân tích crowdsourcing đã gán độ tương đồng cho các cặp từ trong nhiệm vụ độ tương đồng từ. Chúng tôi đã cung cấp ví dụ về độ tương đồng trong yêu cầu nhiệm vụ gửi cho các nhà phân tích để giảm biến thiên của từng cặp từ. Tuy nhiên, chúng tôi không giới hạn các thuộc tính của từ, như mức độ cảm xúc, trong quá trình phân tích. Phân tích sai lệch cho thấy rằng khái niệm độ tương đồng cần được định nghĩa cẩn thận khi xây dựng bộ dữ liệu độ tương đồng."
+    },
+    {
+      "question_id": "480e10e5a1b9c0ae9f7763b7611eeae9e925096b",
+      "question_vi": "Tác giả có thử kết hợp nhiều lớp convolutional không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "7ff48fe5b7bd6b56553caacc891ce3d7e0070440",
+      "question_vi": "Giải pháp của họ có liên quan đến kết nối hình ảnh và văn bản không?",
+      "gold_evidence_vi": "Text2Visual. Sau khi tạo ra S-V-O, Text2Visual cung cấp cho người dùng các thành phần trực quan thể hiện ý nghĩa văn bản của S-V-O.",
+      "system_citation_vi": "Text2Visual. Một giải pháp đơn giản để thực hiện Text2Visual là sử dụng các công cụ tìm kiếm web hiện có. SimplerVoice truy vấn hình ảnh đầu tiên bằng S-V-O làm từ khóa tìm kiếm. Tuy nhiên, có thể có sự nhầm lẫn về nghĩa hình ảnh khi hiển thị kết quả từ công cụ tìm kiếm. Ví dụ, nếu đối tượng là \"Swiss Cheese\", người dùng có thể không phân biệt được hình ảnh \"Swiss Cheese\" và hình ảnh chung \"Cheese\". Để giải quyết vấn đề nhầm lẫn nghĩa hình ảnh, các tác giả trong BIBREF5 đề xuất hiển thị nhiều hình ảnh để hướng dẫn nhận thức con người về đối tượng đúng."
+    },
+    {
+      "question_id": "6a099dfe354a79936b59d651ba0887d9f586eaaf",
+      "question_vi": "Bài báo có mô tả thí nghiệm với con người thực không?",
+      "gold_evidence_vi": "Thí nghiệm 1: biến thể cảnh trong các biểu đạt chỉ định được sửa đổi. Chúng tôi tuyển 58 cặp người tham gia (tổng cộng 116 người tham gia) trên Amazon's Mechanical Turk, mỗi người được trả $1.75 cho việc tham gia. Dữ liệu từ 7 cặp người tham gia đã sớm bỏ cuộc và không thể được bồi thường cũng được bao gồm. Tại đây và trong tất cả các thí nghiệm khác được báo cáo trong bài viết này, địa chỉ IP của người tham gia bị giới hạn ở địa chỉ Mỹ và chỉ những người có tỷ lệ phê duyệt công việc trước đó ít nhất 95% mới được chấp nhận. RSA với ngữ nghĩa liên tục – sự bất đối xứng màu sắc kích thước. Do đó, khi các tính từ kích thước nhiễu hơn so với màu sắc, mô hình tạo ra các biểu đạt chỉ định có thông tin quá mức với màu sắc, nhưng không với kích thước – chính xác là mẫu được quan sát trong văn hóa BIBREF5, BIBREF0. Lưu ý rằng không cần phải có sự khác biệt trong chi phí tính từ để có được sự bất đối xứng thông tin quá mức, mặc dù giả định chi phí lớn hơn cho kích thước so với màu sắc sẽ làm tăng thêm sự bất đối xứng được quan sát.",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "e98d331faacd50f8ec588d2466b5a85da1f37e6f",
+      "question_vi": "Họ có so sánh kết quả với các mô hình ngôn ngữ hiện đại không?",
+      "gold_evidence_vi": "Penn Treebank. Tất cả các mô hình đều vượt trội so với kết quả trước đây của mlstm BIBREF8 dù có số tham số ít hơn. Điều này có thể do kích thước batch nhỏ của chúng. Tuy nhiên, chúng hoạt động tương đối giống nhau. Được khích lệ bởi kết quả này, chúng tôi xây dựng một mgru với cả kích thước trạng thái ẩn và trạng thái trung gian được thiết lập tương ứng với mlstm gốc (700). Phiên bản này vượt trội đáng kể so với trạng thái hiện tại trong khi vẫn có ít tham số hơn so với công việc trước đây.",
+      "system_citation_vi": "Penn Treebank. Để so sánh, kết quả cũng như số tham số (nếu có) của các mô hình chúng tôi (dùng chữ in đậm) và các phương pháp liên quan được trình bày trong Bảng TABREF34. mgru và mgru lớn hơn, mô hình tốt nhất của chúng tôi, đạt lần lượt độ sai lệch 1.07 và 0.98 bpc trên dữ liệu kiểm tra, thiết lập mới trạng thái hiện tại cho nhiệm vụ này."
+    },
+    {
+      "question_id": "8ea664a72e6d6eca73c1b3e1f75a72a677474ab1",
+      "question_vi": "Các mạng nơ-ron tuần hoàn có được huấn luyện trên dữ liệu bị nhiễu không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "f9de9ddea0c70630b360167354004ab8cbfff041",
+      "question_vi": "Mô hình có được đánh giá so với các mô hình dựa trên khía cạnh khác không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "84737d871bde8058d8033e496179f7daec31c2d3",
+      "question_vi": "Mô hình học hình thái có giám sát có được kiểm tra bằng tiếng Nhật không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "994ac7aa662d16ea64b86510fcf9efa13d17b478",
+      "question_vi": "Mô hình RNN có được đánh giá dựa trên bất kỳ đường cơ sở nào không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "c34a15f1d113083da431e4157aceb11266e9a1b2",
+      "question_vi": "Các mô hình có bắt buộc phải tạo ra các lý do giải thích không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "a4422019d19f9c3d95ce8dc1d529bf3da5edcfb1",
+      "question_vi": "Các tweet có đến từ một khu vực cụ thể không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "aa979aed5a454b6705d0085ba2777859feb6fc62",
+      "question_vi": "Họ có chỉ báo cáo kết quả trên các tập dữ liệu tiếng Anh không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "0bd992a6a218331aa771d922e3c7bb60b653949a",
+      "question_vi": "Phương pháp được đề xuất có được so sánh với các phương pháp trước đây không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "7b47aa6ba247874eaa8ab74d7cb6205251c01eb5",
+      "question_vi": "Mô hình có được đánh giá dựa trên nhiệm vụ chuyển đổi từ chữ cái sang âm vị không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "e09dcb6fc163bba7d704178e7edba2e630b573c2",
+      "question_vi": "Họ có sử dụng phương pháp huy động cộng đồng để thu thập các đánh giá của con người không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "4670e1be9d6a260140d055c7685bce365781d82b",
+      "question_vi": "Họ có thử nghiệm với tập dữ liệu trong một số nhiệm vụ không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "2a1069ae3629ae8ecc19d2305f23445c0231dc39",
+      "question_vi": "Họ có sử dụng mô hình nơ-ron cho nhiệm vụ của mình không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "9d016eb3913b41f7a18c6fa865897c12b5fe0212",
+      "question_vi": "Các tác giả có đánh giá kết quả đầu ra của hệ thống về tính nhất quán không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "af82043e7d046c2fb1ed86ef9b48c35492e6a48c",
+      "question_vi": "Đây có phải là một nhiệm vụ mà những người khác đã thực hiện không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "e28a6e3d8f3aa303e1e0daff26b659a842aba97b",
+      "question_vi": "Họ có so sánh với các mô hình ngôn ngữ lớn dựa trên Transformer không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "6cd01609c8afb425fbed941441a2528123352940",
+      "question_vi": "Họ có đưa ra ví dụ về cách sử dụng INFODENS không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "975085e3b6679cc644fdd6ad11b7c2d1261a2dc6",
+      "question_vi": "Chúng có thể so sánh với các mẫu khác ngoài HAN không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "70afd28b0ecc02eb8e404e7ff9f89879bf71a670",
+      "question_vi": "Công cụ dịch tự động này có dựa trên mạng nơ-ron không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "d51069595f67a3a53c044c8a37bae23facbfa45d",
+      "question_vi": "Họ có sử dụng các mô hình được huấn luyện sẵn như một phần của trình phân tích cú pháp không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "40f87db3a8d1ac49b888ce3358200f7d52903ce7",
+      "question_vi": "Hệ thống mới có sử dụng các hộp giới hạn và/hoặc đặc điểm đã được trích xuất trước không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "0be0c8106df5fde4b544af766ec3d4a3d7a6c8a2",
+      "question_vi": "Có sự đánh giá của con người nào liên quan đến việc đánh giá khung này không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "9e9e9e0a52563b42e96b8c89ea12f5a916daa7f0",
+      "question_vi": "Hệ thống có chỉ được đánh giá qua nhiệm vụ chung thứ hai không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "46bca122a87269b20e252838407a2f88f644ded8",
+      "question_vi": "Họ có hình dung được sự khác biệt giữa AM-Softmax và softmax thông thường không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "479d334b79c1eae3f2aa3701d28aa0d8dd46036a",
+      "question_vi": "Hiệu suất có nhất thiết phải giảm khi cần kiểm soát nhiều hơn không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "7f5ab9a53aef7ea1a1c2221967057ee71abb27cb",
+      "question_vi": "Họ có so sánh thời gian thực thi của mô hình của họ với các mô hình khác không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "948327d7aa9f85943aac59e3f8613765861f97ff",
+      "question_vi": "Mỗi đầu chú ý trong bộ giải mã có tính toán cùng một đầu ra không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "d151327c93b67928313f8fad8079a4ff9ef89314",
+      "question_vi": "Họ có đánh giá mức độ hiệu quả của mình trong các chuỗi dài hơn không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "1afd550cbee15b753db45d7db2c969fc3d12a7d9",
+      "question_vi": "Mô hình có được đánh giá so với đường cơ sở trên các câu chỉ có một khía cạnh không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "a91abc7983fffa6b2e1e46133f559cec3d7d9438",
+      "question_vi": "Việc đào tạo bổ sung về các nhiệm vụ được giám sát có làm ảnh hưởng đến hiệu suất trong một số nhiệm vụ không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "58c1b162a4491d4a5ae0ff86cc8bd64e98739620",
+      "question_vi": "Họ có đề xuất một mô hình mới để phát hiện tốt hơn các bot tiếng Ả Rập cụ thể không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "e67d2266476abd157fc8c396b3dfb70cb343471e",
+      "question_vi": "Họ đã thử nghiệm với những ngôn ngữ nào?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "6f8881e60fdaca7c1b35a5acc7125994bb1206a3",
+      "question_vi": "Mô hình dự đoán của họ chính xác ở mức độ nào?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "69e627942dfa7018d2933a88cea9543641d12d0d",
+      "question_vi": "Những tập dữ liệu nào được sử dụng để đánh giá?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "e79a5e435fcf5587535f06c9215d19a66caadaff",
+      "question_vi": "Nhiệm vụ 8 của SemEval-2016 là gì?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "b10632eaa0ca48f86522d8ec38b1d702cb0b8c01",
+      "question_vi": "Những danh mục nào đang được trích xuất?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "81686454f215e28987c7ad00ddce5ffe84b37195",
+      "question_vi": "Những mô hình có giám sát nào được thử nghiệm?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "4fa2faa08eeabc09d78d89aaf0ea86bb36328172",
+      "question_vi": "Họ khám phá sự đa dạng của phương ngữ như thế nào?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "4fa851d91388f0803e33f6cfae519548598cd37c",
+      "question_vi": "Họ có so sánh với các phương pháp dựa trên độ dốc không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "0b24b5a652d674d4694668d889643bc1accf18ef",
+      "question_vi": "Họ đã đánh giá hệ thống như thế nào?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "9368471073c66fefebc04f1820209f563a840240",
+      "question_vi": "Khoảng cách Jensen-Shannon đo lường điều gì?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "f197e0f61f7980c64a76a3a9657762f1f0edb65b",
+      "question_vi": "Có thể phát hiện bất kỳ thành kiến nào khác không?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "2948015c2a5cd6a7f2ad99b4622f7e4278ceb0d4",
+      "question_vi": "Có bao nhiêu nhà báo chuyên môn ở đó?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "8816333fbed2bfb1838407df9d6c084ead89751c",
+      "question_vi": "Dữ liệu cho RTFM được thu thập như thế nào?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "ff8557d93704120b65d9b597a4fab40b49d24b6d",
+      "question_vi": "Mô hình được đào tạo trong bao lâu?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    },
+    {
+      "question_id": "770b4ec5c9a9706fef89a9aae45bb3e713d6b8ee",
+      "question_vi": "Hệ thống của đội nào là tốt nhất?",
+      "gold_evidence_vi": "",
+      "system_citation_vi": ""
+    }
+  ]
+}
