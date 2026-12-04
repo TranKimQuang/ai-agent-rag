@@ -2,7 +2,7 @@ import re
 from dataclasses import dataclass
 from typing import Protocol
 
-from app.agent.ollama import LocalAnswer, SupportVerdict
+from app.agent.ollama import ClaimSupportReport, LocalAnswer, SupportVerdict
 from app.models import (
     AgentStatus,
     AgentStep,
@@ -56,6 +56,15 @@ class AnswerSupportVerifier(Protocol):
         answer: str,
         citations: list[Citation],
     ) -> SupportVerdict: ...
+
+
+class ClaimSupportVerifier(Protocol):
+    def verify(
+        self,
+        question: str,
+        answer: LocalAnswer,
+        evidence: list[SearchResult],
+    ) -> ClaimSupportReport: ...
 
 
 @dataclass(frozen=True)
@@ -191,7 +200,8 @@ class DocumentQuestionAgent:
         evidence_gate: EvidenceGate | None = None,
         answer_generator: AnswerGenerator | None = None,
         answer_support_verifier: AnswerSupportVerifier | None = None,
-        retrieval_method: SearchMethod = SearchMethod.HYBRID_ONTOLOGY_RERANK,
+        claim_support_verifier: ClaimSupportVerifier | None = None,
+        retrieval_method: SearchMethod = SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
         generation_evidence_limit: int = 3,
     ) -> None:
         if not 1 <= generation_evidence_limit <= 5:
@@ -200,6 +210,7 @@ class DocumentQuestionAgent:
         self.evidence_gate = evidence_gate or EvidenceGate()
         self.answer_generator = answer_generator or ExtractiveAnswerGenerator()
         self.answer_support_verifier = answer_support_verifier
+        self.claim_support_verifier = claim_support_verifier
         self.retrieval_method = retrieval_method
         self.generation_evidence_limit = generation_evidence_limit
 
@@ -317,7 +328,47 @@ class DocumentQuestionAgent:
                 ),
             )
         )
-        if is_llm and self.answer_support_verifier is not None:
+        if is_llm and self.claim_support_verifier is not None:
+            report = self.claim_support_verifier.verify(
+                question, generated, generation_evidence
+            )
+            rejected = next((item for item in report.verdicts if not item.supported), None)
+            confidence = min(
+                (item.confidence for item in report.verdicts), default=0.0
+            )
+            trace.append(
+                AgentStep(
+                    name="claim_support_check",
+                    status="accepted" if report.all_supported else "rejected",
+                    detail=(
+                        f"Đã xác minh {len(report.verdicts)} claim riêng biệt "
+                        f"(min confidence={confidence:.2f})."
+                        if report.all_supported
+                        else (
+                            f"Claim {rejected.claim_index} chưa được hỗ trợ: "
+                            f"{rejected.reason} (confidence={rejected.confidence:.2f})"
+                        )
+                    ),
+                )
+            )
+            if not report.all_supported:
+                trace.append(
+                    AgentStep(
+                        name="citation_validation",
+                        status="rejected",
+                        detail="Có ít nhất một claim chưa được citation hỗ trợ trực tiếp.",
+                    )
+                )
+                return AskResponse(
+                    question=question,
+                    status=AgentStatus.INSUFFICIENT_EVIDENCE,
+                    answer=INSUFFICIENT_EVIDENCE_MESSAGE,
+                    confidence=0.0,
+                    query_concepts=first.query_concepts if first else [],
+                    expanded_query=first.expanded_query if first else None,
+                    trace=trace,
+                )
+        elif is_llm and self.answer_support_verifier is not None:
             verdict = self.answer_support_verifier.verify(question, answer, citations)
             trace.append(
                 AgentStep(
@@ -349,7 +400,11 @@ class DocumentQuestionAgent:
                 status="completed",
                 detail=(
                     "Đã kiểm tra ID, quote và mức hỗ trợ ngữ nghĩa của citation."
-                    if is_llm and self.answer_support_verifier is not None
+                    if is_llm
+                    and (
+                        self.claim_support_verifier is not None
+                        or self.answer_support_verifier is not None
+                    )
                     else (
                         "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
                         if is_llm

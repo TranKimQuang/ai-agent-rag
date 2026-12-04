@@ -1,0 +1,309 @@
+{
+  "analysis_type": "posthoc_diagnostic_only_no_tuning",
+  "dataset": "evaluation/qasper_selective_protocol_v1/qasper_final_test.json",
+  "dataset_sha256": "6e58cc34d43d86b14c0ada01190b35991ea3d54ceaf51b1693aad9d4048ddffc",
+  "source_final_result": "evaluation/qasper_selective_protocol_v1/final_test/selective_ontology_final_once.json",
+  "source_final_result_sha256": "2a69d4709d4d2e2af98ab3cc58a6762f6c6aee8529e81a09a848f52c1b794796",
+  "locked_scientific_config": {
+    "query_phrase_margin": 0.03,
+    "ontology_confidence_threshold": 0.85,
+    "method": "hybrid_selective_ontology",
+    "dataset_sha256": "b25969ce254705fd7ff9a32da6d94ccb6c15948a89d44c1530b23858769b8991",
+    "feature_weights": {
+      "link_confidence": 0.3,
+      "ambiguity_margin": 0.15,
+      "source_reliability": 0.15,
+      "specificity": 0.15,
+      "relation_strength": 0.15,
+      "result_context": 0.1
+    },
+    "code_commit": "a5c7c001f44db5af8d81cb690016284d75129808",
+    "ontology_weight": 0.05,
+    "selected_on": "validation_only",
+    "query_linking_threshold": 0.55
+  },
+  "all_replays_match": true,
+  "cases": [
+    {
+      "question_id": "47796c7f0a7de76ccb97ccbd43dc851bb8a613d5",
+      "query": "How does the word segmentation method work?",
+      "document_id": "2001.01589",
+      "gold_chunk_ids": [
+        "qasper:2001.01589:s11:p0",
+        "qasper:2001.01589:s1:p0"
+      ],
+      "hybrid_gold_rank": 4,
+      "selective_gold_rank": 3,
+      "ontology_confidence": 0.9550000000000001,
+      "ontology_gate_applied": true,
+      "effective_ontology_weight": 0.05,
+      "ontology_gate_features": {
+        "link_confidence": 1.0,
+        "ambiguity_margin": 1.0,
+        "source_reliability": 1.0,
+        "specificity": 1.0,
+        "relation_strength": 1.0,
+        "result_context": 0.55
+      },
+      "query_links": [
+        {
+          "concept": "WordSegmentation",
+          "label": "word segmentation",
+          "score": 1.0,
+          "source": "alias"
+        }
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "qasper:2001.01589:s3:p0",
+        "qasper:2001.01589:s0:p2",
+        "qasper:2001.01589:s0:p8",
+        "qasper:2001.01589:s1:p0",
+        "qasper:2001.01589:s17:p0"
+      ],
+      "selective_results": [
+        {
+          "rank": 1,
+          "chunk_id": "qasper:2001.01589:s0:p2",
+          "page": 3,
+          "score": 1.0497354497354499,
+          "bm25_score": 14.805720558958813,
+          "semantic_score": 0.7067925930023193,
+          "ontology_score": 1.0,
+          "query_concepts": [
+            "WordSegmentation",
+            "Method"
+          ],
+          "chunk_concepts": [
+            "NeuralMachineTranslation",
+            "WordSegmentation"
+          ],
+          "ontology_explanation": "Selective gate applied (confidence=0.955, threshold=0.850, lambda=0.050). Exact concept: WordSegmentation Question requests Method; passage contains NeuralMachineTranslation. Context reliability: query=1.00, passage=1.00, specificity=1.00.",
+          "evidence_path": [],
+          "text": "Introduction. For the purpose of incorporating morphology knowledge of agglutinative languages into word segmentation for NMT, we propose a morphological word segmentation method on the source-side of Turkish-English and Uyghur-Chinese machine translation tasks, which segments the complex words into simple and effective morpheme units while reducing the vocabulary size for model training. In this paper, we investigate and compare the following segmentation strategies:"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "qasper:2001.01589:s0:p8",
+          "page": 9,
+          "score": 1.0420512820512822,
+          "bm25_score": 13.801428813081815,
+          "semantic_score": 0.7195732593536377,
+          "ontology_score": 1.0,
+          "query_concepts": [
+            "WordSegmentation",
+            "Method"
+          ],
+          "chunk_concepts": [
+            "NeuralMachineTranslation",
+            "WordSegmentation"
+          ],
+          "ontology_explanation": "Selective gate applied (confidence=0.955, threshold=0.850, lambda=0.050). Exact concept: WordSegmentation Question requests Method; passage contains NeuralMachineTranslation. Paper-scoped Result context matched: NeuralMachineTranslation, paper-entity-document-2001.01589-Method-bpe, paper-entity-document-2001.01589-Metric-bleu, paper-entity-document-2001.01589-Model-nmt. Context reliability: query=1.00, passage=1.00, specificity=1.00.",
+          "evidence_path": [],
+          "text": "Introduction. The latter two segmentation strategies are our newly proposed methods. Experimental results show that our morphologically motivated word segmentation method can achieve significant improvement of up to 1.2 and 2.5 BLEU points on Turkish-English and Uyghur-Chinese machine translation tasks over the strong baseline of pure BPE method respectively, indicating that it can provide better translation performance for the NMT model."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "qasper:2001.01589:s1:p0",
+          "page": 10,
+          "score": 1.0356088410406983,
+          "bm25_score": 12.873739548583846,
+          "semantic_score": 0.7641745209693909,
+          "ontology_score": 1.0,
+          "query_concepts": [
+            "WordSegmentation",
+            "Method"
+          ],
+          "chunk_concepts": [
+            "NeuralMachineTranslation",
+            "WordSegmentation"
+          ],
+          "ontology_explanation": "Selective gate applied (confidence=0.955, threshold=0.850, lambda=0.050). Exact concept: WordSegmentation Question requests Method; passage contains NeuralMachineTranslation. Context reliability: query=1.00, passage=1.00, specificity=1.00.",
+          "evidence_path": [],
+          "text": "Approach. We will elaborate two popular word segmentation methods and our newly proposed segmentation strategies in this section. The two popular segmentation methods are morpheme segmentation BIBREF4 and Byte Pair Encoding (BPE) BIBREF5. After word segmentation, we additionally add an specific symbol behind each separated subword unit, which aims to assist the NMT model to identify the morpheme boundaries and capture the semantic information effectively. The sentence examples with different segmentation strategies for Turkish-English machine translation task are shown in Table 1."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "qasper:2001.01589:s17:p0",
+          "page": 31,
+          "score": 1.0176767676767677,
+          "bm25_score": 13.881950170931328,
+          "semantic_score": 0.6486369371414185,
+          "ontology_score": 1.0,
+          "query_concepts": [
+            "WordSegmentation",
+            "Method"
+          ],
+          "chunk_concepts": [
+            "MorphologicalTokenization",
+            "NeuralMachineTranslation",
+            "WordSegmentation"
+          ],
+          "ontology_explanation": "Selective gate applied (confidence=0.955, threshold=0.850, lambda=0.050). Exact concept: WordSegmentation Question requests Method; passage contains NeuralMachineTranslation. Context reliability: query=1.00, passage=1.00, specificity=1.00.",
+          "evidence_path": [],
+          "text": "Conclusion. In this paper, we investigate morphological segmentation strategies on the low-resource and morphologically-rich languages of Turkish and Uyghur. Experimental results show that our proposed morphologically motivated word segmentation method is better suitable for NMT. And the BPE-SSS strategy achieves the best machine translation performance, as it can better preserve the syntactic and semantic information of the words with complex morphology as well as reduce the vocabulary size for model training. Moreover, we also estimate how the number of merge operations on the stem units for BPE-SSS strategy effects the translation quality, and we find that an appropriate vocabulary size is more useful for the NMT model."
+        },
+        {
+          "rank": 5,
+          "chunk_id": "qasper:2001.01589:s16:p1",
+          "page": 30,
+          "score": 1.007804202262757,
+          "bm25_score": 15.720393954694682,
+          "semantic_score": 0.5780652761459351,
+          "ontology_score": 1.0,
+          "query_concepts": [
+            "WordSegmentation",
+            "Method"
+          ],
+          "chunk_concepts": [
+            "HiddenMarkovModel",
+            "WordSegmentation"
+          ],
+          "ontology_explanation": "Selective gate applied (confidence=0.955, threshold=0.850, lambda=0.050). Exact concept: WordSegmentation Question requests Method; passage contains HiddenMarkovModel. Context reliability: query=1.00, passage=1.00, specificity=1.00.",
+          "evidence_path": [],
+          "text": "Related Work. Bradbury and Socher BIBREF16 employed the modified Morfessor to provide morphology knowledge into word segmentation, but they neglected the morphological varieties between subword units, which might result in ambiguous translation results. Sanchez-Cartagena and Toral BIBREF17 proposed a rule-based morphological word segmentation for Finnish, which applies BPE on all the morpheme units uniformly without distinguishing their inner morphological roles. Huck BIBREF18 explored target-side segmentation method for German, which shows that the cascading of suffix splitting and compound splitting with BPE can achieve better translation results. Ataman et al. BIBREF19 presented a linguistically motivated vocabulary reduction approach for Turkish, which optimizes the segmentation complexity with constraint on the vocabulary based on a category-based hidden markov model (HMM). Our work is closely related to their idea while ours are more simple and realizable. Tawfik et al. BIBREF20 confirmed that there is some advantage from using a high accuracy dialectal segmenter jointly with a language independent word segmentation method like BPE. The main difference is that their approach needs sufficient monolingual data additionally to train a segmentation model while ours do not need any external resources, which is very convenient for word segmentation on the low-resource and morphologically-rich agglutinative languages."
+        }
+      ],
+      "replay_matches_stored": true
+    },
+    {
+      "question_id": "acc8d9918d19c212ec256181e51292f2957b37d7",
+      "query": "What are the differences with previous applications of neural networks for this task?",
+      "document_id": "1710.01507",
+      "gold_chunk_ids": [
+        "qasper:1710.01507:s1:p2"
+      ],
+      "hybrid_gold_rank": null,
+      "selective_gold_rank": null,
+      "ontology_confidence": 0.9,
+      "ontology_gate_applied": true,
+      "effective_ontology_weight": 0.05,
+      "ontology_gate_features": {
+        "link_confidence": 1.0,
+        "ambiguity_margin": 1.0,
+        "source_reliability": 1.0,
+        "specificity": 1.0,
+        "relation_strength": 1.0,
+        "result_context": 0.0
+      },
+      "query_links": [
+        {
+          "concept": "NeuralNetwork",
+          "label": "neural network",
+          "score": 1.0,
+          "source": "alias"
+        }
+      ],
+      "hybrid_retrieved_chunk_ids": [
+        "qasper:1710.01507:s3:p0",
+        "qasper:1710.01507:s2:p9",
+        "qasper:1710.01507:s0:p3",
+        "qasper:1710.01507:s10:p0",
+        "qasper:1710.01507:s1:p1"
+      ],
+      "selective_results": [
+        {
+          "rank": 1,
+          "chunk_id": "qasper:1710.01507:s3:p0",
+          "page": 19,
+          "score": 1.04,
+          "bm25_score": 14.626027278079984,
+          "semantic_score": 0.5136070847511292,
+          "ontology_score": 0.8,
+          "query_concepts": [
+            "NeuralNetwork",
+            "Task"
+          ],
+          "chunk_concepts": [
+            "LongShortTermMemory",
+            "NeuralNetwork",
+            "RecurrentNeuralNetwork"
+          ],
+          "ontology_explanation": "Selective gate applied (confidence=0.900, threshold=0.850, lambda=0.050). Exact concept: NeuralNetwork Question requests Task; no matching passage type. Context reliability: query=1.00, passage=1.00, specificity=1.00.",
+          "evidence_path": [],
+          "text": "Bidirectional LSTM with Attention. Recurrent Neural Network (RNN) is a class of artificial neural networks which utilizes sequential information and maintains history through its intermediate layers. A standard RNN has an internal state whose output at every time-step which can be expressed in terms of that of previous time-steps. However, it has been seen that standard RNNs suffer from a problem of vanishing gradients BIBREF15 . This means it will not be able to efficiently model dependencies and interactions between words that are a few steps apart. LSTMs are able to tackle this issue by their use of gating mechanisms. For each record in the dataset, the content of the post as well as the content of the related web page is available. We convert the words from the title of both attributes into the previously mentioned types of embeddings to act as input to our bidirectional LSTMs."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "qasper:1710.01507:s2:p9",
+          "page": 17,
+          "score": 1.0242580645161292,
+          "bm25_score": 10.715152544789955,
+          "semantic_score": 0.541975200176239,
+          "ontology_score": 0.8,
+          "query_concepts": [
+            "NeuralNetwork",
+            "Task"
+          ],
+          "chunk_concepts": [
+            "ConvolutionalNeuralNetwork",
+            "NeuralNetwork"
+          ],
+          "ontology_explanation": "Selective gate applied (confidence=0.900, threshold=0.850, lambda=0.050). Exact concept: NeuralNetwork Question requests Task; no matching passage type. Context reliability: query=1.00, passage=1.00, specificity=1.00.",
+          "evidence_path": [],
+          "text": "Model Architecture. As seen in various visual understanding problems recently, image descriptors trained using Convolutional Neural Networks over large amounts of data such as ImageNet have proven to be very effective. The implicit learning of spatial layout and object semantics in the later layers of the network from very large datasets has contributed to the success of these features. We use a pre-trained network of VGG-19 architecture BIBREF14 trained over the ImageNet database (ILSVRC-2012) and extract CNN features. We use the output of the fully-connected layer (FC7), which has 4096 dimensions, as feature representations for our architecture."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "qasper:1710.01507:s1:p1",
+          "page": 6,
+          "score": 0.989742455775234,
+          "bm25_score": 11.793971551179549,
+          "semantic_score": 0.39589178562164307,
+          "ontology_score": 1.0,
+          "query_concepts": [
+            "NeuralNetwork",
+            "Task"
+          ],
+          "chunk_concepts": [
+            "DistributionalSemantics",
+            "NeuralNetwork",
+            "SentimentAnalysis"
+          ],
+          "ontology_explanation": "Selective gate applied (confidence=0.900, threshold=0.850, lambda=0.050). Exact concept: NeuralNetwork Question requests Task; passage contains SentimentAnalysis. Context reliability: query=1.00, passage=1.00, specificity=1.00.",
+          "evidence_path": [],
+          "text": "Related Work. It was not until BIBREF5 that neural networks were tried out for the task as the authors used the same news dataset as BIBREF4 to develop a deep learning based model to detect clickbait. They used distributional semantics to represent article titles, and BiLSTM to model sequential data and its dependencies. Since then, BIBREF6 has also experimented with Twitter data BIBREF3 deploying a BiLSTM for each of the textual features (post-text, target-title, target-paragraphs, target-description, target-keywords, post-time) available in the corpus, and finally concatenating the dense output layers of the network before forwarding it to a fully connected layer. Since it was proposed in BIBREF7 , the attention mechanism has been used for a variety of text-classification tasks, such as fake news detection and aspect-based sentiment analysis. BIBREF8 used a self-attentive BiGRU to infer the importance of tweet tokens in predicting the annotation distribution of the task."
+        },
+        {
+          "rank": 4,
+          "chunk_id": "qasper:1710.01507:s0:p3",
+          "page": 4,
+          "score": 0.9846878009147809,
+          "bm25_score": 11.579101350123903,
+          "semantic_score": 0.4258500933647156,
+          "ontology_score": 0.8,
+          "query_concepts": [
+            "NeuralNetwork",
+            "Task"
+          ],
+          "chunk_concepts": [
+            "LongShortTermMemory",
+            "NeuralNetwork"
+          ],
+          "ontology_explanation": "Selective gate applied (confidence=0.900, threshold=0.850, lambda=0.050). Exact concept: NeuralNetwork Question requests Task; no matching passage type. Context reliability: query=1.00, passage=1.00, specificity=1.00.",
+          "evidence_path": [],
+          "text": "Introduction. Our engine is built on three components. The first leverages neural networks for sequential modeling of text. Article title is represented as a sequence of word vectors and each word of the title is further converted into character level embeddings. These features serve as input to a bidirectional LSTM model. An affixed attention layer allows the network to treat each word in the title in a differential manner. The next component focuses on the similarity between the article title and its actual content. For this, we generate Doc2Vec embeddings for the pair and act as input for a Siamese net, projecting them into a highly structured space whose geometry reflects complex semantic relationships. The last part of this system attempts to quantify the similarity of the attached image, if any, to the article title. Finally, the output of each component is concatenated and sent as input to a fully connected layer to generate a score for the task."
+        },
+        {
+          "rank": 5,
+          "chunk_id": "qasper:1710.01507:s5:p0",
+          "page": 31,
+          "score": 0.9512802419354838,
+          "bm25_score": 8.404931492483879,
+          "semantic_score": 0.4878767728805542,
+          "ontology_score": 0.8,
+          "query_concepts": [
+            "NeuralNetwork",
+            "Task"
+          ],
+          "chunk_concepts": [
+            "NeuralNetwork"
+          ],
+          "ontology_explanation": "Selective gate applied (confidence=0.900, threshold=0.850, lambda=0.050). Exact concept: NeuralNetwork Question requests Task; no matching passage type. Context reliability: query=1.00, passage=1.00, specificity=1.00.",
+          "evidence_path": [],
+          "text": "Siamese Neural Network with Visual Embeddings. The final component of our hybrid model is also a Siamese net. However, it considers visual information available in the dataset, and sets our model apart from other approaches in this field. The relevance of the image attached to the post can be quantified by capturing its similarity with the target description. The VGG-19 architecture outputs a 4096 dimensional vector for each image which, in turn, is fed as input into a dense layer to convert each representation to a 300 dimensional vector. This serves as one input to the visual Siamese net. The target description is converted into its 300 dimensional vector representation by passing it through the pre-trained Doc2Vec model, which acts as the second input for the network. It is the rightmost part of Figure 1."
+        }
+      ],
+      "replay_matches_stored": true
+    }
+  ]
+}

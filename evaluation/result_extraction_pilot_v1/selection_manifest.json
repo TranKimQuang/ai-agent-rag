@@ -1,0 +1,37 @@
+{
+  "dataset": "QASPER",
+  "source_release": "AllenAI official qasper-train-v0.1.json",
+  "source_sha256": "706d426159900f216d68173d595975610392c8cb944f5eab714985e08f10e768",
+  "selection_type": "independent_result_rich_pilot_v1",
+  "selection_rule": "Exclude every paper ID mentioned in existing evaluation JSON; rank remaining papers only by counts of result-rich paragraphs; select paragraphs from result/experiment/evaluation sections containing a metric, numeric value and experimental dimension.",
+  "selection_bias": "Purposefully result-rich pilot; not representative of general QASPER.",
+  "gold_labels_used_for_selection": false,
+  "model_outputs_used_for_selection": false,
+  "excluded_paper_ids": 859,
+  "selected_paper_ids": [
+    "1911.02116",
+    "1701.02877",
+    "1701.09123",
+    "2003.10816",
+    "1701.03051"
+  ],
+  "selected_contexts": 15,
+  "output_file": "evaluation/result_extraction_pilot_v1/pilot_contexts.json",
+  "context_ids": [
+    "1911.02116:s13:p1",
+    "1911.02116:s15:p0",
+    "1911.02116:s16:p1",
+    "1701.02877:s4:p1",
+    "1701.02877:s4:p3",
+    "1701.02877:s7:p2",
+    "1701.09123:s10:p1",
+    "1701.09123:s10:p2",
+    "1701.09123:s10:p8",
+    "2003.10816:s11:p1",
+    "2003.10816:s12:p0",
+    "2003.10816:s18:p0",
+    "1701.03051:s10:p10",
+    "1701.03051:s10:p11",
+    "1701.03051:s10:p19"
+  ]
+}

@@ -4,10 +4,12 @@ import httpx
 import pytest
 
 from app.agent.ollama import (
+    ClaimSupportReport,
     GenerationError,
     LocalAnswer,
     OllamaAnswerGenerator,
     OllamaAnswerSupportVerifier,
+    OllamaClaimSupportVerifier,
     infer_answer_format,
 )
 from app.models import SearchMethod, SearchResult
@@ -209,3 +211,78 @@ def test_support_verifier_rejects_answer_without_citation_without_calling_model(
 
     assert verdict.supported is False
     assert verdict.confidence == 1.0
+
+
+def test_claim_verifier_checks_each_claim_only_against_its_sources():
+    items = evidence()
+    items[0].text = "BM25 uses keywords. Semantic search uses embeddings."
+    answer = LocalAnswer.model_validate(
+        {
+            "answerable": True,
+            "claims": [
+                {"text": "BM25 uses keywords.", "sources": [{"sentence_id": "e1s1"}]},
+                {
+                    "text": "Semantic search uses vectors.",
+                    "sources": [{"sentence_id": "e1s2"}],
+                },
+            ],
+        }
+    )
+
+    def handler(request):
+        body = json.loads(request.content)
+        user_payload = json.loads(body["messages"][1]["content"])
+        assert user_payload["claims"][0]["cited_evidence"] == [
+            {"sentence_id": "e1s1", "quote": "BM25 uses keywords."}
+        ]
+        assert user_payload["claims"][1]["cited_evidence"] == [
+            {"sentence_id": "e1s2", "quote": "Semantic search uses embeddings."}
+        ]
+        return httpx.Response(
+            200,
+            json={
+                "done": True,
+                "message": {
+                    "content": json.dumps(
+                        {
+                            "verdicts": [
+                                {
+                                    "claim_index": 1,
+                                    "supported": True,
+                                    "confidence": 0.98,
+                                    "reason": "Directly stated.",
+                                },
+                                {
+                                    "claim_index": 2,
+                                    "supported": False,
+                                    "confidence": 0.87,
+                                    "reason": "Vectors are not explicitly stated.",
+                                },
+                            ]
+                        }
+                    )
+                },
+            },
+        )
+
+    report = OllamaClaimSupportVerifier(
+        transport=httpx.MockTransport(handler)
+    ).verify("How do both methods work?", answer, items)
+
+    assert isinstance(report, ClaimSupportReport)
+    assert report.all_supported is False
+    assert report.verdicts[1].claim_index == 2
+
+
+def test_claim_verifier_rejects_missing_verdict_index() -> None:
+    answer = LocalAnswer.model_validate(output())
+    verifier = OllamaClaimSupportVerifier(
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(
+                200, json={"done": True, "message": {"content": '{"verdicts":[]}'}}
+            )
+        ),
+        max_attempts=1,
+    )
+    with pytest.raises(GenerationError):
+        verifier.verify("What does BM25 use?", answer, evidence())

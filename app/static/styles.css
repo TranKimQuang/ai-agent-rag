@@ -126,6 +126,10 @@ summary { cursor: pointer; color: var(--muted); font-size: 9px; font-weight: 700
 .score-grid span { background: var(--paper); border-radius: 7px; padding: 7px; font-size: 8px; color: var(--muted); }
 .score-grid b { display: block; color: var(--ink); margin-top: 3px; font-size: 10px; }
 .explanation { color: var(--muted); font-size: 9px; line-height: 1.6; margin-bottom: 0; }
+.evidence-path { margin-top: 9px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+.evidence-path strong { color: var(--ink); }
+.evidence-path ol { margin: 5px 0 0; padding-left: 18px; }
+.evidence-path code { overflow-wrap: anywhere; }
 
 .toast { position: fixed; right: 24px; bottom: 24px; max-width: 360px; background: var(--ink); color: white; padding: 13px 16px; border-radius: 12px; box-shadow: var(--shadow); font-size: 11px; z-index: 20; }
 .toast.error { background: #8d382d; }

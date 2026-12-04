@@ -1,0 +1,1343 @@
+{
+  "metadata": {
+    "purpose": "development_answer_evaluation_not_heldout",
+    "source": "evaluation\\qasper_claim_verification_pilot_v1\\source_papers.json",
+    "retrieval_dataset": "evaluation\\qasper_claim_verification_pilot_v1\\qasper_claim_verification.json",
+    "split": "claim_verification_pilot_v1_new_papers",
+    "model": "qwen3:4b",
+    "retrieval_method": "hybrid_selective_ontology",
+    "generation_evidence_limit": 3,
+    "answer_support_mode": "off",
+    "reranker_model": null,
+    "selection": "one question per distinct paper first",
+    "concept_links": 135,
+    "created_at": "2026-12-03T02:54:05.944237+00:00"
+  },
+  "summary": {
+    "questions": 12,
+    "answerable_questions": 8,
+    "unanswerable_questions": 4,
+    "requested_unanswerable_questions": 4,
+    "answer_f1": 0.1712962962962963,
+    "evidence_f1": 0.3388888888888889,
+    "citation_precision": 0.375,
+    "citation_recall": 0.3194444444444444,
+    "answerable_answer_f1": 0.006944444444444444,
+    "answerable_evidence_f1": 0.2583333333333333,
+    "answerable_citation_precision": 0.3125,
+    "answerable_citation_recall": 0.22916666666666666,
+    "answerable_answered": 4,
+    "unanswerable_refused": 2,
+    "unanswerable_refusal_rate": 0.5,
+    "generation_errors": 0,
+    "mean_elapsed_seconds": 6.76475
+  },
+  "cases": [
+    {
+      "question_id": "4d60e9494a412d581bd5e85f4e78881914085afc",
+      "paper_id": "1602.03661",
+      "question": "What empirical data are the Blending Game predictions compared to?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "words length distribution, the frequency of use of the different forms and a measure for the combinatoriality",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1602.03661:s3:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 12.353,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "691cba5713c76a6870e35bc248ce1d29c0550bc7",
+      "paper_id": "1602.07618",
+      "question": "Do they argue that all words can be derived from other (elementary) words?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1602.07618:s5:p1"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1602.07618:s5:p1"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 14.093,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ],
+      "generated_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Yes",
+            "sources": [
+              {
+                "sentence_id": "e2s3"
+              }
+            ]
+          }
+        ]
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1602.07618:s5:p11",
+          "document_id": "1602.07618",
+          "filename": "qasper-1602.07618.json",
+          "page": 64,
+          "text": "Example 2: natural language meaning. So an interesting new aspect of the last example is that some of the meaning vectors of words are simply cleverly chosen, and in particular, involve INLINEFORM0 -s. Hence, we genuinely exploit full-blown anti-cartesianess. What anti-cartesianess does here is making sure that the transitive verb INLINEFORM1 `receives' INLINEFORM2 as its object. Note also how INLINEFORM3 does pretty much the same as INLINEFORM4 , guiding word meanings through the sentence, with, of course, one very important additional task: negating the sentence meaning.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 5.9133010365701395,
+          "semantic_score": 0.5463616251945496,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1602.07618:s5:p1",
+          "document_id": "1602.07618",
+          "filename": "qasper-1602.07618.json",
+          "page": 54,
+          "text": "Example 2: natural language meaning. In order to understand what INLINEFORM0 is, we need to understand the mathematics of grammar. The study of the mathematical structure of grammar has indicated that the fundamental things making up sentences are not the words, but some atomic grammatical types, such as the noun-type and the sentence-type BIBREF23 , BIBREF24 , BIBREF25 . The transitive verb-type is not an atomic grammatical type, but a composite made up of two noun-types and one sentence-type. Hence, particularly interesting here is that atomic doesn't really mean smallest...",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9700274725274725,
+          "bm25_score": 5.772417883351435,
+          "semantic_score": 0.516985297203064,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1602.07618:s5:p6",
+          "document_id": "1602.07618",
+          "filename": "qasper-1602.07618.json",
+          "page": 59,
+          "text": "Example 2: natural language meaning. The distributional paradigm for natural language meaning states that meaning can be represented by vectors in a vector space BIBREF28 . Until recently, grammatical structure was essentially ignored in doing so, and in particular, there was no theory for how to compute the meaning of a sentence, given the meanings of its words. Our new compositional distributional model of meaning of BIBREF29 does exactly that.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.953027753027753,
+          "bm25_score": 8.499313794537311,
+          "semantic_score": 0.4309741258621216,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "DistributionalSemantics"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ]
+    },
+    {
+      "question_id": "efc65e5032588da4a134d121fe50d49fe8fe5e8c",
+      "paper_id": "1603.07044",
+      "question": "What supplemental tasks are used for multitask learning?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Multitask learning is used for the task of predicting relevance of a comment on a different question to a given question, where the supplemental tasks are predicting relevance between the questions, and between the comment and the corresponding question",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1603.07044:s0:p1",
+            "qasper:1603.07044:s5:p0",
+            "qasper:1603.07044:s6:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "task C\ntask B\ntask A",
+      "citation_chunk_ids": [
+        "qasper:1603.07044:s10:p0",
+        "qasper:1603.07044:s0:p1"
+      ],
+      "answer_f1": 0.05555555555555555,
+      "evidence_f1": 0.4,
+      "citation_precision": 0.5,
+      "citation_recall": 0.3333333333333333,
+      "elapsed_seconds": 11.97,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có concept khớp hoặc liên quan trong Ontology."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ],
+      "generated_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "task C",
+            "sources": [
+              {
+                "sentence_id": "e1s2"
+              }
+            ]
+          },
+          {
+            "text": "task B",
+            "sources": [
+              {
+                "sentence_id": "e3s2"
+              }
+            ]
+          },
+          {
+            "text": "task A",
+            "sources": [
+              {
+                "sentence_id": "e3s2"
+              }
+            ]
+          }
+        ]
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1603.07044:s10:p0",
+          "document_id": "1603.07044",
+          "filename": "qasper-1603.07044.json",
+          "page": 35,
+          "text": "Multitask Learning. As mentioned in Section \"Modeling Question-External Comments\" , we also explored a multitask learning framework that jointly learns to predict the relationships of all three tasks. We set $0.8$ for the main task (task C) and $0.1$ for the other auxiliary tasks. The MAP score did not improve, but F1 increases to $0.1617$ . We believe this is because other tasks have more balanced labels, which improves the shared parameters for task C.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.04,
+          "bm25_score": 16.10871134927933,
+          "semantic_score": 0.724517822265625,
+          "ontology_score": 0.8,
+          "ontology_confidence": 0.9,
+          "ontology_gate_applied": true,
+          "effective_ontology_weight": 0.05,
+          "ontology_gate_features": {
+            "link_confidence": 1.0,
+            "ambiguity_margin": 1.0,
+            "source_reliability": 1.0,
+            "specificity": 1.0,
+            "relation_strength": 1.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "MultitaskLearning",
+            "Task"
+          ],
+          "chunk_concepts": [
+            "MultitaskLearning"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate applied (confidence=0.900, threshold=0.850, lambda=0.050). Exact concept: MultitaskLearning Question requests Task; no matching passage type. Context reliability: query=1.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1603.07044:s6:p0",
+          "document_id": "1603.07044",
+          "filename": "qasper-1603.07044.json",
+          "page": 22,
+          "text": "Modeling Question-External Comments. For task C, in addition to an original question (oriQ) and an external comment (relC), the question which relC commented on is also given (relQ). To incorporate this extra information, we consider a multitask learning framework which jointly learns to predict the relationships of the three pairs (oriQ/relQ, oriQ/relC, relQ/relC).",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0072379032258063,
+          "bm25_score": 9.064664493159615,
+          "semantic_score": 0.48700445890426636,
+          "ontology_score": 0.8,
+          "ontology_confidence": 0.9,
+          "ontology_gate_applied": true,
+          "effective_ontology_weight": 0.05,
+          "ontology_gate_features": {
+            "link_confidence": 1.0,
+            "ambiguity_margin": 1.0,
+            "source_reliability": 1.0,
+            "specificity": 1.0,
+            "relation_strength": 1.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "MultitaskLearning",
+            "Task"
+          ],
+          "chunk_concepts": [
+            "MultitaskLearning"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate applied (confidence=0.900, threshold=0.850, lambda=0.050). Exact concept: MultitaskLearning Question requests Task; no matching passage type. Context reliability: query=1.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1603.07044:s0:p1",
+          "document_id": "1603.07044",
+          "filename": "qasper-1603.07044.json",
+          "page": 2,
+          "text": "Introduction. Automation of cQA forums can be divided into three tasks: question-comment relevance (Task A), question-question relevance (Task B), and question-external comment relevance (Task C). One might think that classic retrieval models like language models for information retrieval BIBREF0 could solve these tasks. However, a big challenge for cQA tasks is that users are used to expressing similar meanings with different words, which creates gaps when matching questions based on common words. Other challenges include informal usage of language, highly diverse content of comments, and variation in the length of both questions and comments.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9462481962481962,
+          "bm25_score": 7.438771888755303,
+          "semantic_score": 0.47808682918548584,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.9,
+          "ontology_gate_applied": true,
+          "effective_ontology_weight": 0.05,
+          "ontology_gate_features": {
+            "link_confidence": 1.0,
+            "ambiguity_margin": 1.0,
+            "source_reliability": 1.0,
+            "specificity": 1.0,
+            "relation_strength": 1.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "MultitaskLearning",
+            "Task"
+          ],
+          "chunk_concepts": [
+            "InformationRetrieval",
+            "LanguageModel"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate applied (confidence=0.900, threshold=0.850, lambda=0.050). Question requests Task; no matching passage type. Context reliability: query=1.00, passage=1.00, specificity=0.96."
+        }
+      ]
+    },
+    {
+      "question_id": "3c378074111a6cc7319c0db0aced5752c30bfffb",
+      "paper_id": "1604.00117",
+      "question": "Does the performance increase using their method?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "The multi-task model outperforms the single-task model at all data sizes, but none have an overall benefit from the open vocabulary system",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1604.00117:s5:p1",
+            "qasper:1604.00117:s6:p2"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Yes",
+      "citation_chunk_ids": [
+        "qasper:1604.00117:s5:p1"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.6666666666666666,
+      "citation_precision": 1.0,
+      "citation_recall": 0.5,
+      "elapsed_seconds": 10.391,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ],
+      "generated_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Yes",
+            "sources": [
+              {
+                "sentence_id": "e1s4"
+              }
+            ]
+          }
+        ]
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1604.00117:s5:p1",
+          "document_id": "1604.00117",
+          "filename": "qasper-1604.00117.json",
+          "page": 23,
+          "text": "Multi-task Model Experiments. In Figure 1 we show the single-task vs. multi-task model performance for each of three different applications. The multi-task model outperforms the single-task model at all data sizes, and the relative performance increases as the size of the training data decreases. When only 200 sentences of training data are used, the performance of the multi-task model is about 60% better than the single-task model for both the Airbnb and Greyhound apps. The relative gain for the OpenTable app is 26%. Because the performance of the multi-task model decays much more slowly as the amount of training data is reduced, the multi-task model can deliver the same performance with a considerable reduction in the amount of labeled data.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 6.891747315746484,
+          "semantic_score": 0.5256379246711731,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "Method"
+          ],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Question requests Method; no matching passage type. Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1604.00117:s7:p2",
+          "document_id": "1604.00117",
+          "filename": "qasper-1604.00117.json",
+          "page": 30,
+          "text": "Conclusions. Another item for future work is to collect additional tasks to examine the scalability of the multi-task model beyond the four applications that were used in this work. Due to their extra depth, character-based methods usually require more data than word based models BIBREF28 . Since this paper uses limited data, the collection of additional tasks may significantly improve the performance of the open vocabulary model.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9776392961876833,
+          "bm25_score": 7.296091048788037,
+          "semantic_score": 0.3930259943008423,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "Method"
+          ],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Question requests Method; no matching passage type. Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1604.00117:s6:p3",
+          "document_id": "1604.00117",
+          "filename": "qasper-1604.00117.json",
+          "page": 27,
+          "text": "Open Vocabulary Model Experiments. Looking a little deeper, in Figure 3 we show the breakdown in performance across individual slot types. Only those slot types which occur at least one hundred times in the test data are shown in this figure. The slot types that are above the diagonal saw a performance improvement using the open vocabulary model. The opposite is true for those that are below the diagonal. The open vocabulary system appears to do worse on slots that express quantities, dates and times and better on slots with greater slot perplexity (i.e., greater variation in slot values) like ones relating to locations. The three slots where the open vocabulary model gave the biggest gain are the Greyhound LeavingFrom and GoingTo slots along with the Airbnb Amenities slot. The three slots where the open vocabulary model did the worst relative to the closed vocabulary model are the Airbnb Price slot, along with the Greyhound DiscountType and DepartDate slots. The Amenities slot is an example of a slot with higher perplexity (with options related to pets, availability of a gym, parking, fire extinguishers, proximity to attractions), and the DiscountType is one with lower perplexity (three options cover almost all cases). We hypothesize that the reason that the numerical slots are better under the closed vocabulary model is due to their relative simplicity and not an inability of the character embeddings to learn representations for numbers.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9684979838709676,
+          "bm25_score": 6.724443283640836,
+          "semantic_score": 0.419528990983963,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "Method"
+          ],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Question requests Method; no matching passage type. Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ]
+    },
+    {
+      "question_id": "d9eacd965bbdc468da522e5e6fe7491adc34b93b",
+      "paper_id": "1604.07236",
+      "question": "What model do they train?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Support Vector Machines (SVM), Gaussian Naive Bayes, Multinomial Naive Bayes, Decision Trees, Random Forests and a Maximum Entropy classifier",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1604.07236:s4:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.103,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "18fbf9c08075e3b696237d22473c463237d153f5",
+      "paper_id": "1703.05260",
+      "question": "Did the annotators agreed and how much?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "For event types and participant types, there was a moderate to substantial level of agreement using the Fleiss' Kappa. For coreference chain annotation, there was average agreement of 90.5%.",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1703.05260:s9:p0",
+            "qasper:1703.05260:s9:p1"
+          ]
+        },
+        {
+          "answer": "Moderate agreement of 0.64-0.68 Fleiss’ Kappa over event type labels, 0.77 Fleiss’ Kappa over participant labels, and good agreement of 90.5% over coreference information.",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1703.05260:s9:p0",
+            "qasper:1703.05260:s9:p1"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.112,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "4e4d377b140c149338446ba69737ea191c4328d9",
+      "paper_id": "1704.00177",
+      "question": "What dataset is used?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "ACL Anthology Reference Corpus",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1704.00177:s5:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "dataset-implicit\ndataset-basic\ndataset-pn",
+      "citation_chunk_ids": [
+        "qasper:1704.00177:s6:p1"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 12.767,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ],
+      "generated_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "dataset-implicit",
+            "sources": [
+              {
+                "sentence_id": "e1s2"
+              }
+            ]
+          },
+          {
+            "text": "dataset-basic",
+            "sources": [
+              {
+                "sentence_id": "e1s4"
+              }
+            ]
+          },
+          {
+            "text": "dataset-pn",
+            "sources": [
+              {
+                "sentence_id": "e1s5"
+              }
+            ]
+          }
+        ]
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1704.00177:s6:p1",
+          "document_id": "1704.00177",
+          "filename": "qasper-1704.00177.json",
+          "page": 14,
+          "text": "Test Dataset. The second dataset (dataset-implicit) was used for evaluating implicit citation classification, containing 200,222 excluded (x), 282 positive (p), 419 negative (n) and 2,880 objective (o) annotated sentences. Every sentence which does not contain any direct or indirect mention of the citation is labeled as being excluded (x) . The third dataset (dataset-pn) is a subset of dataset-basic, containing 828 positive and 280 negative citations. Dataset-pn was used for the purposes of (1) evaluating binary classification (positive versus negative) performance using sent2vec; (2) Comparing the sentiment classification ability of PS-Embeddings with other embeddings.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 8.581142782765259,
+          "semantic_score": 0.5299156904220581,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "Dataset"
+          ],
+          "chunk_concepts": [
+            "SentimentAnalysis"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Question requests Dataset; no matching passage type. Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1704.00177:s5:p4",
+          "document_id": "1704.00177",
+          "filename": "qasper-1704.00177.json",
+          "page": 12,
+          "text": "Training Dataset. The pre-trained Brown-Embeddings (100 dimensions) learned from Brown corpus was also used as a comparison.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9838709677419354,
+          "bm25_score": 5.982853610716163,
+          "semantic_score": 0.42829644680023193,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "Dataset"
+          ],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Question requests Dataset; no matching passage type. Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1704.00177:s8:p0",
+          "document_id": "1704.00177",
+          "filename": "qasper-1704.00177.json",
+          "page": 16,
+          "text": "Results. The performances of citation sentiment classification on dataset-basic and dataset-implicit were shown in Table TABREF25 and Table TABREF26 respectively. The result of classifying positive and negative citations was shown in Table TABREF27 . To compare with the outcomes in the work of BIBREF2 , I selected two records from their results: the best one (based on features n-gram + dependencies + negation) and the baseline (based on 1-3 grams). From Table TABREF25 I can see that the features extracted by BIBREF2 performed far better than word embeddings, in terms of macro-F (their best macro-F is 0.90, the one in this work is 0.33). However, the higher micro-F score (The highest micro-F in this work is 0.88, theirs is 0.78) and the weighted-F scores indicated that this method may achieve better performances if the evaluations are conducted on a balanced dataset. Among the embeddings, ACL-Embeddings performed better than Brown corpus in terms of macro-F and weighted-F measurements . To compare the dimensionality of word embeddings, ACL300 gave a higher micro-F score than ACL100, but there is no difference between 300 and 100 dimensional ACL-embeddings when look at the macro-F and weighted-F scores.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.938683712121212,
+          "bm25_score": 4.999671533665482,
+          "semantic_score": 0.2762605547904968,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "Dataset"
+          ],
+          "chunk_concepts": [
+            "SentimentAnalysis",
+            "WordEmbedding"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Question requests Dataset; no matching passage type. Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        }
+      ]
+    },
+    {
+      "question_id": "25e4dbc7e211a1ebe02ee8dff675b846fb18fdc5",
+      "paper_id": "1704.08960",
+      "question": "What external sources are used?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Raw data from Gigaword, Automatically segmented text from Gigaword, Heterogenous training data from People's Daily, POS data from People's Daily",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1704.08960:s4:p0",
+            "qasper:1704.08960:s4:p1",
+            "qasper:1704.08960:s4:p4",
+            "qasper:1704.08960:s4:p6",
+            "qasper:1704.08960:s4:p7"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.097,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "7ccf2392422b44ede35a3fbd85bbb1da25adf795",
+      "paper_id": "1602.03661",
+      "question": "What other models are compared to the Blending Game?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.113,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "03fb4b31742820df58504575c562bee672e016be",
+      "paper_id": "1602.07618",
+      "question": "Do they address abstract meanings and concepts separately?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.166,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "bc1bc92920a757d5ec38007a27d0f49cb2dde0d1",
+      "paper_id": "1603.07044",
+      "question": "What is a strong feature-based method?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "strong feature-rich baseline system",
+      "citation_chunk_ids": [
+        "qasper:1603.07044:s18:p0"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 7.251,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ],
+      "generated_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "strong feature-rich baseline system",
+            "sources": [
+              {
+                "sentence_id": "e1s5"
+              }
+            ]
+          }
+        ]
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1603.07044:s18:p0",
+          "document_id": "1603.07044",
+          "filename": "qasper-1603.07044.json",
+          "page": 45,
+          "text": "Conclusion. In this paper, we demonstrate that a general RNN encoder framework can be applied to community question answering tasks. By adding a neural attention mechanism, we showed quantitatively and qualitatively that attention can improve the RNN encoder framework. To deal with a more realistic scenario, we expanded the framework to incorporate metadata as augmented inputs to a FNN classifier, and pretrained models on larger datasets, increasing both stability and performance. Our model is consistently better than or comparable to a strong feature-rich baseline system, and is superior to an IR-based system when there is a reasonable amount of training data.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 12.38330741574958,
+          "semantic_score": 0.4671490788459778,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "Method"
+          ],
+          "chunk_concepts": [
+            "InformationRetrieval",
+            "QuestionAnswering",
+            "RecurrentNeuralNetwork"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Question requests Method; passage contains RecurrentNeuralNetwork. Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1603.07044:s18:p1",
+          "document_id": "1603.07044",
+          "filename": "qasper-1603.07044.json",
+          "page": 46,
+          "text": "Conclusion. Our model is complimentary with an IR-based system that uses vast amounts of external resources but trained for general purposes. By combining the two systems, it exceeds the feature-rich and IR-based system in all three tasks.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9694331002467975,
+          "bm25_score": 8.505252278210236,
+          "semantic_score": 0.44596633315086365,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "Method"
+          ],
+          "chunk_concepts": [
+            "InformationRetrieval"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Question requests Method; no matching passage type. Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1603.07044:s12:p0",
+          "document_id": "1603.07044",
+          "filename": "qasper-1603.07044.json",
+          "page": 39,
+          "text": "Augmented features. To further enhance the system, we incorporate a one hot vector of the original IR ranking as an additional feature into the FNN classifier. Table 3 shows the results. In comparing the models with and without augmented features, we can see large improvement for task B and C. The F1 score for task A degrades slightly but MAP improves. This might be because task A already had a substantial amount of training data.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9587445935455251,
+          "bm25_score": 4.80159887432754,
+          "semantic_score": 0.483728289604187,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "Method"
+          ],
+          "chunk_concepts": [
+            "InformationRetrieval"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Question requests Method; no matching passage type. Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        }
+      ]
+    },
+    {
+      "question_id": "3b40799f25dbd98bba5b526e0a1d0d0bb51173e0",
+      "paper_id": "1604.00117",
+      "question": "What is the size of the open vocabulary?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "The open vocabulary system handles unseen words in test time\nThe OOV rate increases when training data is less than 500 sentences",
+      "citation_chunk_ids": [
+        "qasper:1604.00117:s6:p0",
+        "qasper:1604.00117:s6:p1"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 11.761,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ],
+      "generated_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "The open vocabulary system handles unseen words in test time",
+            "sources": [
+              {
+                "sentence_id": "e2s2"
+              }
+            ]
+          },
+          {
+            "text": "The OOV rate increases when training data is less than 500 sentences",
+            "sources": [
+              {
+                "sentence_id": "e3s5"
+              }
+            ]
+          }
+        ]
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1604.00117:s6:p2",
+          "document_id": "1604.00117",
+          "filename": "qasper-1604.00117.json",
+          "page": 26,
+          "text": "Open Vocabulary Model Experiments. Table 4 reports F1 scores on the test set for both the closed and open vocabulary systems. The results differ between the tasks, but none have an overall benefit from the open vocabulary system. Looking at the subset of sentences that contain an OOV token, the open vocabulary system delivers increased performance on the Airbnb and Greyhound tasks. These two are the most difficult apps out of the four and therefore had the most room for improvement. The United app is also all lower case and casing is an important clue for detecting proper nouns that the open vocabulary model takes advantage of.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 20.136105674472013,
+          "semantic_score": 0.5756041407585144,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1604.00117:s6:p0",
+          "document_id": "1604.00117",
+          "filename": "qasper-1604.00117.json",
+          "page": 24,
+          "text": "Open Vocabulary Model Experiments. The open vocabulary model experiments test the ability of the model to handle unseen words in test time, which are particularly likely to occur when using a reduced amount of training data. In these experiments the open vocabulary model is compared against the fixed embedding model. The results are reported separately for the sentences that contain out of vocabulary tokens, since these are where the open vocabulary system is expected to have an advantage.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9997398543184182,
+          "bm25_score": 20.685796303806626,
+          "semantic_score": 0.5654357671737671,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1604.00117:s6:p1",
+          "document_id": "1604.00117",
+          "filename": "qasper-1604.00117.json",
+          "page": 25,
+          "text": "Open Vocabulary Model Experiments. Figure 2 gives the OOV rate for each app for varying amounts of training data plotted on a log-log scale. The OOV words tend to be task-specific terminology. For example, the OpenTable task is the only one that has names of restaurants but names of cities are present in all four tasks so they tend to be covered better. The OOV rate dramatically increases when the size of the training data is less than 500 sentences. Since our goal is to operate in the regime of less than 500 sentences per task, handling OOVs is a priority. The multi-task model is used in these experiments. The only difference between the closed vocabulary and open vocabulary systems is that the closed vocabulary system uses the traditional word embeddings and the open vocabulary system uses the traditional word embeddings concatenated with character-based embeddings.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9848635235732011,
+          "bm25_score": 21.934963897199125,
+          "semantic_score": 0.4749070405960083,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "WordEmbedding"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "This is a development sample, not the locked held-out evaluation.",
+    "Answer F1 is token overlap and does not replace human correctness review.",
+    "Page values are paragraph ordinals because QASPER JSON has no PDF pages."
+  ]
+}

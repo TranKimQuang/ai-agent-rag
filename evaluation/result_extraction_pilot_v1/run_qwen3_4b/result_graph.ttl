@@ -1,0 +1,236 @@
+@prefix ns1: <https://example.org/document-qa#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ns1:pilot-result-1701-03051-s10-p10-e078083582-1 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1701-03051-s10-p10-e078083582 ;
+    ns1:measuredBy ns1:pilot-accuracy-ac991dd3c2 ;
+    ns1:metricValue 0.753871866 ;
+    ns1:resultNote "(0.1, 0.753871866)" ;
+    ns1:resultOf ns1:pilot-paper-1701-03051-331469b3b8 ;
+    ns1:resultUsesDataset ns1:pilot-100k-02632190f5 ;
+    ns1:resultUsesMethod ns1:pilot-textblob-44933008fb .
+
+ns1:pilot-result-1701-03051-s10-p10-e078083582-2 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1701-03051-s10-p10-e078083582 ;
+    ns1:measuredBy ns1:pilot-accuracy-ac991dd3c2 ;
+    ns1:metricValue 0.779442897 ;
+    ns1:resultNote "(0.2, 0.779442897)" ;
+    ns1:resultOf ns1:pilot-paper-1701-03051-331469b3b8 ;
+    ns1:resultUsesDataset ns1:pilot-5k-9376b95c73 ;
+    ns1:resultUsesMethod ns1:pilot-textblob-44933008fb .
+
+ns1:pilot-result-1701-03051-s10-p10-e078083582-3 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1701-03051-s10-p10-e078083582 ;
+    ns1:measuredBy ns1:pilot-accuracy-ac991dd3c2 ;
+    ns1:metricValue 0.763421155 ;
+    ns1:resultNote "(0.3, 0.763421155)" ;
+    ns1:resultOf ns1:pilot-paper-1701-03051-331469b3b8 ;
+    ns1:resultUsesDataset ns1:pilot-100k-02632190f5 ;
+    ns1:resultUsesMethod ns1:pilot-textblob-44933008fb .
+
+ns1:pilot-result-1701-03051-s10-p10-e078083582-4 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1701-03051-s10-p10-e078083582 ;
+    ns1:measuredBy ns1:pilot-accuracy-ac991dd3c2 ;
+    ns1:metricValue 0.783231198 ;
+    ns1:resultNote "(0.4, 0.783231198)" ;
+    ns1:resultOf ns1:pilot-paper-1701-03051-331469b3b8 ;
+    ns1:resultUsesDataset ns1:pilot-100k-02632190f5 ;
+    ns1:resultUsesMethod ns1:pilot-textblob-44933008fb .
+
+ns1:pilot-result-1701-03051-s10-p10-e078083582-5 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1701-03051-s10-p10-e078083582 ;
+    ns1:measuredBy ns1:pilot-accuracy-ac991dd3c2 ;
+    ns1:metricValue 0.805132645 ;
+    ns1:resultNote "(0.5,0.805132645)" ;
+    ns1:resultOf ns1:pilot-paper-1701-03051-331469b3b8 ;
+    ns1:resultUsesDataset ns1:pilot-100k-02632190f5 ;
+    ns1:resultUsesMethod ns1:pilot-textblob-44933008fb .
+
+ns1:pilot-result-1701-03051-s10-p10-e078083582-6 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1701-03051-s10-p10-e078083582 ;
+    ns1:measuredBy ns1:pilot-accuracy-ac991dd3c2 ;
+    ns1:metricValue 0.807373259 ;
+    ns1:resultNote "(0.6,0.807373259)" ;
+    ns1:resultOf ns1:pilot-paper-1701-03051-331469b3b8 ;
+    ns1:resultUsesDataset ns1:pilot-100k-02632190f5 ;
+    ns1:resultUsesMethod ns1:pilot-textblob-44933008fb .
+
+ns1:pilot-result-1701-03051-s10-p10-e078083582-7 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1701-03051-s10-p10-e078083582 ;
+    ns1:measuredBy ns1:pilot-accuracy-ac991dd3c2 ;
+    ns1:metricValue 0.808587744 ;
+    ns1:resultNote "(0.7,0.808587744)" ;
+    ns1:resultOf ns1:pilot-paper-1701-03051-331469b3b8 ;
+    ns1:resultUsesDataset ns1:pilot-100k-02632190f5 ;
+    ns1:resultUsesMethod ns1:pilot-textblob-44933008fb .
+
+ns1:pilot-result-1701-03051-s10-p10-e078083582-8 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1701-03051-s10-p10-e078083582 ;
+    ns1:measuredBy ns1:pilot-accuracy-ac991dd3c2 ;
+    ns1:metricValue 0.817799443 ;
+    ns1:resultNote "(0.8,0.817799443)" ;
+    ns1:resultOf ns1:pilot-paper-1701-03051-331469b3b8 ;
+    ns1:resultUsesDataset ns1:pilot-100k-02632190f5 ;
+    ns1:resultUsesMethod ns1:pilot-textblob-44933008fb .
+
+ns1:pilot-result-1701-03051-s10-p10-e078083582-9 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1701-03051-s10-p10-e078083582 ;
+    ns1:measuredBy ns1:pilot-accuracy-ac991dd3c2 ;
+    ns1:metricValue 0.823872989 ;
+    ns1:resultNote "(0.9,0.823872989)" ;
+    ns1:resultOf ns1:pilot-paper-1701-03051-331469b3b8 ;
+    ns1:resultUsesDataset ns1:pilot-100k-02632190f5 ;
+    ns1:resultUsesMethod ns1:pilot-textblob-44933008fb .
+
+ns1:pilot-result-1701-03051-s10-p11-af464c0b9c-1 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1701-03051-s10-p11-af464c0b9c ;
+    ns1:measuredBy ns1:pilot-accuracy-5879092f86 ;
+    ns1:metricValue 0.8 ;
+    ns1:resultNote "subjectivity level 0.8" ;
+    ns1:resultOf ns1:pilot-paper-1701-03051-331469b3b8 ;
+    ns1:resultUsesDataset ns1:pilot-tweets-5f036a2bd9 ;
+    ns1:resultUsesModel ns1:pilot-unigrams-as-features-486d9c83b9 .
+
+ns1:pilot-result-1701-03051-s10-p19-60cde8614c-1 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1701-03051-s10-p19-60cde8614c ;
+    ns1:measuredBy ns1:pilot-accuracy-5879092f86 ;
+    ns1:metricValue 0.5 ;
+    ns1:resultNote "We choose an optimal threshold value of 0.5 for our experiment" ;
+    ns1:resultOf ns1:pilot-paper-1701-03051-331469b3b8 ;
+    ns1:resultUsesDataset ns1:pilot-5k-tweets-83fdfd5a61 ;
+    ns1:resultUsesMethod ns1:pilot-logistic-regression-04eb503417 ;
+    ns1:resultUsesModel ns1:pilot-unigrams-309e3626fe .
+
+ns1:pilot-result-1911-02116-s13-p1-c2eb925fe2-1 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1911-02116-s13-p1-c2eb925fe2 ;
+    ns1:measuredBy ns1:pilot-accuracy-5879092f86 ;
+    ns1:metricValue 71.8 ;
+    ns1:resultNote "the overall XNLI accuracy decreases from 71.8% to 67.7% as we go from XLM-7 to XLM-100" ;
+    ns1:resultOf ns1:pilot-paper-1911-02116-87b7cbabad ;
+    ns1:resultUsesDataset ns1:pilot-xnli-5ed74007f9 ;
+    ns1:resultUsesModel ns1:pilot-xlm-7-7714fd0aec .
+
+ns1:pilot-result-1911-02116-s13-p1-c2eb925fe2-2 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1911-02116-s13-p1-c2eb925fe2 ;
+    ns1:measuredBy ns1:pilot-accuracy-5879092f86 ;
+    ns1:metricValue 67.7 ;
+    ns1:resultNote "the overall XNLI accuracy decreases from 71.8% to 67.7% as we go from XLM-7 to XLM-100" ;
+    ns1:resultOf ns1:pilot-paper-1911-02116-87b7cbabad ;
+    ns1:resultUsesDataset ns1:pilot-xnli-5ed74007f9 ;
+    ns1:resultUsesModel ns1:pilot-xlm-100-bb1ace761f .
+
+ns1:pilot-result-1911-02116-s15-p0-3968b968a9-1 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1911-02116-s15-p0-3968b968a9 ;
+    ns1:measuredBy ns1:pilot-xnli-average-accuracy-1349ccea2e ;
+    ns1:metricValue 2.8 ;
+    ns1:resultNote "Figure shows that even with a fixed capacity, we observe a 2.8% increase in XNLI average accuracy as we increase the vocabulary size from 32K to 256K" ;
+    ns1:resultOf ns1:pilot-paper-1911-02116-87b7cbabad ;
+    ns1:resultUsesDataset ns1:pilot-wikipedia-data-de0dd7acbb ;
+    ns1:resultUsesMethod ns1:pilot-xlm-100-models-1c7696355f ;
+    ns1:resultUsesModel ns1:pilot-xlm-100-bb1ace761f .
+
+ns1:pilot-result-1911-02116-s16-p1-345bce8573-1 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-1911-02116-s16-p1-345bce8573 ;
+    ns1:measuredBy ns1:pilot-average-accuracy-e9414b8d39 ;
+    ns1:metricValue 75.0 ;
+    ns1:resultNote "improve the performance of BIBREF1 from 71.3% to more than 75% average accuracy on XNLI" ;
+    ns1:resultOf ns1:pilot-paper-1911-02116-87b7cbabad ;
+    ns1:resultUsesDataset ns1:pilot-xnli-5ed74007f9 ;
+    ns1:resultUsesModel ns1:pilot-bibref1-c06b2f9048 .
+
+ns1:pilot-result-2003-10816-s12-p0-c31f817979-1 a ns1:Result ;
+    ns1:hasEvidence ns1:pilot-chunk-2003-10816-s12-p0-c31f817979 ;
+    ns1:measuredBy ns1:pilot-accuracy-5879092f86 ;
+    ns1:metricValue 50.6 ;
+    ns1:resultNote "accuracy on Farsi test data is 50.6% which is the same as the majority baseline" ;
+    ns1:resultOf ns1:pilot-paper-2003-10816-b4f0fc2d78 ;
+    ns1:resultUsesDataset ns1:pilot-farsi-test-data-5edfe0ad78 ;
+    ns1:resultUsesMethod ns1:pilot-hazm-parser-1fbb4fd12f .
+
+ns1:pilot-5k-9376b95c73 a ns1:Dataset ;
+    skos:prefLabel "5K"@en .
+
+ns1:pilot-5k-tweets-83fdfd5a61 a ns1:Dataset ;
+    skos:prefLabel "5K tweets"@en .
+
+ns1:pilot-average-accuracy-e9414b8d39 a ns1:Metric ;
+    skos:prefLabel "average accuracy"@en .
+
+ns1:pilot-bibref1-c06b2f9048 a ns1:Model ;
+    skos:prefLabel "BIBREF1"@en .
+
+ns1:pilot-chunk-1701-03051-s10-p11-af464c0b9c a ns1:Chunk ;
+    ns1:text "We now focus on the issue of choosing the optimum threshold value. As the subjectivity threshold parameter increases, our model trains on tweets with a higher subjectivity level, and the overall accuracy increases. We observed the following accuracies on subjectivity level 0.8 (Unigrams as features):" .
+
+ns1:pilot-chunk-1701-03051-s10-p19-60cde8614c a ns1:Chunk ;
+    ns1:text "We use Logistic regression for classification and unigrams as the feature vector with K-fold cross validation for determining the accuracy. We choose an optimal threshold value of 0.5 for our experiment, considering the fact that the model should train on a more generic dataset. Figure 2 shows the variation of accuracy with the subjectivity threshold. The training size is fixed at 100K and the test dataset (5K tweets) is also same for all the experiments." .
+
+ns1:pilot-chunk-1911-02116-s15-p0-3968b968a9 a ns1:Chunk ;
+    ns1:text "In previous sections and in Figure , we showed the importance of scaling the model size as we increase the number of languages. Similar to the overall model size, we argue that scaling the size of the shared vocabulary (the vocabulary capacity) can improve the performance of multilingual models on downstream tasks. To illustrate this effect, we train XLM-100 models on Wikipedia data with different vocabulary sizes. We keep the overall number of parameters constant by adjusting the width of the transformer. Figure shows that even with a fixed capacity, we observe a 2.8% increase in XNLI average accuracy as we increase the vocabulary size from 32K to 256K. This suggests that multilingual models can benefit from allocating a higher proportion of the total number of parameters to the embedding layer even though this reduces the size of the Transformer. With bigger models, we believe that using a vocabulary of up to 2 million tokens with an adaptive softmax BIBREF36, BIBREF37 should improve performance even further, but we leave this exploration to future work. For simplicity and given the computational constraints, we use a vocabulary of 250k for XLM-R." .
+
+ns1:pilot-chunk-1911-02116-s16-p1-345bce8573 a ns1:Chunk ;
+    ns1:text "Apart from scaling the training data, BIBREF10 also showed the benefits of training MLMs longer. In our experiments, we observed similar effects of large-scale training, such as increasing batch size (see Figure ) and training time, on model performance. Specifically, we found that using validation perplexity as a stopping criterion for pretraining caused the multilingual MLM in BIBREF1 to be under-tuned. In our experience, performance on downstream tasks continues to improve even after validation perplexity has plateaued. Combining this observation with our implementation of the unsupervised XLM-MLM objective, we were able to improve the performance of BIBREF1 from 71.3% to more than 75% average accuracy on XNLI, which was on par with their supervised translation language modeling (TLM) objective. Based on these results, and given our focus on unsupervised learning, we decided to not use the supervised TLM objective for training our models." .
+
+ns1:pilot-chunk-2003-10816-s12-p0-c31f817979 a ns1:Chunk ;
+    ns1:text "In this experiment, we produced dependency parse trees of Farsi data employing Hazm parser which is trained on non-UD tree-bank. Table TABREF30 shows that in this case accuracy of the models significantly drops. Taking a deeper look at the tree kernels, PTK doesn't use the similarity of words and works based on exact matching of them. So, in cross-lingual experiments, it considers only the similarity of trees. In this case, accuracy on Farsi test data is 50.6% which is the same as the majority baseline. This experiment reveals that the trees of parallel sentences that are produced by UD parsers are significantly more similar than the trees generated by other formalisms." .
+
+ns1:pilot-farsi-test-data-5edfe0ad78 a ns1:Dataset ;
+    skos:prefLabel "Farsi test data"@en .
+
+ns1:pilot-hazm-parser-1fbb4fd12f a ns1:Method ;
+    skos:prefLabel "Hazm parser"@en .
+
+ns1:pilot-logistic-regression-04eb503417 a ns1:Method ;
+    skos:prefLabel "Logistic regression"@en .
+
+ns1:pilot-paper-2003-10816-b4f0fc2d78 a ns1:Paper .
+
+ns1:pilot-tweets-5f036a2bd9 a ns1:Dataset ;
+    skos:prefLabel "tweets"@en .
+
+ns1:pilot-unigrams-309e3626fe a ns1:Model ;
+    skos:prefLabel "unigrams"@en .
+
+ns1:pilot-unigrams-as-features-486d9c83b9 a ns1:Model ;
+    skos:prefLabel "Unigrams as features"@en .
+
+ns1:pilot-wikipedia-data-de0dd7acbb a ns1:Dataset ;
+    skos:prefLabel "Wikipedia data"@en .
+
+ns1:pilot-xlm-100-models-1c7696355f a ns1:Method ;
+    skos:prefLabel "XLM-100 models"@en .
+
+ns1:pilot-xlm-7-7714fd0aec a ns1:Model ;
+    skos:prefLabel "XLM-7"@en .
+
+ns1:pilot-xnli-average-accuracy-1349ccea2e a ns1:Metric ;
+    skos:prefLabel "XNLI average accuracy"@en .
+
+ns1:pilot-chunk-1911-02116-s13-p1-c2eb925fe2 a ns1:Chunk ;
+    ns1:text "We illustrate this trade-off in Figure , which shows XNLI performance vs the number of languages the model is pretrained on. Initially, as we go from 7 to 15 languages, the model is able to take advantage of positive transfer and this improves performance, especially on low resource languages. Beyond this point the curse of multilinguality kicks in and degrades performance across all languages. Specifically, the overall XNLI accuracy decreases from 71.8% to 67.7% as we go from XLM-7 to XLM-100. The same trend can be observed for models trained on the larger CommonCrawl Corpus." .
+
+ns1:pilot-xlm-100-bb1ace761f a ns1:Model ;
+    skos:prefLabel "XLM-100"@en .
+
+ns1:pilot-xnli-5ed74007f9 a ns1:Dataset ;
+    skos:prefLabel "XNLI"@en .
+
+ns1:pilot-paper-1911-02116-87b7cbabad a ns1:Paper .
+
+ns1:pilot-accuracy-5879092f86 a ns1:Metric ;
+    skos:prefLabel "accuracy"@en .
+
+ns1:pilot-100k-02632190f5 a ns1:Dataset ;
+    skos:prefLabel "100K"@en .
+
+ns1:pilot-accuracy-ac991dd3c2 a ns1:Metric ;
+    skos:prefLabel "Accuracy"@en .
+
+ns1:pilot-chunk-1701-03051-s10-p10-e078083582 a ns1:Chunk ;
+    ns1:text "[ xlabel=Subjectivity Threshold, ylabel=Accuracy (from 0 to 1), xmin=0, xmax=1, ymin=0.7, ymax=1, xtick=0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1, ytick=0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1, legend pos=north east, ] [color=red] coordinates (0.1, 0.753871866) (0.2, 0.779442897) (0.3, 0.763421155) (0.4, 0.783231198) (0.5,0.805132645) (0.6,0.807373259) (0.7,0.808587744) (0.8,0.817799443) (0.9,0.823872989) ; Figure 2: Variation of accuracy (*Training data of 100K, Test data of 5K) with subjectivity threshold. *TextBlob is used to filter the tweets to form the training dataset." .
+
+ns1:pilot-textblob-44933008fb a ns1:Method ;
+    skos:prefLabel "TextBlob"@en .
+
+ns1:pilot-paper-1701-03051-331469b3b8 a ns1:Paper .

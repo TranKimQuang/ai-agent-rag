@@ -1,0 +1,109 @@
+﻿context_id,paper_id,raw_json,rejection_reason
+1911.02116:s15:p0,1911.02116,"{""dataset"": ""Wikipedia data"", ""metric"": ""XNLI average accuracy"", ""value"": ""2.8%"", ""evidence_quote"": ""Figure shows that even with a fixed capacity, we observe a 2.8% increase in XNLI average accuracy as we increase the vocabulary size from 32K to 256K.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'Wikipedia da...size from 32K to 256K.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1911.02116:s16:p1,1911.02116,"{""dataset"": ""XNLI"", ""metric"": ""average accuracy"", ""value"": ""75%"", ""evidence_quote"": ""Combining this observation with our implementation of the unsupervised XLM-MLM objective, we were able to improve the performance of BIBREF1 from 71.3% to more than 75% average accuracy on XNLI, which was on par with their supervised translation language modeling (TLM) objective.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'XNLI', 'metr...eling (TLM) objective.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.02877:s4:p1,1701.02877,"{""dataset"": ""SENNA"", ""metric"": ""F1"", ""value"": ""9.35%"", ""evidence_quote"": ""F1 scores over size-normalised corpora vary widely (Table UID9 ). For example, the SENNA scores range from 9.35% F1 (ACE UN) to 71.48% (CoNLL Test A).""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'SENNA', 'met...71.48% (CoNLL Test A).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.02877:s4:p1,1701.02877,"{""dataset"": ""SENNA"", ""metric"": ""F1"", ""value"": ""71.48%"", ""evidence_quote"": ""F1 scores over size-normalised corpora vary widely (Table UID9 ). For example, the SENNA scores range from 9.35% F1 (ACE UN) to 71.48% (CoNLL Test A).""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'SENNA', 'met...71.48% (CoNLL Test A).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.02877:s4:p1,1701.02877,"{""dataset"": ""ACE UN"", ""metric"": ""F1"", ""value"": ""9.35%"", ""evidence_quote"": ""F1 scores over size-normalised corpora vary widely (Table UID9 ). For example, the SENNA scores range from 9.35% F1 (ACE UN) to 71.48% (CoNLL Test A).""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'ACE UN', 'me...71.48% (CoNLL Test A).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.02877:s4:p1,1701.02877,"{""dataset"": ""CoNLL Test A"", ""metric"": ""F1"", ""value"": ""71.48%"", ""evidence_quote"": ""F1 scores over size-normalised corpora vary widely (Table UID9 ). For example, the SENNA scores range from 9.35% F1 (ACE UN) to 71.48% (CoNLL Test A).""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'CoNLL Test A...71.48% (CoNLL Test A).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.02877:s4:p3,1701.02877,"{""dataset"": ""OntoNotes NW"", ""metric"": ""F1"", ""value"": ""78.04"", ""evidence_quote"": ""SENNA has an F1 of 78.04 on OntoNotes NW, compared to an F1 of 92.39 and 86.44 for CoNLL Test A and Test B respectively.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'OntoNotes NW...d Test B respectively.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.02877:s4:p3,1701.02877,"{""dataset"": ""CoNLL Test A"", ""metric"": ""F1"", ""value"": ""92.39"", ""evidence_quote"": ""SENNA has an F1 of 78.04 on OntoNotes NW, compared to an F1 of 92.39 and 86.44 for CoNLL Test A and Test B respectively.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'CoNLL Test A...d Test B respectively.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.02877:s4:p3,1701.02877,"{""dataset"": ""CoNLL Test B"", ""metric"": ""F1"", ""value"": ""86.44"", ""evidence_quote"": ""SENNA has an F1 of 78.04 on OntoNotes NW, compared to an F1 of 92.39 and 86.44 for CoNLL Test A and Test B respectively.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'CoNLL Test B...d Test B respectively.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.02877:s7:p2,1701.02877,"{""dataset"": ""ACE"", ""metric"": ""F1"", ""value"": ""6%"", ""evidence_quote"": ""BIBREF58 has reported improving F1 by around 6% through adaptation from the CoNLL to the ACE dataset.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'ACE', 'metri...LL to the ACE dataset.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.09123:s10:p1,1701.09123,"{""dataset"": ""CoNLL 2003"", ""metric"": ""F1 score"", ""value"": ""91.36"", ""evidence_quote"": ""Note that the best F1 score (91.36) is obtained by adding trigrams and character n-gram features to the best model (91.18).""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'CoNLL 2003',...he best model (91.18).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.09123:s10:p1,1701.09123,"{""dataset"": ""CoNLL 2003"", ""metric"": ""F1 score"", ""value"": ""7"", ""evidence_quote"": ""The results also show that these models improve the baseline provided by the local features by around 7 points in F1 score.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'CoNLL 2003',... 7 points in F1 score.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.09123:s10:p1,1701.09123,"{""dataset"": ""CoNLL 2003"", ""metric"": ""F1 score"", ""value"": ""91.18"", ""evidence_quote"": ""Note that the best F1 score (91.36) is obtained by adding trigrams and character n-gram features to the best model (91.18).""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'CoNLL 2003',...he best model (91.18).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.09123:s10:p2,1701.09123,"{""dataset"": ""the context"", ""metric"": ""F1 score"", ""value"": ""1.30"", ""evidence_quote"": ""The stacking and combining effect manifests itself very clearly when we compare the single clustering feature models (BR, CW600, W2VG200 and W2VW400) with the light, comp and best cluster models which improve the overall F1 score by 1.30, 1.72 and 1.85 respectively over the best single clustering model (CW600).""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'the context'...stering model (CW600).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.09123:s10:p2,1701.09123,"{""dataset"": ""the context"", ""metric"": ""F1 score"", ""value"": ""1.72"", ""evidence_quote"": ""The stacking and combining effect manifests itself very clearly when we compare the single clustering feature models (BR, CW600, W2VG200 and W2VW400) with the light, comp and best cluster models which improve the overall F1 score by 1.30, 1.72 and 1.85 respectively over the best single clustering model (CW600).""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'the context'...stering model (CW600).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.09123:s10:p2,1701.09123,"{""dataset"": ""the context"", ""metric"": ""F1 score"", ""value"": ""1.85"", ""evidence_quote"": ""The stacking and combining effect manifests itself very clearly when we compare the single clustering feature models (BR, CW600, W2VG200 and W2VW400) with the light, comp and best cluster models which improve the overall F1 score by 1.30, 1.72 and 1.85 respectively over the best single clustering model (CW600).""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'the context'...stering model (CW600).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.09123:s10:p8,1701.09123,"{""dataset"": ""Huge German Corpus (HGC)"", ""metric"": ""F1"", ""value"": ""78.20"", ""evidence_quote"": ""BIBREF24 also report 78.20 F1 with a model trained with Clark clusters induced using the Huge German Corpus (HGC).""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'Huge German ...e German Corpus (HGC).'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+2003.10816:s11:p1,2003.10816,"{""dataset"": ""English test data"", ""metric"": ""accuracy"", ""value"": ""61.6%"", ""evidence_quote"": ""Table TABREF30 shows that using PTK 61.6% of accuracy is obtained for English test data.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'English test...for English test data.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+2003.10816:s11:p1,2003.10816,"{""dataset"": ""Arabic"", ""metric"": ""accuracy"", ""value"": ""57.7%"", ""evidence_quote"": ""It is 57.7% and 57.3% for Arabic and Farsi, respectively ; while the accuracy of the majority baseline is 50.6%.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'Arabic', 'me...ity baseline is 50.6%.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+2003.10816:s11:p1,2003.10816,"{""dataset"": ""Farsi"", ""metric"": ""accuracy"", ""value"": ""57.3%"", ""evidence_quote"": ""It is 57.7% and 57.3% for Arabic and Farsi, respectively ; while the accuracy of the majority baseline is 50.6%.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'Farsi', 'met...ity baseline is 50.6%.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+2003.10816:s11:p1,2003.10816,"{""dataset"": ""majority baseline"", ""metric"": ""accuracy"", ""value"": ""50.6%"", ""evidence_quote"": ""It is 57.7% and 57.3% for Arabic and Farsi, respectively ; while the accuracy of the majority baseline is 50.6%.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'majority bas...ity baseline is 50.6%.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+2003.10816:s12:p0,2003.10816,"{""dataset"": ""Farsi test data"", ""metric"": ""accuracy"", ""value"": ""50.6%"", ""evidence_quote"": ""In this case, accuracy on Farsi test data is 50.6% which is the same as the majority baseline.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'Farsi test d...the majority baseline.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+2003.10816:s18:p0,2003.10816,"{""dataset"": ""English test data"", ""metric"": ""F$_1$ score"", ""value"": ""84.2%"", ""evidence_quote"": ""Table TABREF40 shows accuracy of 84.2% F$_1$ score for $CK_1$ when tested on the first 1000 samples of English test data.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'English test... of English test data.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+2003.10816:s18:p0,2003.10816,"{""dataset"": ""Farsi"", ""metric"": ""F$_1$ score"", ""value"": ""53.4%"", ""evidence_quote"": ""The accuracy of this model for its Farsi and French counterparts is 53.4% and 61.2% respectively.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'Farsi', 'met...nd 61.2% respectively.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+2003.10816:s18:p0,2003.10816,"{""dataset"": ""French"", ""metric"": ""F$_1$ score"", ""value"": ""61.2%"", ""evidence_quote"": ""The accuracy of this model for its Farsi and French counterparts is 53.4% and 61.2% respectively.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'French', 'me...nd 61.2% respectively.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.03051:s10:p10,1701.03051,"{""dataset"": ""100K"", ""metric"": ""Accuracy"", ""value"": ""0.753871866"", ""evidence_quote"": ""coordinates (0.1, 0.753871866)""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': '100K', 'metr...tes (0.1, 0.753871866)'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.03051:s10:p10,1701.03051,"{""dataset"": ""100K"", ""metric"": ""Accuracy"", ""value"": ""0.779442897"", ""evidence_quote"": ""coordinates (0.2, 0.779442897)""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': '100K', 'metr...tes (0.2, 0.779442897)'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.03051:s10:p10,1701.03051,"{""dataset"": ""100K"", ""metric"": ""Accuracy"", ""value"": ""0.763421155"", ""evidence_quote"": ""coordinates (0.3, 0.763421155)""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': '100K', 'metr...tes (0.3, 0.763421155)'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.03051:s10:p10,1701.03051,"{""dataset"": ""100K"", ""metric"": ""Accuracy"", ""value"": ""0.783231198"", ""evidence_quote"": ""coordinates (0.4, 0.783231198)""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': '100K', 'metr...tes (0.4, 0.783231198)'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.03051:s10:p10,1701.03051,"{""dataset"": ""100K"", ""metric"": ""Accuracy"", ""value"": ""0.805132645"", ""evidence_quote"": ""coordinates (0.5,0.805132645)""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': '100K', 'metr...ates (0.5,0.805132645)'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.03051:s10:p10,1701.03051,"{""dataset"": ""100K"", ""metric"": ""Accuracy"", ""value"": ""0.807373259"", ""evidence_quote"": ""coordinates (0.6,0.807373259)""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': '100K', 'metr...ates (0.6,0.807373259)'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.03051:s10:p10,1701.03051,"{""dataset"": ""100K"", ""metric"": ""Accuracy"", ""value"": ""0.808587744"", ""evidence_quote"": ""coordinates (0.7,0.808587744)""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': '100K', 'metr...ates (0.7,0.808587744)'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.03051:s10:p10,1701.03051,"{""dataset"": ""100K"", ""metric"": ""Accuracy"", ""value"": ""0.817799443"", ""evidence_quote"": ""coordinates (0.8,0.817799443)""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': '100K', 'metr...ates (0.8,0.817799443)'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.03051:s10:p10,1701.03051,"{""dataset"": ""100K"", ""metric"": ""Accuracy"", ""value"": ""0.823872989"", ""evidence_quote"": ""coordinates (0.9,0.823872989)""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': '100K', 'metr...ates (0.9,0.823872989)'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.03051:s10:p11,1701.03051,"{""dataset"": ""tweets"", ""metric"": ""accuracy"", ""value"": ""0.8"", ""evidence_quote"": ""As the subjectivity threshold parameter increases, our model trains on tweets with a higher subjectivity level, and the overall accuracy increases. We observed the following accuracies on subjectivity level 0:8 (Unigrams as features):""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'tweets', 'me...Unigrams as features):'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+1701.03051:s10:p19,1701.03051,"{""dataset"": ""5K tweets"", ""metric"": ""accuracy"", ""value"": ""0.5"", ""evidence_quote"": ""We choose an optimal threshold value of 0.5 for our experiment, considering the fact that the model should train on a more generic dataset.""}","1 validation error for ExtractedResult
+  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': '5K tweets', ... more generic dataset.'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error"

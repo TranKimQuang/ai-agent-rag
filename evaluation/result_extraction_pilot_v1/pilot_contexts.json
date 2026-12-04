@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "dataset": "QASPER",
+    "source_release": "AllenAI official qasper-train-v0.1.json",
+    "source_sha256": "706d426159900f216d68173d595975610392c8cb944f5eab714985e08f10e768",
+    "selection_type": "independent_result_rich_pilot_v1",
+    "selection_rule": "Exclude every paper ID mentioned in existing evaluation JSON; rank remaining papers only by counts of result-rich paragraphs; select paragraphs from result/experiment/evaluation sections containing a metric, numeric value and experimental dimension.",
+    "selection_bias": "Purposefully result-rich pilot; not representative of general QASPER.",
+    "gold_labels_used_for_selection": false,
+    "model_outputs_used_for_selection": false,
+    "excluded_paper_ids": 859,
+    "selected_paper_ids": [
+      "1911.02116",
+      "1701.02877",
+      "1701.09123",
+      "2003.10816",
+      "1701.03051"
+    ],
+    "selected_contexts": 15
+  },
+  "contexts": [
+    {
+      "context_id": "1911.02116:s13:p1",
+      "paper_id": "1911.02116",
+      "title": "Unsupervised Cross-lingual Representation Learning at Scale",
+      "section_name": "Analysis and Results ::: Improving and Understanding Multilingual Masked Language Models ::: Transfer-dilution trade-off and Curse of Multilinguality.",
+      "section_index": 13,
+      "paragraph_index": 1,
+      "selection_score": 8,
+      "text": "We illustrate this trade-off in Figure , which shows XNLI performance vs the number of languages the model is pretrained on. Initially, as we go from 7 to 15 languages, the model is able to take advantage of positive transfer and this improves performance, especially on low resource languages. Beyond this point the curse of multilinguality kicks in and degrades performance across all languages. Specifically, the overall XNLI accuracy decreases from 71.8% to 67.7% as we go from XLM-7 to XLM-100. The same trend can be observed for models trained on the larger CommonCrawl Corpus."
+    },
+    {
+      "context_id": "1911.02116:s15:p0",
+      "paper_id": "1911.02116",
+      "title": "Unsupervised Cross-lingual Representation Learning at Scale",
+      "section_name": "Analysis and Results ::: Improving and Understanding Multilingual Masked Language Models ::: Importance of Capacity and Vocabulary Size.",
+      "section_index": 15,
+      "paragraph_index": 0,
+      "selection_score": 8,
+      "text": "In previous sections and in Figure , we showed the importance of scaling the model size as we increase the number of languages. Similar to the overall model size, we argue that scaling the size of the shared vocabulary (the vocabulary capacity) can improve the performance of multilingual models on downstream tasks. To illustrate this effect, we train XLM-100 models on Wikipedia data with different vocabulary sizes. We keep the overall number of parameters constant by adjusting the width of the transformer. Figure shows that even with a fixed capacity, we observe a 2.8% increase in XNLI average accuracy as we increase the vocabulary size from 32K to 256K. This suggests that multilingual models can benefit from allocating a higher proportion of the total number of parameters to the embedding layer even though this reduces the size of the Transformer. With bigger models, we believe that using a vocabulary of up to 2 million tokens with an adaptive softmax BIBREF36, BIBREF37 should improve performance even further, but we leave this exploration to future work. For simplicity and given the computational constraints, we use a vocabulary of 250k for XLM-R."
+    },
+    {
+      "context_id": "1911.02116:s16:p1",
+      "paper_id": "1911.02116",
+      "title": "Unsupervised Cross-lingual Representation Learning at Scale",
+      "section_name": "Analysis and Results ::: Improving and Understanding Multilingual Masked Language Models ::: Importance of large-scale training with more data.",
+      "section_index": 16,
+      "paragraph_index": 1,
+      "selection_score": 8,
+      "text": "Apart from scaling the training data, BIBREF10 also showed the benefits of training MLMs longer. In our experiments, we observed similar effects of large-scale training, such as increasing batch size (see Figure ) and training time, on model performance. Specifically, we found that using validation perplexity as a stopping criterion for pretraining caused the multilingual MLM in BIBREF1 to be under-tuned. In our experience, performance on downstream tasks continues to improve even after validation perplexity has plateaued. Combining this observation with our implementation of the unsupervised XLM-MLM objective, we were able to improve the performance of BIBREF1 from 71.3% to more than 75% average accuracy on XNLI, which was on par with their supervised translation language modeling (TLM) objective. Based on these results, and given our focus on unsupervised learning, we decided to not use the supervised TLM objective for training our models."
+    },
+    {
+      "context_id": "1701.02877:s4:p1",
+      "paper_id": "1701.02877",
+      "title": "Generalisation in Named Entity Recognition: A Quantitative Analysis",
+      "section_name": "RQ2: NER performance in Different Genres",
+      "section_index": 4,
+      "paragraph_index": 1,
+      "selection_score": 8,
+      "text": "F1 scores over size-normalised corpora vary widely (Table UID9 ). For example, the SENNA scores range from 9.35% F1 (ACE UN) to 71.48% (CoNLL Test A). Lowest results are consistently observed for the ACE subcorpora, UMBC, and OntoNotes BC and WB. The ACE corpora are large and so may be more prone to non-uniformities emerging during downsampling; they also have special rules for some kinds of organisation which can skew results (as described in Section UID9 ). The highest results are on the CoNLL Test A corpus, OntoNotes BN and MUC 7 Dev. This moderately supports our hypothesis that NER systems perform better on NW than on other genres, probably due to extra fitting from many researchers using them as benchmarks for tuning their approaches. Looking at the Twitter (TWI) corpora present the most challenge due to increased diversity, the trends are unstable. Although results for UMBC are among the lowest, results for MSM 2013 and Ritter are in the same range or even higher than those on NW datasets. This begs the question whether low results for Twitter corpora reported previously were due to the lack of sufficient in-genre training data."
+    },
+    {
+      "context_id": "1701.02877:s4:p3",
+      "paper_id": "1701.02877",
+      "title": "Generalisation in Named Entity Recognition: A Quantitative Analysis",
+      "section_name": "RQ2: NER performance in Different Genres",
+      "section_index": 4,
+      "paragraph_index": 3,
+      "selection_score": 8,
+      "text": "The CoNLL results, on the other hand, are the highest across all corpora irrespective of the NERC method. What is very interesting to see is that they are much higher than the results on the biggest training corpus, OntoNotes NW. For instance, SENNA has an F1 of 78.04 on OntoNotes, compared to an F1 of 92.39 and 86.44 for CoNLL Test A and Test B respectively. So even though OntoNotes NW is more than twice the size of CoNLL in terms of NEs (see Table 4 ), NERC performance is much higher on CoNLL. NERC performance with respect to training corpus size is represented in Figure 1 . The latter figure confirms that although there is some correlation between corpus size and F1, the variance between results on comparably sized corpora is big. This strengthens our argument that there is a need for experimental studies, such as those reported below, to find out what, apart from corpus size, impacts NERC performance."
+    },
+    {
+      "context_id": "1701.02877:s7:p2",
+      "paper_id": "1701.02877",
+      "title": "Generalisation in Named Entity Recognition: A Quantitative Analysis",
+      "section_name": "RQ5: Out-Of-Domain NER Performance and Memorisation",
+      "section_index": 7,
+      "paragraph_index": 2,
+      "selection_score": 8,
+      "text": "In particular, BIBREF58 has reported improving F1 by around 6% through adaptation from the CoNLL to the ACE dataset. However, transfer learning becomes more difficult if the target domain is very noisy or, as mentioned already, too different from the seed domain. For example, BIBREF59 unsuccessfully tried to adapt the CoNLL 2003 corpus to a Twitter corpus spanning several topics. They found that hand-annotating a Twitter corpus consisting of 24,000 tokens performs better on new Twitter data than their transfer learning efforts with the CoNLL 2003 corpus."
+    },
+    {
+      "context_id": "1701.09123:s10:p1",
+      "paper_id": "1701.09123",
+      "title": "Robust Multilingual Named Entity Recognition with Shallow Semi-Supervised Features",
+      "section_name": "In-domain evaluation",
+      "section_index": 10,
+      "paragraph_index": 1,
+      "selection_score": 8,
+      "text": "We tested our system in the highly competitive CoNLL 2003 dataset. Table TABREF63 shows that three of our models outperform previous best results reported for English in the CoNLL 2003 dataset BIBREF49 . Note that the best F1 score (91.36) is obtained by adding trigrams and character n-gram features to the best model (91.18). The results also show that these models improve the baseline provided by the local features by around 7 points in F1 score. The most significant gain is in terms of recall, almost 9 points better than the baseline."
+    },
+    {
+      "context_id": "1701.09123:s10:p2",
+      "paper_id": "1701.09123",
+      "title": "Robust Multilingual Named Entity Recognition with Shallow Semi-Supervised Features",
+      "section_name": "In-domain evaluation",
+      "section_index": 10,
+      "paragraph_index": 2,
+      "selection_score": 8,
+      "text": "We also report very competitive results, only marginally lower than BIBREF49 , based on the stacking and combination of clustering features as described in Section UID57 . Thus, both best cluster and comp models, based on local plus clustering features only, outperform very competitive and more complex systems such as those of BIBREF31 and BIBREF52 , and obtain only marginally lower results than BIBREF49 . The stacking and combining effect manifests itself very clearly when we compare the single clustering feature models (BR, CW600, W2VG200 and W2VW400) with the light, comp and best cluster models which improve the overall F1 score by 1.30, 1.72 and 1.85 respectively over the best single clustering model (CW600)."
+    },
+    {
+      "context_id": "1701.09123:s10:p8",
+      "paper_id": "1701.09123",
+      "title": "Robust Multilingual Named Entity Recognition with Shallow Semi-Supervised Features",
+      "section_name": "In-domain evaluation",
+      "section_index": 10,
+      "paragraph_index": 8,
+      "selection_score": 8,
+      "text": "BIBREF24 also report 78.20 F1 with a model trained with Clark clusters induced using the Huge German Corpus (HGC). Unfortunately, the corpus or the induced clusters were not available."
+    },
+    {
+      "context_id": "2003.10816:s11:p1",
+      "paper_id": "2003.10816",
+      "title": "Cross-Lingual Adaptation Using Universal Dependencies",
+      "section_name": "Experiments ::: Paraphrase Identification ::: Results ::: Evaluation of tree-based models with UD in cross-lingual learning",
+      "section_index": 11,
+      "paragraph_index": 1,
+      "selection_score": 8,
+      "text": "Upper bound for the cross-lingual experiment is considered the accuracy of the model when it is evaluated by the data of the same language of the training data, e.g. English. Table TABREF30 shows that using PTK 61.6% of accuracy is obtained for English test data. It is 57.7% and 57.3% for Arabic and Farsi, respectively ; while the accuracy of the majority baseline is 50.6%. CNN model obtained similar accuracy but much lower F$_1$ scores."
+    },
+    {
+      "context_id": "2003.10816:s12:p0",
+      "paper_id": "2003.10816",
+      "title": "Cross-Lingual Adaptation Using Universal Dependencies",
+      "section_name": "Experiments ::: Paraphrase Identification ::: Results ::: Evaluation of tree-based models with parse formalisms rather than UD",
+      "section_index": 12,
+      "paragraph_index": 0,
+      "selection_score": 8,
+      "text": "In this experiment, we produced dependency parse trees of Farsi data employing Hazm parser which is trained on non-UD tree-bank. Table TABREF30 shows that in this case accuracy of the models significantly drops. Taking a deeper look at the tree kernels, PTK doesn't use the similarity of words and works based on exact matching of them. So, in cross-lingual experiments, it considers only the similarity of trees. In this case, accuracy on Farsi test data is 50.6% which is the same as the majority baseline. This experiment reveals that the trees of parallel sentences that are produced by UD parsers are significantly more similar than the trees generated by other formalisms."
+    },
+    {
+      "context_id": "2003.10816:s18:p0",
+      "paper_id": "2003.10816",
+      "title": "Cross-Lingual Adaptation Using Universal Dependencies",
+      "section_name": "Experiments ::: Relation Extraction ::: Result ::: Evaluation of tree-based models with UD in cross-lingual learning",
+      "section_index": 18,
+      "paragraph_index": 0,
+      "selection_score": 8,
+      "text": "Table TABREF40 shows accuracy of 84.2% F$_1$ score for $CK_1$ when tested on the first 1000 samples of English test data. The accuracy of this model for its Farsi and French counterparts is 53.4% and 61.2% respectively. This kernel employs sentence context, and so it didn't show exciting results in the cross-lingual experiment ; especially for Farsi data. This is because Farsi is one of the SOV languages, in contrast to English and French, which are SVO. This means verbs are usually at the end of the sentence in Farsi. When the sentence's verb is highly informative for the relation between two entities, it places outside the window surrounding two entities and so it doesn't contribute to the feature vector $V_o$."
+    },
+    {
+      "context_id": "1701.03051:s10:p10",
+      "paper_id": "1701.03051",
+      "title": "Efficient Twitter Sentiment Classification using Subjective Distant Supervision",
+      "section_name": "Evaluation",
+      "section_index": 10,
+      "paragraph_index": 10,
+      "selection_score": 8,
+      "text": "[ xlabel=Subjectivity Threshold, ylabel=Accuracy (from 0 to 1), xmin=0, xmax=1, ymin=0.7, ymax=1, xtick=0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1, ytick=0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1, legend pos=north east, ] [color=red] coordinates (0.1, 0.753871866) (0.2, 0.779442897) (0.3, 0.763421155) (0.4, 0.783231198) (0.5,0.805132645) (0.6,0.807373259) (0.7,0.808587744) (0.8,0.817799443) (0.9,0.823872989) ; Figure 2: Variation of accuracy (*Training data of 100K, Test data of 5K) with subjectivity threshold. *TextBlob is used to filter the tweets to form the training dataset."
+    },
+    {
+      "context_id": "1701.03051:s10:p11",
+      "paper_id": "1701.03051",
+      "title": "Efficient Twitter Sentiment Classification using Subjective Distant Supervision",
+      "section_name": "Evaluation",
+      "section_index": 10,
+      "paragraph_index": 11,
+      "selection_score": 8,
+      "text": "We now focus on the issue of choosing the optimum threshold value. As the subjectivity threshold parameter increases, our model trains on tweets with a higher subjectivity level, and the overall accuracy increases. We observed the following accuracies on subjectivity level 0.8 (Unigrams as features):"
+    },
+    {
+      "context_id": "1701.03051:s10:p19",
+      "paper_id": "1701.03051",
+      "title": "Efficient Twitter Sentiment Classification using Subjective Distant Supervision",
+      "section_name": "Evaluation",
+      "section_index": 10,
+      "paragraph_index": 19,
+      "selection_score": 8,
+      "text": "We use Logistic regression for classification and unigrams as the feature vector with K-fold cross validation for determining the accuracy. We choose an optimal threshold value of 0.5 for our experiment, considering the fact that the model should train on a more generic dataset. Figure 2 shows the variation of accuracy with the subjectivity threshold. The training size is fixed at 100K and the test dataset (5K tweets) is also same for all the experiments."
+    }
+  ]
+}

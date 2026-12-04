@@ -10,8 +10,10 @@ from statistics import mean
 
 from app.agent.ollama import (
     GenerationError,
+    LocalAnswer,
     OllamaAnswerGenerator,
     OllamaAnswerSupportVerifier,
+    OllamaClaimSupportVerifier,
 )
 from app.agent.service import DocumentQuestionAgent
 from app.evaluation.qasper_answers import (
@@ -20,7 +22,7 @@ from app.evaluation.qasper_answers import (
     question_references,
     token_f1,
 )
-from app.models import AgentStatus, Chunk, ConceptLinkingMethod, SearchMethod
+from app.models import AgentStatus, Chunk, ConceptLinkingMethod, SearchMethod, SearchResult
 from app.ontology.service import OntologyService
 from app.rag.reranker import SentenceTransformerCrossEncoderReranker
 from app.rag.retriever import InMemoryHybridRetriever, SentenceTransformerEncoder
@@ -29,6 +31,24 @@ DEFAULT_RETRIEVAL_DATASET = Path(
     "evaluation/qasper_train_v3/qasper_train_development.json"
 )
 _CITATION_MARKER = re.compile(r"\s*\[\d+\]")
+
+
+class RecordingAnswerGenerator:
+    """Captures the exact generated claims and exposed evidence for replay."""
+
+    def __init__(self, model: str) -> None:
+        self.delegate = OllamaAnswerGenerator(model)
+        self.last_answer: LocalAnswer | None = None
+        self.last_evidence: list[SearchResult] = []
+
+    def reset(self) -> None:
+        self.last_answer = None
+        self.last_evidence = []
+
+    def generate(self, question: str, evidence: list[SearchResult]) -> LocalAnswer:
+        self.last_evidence = [item.model_copy(deep=True) for item in evidence]
+        self.last_answer = self.delegate.generate(question, evidence)
+        return self.last_answer
 
 
 def select_distinct_papers(
@@ -88,9 +108,10 @@ def main() -> None:
         type=SearchMethod,
         choices=[
             SearchMethod.HYBRID_ONTOLOGY_RERANK,
+            SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
             SearchMethod.HYBRID_ONTOLOGY_CROSS_ENCODER,
         ],
-        default=SearchMethod.HYBRID_ONTOLOGY_RERANK,
+        default=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
     )
     parser.add_argument(
         "--reranker-model", default="cross-encoder/ms-marco-MiniLM-L6-v2"
@@ -106,10 +127,22 @@ def main() -> None:
     parser.add_argument(
         "--verify-answer-support",
         action="store_true",
-        help="Run a second conservative local-LLM check on the answer and citations.",
+        help="Deprecated alias for --answer-support-mode whole.",
+    )
+    parser.add_argument(
+        "--answer-support-mode",
+        choices=("off", "whole", "claim"),
+        default="off",
+        help="Optional whole-answer or per-claim conservative local-LLM verifier.",
     )
     parser.add_argument("--output-dir", type=Path, default=Path("results"))
     args = parser.parse_args()
+    if args.verify_answer_support:
+        if args.answer_support_mode != "off":
+            parser.error(
+                "Do not combine --verify-answer-support with --answer-support-mode"
+            )
+        args.answer_support_mode = "whole"
     if args.answerable < 1 or args.unanswerable < 1:
         parser.error("answerable and unanswerable counts must be positive")
 
@@ -197,12 +230,18 @@ def main() -> None:
         ),
     )
     retriever.add(chunks)
+    recording_generator = RecordingAnswerGenerator(args.model)
     agent = DocumentQuestionAgent(
         retriever,
-        answer_generator=OllamaAnswerGenerator(args.model),
+        answer_generator=recording_generator,
         answer_support_verifier=(
             OllamaAnswerSupportVerifier(args.model)
-            if args.verify_answer_support
+            if args.answer_support_mode == "whole"
+            else None
+        ),
+        claim_support_verifier=(
+            OllamaClaimSupportVerifier(args.model)
+            if args.answer_support_mode == "claim"
             else None
         ),
         retrieval_method=args.retrieval_method,
@@ -221,6 +260,7 @@ def main() -> None:
         question = str(item["query"])
         qa = qa_lookup[(paper_id, question_id)]
         references = question_references(paper_id, source_papers[paper_id], qa)
+        recording_generator.reset()
         started = time.perf_counter()
         try:
             response = agent.ask(question, limit=5, document_id=paper_id)
@@ -282,6 +322,15 @@ def main() -> None:
                 if response
                 else []
             ),
+            "generated_answer": (
+                recording_generator.last_answer.model_dump(mode="json")
+                if recording_generator.last_answer is not None
+                else None
+            ),
+            "generation_evidence": [
+                evidence.model_dump(mode="json")
+                for evidence in recording_generator.last_evidence
+            ],
         }
         rows.append(row)
         print(
@@ -365,7 +414,7 @@ def main() -> None:
             "model": args.model,
             "retrieval_method": args.retrieval_method.value,
             "generation_evidence_limit": args.generation_evidence_limit,
-            "verify_answer_support": args.verify_answer_support,
+            "answer_support_mode": args.answer_support_mode,
             "reranker_model": (
                 args.reranker_model
                 if args.retrieval_method

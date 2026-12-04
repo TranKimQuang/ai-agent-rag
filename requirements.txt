@@ -12,6 +12,7 @@ psycopg[binary]
 pgvector
 rdflib
 owlrl
+pyshacl
 httpx
 pytest
 ruff

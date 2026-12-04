@@ -1,0 +1,662 @@
+{
+  "metadata": {
+    "purpose": "development_answer_evaluation_not_heldout",
+    "source": "evaluation\\qasper_claim_verification_pilot_v1\\source_papers.json",
+    "retrieval_dataset": "evaluation\\qasper_claim_verification_pilot_v1\\qasper_claim_verification.json",
+    "split": "claim_verification_pilot_v1_new_papers",
+    "model": "qwen3:4b",
+    "retrieval_method": "hybrid_selective_ontology",
+    "generation_evidence_limit": 3,
+    "answer_support_mode": "claim",
+    "reranker_model": null,
+    "selection": "one question per distinct paper first",
+    "concept_links": 135,
+    "created_at": "2026-12-03T02:50:10.708185+00:00"
+  },
+  "summary": {
+    "questions": 12,
+    "answerable_questions": 8,
+    "unanswerable_questions": 4,
+    "requested_unanswerable_questions": 4,
+    "answer_f1": 0.3333333333333333,
+    "evidence_f1": 0.3333333333333333,
+    "citation_precision": 0.3333333333333333,
+    "citation_recall": 0.3333333333333333,
+    "answerable_answer_f1": 0.0,
+    "answerable_evidence_f1": 0.0,
+    "answerable_citation_precision": 0.0,
+    "answerable_citation_recall": 0.0,
+    "answerable_answered": 0,
+    "unanswerable_refused": 4,
+    "unanswerable_refusal_rate": 1.0,
+    "generation_errors": 0,
+    "mean_elapsed_seconds": 10.032083333333333
+  },
+  "cases": [
+    {
+      "question_id": "4d60e9494a412d581bd5e85f4e78881914085afc",
+      "paper_id": "1602.03661",
+      "question": "What empirical data are the Blending Game predictions compared to?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "words length distribution, the frequency of use of the different forms and a measure for the combinatoriality",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1602.03661:s3:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 10.849,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "691cba5713c76a6870e35bc248ce1d29c0550bc7",
+      "paper_id": "1602.07618",
+      "question": "Do they argue that all words can be derived from other (elementary) words?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1602.07618:s5:p1"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 11.242,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "claim_support_check",
+          "status": "rejected",
+          "detail": "Claim 1 chưa được hỗ trợ: The cited sentence discusses grammatical types (e.g., noun-type, sentence-type) as fundamental components, not words. It does not address whether all words can be derived from elementary words. The claim 'Yes' is unsupported by the evidence. (confidence=0.00)"
+        },
+        {
+          "name": "citation_validation",
+          "status": "rejected",
+          "detail": "Có ít nhất một claim chưa được citation hỗ trợ trực tiếp."
+        }
+      ]
+    },
+    {
+      "question_id": "efc65e5032588da4a134d121fe50d49fe8fe5e8c",
+      "paper_id": "1603.07044",
+      "question": "What supplemental tasks are used for multitask learning?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Multitask learning is used for the task of predicting relevance of a comment on a different question to a given question, where the supplemental tasks are predicting relevance between the questions, and between the comment and the corresponding question",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1603.07044:s0:p1",
+            "qasper:1603.07044:s5:p0",
+            "qasper:1603.07044:s6:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 23.877,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có concept khớp hoặc liên quan trong Ontology."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "claim_support_check",
+          "status": "rejected",
+          "detail": "Claim 1 chưa được hỗ trợ: Claim 'task C' does not explicitly state it's a supplemental task for multitask learning. Evidence mentions multitask learning framework but doesn't specify 'supplemental tasks' or 'multitask learning' as the context for task C. (confidence=0.00)"
+        },
+        {
+          "name": "citation_validation",
+          "status": "rejected",
+          "detail": "Có ít nhất một claim chưa được citation hỗ trợ trực tiếp."
+        }
+      ]
+    },
+    {
+      "question_id": "3c378074111a6cc7319c0db0aced5752c30bfffb",
+      "paper_id": "1604.00117",
+      "question": "Does the performance increase using their method?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "The multi-task model outperforms the single-task model at all data sizes, but none have an overall benefit from the open vocabulary system",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1604.00117:s5:p1",
+            "qasper:1604.00117:s6:p2"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 11.519,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "claim_support_check",
+          "status": "rejected",
+          "detail": "Claim 1 chưa được hỗ trợ: The claim 'Yes' answers whether performance increases using their method. The evidence states the multi-task model outperforms the single-task model at all data sizes, but the relative performance increases as training data size decreases. This does not directly address if performance increases using their method, as the claim is about the method's performance increase, not the training data size effect. (confidence=0.00)"
+        },
+        {
+          "name": "citation_validation",
+          "status": "rejected",
+          "detail": "Có ít nhất một claim chưa được citation hỗ trợ trực tiếp."
+        }
+      ]
+    },
+    {
+      "question_id": "d9eacd965bbdc468da522e5e6fe7491adc34b93b",
+      "paper_id": "1604.07236",
+      "question": "What model do they train?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Support Vector Machines (SVM), Gaussian Naive Bayes, Multinomial Naive Bayes, Decision Trees, Random Forests and a Maximum Entropy classifier",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1604.07236:s4:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.112,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "18fbf9c08075e3b696237d22473c463237d153f5",
+      "paper_id": "1703.05260",
+      "question": "Did the annotators agreed and how much?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "For event types and participant types, there was a moderate to substantial level of agreement using the Fleiss' Kappa. For coreference chain annotation, there was average agreement of 90.5%.",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1703.05260:s9:p0",
+            "qasper:1703.05260:s9:p1"
+          ]
+        },
+        {
+          "answer": "Moderate agreement of 0.64-0.68 Fleiss’ Kappa over event type labels, 0.77 Fleiss’ Kappa over participant labels, and good agreement of 90.5% over coreference information.",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1703.05260:s9:p0",
+            "qasper:1703.05260:s9:p1"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.12,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "4e4d377b140c149338446ba69737ea191c4328d9",
+      "paper_id": "1704.00177",
+      "question": "What dataset is used?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "ACL Anthology Reference Corpus",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1704.00177:s5:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 25.578,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "claim_support_check",
+          "status": "rejected",
+          "detail": "Claim 1 chưa được hỗ trợ: The claim 'dataset-implicit' refers to a specific dataset, but the evidence only states it was used for evaluating implicit citation classification with counts. The question asks for the dataset used, but the evidence doesn't name the dataset explicitly; it describes its use and composition. (confidence=0.00)"
+        },
+        {
+          "name": "citation_validation",
+          "status": "rejected",
+          "detail": "Có ít nhất một claim chưa được citation hỗ trợ trực tiếp."
+        }
+      ]
+    },
+    {
+      "question_id": "25e4dbc7e211a1ebe02ee8dff675b846fb18fdc5",
+      "paper_id": "1704.08960",
+      "question": "What external sources are used?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Raw data from Gigaword, Automatically segmented text from Gigaword, Heterogenous training data from People's Daily, POS data from People's Daily",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1704.08960:s4:p0",
+            "qasper:1704.08960:s4:p1",
+            "qasper:1704.08960:s4:p4",
+            "qasper:1704.08960:s4:p6",
+            "qasper:1704.08960:s4:p7"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.102,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "7ccf2392422b44ede35a3fbd85bbb1da25adf795",
+      "paper_id": "1602.03661",
+      "question": "What other models are compared to the Blending Game?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.098,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "03fb4b31742820df58504575c562bee672e016be",
+      "paper_id": "1602.07618",
+      "question": "Do they address abstract meanings and concepts separately?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.137,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ]
+    },
+    {
+      "question_id": "bc1bc92920a757d5ec38007a27d0f49cb2dde0d1",
+      "paper_id": "1603.07044",
+      "question": "What is a strong feature-based method?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 16.947,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "claim_support_check",
+          "status": "rejected",
+          "detail": "Claim 1 chưa được hỗ trợ: The claim 'strong feature-rich baseline system' does not answer the question 'What is a strong feature-based method?'. The evidence states the model is better than a 'strong feature-rich baseline system', not defining what a strong feature-based method is. The claim describes a system type, not a method. (confidence=0.00)"
+        },
+        {
+          "name": "citation_validation",
+          "status": "rejected",
+          "detail": "Có ít nhất một claim chưa được citation hỗ trợ trực tiếp."
+        }
+      ]
+    },
+    {
+      "question_id": "3b40799f25dbd98bba5b526e0a1d0d0bb51173e0",
+      "paper_id": "1604.00117",
+      "question": "What is the size of the open vocabulary?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 19.804,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "claim_support_check",
+          "status": "rejected",
+          "detail": "Claim 1 chưa được hỗ trợ: Claim says 'handles unseen words' but evidence only states the model's ability to be tested on unseen words, not that it actually handles them. (confidence=0.00)"
+        },
+        {
+          "name": "citation_validation",
+          "status": "rejected",
+          "detail": "Có ít nhất một claim chưa được citation hỗ trợ trực tiếp."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "This is a development sample, not the locked held-out evaluation.",
+    "Answer F1 is token overlap and does not replace human correctness review.",
+    "Page values are paragraph ordinals because QASPER JSON has no PDF pages."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "review_type": "AI-assisted self-adjudication",
+  "independent_human_gold": false,
+  "review_date": "2026-12-03",
+  "protocol": "Only current-paper results with an explicit method/model, dataset, metric, numeric value, and exact local evidence are included.",
+  "annotations": [
+    {
+      "context_id": "1911.02116:s13:p1",
+      "results": [
+        {"method": null, "model": "XLM-7", "dataset": "XNLI", "metric": "accuracy", "value": "71.8%"},
+        {"method": null, "model": "XLM-100", "dataset": "XNLI", "metric": "accuracy", "value": "67.7%"}
+      ],
+      "reviewer_notes": "Hai đầu mút của cùng phép so sánh được nêu rõ trong đoạn."
+    },
+    {
+      "context_id": "1911.02116:s15:p0",
+      "results": [
+        {"method": null, "model": "XLM-100", "dataset": "XNLI", "metric": "average accuracy", "value": "2.8%"}
+      ],
+      "reviewer_notes": "2.8% là mức tăng XNLI average accuracy khi tăng vocabulary; Wikipedia data là dữ liệu huấn luyện, không phải bộ đánh giá."
+    },
+    {
+      "context_id": "1911.02116:s16:p1",
+      "results": [
+        {"method": "unsupervised XLM-MLM objective", "model": null, "dataset": "XNLI", "metric": "average accuracy", "value": "75%"}
+      ],
+      "reviewer_notes": "Tính kết quả của triển khai hiện tại ở mức hơn 75%; 71.3% là mốc của BIBREF1 nên không tách thành kết quả hiện tại."
+    },
+    {
+      "context_id": "1701.02877:s4:p1",
+      "results": [
+        {"method": null, "model": "SENNA", "dataset": "ACE UN", "metric": "F1", "value": "9.35%"},
+        {"method": null, "model": "SENNA", "dataset": "CoNLL Test A", "metric": "F1", "value": "71.48%"}
+      ],
+      "reviewer_notes": "Hai giá trị biên của SENNA được nêu trực tiếp."
+    },
+    {
+      "context_id": "1701.02877:s4:p3",
+      "results": [
+        {"method": null, "model": "SENNA", "dataset": "OntoNotes", "metric": "F1", "value": "78.04"},
+        {"method": null, "model": "SENNA", "dataset": "CoNLL Test A", "metric": "F1", "value": "92.39"},
+        {"method": null, "model": "SENNA", "dataset": "Test B", "metric": "F1", "value": "86.44"}
+      ],
+      "reviewer_notes": "Ba kết quả SENNA được liên kết rõ với ba bộ dữ liệu."
+    },
+    {
+      "context_id": "1701.02877:s7:p2",
+      "results": [],
+      "reviewer_notes": "Không tính: các kết quả định lượng thuộc công trình được trích dẫn BIBREF58/BIBREF59."
+    },
+    {
+      "context_id": "1701.09123:s10:p1",
+      "results": [
+        {"method": "adding trigrams and character n-gram features", "model": "best model", "dataset": "CoNLL 2003", "metric": "F1 score", "value": "91.36"},
+        {"method": null, "model": "best model", "dataset": "CoNLL 2003", "metric": "F1 score", "value": "91.18"}
+      ],
+      "reviewer_notes": "Ghi hai mức: mô hình tốt nhất trước và sau khi thêm trigram/character n-gram; bỏ các mức cải thiện xấp xỉ vì chủ thể không đủ cụ thể."
+    },
+    {
+      "context_id": "1701.09123:s10:p2",
+      "results": [],
+      "reviewer_notes": "Không tính: có model, metric và mức tăng nhưng đoạn không nêu dataset; không suy luận từ đoạn lân cận."
+    },
+    {
+      "context_id": "1701.09123:s10:p8",
+      "results": [],
+      "reviewer_notes": "Không tính: đây là kết quả của công trình BIBREF24."
+    },
+    {
+      "context_id": "2003.10816:s11:p1",
+      "results": [
+        {"method": null, "model": "PTK", "dataset": "English test data", "metric": "accuracy", "value": "61.6%"},
+        {"method": null, "model": "PTK", "dataset": "Arabic", "metric": "accuracy", "value": "57.7%"},
+        {"method": null, "model": "PTK", "dataset": "Farsi", "metric": "accuracy", "value": "57.3%"}
+      ],
+      "reviewer_notes": "Ba accuracy của PTK được nêu theo thứ tự English, Arabic và Farsi; bỏ majority baseline vì dataset áp dụng không rõ."
+    },
+    {
+      "context_id": "2003.10816:s12:p0",
+      "results": [
+        {"method": "Hazm parser", "model": "PTK", "dataset": "Farsi test data", "metric": "accuracy", "value": "50.6%"}
+      ],
+      "reviewer_notes": "Kết quả PTK khi cây phụ thuộc Farsi được tạo bằng Hazm parser trên non-UD tree-bank."
+    },
+    {
+      "context_id": "2003.10816:s18:p0",
+      "results": [
+        {"method": null, "model": "$CK_1$", "dataset": "first 1000 samples of English test data", "metric": "F$_1$ score", "value": "84.2%"},
+        {"method": null, "model": "$CK_1$", "dataset": "Farsi", "metric": "accuracy", "value": "53.4%"},
+        {"method": null, "model": "$CK_1$", "dataset": "French", "metric": "accuracy", "value": "61.2%"}
+      ],
+      "reviewer_notes": "CẦN XEM LẠI: câu đầu viết mâu thuẫn 'accuracy ... F1 score'. Tạm hiểu 84.2% là F1; hai giá trị sau được văn bản gọi là accuracy."
+    },
+    {
+      "context_id": "1701.03051:s10:p10",
+      "results": [],
+      "reviewer_notes": "Không tính: biểu đồ có metric và các điểm số nhưng không nêu đủ model/method và tên dataset; 100K/5K chỉ là kích thước."
+    },
+    {
+      "context_id": "1701.03051:s10:p11",
+      "results": [],
+      "reviewer_notes": "Không tính: 0.8 là subjectivity threshold, không phải giá trị accuracy; đoạn không chứa điểm accuracy."
+    },
+    {
+      "context_id": "1701.03051:s10:p19",
+      "results": [],
+      "reviewer_notes": "Không tính: 0.5 là threshold/hyperparameter, không phải accuracy; không có giá trị kết quả đầy đủ."
+    }
+  ]
+}

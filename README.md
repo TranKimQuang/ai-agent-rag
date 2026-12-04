@@ -43,7 +43,7 @@ The index is intentionally temporary at this stage and is cleared whenever the s
 
 ## Step 2: Semantic and hybrid retrieval
 
-The search endpoint supports eight methods:
+The search endpoint supports eleven methods:
 
 - `bm25`: exact keyword retrieval.
 - `semantic`: meaning-based retrieval with multilingual sentence embeddings.
@@ -51,6 +51,10 @@ The search endpoint supports eight methods:
 - `hybrid_ontology_expansion`: Hybrid with Ontology query expansion only.
 - `hybrid_ontology_rerank`: Hybrid with Ontology re-ranking only.
 - `hybrid_ontology`: Hybrid with both query expansion and Ontology re-ranking.
+- `hybrid_selective_ontology`: primary method; applies Ontology re-ranking only
+  when the locked confidence gate reaches `0.85`, otherwise preserves Hybrid.
+- `result_graph`: structured retrieval through verified Result evidence paths.
+- `hybrid_result_graph`: RRF fusion of Hybrid and Result Graph candidates.
 - `hybrid_ontology_graph`: experimental Hybrid + exact concept-to-chunk graph candidates.
 - `hybrid_ontology_cross_encoder`: experimental second-stage cross-encoder re-ranking.
 
@@ -64,8 +68,8 @@ Invoke-RestMethod "http://127.0.0.1:8000/search?q=BM25&method=bm25&limit=5"
 # Meaning-based search
 Invoke-RestMethod "http://127.0.0.1:8000/search?q=tim%20kiem%20theo%20y%20nghia&method=semantic&limit=5"
 
-# Combined search (recommended)
-Invoke-RestMethod "http://127.0.0.1:8000/search?q=tim%20kiem%20tai%20lieu&method=hybrid&limit=5"
+# Primary Selective Ontology search
+Invoke-RestMethod "http://127.0.0.1:8000/search?q=tim%20kiem%20tai%20lieu&method=hybrid_selective_ontology&limit=5"
 ```
 
 ## Step 3: Ontology foundation and v2 research model
@@ -93,13 +97,17 @@ concepts in document chunks and use those relations to expand and re-rank hybrid
 
 ## Step 4: Ontology-aware retrieval
 
-The experimental `hybrid_ontology` method now connects the ontology to retrieval:
+The final `hybrid_selective_ontology` method connects the ontology to retrieval
+through a conservative gate:
 
 1. Recognize concepts and aliases in the question.
 2. Expand the query with synonyms and directly related/broader/narrower concepts.
 3. Run BM25 and semantic retrieval, then combine them with RRF.
 4. Calculate an Ontology score from concepts found in each candidate chunk.
-5. Re-rank candidates and return an explanation of the ontology signal.
+5. Compute Ontology confidence from six declared features. Apply weight `0.05`
+   only when confidence reaches the validation-selected threshold `0.85`;
+   otherwise keep the Hybrid ranking.
+6. Return the score breakdown, gate decision and explanation.
 
 ```powershell
 # Inspect query expansion without running retrieval
@@ -107,9 +115,9 @@ Invoke-RestMethod `
   "http://127.0.0.1:8000/ontology/expand?q=hoi%20dap" |
   ConvertTo-Json -Depth 5
 
-# Run Hybrid + Ontology retrieval
+# Run the primary Selective Ontology retrieval
 Invoke-RestMethod `
-  "http://127.0.0.1:8000/search?q=information%20retrieval&method=hybrid_ontology&limit=5" |
+  "http://127.0.0.1:8000/search?q=information%20retrieval&method=hybrid_selective_ontology&limit=5" |
   ConvertTo-Json -Depth 5
 ```
 
@@ -198,9 +206,15 @@ pytest -q
 
 `POST /ask` now coordinates document-scoped Ontology-aware retrieval, evidence validation,
 answer generation, and citation validation. Its locked retrieval path uses Hybrid + Ontology
-re-ranking without query expansion because development evaluation found expansion query drift.
+re-ranking without query expansion. The runtime default is Selective Ontology with weight
+`0.05` and gate threshold `0.85`, matching the validation-locked final configuration.
 The first implementation defaults to a deterministic extractive generator so the control flow
 can be tested without an API key or network call; Ollama is opt-in through `ANSWER_BACKEND`.
+
+For local LLM answers, `ANSWER_SUPPORT_CHECK=ollama` keeps the original
+whole-answer verifier. `ANSWER_SUPPORT_CHECK=ollama_claim` verifies every generated
+claim only against that claim's own cited sentences and rejects the answer when any
+claim is unsupported. Both modes are opt-in and require `ANSWER_BACKEND=ollama`.
 
 ```powershell
 Invoke-RestMethod `
@@ -237,9 +251,8 @@ citation precision/recall for answerable and naturally unanswerable development 
 An optional second-stage cross-encoder is available as the separate search
 method `hybrid_ontology_cross_encoder`. It reranks 20 Hybrid + Ontology
 candidates before returning the requested top results. The Agent deliberately
-keeps `hybrid_ontology_rerank` as its default because development evaluation
-improved retrieval and citation metrics but not end-to-end Answer-F1. To run an
-explicit ablation:
+keeps the cross-encoder opt-in because development evaluation improved retrieval
+and citation metrics but not end-to-end Answer-F1. To run an explicit ablation:
 
 ```powershell
 $env:AGENT_RETRIEVAL_METHOD = "hybrid_ontology_cross_encoder"

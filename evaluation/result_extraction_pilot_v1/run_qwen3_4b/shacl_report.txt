@@ -1,0 +1,66 @@
+## 1911.02116:s13:p1
+
+Validation Report
+Conforms: True
+
+## 1911.02116:s15:p0
+
+Validation Report
+Conforms: True
+
+## 1911.02116:s16:p1
+
+Validation Report
+Conforms: True
+
+## 1701.02877:s4:p1
+
+Extraction error: Local result extraction failed after 3 attempts
+
+## 1701.02877:s4:p3
+
+Extraction error: Local result extraction failed after 3 attempts
+
+## 1701.02877:s7:p2
+
+Extraction error: Local result extraction failed after 3 attempts
+
+## 1701.09123:s10:p1
+
+Extraction error: Local result extraction failed after 3 attempts
+
+## 1701.09123:s10:p2
+
+Extraction error: Local result extraction failed after 3 attempts
+
+## 1701.09123:s10:p8
+
+Extraction error: Local result extraction failed after 3 attempts
+
+## 2003.10816:s11:p1
+
+Extraction error: Local result extraction failed after 3 attempts
+
+## 2003.10816:s12:p0
+
+Validation Report
+Conforms: True
+
+## 2003.10816:s18:p0
+
+Extraction error: Local result extraction failed after 3 attempts
+
+## 1701.03051:s10:p10
+
+Validation Report
+Conforms: True
+
+## 1701.03051:s10:p11
+
+Validation Report
+Conforms: True
+
+## 1701.03051:s10:p19
+
+Validation Report
+Conforms: True

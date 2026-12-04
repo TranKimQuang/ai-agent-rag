@@ -1,7 +1,12 @@
 import numpy as np
 import pytest
 
-from app.agent.ollama import LocalAnswer, SupportVerdict
+from app.agent.ollama import (
+    ClaimSupportReport,
+    ClaimSupportVerdict,
+    LocalAnswer,
+    SupportVerdict,
+)
 from app.agent.service import (
     INSUFFICIENT_EVIDENCE_MESSAGE,
     DocumentQuestionAgent,
@@ -145,7 +150,7 @@ def test_agent_forwards_document_scope_to_retriever():
     agent.ask("What does this paper report?", document_id="paper-123")
 
     assert retriever.document_id == "paper-123"
-    assert retriever.method == SearchMethod.HYBRID_ONTOLOGY_RERANK
+    assert retriever.method == SearchMethod.HYBRID_SELECTIVE_ONTOLOGY
 
 
 def test_agent_accepts_a_separate_retrieval_method():
@@ -285,6 +290,46 @@ def test_agent_keeps_llm_answer_when_support_verifier_accepts_it():
     assert response.citations[0].page == 2
     assert response.trace[-2].name == "answer_support_check"
     assert response.trace[-2].status == "accepted"
+
+
+def test_agent_rejects_when_any_claim_level_verdict_is_unsupported():
+    class StructuredGenerator:
+        def generate(self, question, evidence):
+            return LocalAnswer.model_validate(
+                {
+                    "answerable": True,
+                    "claims": [
+                        {
+                            "text": "Question answering uses evidence.",
+                            "sources": [{"sentence_id": "e2s1"}],
+                        }
+                    ],
+                }
+            )
+
+    class RejectingClaimVerifier:
+        def verify(self, question, answer, evidence):
+            return ClaimSupportReport(
+                verdicts=[
+                    ClaimSupportVerdict(
+                        claim_index=1,
+                        supported=False,
+                        confidence=0.94,
+                        reason="The citation discusses a different use.",
+                    )
+                ]
+            )
+
+    agent = DocumentQuestionAgent(
+        FixedRetriever(),
+        answer_generator=StructuredGenerator(),
+        claim_support_verifier=RejectingClaimVerifier(),
+    )
+    response = agent.ask("What does question answering use?")
+
+    assert response.status == AgentStatus.INSUFFICIENT_EVIDENCE
+    assert response.trace[-2].name == "claim_support_check"
+    assert response.trace[-2].status == "rejected"
 
 
 def test_evidence_gate_can_require_lexical_support_for_ontology_match():

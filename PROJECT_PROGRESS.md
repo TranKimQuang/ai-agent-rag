@@ -1,6 +1,6 @@
 # THEO DÕI TIẾN ĐỘ ĐỒ ÁN AI AGENT + RAG
 
-Cập nhật gần nhất: 01/12/2026
+Cập nhật gần nhất: 04/12/2026
 
 ### Mới nhất: Khóa phạm vi và chuẩn bị đóng mốc báo cáo
 
@@ -1131,3 +1131,48 @@ Mỗi khi hoàn thành một phần:
 - [x] Lưu artifact tại `evaluation/qasper_human_evaluation_v1/` và Google Sheet
   tổng hợp. Ghi rõ đây là human review có hướng dẫn nếu hai người đã trao đổi nhãn
   cụ thể, không tuyên bố annotation hoàn toàn độc lập.
+
+# Mốc 02/12/2026: phản hồi hoàn thiện trước bảo vệ
+
+- [x] Giữ nguyên final test đã mở; mọi phân tích mới được ghi rõ là hậu nghiệm,
+  không dùng để tuning hoặc thay đổi metric đã công bố.
+- [x] Phát lại đúng hai câu đã được Selective Ontology kích hoạt bằng dataset hash
+  và cấu hình khóa. Top-5 tái lập khớp hoàn toàn artifact final.
+- [x] Lưu concept, feature gate, score breakdown và thay đổi thứ hạng tại
+  `evaluation/qasper_selective_protocol_v1/posthoc_analysis/`.
+- [x] Thống kê 26 câu gate không kích hoạt: 22 câu không có query concept đủ tin
+  cậy, 2 câu không có relation support và 2 câu có semantic link yếu/mơ hồ.
+- [ ] Thử nghiệm LLM structured extraction + SHACL trên paper mới, có nhãn kiểm
+  tra thủ công và Precision/Recall/F1; không sử dụng final split.
+  - [x] Khóa pilot result-rich gồm 5 paper/15 context mới, không trùng các paper
+    xuất hiện trong artifact đánh giá JSON hiện có.
+  - [x] Chạy Qwen3:4b local với JSON schema; thêm exact-evidence validation,
+    SHACL, RDF output và nhật ký candidate bị loại.
+  - [x] Tái xác thực offline v2.1, không gọi lại LLM: 37 candidate, giữ 2, loại
+    35; 15/15 graph hợp cấu trúc. Đây chưa phải accuracy.
+  - [x] Tạo phiếu manual gold và script tính exact-tuple/slot-level
+    Precision/Recall/F1 có kiểm tra completeness.
+  - [x] Tự chấm AI-assisted đủ 15 context: 18 tuple tham chiếu tạm thời; v2.1
+    đạt exact precision `1,000`, recall `0,111`, F1 `0,200`. Kết quả cho thấy
+    validator quá chặt và chỉ dùng để chẩn đoán, không gọi là human gold.
+  - [x] Validation v2.3 mở rộng evidence tối đa ba câu và chuẩn hóa vai trò có
+    kiểm soát: giữ 5/5 tuple đúng, exact precision `1,000`, recall `0,278`, F1
+    `0,435`; slot F1 `0,442`. Giữ nguyên chặn cited prior work, sample size,
+    generic model và threshold giả metric.
+  - [x] Rerun Qwen3:4b bằng prompt đa câu v3 không cải thiện (`2/18`, F1
+    `0,200`, khoảng 783 giây); lưu như negative result, không tiếp tục prompt
+    tuning trên 15 context để tránh overfit.
+  - [ ] Hoàn thành gold thủ công độc lập cho 15 context rồi mới chạy scorer và
+    đưa số liệu vào báo cáo.
+- [x] Triển khai claim-level verification và so sánh với whole-answer verifier
+  trên tập câu hỏi độc lập.
+  - [x] Khóa 8 paper mới; sinh một lần rồi replay hai verifier trên cùng frozen
+    claims/evidence để loại nhiễu generation.
+  - [x] Trên 6 frozen answer, hai verifier đồng ý 5; claim-level chặn một unsafe
+    acceptance của whole-answer nhưng chấp nhận 0/6. Giữ đây là pilot cho thấy
+    trade-off an toàn–utility, chưa phải kết quả human evaluation cuối.
+- [x] Đồng bộ cấu hình runtime/README với cấu hình phương pháp cuối, nhưng giữ
+  nguyên artifact và kết luận final test.
+- [ ] Hoàn thiện giao diện Answer Agent, citation/PDF viewer, concept, evidence
+  path và lý do ontology gate bật/tắt.
+- [ ] Mở rộng báo cáo Word, kiểm tra lại checksum gói nộp và quay video demo.

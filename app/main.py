@@ -11,6 +11,7 @@ from app.agent.ollama import (
     GenerationError,
     OllamaAnswerGenerator,
     OllamaAnswerSupportVerifier,
+    OllamaClaimSupportVerifier,
 )
 from app.agent.service import DocumentQuestionAgent
 from app.models import (
@@ -50,6 +51,8 @@ app = FastAPI(title="AI Agent + RAG")
 retriever = InMemoryHybridRetriever(
     semantic_encoder=embedding_encoder,
     ontology_service=ontology,
+    ontology_weight=0.05,
+    selective_ontology_threshold=0.85,
     cross_encoder_reranker=SentenceTransformerCrossEncoderReranker(
         os.getenv("RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L6-v2"),
         device=os.getenv("RERANKER_DEVICE", "cpu"),
@@ -59,15 +62,15 @@ answer_backend = os.getenv("ANSWER_BACKEND", "extractive")
 if answer_backend not in {"extractive", "ollama"}:
     raise ValueError("ANSWER_BACKEND must be extractive or ollama")
 answer_support_check = os.getenv("ANSWER_SUPPORT_CHECK", "off")
-if answer_support_check not in {"off", "ollama"}:
-    raise ValueError("ANSWER_SUPPORT_CHECK must be off or ollama")
-if answer_support_check == "ollama" and answer_backend != "ollama":
-    raise ValueError("ANSWER_SUPPORT_CHECK=ollama requires ANSWER_BACKEND=ollama")
+if answer_support_check not in {"off", "ollama", "ollama_claim"}:
+    raise ValueError("ANSWER_SUPPORT_CHECK must be off, ollama or ollama_claim")
+if answer_support_check != "off" and answer_backend != "ollama":
+    raise ValueError("ANSWER_SUPPORT_CHECK requires ANSWER_BACKEND=ollama")
 ollama_model = os.getenv("OLLAMA_MODEL", "qwen3:4b")
 agent_retrieval_method = SearchMethod(
     os.getenv(
         "AGENT_RETRIEVAL_METHOD",
-        SearchMethod.HYBRID_ONTOLOGY_RERANK.value,
+        SearchMethod.HYBRID_SELECTIVE_ONTOLOGY.value,
     )
 )
 question_agent = DocumentQuestionAgent(
@@ -80,6 +83,11 @@ question_agent = DocumentQuestionAgent(
     answer_support_verifier=(
         OllamaAnswerSupportVerifier(ollama_model)
         if answer_support_check == "ollama"
+        else None
+    ),
+    claim_support_verifier=(
+        OllamaClaimSupportVerifier(ollama_model)
+        if answer_support_check == "ollama_claim"
         else None
     ),
     retrieval_method=agent_retrieval_method,

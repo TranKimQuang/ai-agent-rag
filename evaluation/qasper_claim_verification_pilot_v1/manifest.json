@@ -1,0 +1,27 @@
+{
+  "protocol": "claim_verification_pilot_v1",
+  "paper_disjoint_from_existing_evaluation_json": true,
+  "selected_paper_ids": [
+    "1602.03661",
+    "1602.07618",
+    "1603.07044",
+    "1604.00117",
+    "1604.07236",
+    "1703.05260",
+    "1704.00177",
+    "1704.08960"
+  ],
+  "papers": 8,
+  "answerable_questions_available": 15,
+  "natural_unanswerable_selection": "one per distinct paper when evaluated",
+  "selection_used_model_output": false,
+  "whole_and_claim_modes_must_use_identical_question_ids": true,
+  "status": "FROZEN_COMPARISON_COMPLETE_PENDING_LARGER_HUMAN_REVIEW",
+  "frozen_base": "frozen_base/qasper_answer_evaluation_20261203T025405Z.json",
+  "comparison": "frozen_verifier_comparison.json",
+  "generated_and_verified": 6,
+  "whole_accepted": 1,
+  "claim_accepted": 0,
+  "decisions_agree": 5,
+  "interpretation": "Small independent pilot; claim-level prevented one unsafe acceptance but accepted no answers."
+}

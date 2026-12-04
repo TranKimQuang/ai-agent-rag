@@ -112,7 +112,10 @@
               <label><input type="radio" name="method" value="bm25" /><span>BM25<small>Từ khóa</small></span></label>
               <label><input type="radio" name="method" value="semantic" /><span>Semantic<small>Ngữ nghĩa</small></span></label>
               <label><input type="radio" name="method" value="hybrid" /><span>Hybrid<small>Kết hợp RRF</small></span></label>
-              <label class="recommended"><input type="radio" name="method" value="hybrid_ontology" checked /><span>Hybrid + Ontology<small>Khuyên dùng</small></span></label>
+              <label><input type="radio" name="method" value="hybrid_ontology_rerank" /><span>Ontology cố định<small>Ablation</small></span></label>
+              <label class="recommended"><input type="radio" name="method" value="hybrid_selective_ontology" checked /><span>Selective Ontology<small>Phương pháp chính</small></span></label>
+              <label><input type="radio" name="method" value="result_graph" /><span>Result Graph<small>Evidence path</small></span></label>
+              <label><input type="radio" name="method" value="hybrid_result_graph" /><span>Hybrid + Graph<small>Thử nghiệm</small></span></label>
             </fieldset>
           </form>
 
@@ -149,6 +152,7 @@
             <summary>Xem cách tính điểm</summary>
             <div class="score-grid"></div>
             <p class="explanation"></p>
+            <div class="evidence-path"></div>
           </details>
         </div>
       </article>

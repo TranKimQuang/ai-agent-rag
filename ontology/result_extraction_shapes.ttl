@@ -1,0 +1,20 @@
+@prefix qa: <https://example.org/document-qa#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+qa:ResultExtractionShape a sh:NodeShape ;
+    sh:targetClass qa:Result ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [ sh:path qa:resultOf ; sh:class qa:Paper ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path qa:hasEvidence ; sh:class qa:Chunk ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path qa:resultNote ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:or (
+        [ sh:property [ sh:path qa:resultUsesMethod ; sh:class qa:Method ; sh:minCount 1 ; sh:maxCount 1 ] ]
+        [ sh:property [ sh:path qa:resultUsesModel ; sh:class qa:Model ; sh:minCount 1 ; sh:maxCount 1 ] ]
+    ) ;
+    sh:property [ sh:path qa:resultUsesMethod ; sh:class qa:Method ; sh:maxCount 1 ] ;
+    sh:property [ sh:path qa:resultUsesModel ; sh:class qa:Model ; sh:maxCount 1 ] ;
+    sh:property [ sh:path qa:resultUsesDataset ; sh:class qa:Dataset ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path qa:measuredBy ; sh:class qa:Metric ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path qa:metricValue ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ] .

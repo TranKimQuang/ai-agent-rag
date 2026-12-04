@@ -204,7 +204,7 @@ class InMemoryHybridRetriever:
         cross_encoder_reranker: ResultReranker | None = None,
         rrf_k: int = 60,
         ontology_weight: float = 0.05,
-        selective_ontology_threshold: float = 0.70,
+        selective_ontology_threshold: float = 0.85,
         graph_candidate_weight: float = 1.0,
         graph_include_related: bool = False,
     ) -> None:

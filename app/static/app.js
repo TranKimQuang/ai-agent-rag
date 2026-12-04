@@ -17,7 +17,7 @@ const toast = document.querySelector("#toast");
 let selectedFile = null;
 
 // Always start the demo with the project's recommended retrieval method.
-document.querySelector('input[name="method"][value="hybrid_ontology"]').checked = true;
+document.querySelector('input[name="method"][value="hybrid_selective_ontology"]').checked = true;
 
 function setFile(file) {
   if (!file) return;
@@ -136,10 +136,20 @@ function renderResults(data) {
       ["BM25", item.bm25_score],
       ["Semantic", item.semantic_score],
       ["Ontology", item.ontology_score],
+      ["Ontology confidence", item.ontology_confidence],
+      ["Lambda hiệu dụng", item.effective_ontology_weight],
     ].map(([label, value]) => `<span>${label}<b>${formatScore(value)}</b></span>`).join("");
 
     const explanation = card.querySelector(".explanation");
     explanation.textContent = item.ontology_explanation || "Phương pháp này không sử dụng tín hiệu Ontology cho kết quả trên.";
+    const pathBox = card.querySelector(".evidence-path");
+    const path = item.evidence_path || [];
+    if (path.length) {
+      const items = path.map((edge) => `<li><code>${escapeHtml(edge.subject)}</code> → <b>${escapeHtml(edge.predicate)}</b> → <code>${escapeHtml(edge.object)}</code></li>`).join("");
+      pathBox.innerHTML = `<strong>Evidence path đã xác minh</strong><ol>${items}</ol>`;
+    } else {
+      pathBox.textContent = "Kết quả này không có evidence path từ Result Graph.";
+    }
     resultList.append(card);
   });
 }
@@ -169,6 +179,10 @@ function methodLabel(method) {
     semantic: "Semantic",
     hybrid: "Hybrid · RRF",
     hybrid_ontology: "Hybrid + Ontology",
+    hybrid_ontology_rerank: "Hybrid + Ontology cố định",
+    hybrid_selective_ontology: "Hybrid + Selective Ontology",
+    result_graph: "Result Graph",
+    hybrid_result_graph: "Hybrid + Result Graph",
   }[method] || method;
 }
 
