@@ -1,0 +1,34 @@
+{
+  "review_type": "human_review_of_ai_proposals",
+  "independent_human_gold": false,
+  "proposal_visibility": "Reviewer saw the AI-proposed tuples and explanations.",
+  "uncertainty_policy": "A context marked uncertain is scored as no-result when the metric cannot be identified unambiguously from the supplied text.",
+  "decisions": [
+    {"context_id": "1911.02116:s13:p1", "action": "accept", "reviewer_notes": "Đồng ý với hai tuple XLM-7 và XLM-100."},
+    {"context_id": "1911.02116:s15:p0", "action": "accept", "reviewer_notes": "Đồng ý với mức tăng 2.8% XNLI average accuracy."},
+    {
+      "context_id": "1911.02116:s16:p1",
+      "action": "correct",
+      "results": [
+        {"method": "unsupervised XLM-MLM objective", "model": null, "dataset": "XNLI", "metric": "average accuracy", "value": "75%"}
+      ],
+      "reviewer_notes": "Nguồn ghi more than 75% (>75%). Schema hiện lưu numeric literal 75%; qualifier được giữ trong ghi chú để không tuyên bố chính xác bằng 75%."
+    },
+    {"context_id": "1701.02877:s4:p1", "action": "accept", "reviewer_notes": "Đồng ý với hai giá trị biên của SENNA."},
+    {"context_id": "1701.02877:s4:p3", "action": "accept", "reviewer_notes": "Đồng ý với ba tuple SENNA."},
+    {"context_id": "1701.02877:s7:p2", "action": "no_result", "reviewer_notes": "Kết quả thuộc cited prior work, không phải paper hiện tại."},
+    {"context_id": "1701.09123:s10:p1", "action": "accept", "reviewer_notes": "Đồng ý với hai mức F1 91.18 và 91.36."},
+    {"context_id": "1701.09123:s10:p2", "action": "no_result", "reviewer_notes": "Context không nêu dataset nên không tạo tuple đầy đủ."},
+    {"context_id": "1701.09123:s10:p8", "action": "no_result", "reviewer_notes": "Kết quả thuộc BIBREF24."},
+    {"context_id": "2003.10816:s11:p1", "action": "accept", "reviewer_notes": "Đồng ý với ba accuracy của PTK."},
+    {"context_id": "2003.10816:s12:p0", "action": "accept", "reviewer_notes": "Đồng ý với accuracy 50.6% trên Farsi test data."},
+    {
+      "context_id": "2003.10816:s18:p0",
+      "action": "ambiguous_no_result",
+      "reviewer_notes": "Câu gốc viết mâu thuẫn accuracy of 84.2% F1 score. Reviewer chọn Không chắc; theo quy tắc bảo thủ không tạo tuple khi metric không xác định rõ."
+    },
+    {"context_id": "1701.03051:s10:p10", "action": "no_result", "reviewer_notes": "Thiếu model/method và tên dataset đầy đủ."},
+    {"context_id": "1701.03051:s10:p11", "action": "no_result", "reviewer_notes": "0.8 là threshold, không phải accuracy."},
+    {"context_id": "1701.03051:s10:p19", "action": "no_result", "reviewer_notes": "0.5 là threshold, không phải accuracy."}
+  ]
+}

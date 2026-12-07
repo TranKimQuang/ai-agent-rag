@@ -29,6 +29,18 @@ SHACL or exact-evidence validation. Do not add more case-specific rules based on
 this 15-context pilot before independent human review; doing so would risk
 overfitting the development sample.
 
+## Human-reviewed reference
+
+Một người đã rà soát đủ 15 context trong phiếu có hiển thị đề xuất AI. Sau khi
+chuẩn hóa nhãn, reference có 15 tuple: 7 context đồng ý, 1 context sửa, 6 context
+không có tuple đầy đủ và 1 context mơ hồ được loại theo quy tắc bảo thủ. Với
+reference này, v2.3 đạt exact-tuple precision `1.000`, recall `0.333`, F1 `0.500`;
+slot-micro precision `1.000`, recall `0.339`, F1 `0.506`.
+
+Đây là human review của đề xuất AI, không phải blind independent human gold. Nó
+thay thế metric AI-assisted khi mô tả pilot có người kiểm tra, nhưng không được
+dùng để tuyên bố độ chính xác trên một benchmark đại diện.
+
 ## Safety checks retained
 
 - Results explicitly attributed to cited prior work remain rejected.

@@ -1162,8 +1162,13 @@ Mỗi khi hoàn thành một phần:
   - [x] Rerun Qwen3:4b bằng prompt đa câu v3 không cải thiện (`2/18`, F1
     `0,200`, khoảng 783 giây); lưu như negative result, không tiếp tục prompt
     tuning trên 15 context để tránh overfit.
+  - [x] Hoàn thành human review có hiển thị đề xuất AI trên đủ 15 context: 7
+    đồng ý, 1 sửa, 6 không-result và 1 không chắc được loại theo quy tắc bảo thủ.
+    Reference có 15 tuple; v2.3 đạt exact precision `1,000`, recall `0,333`, F1
+    `0,500`; slot F1 `0,506`.
   - [ ] Hoàn thành gold thủ công độc lập cho 15 context rồi mới chạy scorer và
-    đưa số liệu vào báo cáo.
+    đưa số liệu vào báo cáo. Phiếu hiện tại không được tính là blind independent
+    gold vì người chấm đã nhìn thấy đề xuất AI.
 - [x] Triển khai claim-level verification và so sánh với whole-answer verifier
   trên tập câu hỏi độc lập.
   - [x] Khóa 8 paper mới; sinh một lần rồi replay hai verifier trên cùng frozen

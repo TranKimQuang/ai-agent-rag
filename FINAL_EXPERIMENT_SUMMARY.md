@@ -1,6 +1,6 @@
 # Tổng hợp thực nghiệm cuối
 
-Ngày tổng hợp: 01/12/2026
+Ngày tổng hợp: 07/12/2026
 
 Tài liệu này chọn một nguồn chuẩn cho mỗi kết luận. Nó không chạy lại model và không
 thay đổi cấu hình sau khi đã xem held-out.
@@ -117,7 +117,28 @@ Vì người chấm 2 được giải thích rubric và thuật ngữ, báo cáo
 có hướng dẫn nếu hai người đã trao đổi nhãn cụ thể, không tuyên bố hai lượt annotation
 hoàn toàn độc lập.
 
-## 5. Kết luận dùng trong báo cáo
+## 5. Result Graph structured extraction pilot
+
+Pilot dùng 15 context result-rich từ 5 paper mới. Một người đã rà soát đề xuất
+AI trên toàn bộ 15 context; vì người chấm nhìn thấy prediction, artifact được gọi
+là human-reviewed reference, không phải blind independent human gold.
+
+| Mức đánh giá | Precision | Recall | F1 | TP | Predicted | Gold |
+|---|---:|---:|---:|---:|---:|---:|
+| Exact tuple | 1,000 | 0,333 | 0,500 | 5 | 5 | 15 |
+| Slot micro | 1,000 | 0,339 | 0,506 | 21 | 21 | 62 |
+
+Validator v2.3 giữ precision cao nhưng bỏ sót 10/15 tuple. Nút thắt là candidate
+generation và gán vai trò Method/Model–Dataset–Metric, không phải SHACL. Một
+context có cách viết metric mâu thuẫn được loại theo quy tắc bảo thủ.
+
+Nguồn chuẩn:
+
+- `evaluation/result_extraction_pilot_v1/run_v2_1_validated/manual_gold_human_reviewed.csv`
+- `evaluation/result_extraction_pilot_v1/run_v2_3_multisentence_role_validated/HUMAN_REVIEWED_SCORE.md`
+- `evaluation/result_extraction_pilot_v1/run_v2_3_multisentence_role_validated/human_reviewed_score.json`
+
+## 6. Kết luận dùng trong báo cáo
 
 1. Pipeline Ontology-aware RAG và Agent đã được triển khai end-to-end trên dữ liệu thật.
 2. Ontology re-ranking tạo cải thiện nhỏ trên development nhưng không vượt Hybrid trên
@@ -130,11 +151,13 @@ hoàn toàn độc lập.
    ablation tách thành phần và phân tích failure mode; không tuyên bố Ontology luôn cải
    thiện RAG.
 
-## 6. Giới hạn
+## 7. Giới hạn
 
 - Concept-label development chưa phải human gold chính thức.
 - Human evaluation mới có 10 natural unanswerable và 30 câu tổng cộng; đây vẫn là
   pilot có hướng dẫn, chưa phải nghiên cứu người dùng quy mô lớn.
 - Answer Agent chưa có held-out cuối riêng; kết quả 52 case chỉ dùng cho prototype.
 - QASPER gold evidence có thể không đầy đủ và token F1 không đo hết đúng nghĩa.
+- Result extraction mới được human-review trên 15 context result-rich và người
+  chấm đã thấy đề xuất AI; chưa phải blind independent annotation.
 

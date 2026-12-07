@@ -39,8 +39,12 @@ ngữ nghĩa.
   tham chiếu tạm thời. Validation v2.3 tốt nhất hiện tại đạt exact-tuple
   precision `1,000`, recall `0,278`, F1 `0,435`; slot-micro precision `1,000`,
   recall `0,284`, F1 `0,442`.
-- Đây không phải independent human gold. Một context có cách ghi metric mơ hồ
-  (`accuracy of 84.2% F1 score`) vẫn cần người có chuyên môn xác nhận.
+- Một người đã rà soát đủ 15 context trong phiếu có hiển thị đề xuất AI. Reference
+  sau rà soát có 15 tuple; v2.3 đạt exact precision `1,000`, recall `0,333`, F1
+  `0,500` và slot F1 `0,506`.
+- Đây là **human review của đề xuất AI**, không phải blind independent human gold.
+  Context viết `accuracy of 84.2% F1 score` được đánh dấu không chắc và loại theo
+  quy tắc bảo thủ vì metric không xác định rõ từ đoạn văn.
 
 Validation v2.3 giữ 5 tuple và cả 5 đều khớp reference tự chấm. Evidence span
 đa câu cùng bước chuẩn hóa vai trò tăng exact F1 từ `0,200` lên `0,435` so với
@@ -60,12 +64,18 @@ gán vai trò entity của model 4B.
 - `run_v2_1_validated/manual_gold_template.csv`: phiếu tạo gold độc lập.
 - `run_v2_1_validated/manual_gold_ai_assisted.csv`: reference tự chấm có AI hỗ
   trợ; không được gọi là human gold.
+- `run_v2_1_validated/human_review_decisions.json`: 15 quyết định đã chuẩn hóa,
+  gồm trạng thái và quy tắc xử lý context mơ hồ.
+- `run_v2_1_validated/manual_gold_human_reviewed.csv`: reference đã có người rà
+  soát đề xuất AI; trường metadata ghi `independent_human_gold=False`.
 - `run_v2_1_validated/AI_ASSISTED_REVIEW.md`: kết quả, diễn giải và điểm cần
   người có chuyên môn xác nhận.
 - `run_v2_1_validated/ai_assisted_score.json`: metric machine-readable của vòng
   tự chấm.
 - `run_v2_3_multisentence_role_validated/`: bản development tốt nhất hiện tại,
   tái xác thực offline cùng 37 candidate đã khóa.
+- `run_v2_3_multisentence_role_validated/HUMAN_REVIEWED_SCORE.md`: metric v2.3
+  trên reference đã có người rà soát.
 - `run_v3_qwen3_4b/`: rerun prompt v3 được giữ như negative result.
 - `VALIDATION_COMPARISON.md`: so sánh v2.1, v2.2, v2.3 và prompt v3.
 - `run_v2_1_validated/prediction_review.csv`: prediction để đối chiếu sau khi
@@ -104,5 +114,5 @@ micro Precision/Recall/F1.
   hoặc dựa vào placeholder citation.
 - Local validation ưu tiên precision nên có thể làm giảm recall, nhất là khi
   thông tin nằm trong bảng hoặc nhiều câu tách rời.
-- Independent human gold chưa hoàn thành. Metric AI-assisted chỉ dùng để chẩn
-  đoán validator quá chặt, không được trình bày như kết quả human evaluation.
+- Blind independent human gold chưa hoàn thành. Có thể báo cáo metric
+  human-reviewed ở trên nếu ghi đúng quy trình người chấm đã nhìn thấy đề xuất AI.
