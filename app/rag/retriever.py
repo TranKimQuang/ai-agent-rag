@@ -112,7 +112,14 @@ class SentenceTransformerEncoder:
             if self._model is None:
                 from sentence_transformers import SentenceTransformer
 
-                self._model = SentenceTransformer(self.model_name, device="cpu")
+                try:
+                    self._model = SentenceTransformer(
+                        self.model_name,
+                        device="cpu",
+                        local_files_only=True,
+                    )
+                except OSError:
+                    self._model = SentenceTransformer(self.model_name, device="cpu")
 
             vectors = self._model.encode(  # type: ignore[attr-defined]
                 texts,
@@ -607,9 +614,11 @@ class InMemoryHybridRetriever:
                 ambiguity_margin = 0.0
                 source_reliability = 0.0
             elif best_link.source == ConceptLinkingMethod.ALIAS:
-                ambiguity_margin = 1.0 if len(links) == 1 else max(
-                    best_link.score - second_score, 0.0
-                )
+                # Exact aliases are deterministic matches. Multiple accepted
+                # aliases can represent different concepts in the same query
+                # (for example QA and NLP), so they are not competing
+                # candidates and must not reduce the ambiguity margin.
+                ambiguity_margin = 1.0
                 source_reliability = 1.0
             else:
                 ambiguity_margin = (

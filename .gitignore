@@ -10,4 +10,8 @@ results/
 tmp/
 output/qasper-protocol-source/
 output/cso-source/
+output/model-cache/
+output/pdf/
 outputs/
+debug/
+server.*.log

@@ -1534,3 +1534,45 @@ class OntologyService:
             OntologyRelation(subject=subject, predicate=predicate, object=object_value)
             for subject, predicate, object_value in sorted(relations)
         ]
+
+    def direct_narrower_labels(self, concept: str) -> list[tuple[str, str]]:
+        """Return direct taxonomy children without broad related concepts."""
+        wanted = concept.strip().casefold()
+        resources = {
+            value
+            for value in self.graph.subjects()
+            if isinstance(value, URIRef) and local_name(value).casefold() == wanted
+        }
+        children: set[URIRef] = set()
+        for resource in resources:
+            children.update(
+                value
+                for value in self.graph.objects(resource, SKOS.narrower)
+                if isinstance(value, URIRef) and self._retrieval_enabled(value)
+            )
+            children.update(
+                value
+                for value in self.graph.subjects(SKOS.broader, resource)
+                if isinstance(value, URIRef) and self._retrieval_enabled(value)
+            )
+        return sorted(
+            (
+                (local_name(child), self.preferred_label(child))
+                for child in children
+            ),
+            key=lambda item: item[0],
+        )
+
+    def concept_labels(self, concept: str) -> list[str]:
+        """Return preferred and alternative labels for one named concept."""
+        wanted = concept.strip().casefold()
+        resources = {
+            value
+            for value in self.graph.subjects()
+            if isinstance(value, URIRef) and local_name(value).casefold() == wanted
+        }
+        labels: list[str] = []
+        for resource in resources:
+            labels.append(self.preferred_label(resource))
+            labels.extend(str(value) for value in self.graph.objects(resource, SKOS.altLabel))
+        return list(dict.fromkeys(label for label in labels if label.strip()))

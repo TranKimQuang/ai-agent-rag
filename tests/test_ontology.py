@@ -513,6 +513,18 @@ def test_unknown_concept_has_no_relations() -> None:
     assert OntologyService().find_relations("not-in-the-ontology") == []
 
 
+def test_direct_narrower_labels_exclude_related_concepts() -> None:
+    labels = OntologyService().direct_narrower_labels("InformationRetrieval")
+
+    assert {concept for concept, _ in labels} == {
+        "HybridSearch",
+        "KeywordSearch",
+        "SemanticSearch",
+    }
+    assert "RetrievalAugmentedGeneration" not in {concept for concept, _ in labels}
+    assert "tìm kiếm từ khóa" in OntologyService().concept_labels("KeywordSearch")
+
+
 def test_query_expansion_uses_alias_and_related_concept() -> None:
     expansion = OntologyService().expand_query("Tài liệu nói gì về hỏi đáp?")
 

@@ -11,8 +11,9 @@ from app.agent.ollama import (
     OllamaAnswerSupportVerifier,
     OllamaClaimSupportVerifier,
     infer_answer_format,
+    ontology_relations,
 )
-from app.models import SearchMethod, SearchResult
+from app.models import OntologyRelation, SearchMethod, SearchResult
 
 
 def evidence():
@@ -36,6 +37,24 @@ def output(sentence_id="e1s1"):
     }
 
 
+def test_ontology_relations_deduplicate_verified_paths() -> None:
+    items = evidence()
+    edge = OntologyRelation(
+        subject="InformationRetrieval",
+        predicate="narrower",
+        object="KeywordSearch",
+    )
+    items[0].evidence_path = [edge, edge]
+
+    assert ontology_relations(items) == [
+        {
+            "subject": "InformationRetrieval",
+            "predicate": "narrower",
+            "object": "KeywordSearch",
+        }
+    ]
+
+
 def test_local_generation_uses_structured_local_request():
     def handler(request):
         body = json.loads(request.content)
@@ -46,7 +65,15 @@ def test_local_generation_uses_structured_local_request():
         system_prompt = body["messages"][0]["content"]
         assert "Start with the direct answer" in system_prompt
         assert "begin exactly Yes or No" in system_prompt
-        assert "Prefer one concise claim" in system_prompt
+        assert "prefer one concise claim" in system_prompt.lower()
+        assert "Preserve the question's subject and scope exactly" in system_prompt
+        assert "For why or purpose questions" in system_prompt
+        assert "Y's relevant limitation and X's mechanism" in system_prompt
+        assert "For an author or creator question" in system_prompt
+        assert "For a name question with several descriptors" in system_prompt
+        assert "Every clause in a claim must be supported" in system_prompt
+        assert "emit one claim per item" in system_prompt
+        assert "EXACTLY ONE compact contrast claim" in system_prompt
         user_payload = json.loads(body["messages"][1]["content"])
         assert user_payload["answer_format"] == "short_phrase_or_list"
         return httpx.Response(
@@ -70,6 +97,12 @@ def test_local_generation_uses_structured_local_request():
         ("How many papers are evaluated?", "number"),
         ("By how much does accuracy improve?", "number"),
         ("What models are tested?", "short_phrase_or_list"),
+        ("Tác giả Jujutsu Kaisen là ai?", "short_phrase_or_list"),
+        ("Jujutsu Kaisen do ai sáng tác?", "short_phrase_or_list"),
+        ("Ai là đạo diễn của bộ phim?", "short_phrase_or_list"),
+        ("Nhân vật nữ trong team Yuji Megumi tên là gì?", "short_phrase_or_list"),
+        ("RAG đạt kết quả nổi bật trên những tác vụ nào?", "short_phrase_or_list"),
+        ("RAG-Sequence khác RAG-Token như thế nào?", "comparison"),
         ("How are bidirectional LMs obtained?", "explanation"),
     ],
 )
@@ -82,6 +115,42 @@ def test_infer_answer_format(question, expected) -> None:
 )
 def test_invalid_citations_or_refusal_do_not_produce_answer(data):
     assert LocalAnswer.model_validate(data).validated_answer(evidence()) == ("", [])
+
+
+def test_comparison_generation_keeps_only_direct_contrast_claim():
+    data = {
+        "answerable": True,
+        "claims": [
+            {
+                "text": "RAG-Sequence uses one document, while RAG-Token may vary it.",
+                "sources": [{"sentence_id": "e1s1"}],
+            },
+            {
+                "text": "This is a repeated detail.",
+                "sources": [{"sentence_id": "e1s1"}],
+            },
+        ],
+    }
+    def handler(request):
+        body = json.loads(request.content)
+        assert body["format"]["properties"]["claims"]["maxItems"] == 1
+        assert "concrete behavior or value for BOTH sides" in body["messages"][0][
+            "content"
+        ]
+        return httpx.Response(
+            200,
+            json={"done": True, "message": {"content": json.dumps(data)}},
+        )
+
+    generator = OllamaAnswerGenerator(transport=httpx.MockTransport(handler))
+
+    result = generator.generate(
+        "RAG-Sequence khác RAG-Token như thế nào?",
+        evidence(),
+    )
+
+    assert len(result.claims) == 1
+    assert result.claims[0].text.startswith("RAG-Sequence")
 
 
 @pytest.mark.parametrize(
@@ -231,6 +300,9 @@ def test_claim_verifier_checks_each_claim_only_against_its_sources():
 
     def handler(request):
         body = json.loads(request.content)
+        assert "Exact repetition of a component's label is not required" in (
+            body["messages"][0]["content"]
+        )
         user_payload = json.loads(body["messages"][1]["content"])
         assert user_payload["claims"][0]["cited_evidence"] == [
             {"sentence_id": "e1s1", "quote": "BM25 uses keywords."}

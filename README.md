@@ -208,13 +208,18 @@ pytest -q
 answer generation, and citation validation. Its locked retrieval path uses Hybrid + Ontology
 re-ranking without query expansion. The runtime default is Selective Ontology with weight
 `0.05` and gate threshold `0.85`, matching the validation-locked final configuration.
-The first implementation defaults to a deterministic extractive generator so the control flow
-can be tested without an API key or network call; Ollama is opt-in through `ANSWER_BACKEND`.
+The demo runtime now defaults to local `qwen3:8b` generation and claim-level citation
+verification. It does not call a paid or remote API. Set `ANSWER_BACKEND=extractive` and
+`ANSWER_SUPPORT_CHECK=off` when a deterministic no-LLM test mode is needed.
 
 For local LLM answers, `ANSWER_SUPPORT_CHECK=ollama` keeps the original
 whole-answer verifier. `ANSWER_SUPPORT_CHECK=ollama_claim` verifies every generated
-claim only against that claim's own cited sentences and rejects the answer when any
-claim is unsupported. Both modes are opt-in and require `ANSWER_BACKEND=ollama`.
+claim only against that claim's own cited sentences. After verification, unsupported
+claims are removed while directly supported claims and their citations are preserved;
+the Agent refuses only when no verified claim remains. Claim-level verification is the
+demo default. Claim repair is attempted only when the first verification leaves no
+supported claim, avoiding an extra LLM call for partially supported answers. Both verifier
+modes require `ANSWER_BACKEND=ollama`.
 
 ```powershell
 Invoke-RestMethod `
@@ -225,18 +230,39 @@ Invoke-RestMethod `
   ConvertTo-Json -Depth 6
 ```
 
-`document_id` is optional for general searches, but should be supplied for questions such as
-“the paper” or “their model” when several documents are loaded. This prevents evidence from a
-different paper from being treated as support for the answer.
+The demo keeps exactly one active PDF index. Uploading a new PDF atomically replaces the old
+retriever, ontology links and Agent runtime, so evidence from a previous document cannot leak
+into the next answer. The content-derived `document_id` stays stable when the same PDF is
+indexed again and reconnects it to its local question history.
+
+The `/ask` response also includes the ranked `evidence` used by the Agent. The web interface
+uses it to show the Selective Ontology gate decision, score features, verified evidence paths,
+and the full Agent trace. PDFs uploaded in the current server session can be opened at
+`GET /documents/{document_id}/pdf#page={page}` so each citation links to its source page.
+
+Every `/ask` attempt is also appended locally to `debug/query_history.jsonl`. Each JSONL record
+keeps the request, elapsed time, answer or error, citations, ranked evidence and Agent trace so
+manual failures can be reproduced after a server restart. The file is intentionally ignored by
+Git. Open `GET /debug/history?limit=50` for recent records or use the **Tải lịch sử test/debug**
+link in the web interface to download the complete history.
+
+The web interface defaults to **Chế độ người dùng**, where technical scores, gate features and
+the full trace are folded away. **Chế độ debug** exposes those diagnostics. `POST /ask/stream`
+returns newline-delimited progress events emitted by the real retrieval, evidence-gate,
+generation and claim-verification stages; it does not animate a fabricated timer. Recent
+questions are available per active PDF through `GET /history`, and the three-state feedback
+control writes `correct`, `incomplete` or `incorrect` records without modifying the answer.
 
 If evidence is weak, the Agent returns `insufficient_evidence` and does not call the answer
-generator. The default extractive generator and the opt-in Ollama generator share the same
-evidence gate, citations, and orchestration trace.
+generator. The extractive fallback and the default Ollama generator share the same evidence
+gate, citations, and orchestration trace. List questions also require evidence that explicitly
+enumerates the requested items instead of merely sharing the same topic.
 
 Evidence-gate thresholds are selected only from paper-separated QASPER development data. The
 calibration includes deterministic wrong-paper negatives and an internal verification half;
 it does not use held-out data. See `EVIDENCE_GATE_CALIBRATION.md` for metrics, limitations and
-the reproduction command. The local Qwen3:4b generator is documented in `LOCAL_LLM.md`.
+the reproduction command. The local Qwen3 generator and the 4B/8B runtime trade-off are
+documented in `LOCAL_LLM.md`.
 
 The first answer-generation baseline on official QASPER references is documented in
 `QASPER_ANSWER_EVALUATION.md`. Its runner calculates normalized Answer-F1, Evidence-F1 and

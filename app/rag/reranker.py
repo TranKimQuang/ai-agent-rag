@@ -30,7 +30,14 @@ class SentenceTransformerCrossEncoderReranker:
             if self._model is None:
                 from sentence_transformers import CrossEncoder
 
-                self._model = CrossEncoder(self.model_name, device=self.device)
+                try:
+                    self._model = CrossEncoder(
+                        self.model_name,
+                        device=self.device,
+                        local_files_only=True,
+                    )
+                except OSError:
+                    self._model = CrossEncoder(self.model_name, device=self.device)
             scores = self._model.predict(  # type: ignore[attr-defined]
                 pairs,
                 show_progress_bar=False,

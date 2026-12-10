@@ -1,6 +1,46 @@
 # THEO DÕI TIẾN ĐỘ ĐỒ ÁN AI AGENT + RAG
 
-Cập nhật gần nhất: 04/12/2026
+Cập nhật gần nhất: 08/12/2026
+
+### Mới nhất: Ổn định API và hoàn thiện giao diện Answer Agent
+
+- [x] Chuyển 9 kiểm thử API khỏi `TestClient` đồng bộ sang HTTPX
+  `AsyncClient` + `ASGITransport`; dùng chung fixture ASGI và khóa AnyIO về backend
+  `asyncio` đúng với runtime của ứng dụng.
+- [x] Hoàn thiện giao diện Answer Agent với quyết định evidence/Ontology gate,
+  citation, evidence path, trace xử lý và liên kết mở đúng trang PDF nguồn.
+- [x] Chạy lại toàn bộ bộ kiểm thử trong thư mục tạm thuộc workspace: `241 passed`
+  trong 31,75 giây; Ruff, JavaScript syntax và `git diff --check` đều đạt.
+- [x] Không còn từ chối toàn bộ đáp án chỉ vì một claim lỗi: sau bước sửa claim,
+  Agent loại riêng claim không được hỗ trợ và dựng lại answer/citation từ các claim
+  đã xác minh; vẫn từ chối nếu không còn claim hợp lệ. Kiểm tra Qwen3:8b thật với
+  câu hỏi vai trò RRF đã loại 1 claim quá mức, giữ 2 claim trực tiếp từ trang 3 và
+  trả lời thành công. Sau khi chỉ sửa claim khi không còn claim hợp lệ nào, cùng
+  câu hỏi giảm từ 149,48 xuống 122,08 giây (nhanh hơn khoảng 18,3%) mà giữ nguyên
+  hai claim và hai citation trực tiếp.
+- [x] So sánh cố định Qwen3:4b và Qwen3:8b trên cùng PDF/pipeline: 4B từ chối
+  sai 3/3 câu có đáp án, trong khi 8B trả đúng 3/3 với citation trực tiếp; cả
+  hai từ chối đúng 1/1 câu không có bằng chứng. Chọn 8B làm mặc định cho demo
+  chất lượng cao; 4B còn là tùy chọn qua `OLLAMA_MODEL` để kiểm tra nhanh.
+  Trên GTX 1650 4 GB, ba câu trả lời của 8B mất 68,60-86,84 giây và câu từ
+  chối mất 30,44 giây; đây là đánh đổi chất lượng/độ trễ cần nêu khi demo.
+- [x] Xác nhận lỗi treo trước đó thuộc cơ chế client kiểm thử/môi trường thực thi,
+  không phải lỗi khởi động model hoặc lỗi endpoint của ứng dụng.
+- [x] Cải thiện runtime Answer Agent sau kiểm tra giao diện: dùng Qwen3 local
+  + claim-level verifier; câu hỏi liệt kê phải có evidence nêu trực tiếp
+  các mục; làm sạch ngắt đoạn PDF và đổi nhãn confidence thành độ mạnh bằng chứng.
+- [x] Với câu hỏi cấu trúc taxonomy, truy hồi từng concept con qua cạnh `narrower`
+  trực tiếp và sinh đáp án xác định từ Ontology thay vì để LLM đoán danh sách;
+  kiểm tra thật trả đúng Hybrid Search, Keyword Search và Semantic Search kèm
+  citation PDF ở các trang 1, 2 và 3.
+- [x] Với câu hỏi quan hệ kết hợp có câu evidence nêu trực tiếp, trích xuất mệnh đề
+  xác định thay vì phụ thuộc vào verdict tự mâu thuẫn của LLM; kiểm tra thật câu
+  Hybrid Search trả đúng BM25 + Semantic Search với citation trang 3.
+- [x] Evidence Gate chuyển các ca heuristic yếu nhưng còn candidate sang kiểm tra
+  sâu top-5 và có bước sửa claim/citation trong phạm vi cùng chunk; không còn bắt
+  buộc mọi câu phải link được Ontology mới được sinh đáp án. Kiểm thử cho cơ chế
+  hai tầng đã đạt, nhưng Qwen3:4b thực tế vẫn quá cứng với đối sánh nhãn kỹ thuật
+  và mô tả chức năng; chưa tuyên bố đã giải quyết chất lượng end-to-end.
 
 ### Mới nhất: Khóa phạm vi và chuẩn bị đóng mốc báo cáo
 
@@ -1178,6 +1218,41 @@ Mỗi khi hoàn thành một phần:
     trade-off an toàn–utility, chưa phải kết quả human evaluation cuối.
 - [x] Đồng bộ cấu hình runtime/README với cấu hình phương pháp cuối, nhưng giữ
   nguyên artifact và kết luận final test.
-- [ ] Hoàn thiện giao diện Answer Agent, citation/PDF viewer, concept, evidence
-  path và lý do ontology gate bật/tắt.
+- [x] Hoàn thiện giao diện Answer Agent: hiển thị câu trả lời/từ chối, confidence,
+  concept, evidence gate, Selective Ontology gate cùng feature, citation, evidence
+  path, trace xử lý và liên kết mở đúng trang PDF đã tải trong phiên chạy.
 - [ ] Mở rộng báo cáo Word, kiểm tra lại checksum gói nộp và quay video demo.
+
+# Mốc 08/12/2026: UX hỏi đáp theo một tài liệu
+
+- [x] Mỗi lần chỉ giữ một PDF/index hoạt động; tải PDF mới thay nguyên runtime
+  retrieval + Ontology + Agent và chặn `document_id` cũ.
+- [x] Dùng dấu vân tay nội dung làm `document_id` để cùng một PDF tải lại vẫn nối
+  được lịch sử câu hỏi cục bộ.
+- [x] Tách `Chế độ người dùng` và `Chế độ debug`; mặc định ẩn score, gate feature,
+  chunk ID, phương pháp ablation và trace kỹ thuật.
+- [x] Thêm lịch sử câu hỏi theo PDF và đánh giá `Đúng / Thiếu / Sai`, lưu append-only
+  trong JSONL để phục vụ debug mà không sửa ngược câu trả lời cũ.
+- [x] Khi gửi câu mới, xóa kết quả cũ và thay bằng trạng thái tiến trình của yêu cầu mới.
+- [x] Bổ sung `POST /ask/stream` phát NDJSON event từ đúng các bước backend thật;
+  không dùng timer/animation giả để suy đoán tiến độ.
+- [x] Kiểm tra trực tiếp hai chế độ, drawer lịch sử và console trình duyệt; nhóm test
+  UX/API/Agent đạt `34 passed`.
+
+# Ghi chú UX còn lại
+
+- [x] Khi người dùng gửi câu hỏi mới, xóa ngay toàn bộ câu trả lời, confidence,
+  concept, gate, citation và trace của câu trước; tuyệt đối không để kết quả cũ
+  nằm trên màn hình trong lúc câu mới đang chạy.
+- [x] Khung kết quả phải hiện lại chính câu hỏi đang xử lý và timeline chi tiết:
+  `Tiếp nhận câu hỏi` → `Truy hồi BM25/Semantic` → `Hợp nhất và re-ranking` →
+  `Đánh giá Selective Ontology gate` → `Kiểm tra Evidence gate` →
+  `Sinh claim trả lời` → `Xác minh claim và citation` → `Hoàn tất/Từ chối`.
+- [ ] Mỗi bước cần có trạng thái riêng `chờ` / `đang chạy` / `hoàn tất` /
+  `bị bỏ qua` / `thất bại`, kèm mô tả ngắn và thời gian nếu có. Khi lỗi xảy ra,
+  giữ timeline ở bước lỗi thay vì khôi phục câu trả lời cũ.
+- [x] Không dùng animation giả để mô phỏng tiến độ. Muốn timeline phản ánh đúng
+  bước backend đang chạy thì bổ sung streaming event (ưu tiên SSE) hoặc job ID +
+  polling; bản ghi JSONL chỉ được chốt sau khi yêu cầu kết thúc.
+- [x] Chỉ triển khai nhóm thay đổi giao diện này sau khi hoàn tất lượt test PDF
+  hiện tại và đã tổng hợp đủ lỗi, tránh sửa nhỏ lẻ theo từng câu.

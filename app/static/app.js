@@ -12,12 +12,49 @@ const resultCount = document.querySelector("#resultCount");
 const activeMethod = document.querySelector("#activeMethod");
 const ontologyStrip = document.querySelector("#ontologyStrip");
 const resultTemplate = document.querySelector("#resultTemplate");
+const agentButton = document.querySelector("#agentButton");
+const agentAnswer = document.querySelector("#agentAnswer");
+const agentStatus = document.querySelector("#agentStatus");
+const agentConfidence = document.querySelector("#agentConfidence");
+const agentAnswerText = document.querySelector("#agentAnswerText");
+const agentConcepts = document.querySelector("#agentConcepts");
+const evidenceGateCard = document.querySelector("#evidenceGateCard");
+const evidenceGateStatus = document.querySelector("#evidenceGateStatus");
+const evidenceGateReason = document.querySelector("#evidenceGateReason");
+const ontologyGateCard = document.querySelector("#ontologyGateCard");
+const ontologyGateStatus = document.querySelector("#ontologyGateStatus");
+const ontologyGateReason = document.querySelector("#ontologyGateReason");
+const ontologyGateFeatures = document.querySelector("#ontologyGateFeatures");
+const citationCount = document.querySelector("#citationCount");
+const citationList = document.querySelector("#citationList");
+const agentTrace = document.querySelector("#agentTrace");
+const activeDocument = document.querySelector("#activeDocument");
+const activeDocumentName = document.querySelector("#activeDocumentName");
+const activeDocumentMeta = document.querySelector("#activeDocumentMeta");
+const scopeLabel = document.querySelector("#scopeLabel");
+const modeToggle = document.querySelector("#modeToggle");
+const historyToggle = document.querySelector("#historyToggle");
+const historyCount = document.querySelector("#historyCount");
+const historyDrawer = document.querySelector("#historyDrawer");
+const historyClose = document.querySelector("#historyClose");
+const historyList = document.querySelector("#historyList");
+const drawerBackdrop = document.querySelector("#drawerBackdrop");
+const feedbackBar = document.querySelector("#feedbackBar");
+const agentProgress = document.querySelector("#agentProgress");
+const progressBar = document.querySelector("#progressBar");
+const progressSteps = document.querySelector("#progressSteps");
 const toast = document.querySelector("#toast");
 
 let selectedFile = null;
+let currentDocumentId = null;
+let currentResponse = null;
+let currentHistoryId = null;
+let debugMode = window.localStorage.getItem("ontorag-debug-mode") === "true";
 
 // Always start the demo with the project's recommended retrieval method.
 document.querySelector('input[name="method"][value="hybrid_selective_ontology"]').checked = true;
+applyMode();
+loadActiveDocument();
 
 function setFile(file) {
   if (!file) return;
@@ -61,12 +98,16 @@ uploadButton.addEventListener("click", async () => {
       body: selectedFile,
     });
     const data = await parseResponse(response);
+    currentDocumentId = data.document_id;
+    clearAnswerState();
+    setActiveDocument(data);
     uploadResult.innerHTML = `
       <strong>Đã lập chỉ mục thành công</strong>
       ${escapeHtml(data.filename)} · ${data.pages} trang · ${data.chunks} chunk<br />
       ${data.concept_links} liên kết concept được tạo.
     `;
     uploadResult.classList.remove("hidden");
+    await loadHistory();
     showToast("Tài liệu đã sẵn sàng để tìm kiếm.");
   } catch (error) {
     showToast(error.message, true);
@@ -85,6 +126,7 @@ searchForm.addEventListener("submit", async (event) => {
   setLoading(submitButton, true, "Đang truy hồi");
   try {
     const params = new URLSearchParams({ q: query, limit: "5", method });
+    if (currentDocumentId) params.set("document_id", currentDocumentId);
     const response = await fetch(`/search?${params}`);
     const data = await parseResponse(response);
     renderResults(data);
@@ -94,6 +136,303 @@ searchForm.addEventListener("submit", async (event) => {
     setLoading(submitButton, false, "Tìm bằng chứng");
   }
 });
+
+agentButton.addEventListener("click", async () => {
+  const query = question.value.trim();
+  if (query.length < 2) {
+    question.focus();
+    showToast("Hãy nhập câu hỏi có ít nhất 2 ký tự.", true);
+    return;
+  }
+  if (!currentDocumentId) {
+    showToast("Hãy tạo chỉ mục cho một tệp PDF trước.", true);
+    return;
+  }
+
+  showAgentLoading(query);
+  setLoading(agentButton, true, "Agent đang kiểm tra");
+  try {
+    const payload = { question: query, limit: 5 };
+    if (currentDocumentId) payload.document_id = currentDocumentId;
+    const response = await fetch("/ask/stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (response.status === 404) {
+      // A stale local server can still serve cached/new static files. Keep the
+      // application usable and explain the compatibility fallback in debug mode.
+      const fallback = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      renderAgentAnswer(await parseResponse(fallback));
+      showToast("Server cũ không hỗ trợ tiến trình trực tiếp; đã dùng chế độ tương thích.");
+    } else {
+      if (!response.ok) await parseResponse(response);
+      await consumeAskStream(response);
+      await loadHistory();
+    }
+  } catch (error) {
+    renderAgentError(error.message);
+    showToast(error.message, true);
+  } finally {
+    setLoading(agentButton, false, "Hỏi Answer Agent");
+  }
+});
+
+question.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    if (!agentButton.disabled) agentButton.click();
+  }
+});
+
+modeToggle.addEventListener("click", () => {
+  debugMode = !debugMode;
+  window.localStorage.setItem("ontorag-debug-mode", String(debugMode));
+  applyMode();
+});
+
+historyToggle.addEventListener("click", openHistory);
+historyClose.addEventListener("click", closeHistory);
+drawerBackdrop.addEventListener("click", closeHistory);
+
+feedbackBar.addEventListener("click", async (event) => {
+  const button = event.target.closest("button[data-rating]");
+  if (!button || !currentHistoryId) return;
+  feedbackBar.querySelectorAll("button").forEach((item) => item.classList.remove("selected"));
+  button.classList.add("selected");
+  try {
+    const response = await fetch(`/history/${encodeURIComponent(currentHistoryId)}/feedback`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ rating: button.dataset.rating }),
+    });
+    await parseResponse(response);
+    showToast("Đã lưu đánh giá của bạn.");
+  } catch (error) {
+    showToast(error.message, true);
+  }
+});
+
+function showAgentLoading(query) {
+  currentResponse = null;
+  currentHistoryId = null;
+  results.classList.add("hidden");
+  agentAnswer.classList.remove("hidden", "refused");
+  agentAnswer.classList.add("loading");
+  emptyState.classList.add("hidden");
+  feedbackBar.classList.add("hidden");
+  agentStatus.textContent = "Đang xử lý câu hỏi mới";
+  agentConfidence.textContent = "Đang làm việc";
+  agentAnswerText.textContent = `“${query}”`;
+  agentConcepts.replaceChildren();
+  evidenceGateStatus.textContent = "Đang chờ";
+  evidenceGateReason.textContent = "Kết quả của câu trước đã được xóa.";
+  ontologyGateStatus.textContent = "Đang chờ";
+  ontologyGateReason.textContent = "Đang chuẩn bị truy hồi tài liệu.";
+  ontologyGateFeatures.replaceChildren();
+  citationCount.textContent = "Đang xử lý";
+  citationList.innerHTML = `<p class="no-citation">Nguồn kiểm chứng sẽ xuất hiện sau khi câu trả lời được xác minh.</p>`;
+  agentTrace.replaceChildren();
+  agentProgress.classList.remove("hidden");
+  progressBar.style.width = "12%";
+  progressSteps.innerHTML = `
+    <li class="active">Tiếp nhận câu hỏi</li>
+    <li>Truy hồi và xếp hạng bằng chứng</li>
+    <li>Kiểm tra evidence và Ontology</li>
+    <li>Sinh và xác minh câu trả lời</li>
+  `;
+  agentAnswer.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function consumeAskStream(response) {
+  if (!response.body) throw new Error("Trình duyệt không hỗ trợ tiến trình trực tiếp.");
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  while (true) {
+    const { value, done } = await reader.read();
+    buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+    const lines = buffer.split("\n");
+    buffer = lines.pop() || "";
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const event = JSON.parse(line);
+      if (event.type === "progress") updateProgress(event);
+      if (event.type === "result") renderAgentAnswer(event.response);
+      if (event.type === "error") throw new Error(event.detail);
+    }
+    if (done) break;
+  }
+}
+
+function updateProgress(event) {
+  progressBar.style.width = `${Math.min(100, Math.max(0, event.percent || 0))}%`;
+  const stageIndex = {
+    receive_question: 0,
+    retrieval: 1,
+    evidence_gate: 2,
+    answer_generation: 3,
+    claim_verification: 3,
+  }[event.stage] ?? 0;
+  [...progressSteps.children].forEach((item, index) => {
+    item.classList.toggle("completed", index < stageIndex);
+    item.classList.toggle("active", index === stageIndex);
+  });
+  const current = progressSteps.children[stageIndex];
+  if (current && event.detail) current.title = event.detail;
+}
+
+function renderAgentError(message) {
+  agentAnswer.classList.remove("loading");
+  agentAnswer.classList.add("refused");
+  agentProgress.classList.add("hidden");
+  agentStatus.textContent = "Không thể xử lý câu hỏi";
+  agentConfidence.textContent = "Lỗi hệ thống";
+  agentAnswerText.textContent = message;
+  citationCount.textContent = "0 nguồn";
+  citationList.innerHTML = `<p class="no-citation">Hãy thử lại; nội dung câu hỏi vẫn được giữ nguyên.</p>`;
+}
+
+function renderAgentAnswer(data) {
+  agentAnswer.classList.remove("hidden");
+  emptyState.classList.add("hidden");
+  agentAnswer.classList.remove("loading");
+  agentProgress.classList.add("hidden");
+  currentResponse = data;
+  currentHistoryId = data.history_id || null;
+  const answered = data.status === "answered";
+  agentAnswer.classList.toggle("refused", !answered);
+  agentStatus.textContent = answered ? "Đã trả lời có kiểm soát" : "Đã từ chối trả lời";
+  agentConfidence.dataset.confidence = data.confidence;
+  updateConfidenceLabel();
+  agentAnswerText.textContent = data.answer;
+
+  agentConcepts.replaceChildren();
+  (data.query_concepts || []).forEach((concept) => {
+    const tag = document.createElement("span");
+    tag.textContent = concept;
+    agentConcepts.append(tag);
+  });
+  if (data.expanded_query) {
+    const expanded = document.createElement("small");
+    expanded.textContent = `Truy vấn mở rộng: ${data.expanded_query}`;
+    agentConcepts.append(expanded);
+  }
+
+  const evidenceStep = (data.trace || []).find((step) => step.name === "evidence_gate");
+  const evidenceDeferred = evidenceStep?.status === "deferred";
+  const evidenceAccepted = evidenceStep?.status === "accepted";
+  setDecisionCard(
+    evidenceGateCard,
+    evidenceGateStatus,
+    evidenceAccepted
+      ? "Chấp nhận"
+      : evidenceDeferred
+        ? "Chuyển kiểm tra sâu"
+        : "Từ chối",
+    evidenceDeferred ? null : evidenceAccepted,
+  );
+  evidenceGateReason.textContent = evidenceStep?.detail || "Không có quyết định evidence gate.";
+
+  const topEvidence = data.evidence?.[0];
+  renderOntologyGate(topEvidence);
+  renderCitations(data.citations || [], data.evidence || []);
+  renderAgentTrace(data.trace || []);
+  feedbackBar.classList.remove("hidden");
+  feedbackBar.querySelectorAll("button").forEach((item) => item.classList.remove("selected"));
+  agentAnswer.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function confidenceLabel(value) {
+  const score = Number(value || 0);
+  if (score >= 0.8) return "Bằng chứng mạnh";
+  if (score >= 0.5) return "Bằng chứng vừa";
+  return "Chưa đủ bằng chứng";
+}
+
+function updateConfidenceLabel() {
+  const value = Number(agentConfidence.dataset.confidence || 0);
+  agentConfidence.textContent = debugMode
+    ? `Độ mạnh bằng chứng ${formatPercent(value)}`
+    : confidenceLabel(value);
+}
+
+function renderOntologyGate(evidence) {
+  ontologyGateFeatures.replaceChildren();
+  if (!evidence || evidence.ontology_gate_applied === null || evidence.ontology_gate_applied === undefined) {
+    setDecisionCard(ontologyGateCard, ontologyGateStatus, "Không áp dụng", null);
+    ontologyGateReason.textContent = evidence?.ontology_explanation || "Phương pháp truy hồi không sử dụng Selective Ontology gate.";
+    return;
+  }
+
+  const applied = evidence.ontology_gate_applied;
+  setDecisionCard(ontologyGateCard, ontologyGateStatus, applied ? "Đã bật" : "Không bật", applied);
+  ontologyGateReason.textContent = evidence.ontology_explanation || (
+    applied
+      ? "Tín hiệu Ontology đạt điều kiện để tham gia re-ranking."
+      : "Tín hiệu Ontology không đạt điều kiện; thứ hạng giữ theo retrieval nền."
+  );
+  Object.entries(evidence.ontology_gate_features || {}).forEach(([name, value]) => {
+    const item = document.createElement("span");
+    item.innerHTML = `${escapeHtml(featureLabel(name))}<b>${formatScore(value)}</b>`;
+    ontologyGateFeatures.append(item);
+  });
+}
+
+function setDecisionCard(card, statusElement, label, accepted) {
+  card.classList.remove("accepted", "rejected", "neutral");
+  card.classList.add(accepted === null ? "neutral" : accepted ? "accepted" : "rejected");
+  statusElement.textContent = label;
+}
+
+function renderCitations(citations, evidence) {
+  citationList.replaceChildren();
+  citationCount.textContent = `${citations.length} citation`;
+  if (!citations.length) {
+    citationList.innerHTML = `<p class="no-citation">Không có citation vì Agent không tìm được claim đủ bằng chứng để trả lời.</p>`;
+    return;
+  }
+
+  citations.forEach((citation, index) => {
+    const source = evidence.find((item) => item.chunk_id === citation.chunk_id);
+    const card = document.createElement("article");
+    card.className = "citation-card";
+    const pdfLink = source
+      ? `<a href="/documents/${encodeURIComponent(source.document_id)}/pdf#page=${citation.page}" target="_blank" rel="noreferrer">Mở PDF · trang ${citation.page} ↗</a>`
+      : `<span>Trang ${citation.page}</span>`;
+    card.innerHTML = `
+      <div class="citation-heading">
+        <strong>[${index + 1}] ${escapeHtml(citation.filename)}</strong>
+        ${pdfLink}
+      </div>
+      <blockquote>${escapeHtml(citation.quote)}</blockquote>
+      <small>Chunk: ${escapeHtml(citation.chunk_id)}</small>
+    `;
+    if (source?.evidence_path?.length) {
+      const path = document.createElement("div");
+      path.className = "citation-path";
+      path.innerHTML = `<b>Evidence path</b>${source.evidence_path.map((edge) => (
+        `<span>${escapeHtml(edge.subject)} → ${escapeHtml(edge.predicate)} → ${escapeHtml(edge.object)}</span>`
+      )).join("")}`;
+      card.append(path);
+    }
+    citationList.append(card);
+  });
+}
+
+function renderAgentTrace(trace) {
+  agentTrace.replaceChildren();
+  trace.forEach((step) => {
+    const item = document.createElement("li");
+    item.className = step.status;
+    item.innerHTML = `<b>${escapeHtml(stepLabel(step.name))}</b><span>${escapeHtml(step.detail)}</span>`;
+    agentTrace.append(item);
+  });
+}
 
 function renderResults(data) {
   resultList.replaceChildren();
@@ -154,6 +493,120 @@ function renderResults(data) {
   });
 }
 
+async function loadActiveDocument() {
+  try {
+    const response = await fetch("/documents/active");
+    if (response.status === 404) {
+      clearActiveDocument();
+      return;
+    }
+    const data = await parseResponse(response);
+    currentDocumentId = data.document_id;
+    setActiveDocument(data);
+    await loadHistory();
+  } catch (error) {
+    clearActiveDocument();
+    showToast(error.message, true);
+  }
+}
+
+function setActiveDocument(data) {
+  currentDocumentId = data.document_id;
+  activeDocumentName.textContent = data.filename;
+  activeDocumentMeta.textContent = `${data.pages} trang · ${data.chunks} đoạn · Sẵn sàng`;
+  activeDocument.classList.remove("hidden");
+  scopeLabel.textContent = `Đang hỏi trong: ${data.filename}`;
+  agentButton.disabled = false;
+}
+
+function clearActiveDocument() {
+  currentDocumentId = null;
+  activeDocument.classList.add("hidden");
+  scopeLabel.textContent = "Hãy tạo chỉ mục cho một tệp PDF trước.";
+  agentButton.disabled = true;
+  historyCount.textContent = "0";
+  historyList.innerHTML = "<p>Chưa có tài liệu đang hoạt động.</p>";
+}
+
+function clearAnswerState() {
+  currentResponse = null;
+  currentHistoryId = null;
+  agentAnswer.classList.add("hidden");
+  agentAnswer.classList.remove("loading", "refused");
+  results.classList.add("hidden");
+  emptyState.classList.remove("hidden");
+  feedbackBar.classList.add("hidden");
+  question.value = "";
+}
+
+async function loadHistory() {
+  if (!currentDocumentId) {
+    historyCount.textContent = "0";
+    historyList.innerHTML = "<p>Chưa có tài liệu đang hoạt động.</p>";
+    return;
+  }
+  try {
+    const response = await fetch(`/history?document_id=${encodeURIComponent(currentDocumentId)}&limit=30`);
+    const data = await parseResponse(response);
+    historyCount.textContent = data.count;
+    renderHistory(data.records || []);
+  } catch (error) {
+    historyList.innerHTML = `<p>${escapeHtml(error.message)}</p>`;
+  }
+}
+
+function renderHistory(records) {
+  historyList.replaceChildren();
+  if (!records.length) {
+    historyList.innerHTML = "<p>Chưa có câu hỏi nào cho tài liệu này.</p>";
+    return;
+  }
+  records.forEach((record) => {
+    const item = document.createElement("button");
+    const response = record.response;
+    const answered = response?.status === "answered";
+    item.type = "button";
+    item.className = "history-item";
+    item.innerHTML = `
+      <span class="history-state ${answered ? "answered" : "refused"}">${answered ? "✓" : "–"}</span>
+      <span><b>${escapeHtml(record.request.question)}</b><small>${answered ? "Đã trả lời" : "Không đủ bằng chứng"} · ${formatDuration(record.elapsed_ms)}</small></span>
+    `;
+    item.addEventListener("click", () => {
+      question.value = record.request.question;
+      renderAgentAnswer({ ...response, history_id: record.id });
+      closeHistory();
+    });
+    historyList.append(item);
+  });
+}
+
+function openHistory() {
+  historyDrawer.classList.add("open");
+  drawerBackdrop.classList.add("open");
+  historyDrawer.setAttribute("aria-hidden", "false");
+  loadHistory();
+}
+
+function closeHistory() {
+  historyDrawer.classList.remove("open");
+  drawerBackdrop.classList.remove("open");
+  historyDrawer.setAttribute("aria-hidden", "true");
+}
+
+function applyMode() {
+  document.body.classList.toggle("debug-mode", debugMode);
+  modeToggle.setAttribute("aria-pressed", String(debugMode));
+  modeToggle.querySelector("span").textContent = debugMode
+    ? "Chế độ debug"
+    : "Chế độ người dùng";
+  if (agentConfidence.dataset.confidence !== undefined) updateConfidenceLabel();
+}
+
+function formatDuration(milliseconds) {
+  const seconds = Math.max(0, Number(milliseconds || 0) / 1000);
+  return seconds < 1 ? "<1 giây" : `${Math.round(seconds)} giây`;
+}
+
 async function parseResponse(response) {
   const data = await response.json();
   if (!response.ok) {
@@ -171,6 +624,36 @@ function setLoading(button, loading, text) {
 function formatScore(value) {
   if (value === null || value === undefined) return "—";
   return Number(value).toFixed(3);
+}
+
+function formatPercent(value) {
+  return `${Math.round(Number(value || 0) * 100)}%`;
+}
+
+function featureLabel(name) {
+  return {
+    link_confidence: "Link confidence",
+    relation_support: "Relation support",
+    query_coverage: "Query coverage",
+    ontology_score: "Ontology score",
+  }[name] || name.replaceAll("_", " ");
+}
+
+function stepLabel(name) {
+  return {
+    receive_question: "1. Tiếp nhận câu hỏi",
+    ontology_retrieval: "2. Truy hồi có Ontology",
+    taxonomy_evidence: "2b. Gom evidence theo phân cấp",
+    evidence_gate: "3. Kiểm tra bằng chứng",
+    answer_generation: "4. Sinh câu trả lời",
+    claim_repair: "5. Thu hẹp claim theo citation",
+    claim_filter: "5. Loại claim thiếu bằng chứng",
+    answer_support_check: "5. Kiểm tra hỗ trợ",
+    claim_support_check: "5. Kiểm tra từng claim",
+    answer_relevance: "6. Kiểm tra đúng trọng tâm câu hỏi",
+    evidence_relevance: "6b. Kiểm tra citation đúng câu hỏi",
+    citation_validation: "6. Xác thực citation",
+  }[name] || name.replaceAll("_", " ");
 }
 
 function methodLabel(method) {

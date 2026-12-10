@@ -10,10 +10,11 @@ from app.agent.ollama import (
 from app.agent.service import (
     INSUFFICIENT_EVIDENCE_MESSAGE,
     DocumentQuestionAgent,
+    EvidenceDecision,
     EvidenceGate,
     EvidenceGateConfig,
 )
-from app.models import AgentStatus, Chunk, SearchMethod, SearchResult
+from app.models import AgentStatus, Chunk, Citation, SearchMethod, SearchResult
 from app.ontology.service import OntologyService
 from app.rag.retriever import InMemoryHybridRetriever
 
@@ -64,6 +65,7 @@ def test_agent_answers_with_valid_citation_when_evidence_is_strong() -> None:
     assert response.citations[0].chunk_id == "paper:p1:c1"
     assert "Natural Language Processing" in response.answer
     assert response.confidence >= 0.8
+    assert response.evidence[0].chunk_id == "paper:p1:c1"
     assert response.trace[-1].name == "citation_validation"
 
 
@@ -73,7 +75,202 @@ def test_agent_refuses_when_no_evidence_exists() -> None:
     assert response.status == AgentStatus.INSUFFICIENT_EVIDENCE
     assert response.answer == INSUFFICIENT_EVIDENCE_MESSAGE
     assert response.citations == []
+    assert response.evidence == []
     assert any(step.status == "rejected" for step in response.trace)
+
+
+def test_agent_reports_real_progress_from_pipeline() -> None:
+    events: list[tuple[str, str, int]] = []
+
+    make_agent().ask(
+        "Tài liệu nói gì về vật lý lượng tử?",
+        progress_callback=lambda stage, detail, percent: events.append(
+            (stage, detail, percent)
+        ),
+    )
+
+    assert [stage for stage, _, _ in events] == [
+        "receive_question",
+        "retrieval",
+        "evidence_gate",
+    ]
+    assert [percent for _, _, percent in events] == [5, 32, 50]
+
+
+def test_agent_rejects_llm_answer_that_only_repeats_question() -> None:
+    class AcademicRetriever:
+        ontology = None
+
+        def search(self, *args):
+            return [
+                SearchResult(
+                    chunk_id="paper:p3:c1",
+                    document_id="paper",
+                    filename="paper.pdf",
+                    page=3,
+                    text="Mô hình được đánh giá trên bộ dữ liệu QASPER.",
+                    method=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+                    score=1.0,
+                    semantic_score=1.0,
+                )
+            ]
+
+    class EchoGenerator:
+        def generate(self, question, evidence):
+            return LocalAnswer.model_validate(
+                {
+                    "answerable": True,
+                    "claims": [
+                        {
+                            "text": "Mô hình dùng tập dữ liệu nào",
+                            "sources": [{"sentence_id": "e1s1"}],
+                        }
+                    ],
+                }
+            )
+
+    class PermissiveVerifier:
+        def verify(self, question, answer, evidence):
+            return ClaimSupportReport(
+                verdicts=[
+                    ClaimSupportVerdict(
+                        claim_index=1,
+                        supported=True,
+                        confidence=1.0,
+                        reason="Incorrectly accepted echo.",
+                    )
+                ]
+            )
+
+    response = DocumentQuestionAgent(
+        AcademicRetriever(),
+        answer_generator=EchoGenerator(),
+        claim_support_verifier=PermissiveVerifier(),
+    ).ask("Mô hình dùng tập dữ liệu nào?")
+
+    assert response.status == AgentStatus.INSUFFICIENT_EVIDENCE
+    assert response.citations == []
+    relevance = next(step for step in response.trace if step.name == "answer_relevance")
+    assert relevance.status == "rejected"
+    assert "lặp lại" in relevance.detail
+
+
+def test_agent_rejects_supported_but_off_topic_llm_claim() -> None:
+    class AcademicRetriever:
+        ontology = None
+
+        def search(self, *args):
+            return [
+                SearchResult(
+                    chunk_id="paper:p2:c1",
+                    document_id="paper",
+                    filename="paper.pdf",
+                    page=2,
+                    text="Mô hình được đánh giá trên bộ dữ liệu QASPER.",
+                    method=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+                    score=1.0,
+                    semantic_score=1.0,
+                )
+            ]
+
+    class OffTopicGenerator:
+        def generate(self, question, evidence):
+            return LocalAnswer.model_validate(
+                {
+                    "answerable": True,
+                    "claims": [
+                        {
+                            "text": "Mô hình được đánh giá trên bộ dữ liệu QASPER.",
+                            "sources": [{"sentence_id": "e1s1"}],
+                        }
+                    ],
+                }
+            )
+
+    class PermissiveVerifier:
+        def verify(self, question, answer, evidence):
+            return ClaimSupportReport(
+                verdicts=[
+                    ClaimSupportVerdict(
+                        claim_index=1,
+                        supported=True,
+                        confidence=1.0,
+                        reason="The citation supports the claim itself.",
+                    )
+                ]
+            )
+
+    response = DocumentQuestionAgent(
+        AcademicRetriever(),
+        answer_generator=OffTopicGenerator(),
+        claim_support_verifier=PermissiveVerifier(),
+    ).ask("Mô hình có sử dụng cross encoder không?")
+
+    assert response.status == AgentStatus.INSUFFICIENT_EVIDENCE
+    assert response.citations == []
+    relevance = next(step for step in response.trace if step.name == "answer_relevance")
+    assert relevance.status == "rejected"
+    assert "hành động/quan hệ" in relevance.detail
+
+
+def test_agent_rejects_negative_yes_no_answer_inferred_from_silence() -> None:
+    class UnrelatedAcademicRetriever:
+        ontology = None
+
+        def search(self, *args):
+            return [
+                SearchResult(
+                    chunk_id="paper:p4:c1",
+                    document_id="paper",
+                    filename="paper.pdf",
+                    page=4,
+                    text="Mô hình được đánh giá trên bộ dữ liệu QASPER.",
+                    method=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+                    score=1.0,
+                    semantic_score=1.0,
+                )
+            ]
+
+    class UnsupportedNegativeGenerator:
+        def generate(self, question, evidence):
+            return LocalAnswer.model_validate(
+                {
+                    "answerable": True,
+                    "claims": [
+                        {
+                            "text": "Mô hình không sử dụng cross encoder.",
+                            "sources": [{"sentence_id": "e1s1"}],
+                        }
+                    ],
+                }
+            )
+
+    class PermissiveVerifier:
+        def verify(self, question, answer, evidence):
+            return ClaimSupportReport(
+                verdicts=[
+                    ClaimSupportVerdict(
+                        claim_index=1,
+                        supported=True,
+                        confidence=0.9,
+                        reason="Accepted incorrectly by a permissive verifier.",
+                    )
+                ]
+            )
+
+    response = DocumentQuestionAgent(
+        UnrelatedAcademicRetriever(),
+        answer_generator=UnsupportedNegativeGenerator(),
+        claim_support_verifier=PermissiveVerifier(),
+    ).ask("Mô hình có sử dụng cross encoder không?")
+
+    assert response.status == AgentStatus.INSUFFICIENT_EVIDENCE
+    assert response.citations == []
+    relevance = next(
+        step for step in response.trace if step.name == "evidence_relevance"
+    )
+    assert relevance.status == "rejected"
+    assert "chủ thể" in relevance.detail or "hành động" in relevance.detail
 
 
 class FixedRetriever:
@@ -131,6 +328,122 @@ def test_empty_retrieval_never_calls_generator():
     agent = make_agent()
     agent.answer_generator = MustNotRun()
     assert agent.ask("Missing evidence?").status == AgentStatus.INSUFFICIENT_EVIDENCE
+
+
+def test_rationale_question_rescues_rare_bm25_evidence_for_generation():
+    target = (
+        "Providing provenance remains difficult for parametric-only models. "
+        "RAG gives models access to explicit non-parametric memory."
+    )
+
+    class RationaleRetriever:
+        def search(self, query, limit, method, document_id=None):
+            if method == SearchMethod.BM25:
+                return [
+                    SearchResult(
+                        chunk_id="paper:p17:c1",
+                        document_id="paper",
+                        filename="paper.pdf",
+                        page=17,
+                        text="RAG implementation details and model parameters.",
+                        method=method,
+                        score=9.0,
+                    ),
+                    SearchResult(
+                        chunk_id="paper:p1:c1",
+                        document_id="paper",
+                        filename="paper.pdf",
+                        page=1,
+                        text=target,
+                        method=method,
+                        score=8.0,
+                    ),
+                ]
+            return [
+                SearchResult(
+                    chunk_id=f"paper:p{page}:c1",
+                    document_id="paper",
+                    filename="paper.pdf",
+                    page=page,
+                    text="This passage discusses an unrelated RAG experiment.",
+                    method=method,
+                    score=1.0,
+                )
+                for page in range(5, 10)
+            ]
+
+    class AcceptingGate:
+        def evaluate(self, question, results):
+            assert results[0].page == 1
+            return EvidenceDecision(True, 0.9, "Rare lexical evidence found.")
+
+    response = DocumentQuestionAgent(
+        RationaleRetriever(),
+        evidence_gate=AcceptingGate(),
+        answer_generator=FixedGenerator(target),
+    ).ask("Vì sao RAG cung cấp provenance tốt hơn mô hình tham số?")
+
+    assert response.status == AgentStatus.ANSWERED
+    assert response.citations[0].page == 1
+    assert any(step.name == "lexical_evidence_rescue" for step in response.trace)
+
+
+def test_list_answer_can_keep_english_item_names_when_citation_matches_subject():
+    citation = Citation(
+        filename="paper.pdf",
+        page=2,
+        chunk_id="paper:p2:c1",
+        quote="RAG achieves strong results on open-domain question answering.",
+    )
+
+    relevant, detail = DocumentQuestionAgent._answer_addresses_question(
+        "RAG đạt kết quả nổi bật trên những tác vụ nào?",
+        "Open-domain Question Answering. [1]",
+        [citation],
+    )
+
+    assert relevant is True
+    assert "citation" in detail
+
+
+def test_comparative_rationale_adds_same_chunk_anchor_sentence_to_sources():
+    evidence = [
+        SearchResult(
+            chunk_id="paper:p1:c1",
+            document_id="paper",
+            filename="paper.pdf",
+            page=1,
+            text=(
+                "Providing provenance remains an open problem for parametric models. "
+                "RAG combines parametric and explicit non-parametric memory."
+            ),
+            method=SearchMethod.BM25,
+            score=1.0,
+        )
+    ]
+    answer = LocalAnswer.model_validate(
+        {
+            "answerable": True,
+            "claims": [
+                {
+                    "text": "RAG can provide better provenance through explicit memory.",
+                    "sources": [{"sentence_id": "e1s2"}],
+                }
+            ],
+        }
+    )
+
+    augmented, added = DocumentQuestionAgent._augment_rationale_sources(
+        "Vì sao RAG cung cấp provenance tốt hơn mô hình tham số?",
+        answer,
+        evidence,
+    )
+
+    assert added == 1
+    assert [source.sentence_id for source in augmented.claims[0].sources] == [
+        "e1s2",
+        "e1s1",
+    ]
 
 
 def test_agent_forwards_document_scope_to_retriever():
@@ -292,6 +605,136 @@ def test_agent_keeps_llm_answer_when_support_verifier_accepts_it():
     assert response.trace[-2].status == "accepted"
 
 
+def test_agent_skips_llm_verifier_for_verbatim_cited_claim():
+    class VerbatimGenerator:
+        def generate(self, question, evidence):
+            return LocalAnswer.model_validate(
+                {
+                    "answerable": True,
+                    "claims": [
+                        {
+                            "text": "Question answering uses evidence",
+                            "sources": [{"sentence_id": "e2s1"}],
+                        }
+                    ],
+                }
+            )
+
+    class MustNotRun:
+        def verify(self, question, answer, evidence):
+            raise AssertionError("Verbatim claims must not call the LLM verifier")
+
+    response = DocumentQuestionAgent(
+        FixedRetriever(),
+        answer_generator=VerbatimGenerator(),
+        claim_support_verifier=MustNotRun(),
+    ).ask("What does question answering use?")
+
+    assert response.status == AgentStatus.ANSWERED
+    assert response.confidence == 1.0
+    fast_path = next(step for step in response.trace if step.name == "claim_fast_path")
+    assert fast_path.status == "completed"
+
+
+def test_agent_skips_llm_verifier_for_high_confidence_multilingual_entailment():
+    class VietnameseGenerator:
+        def generate(self, question, evidence):
+            return LocalAnswer.model_validate(
+                {
+                    "answerable": True,
+                    "claims": [
+                        {
+                            "text": "Hỏi đáp sử dụng bằng chứng để trả lời câu hỏi.",
+                            "sources": [{"sentence_id": "e2s1"}],
+                        }
+                    ],
+                }
+            )
+
+    class HighConfidenceNli:
+        def score_pairs(self, pairs):
+            assert pairs == [
+                (
+                    "Question answering uses evidence to answer questions.",
+                    "Hỏi đáp sử dụng bằng chứng để trả lời câu hỏi.",
+                )
+            ]
+            return [0.995]
+
+    class MustNotRun:
+        def verify(self, question, answer, evidence):
+            raise AssertionError("High-confidence NLI must skip the LLM verifier")
+
+    response = DocumentQuestionAgent(
+        FixedRetriever(),
+        answer_generator=VietnameseGenerator(),
+        claim_support_verifier=MustNotRun(),
+        claim_entailment_scorer=HighConfidenceNli(),
+    ).ask("Hỏi đáp sử dụng bằng chứng gì?")
+
+    assert response.status == AgentStatus.ANSWERED
+    assert response.confidence == 1.0
+    assert any(step.name == "claim_nli_fast_path" for step in response.trace)
+    fast_path = next(
+        step for step in response.trace if step.name == "claim_nli_fast_path"
+    )
+    assert fast_path.status == "completed"
+    assert "bỏ qua lượt gọi LLM" in fast_path.detail
+
+
+def test_agent_falls_back_to_llm_when_multilingual_entailment_is_uncertain():
+    class VietnameseGenerator:
+        def generate(self, question, evidence):
+            return LocalAnswer.model_validate(
+                {
+                    "answerable": True,
+                    "claims": [
+                        {
+                            "text": "Hỏi đáp sử dụng bằng chứng để trả lời câu hỏi.",
+                            "sources": [{"sentence_id": "e2s1"}],
+                        }
+                    ],
+                }
+            )
+
+    class UncertainNli:
+        def score_pairs(self, pairs):
+            return [0.7]
+
+    class AcceptingVerifier:
+        def __init__(self):
+            self.calls = 0
+
+        def verify(self, question, answer, evidence):
+            self.calls += 1
+            return ClaimSupportReport(
+                verdicts=[
+                    ClaimSupportVerdict(
+                        claim_index=1,
+                        supported=True,
+                        confidence=0.94,
+                        reason="The citation supports the translated claim.",
+                    )
+                ]
+            )
+
+    verifier = AcceptingVerifier()
+    response = DocumentQuestionAgent(
+        FixedRetriever(),
+        answer_generator=VietnameseGenerator(),
+        claim_support_verifier=verifier,
+        claim_entailment_scorer=UncertainNli(),
+    ).ask("Hỏi đáp sử dụng bằng chứng gì?")
+
+    assert response.status == AgentStatus.ANSWERED
+    assert response.confidence == 1.0
+    assert verifier.calls == 1
+    assert not any(step.name == "claim_nli_fast_path" for step in response.trace)
+    assert not any(
+        step.name == "claim_nli_fast_path" for step in response.trace
+    )
+
+
 def test_agent_rejects_when_any_claim_level_verdict_is_unsupported():
     class StructuredGenerator:
         def generate(self, question, evidence):
@@ -300,7 +743,7 @@ def test_agent_rejects_when_any_claim_level_verdict_is_unsupported():
                     "answerable": True,
                     "claims": [
                         {
-                            "text": "Question answering uses evidence.",
+                            "text": "Question answering relies on evidence.",
                             "sources": [{"sentence_id": "e2s1"}],
                         }
                     ],
@@ -332,6 +775,215 @@ def test_agent_rejects_when_any_claim_level_verdict_is_unsupported():
     assert response.trace[-2].status == "rejected"
 
 
+def test_agent_keeps_supported_claims_when_another_claim_is_rejected():
+    class MixedClaimGenerator:
+        def generate(self, question, evidence):
+            return LocalAnswer.model_validate(
+                {
+                    "answerable": True,
+                    "claims": [
+                        {
+                            "text": "Question answering uses evidence.",
+                            "sources": [{"sentence_id": "e2s1"}],
+                        },
+                        {
+                            "text": "It completely eliminates hallucination.",
+                            "sources": [{"sentence_id": "e2s1"}],
+                        },
+                    ],
+                }
+            )
+
+    class MixedClaimVerifier:
+        def __init__(self):
+            self.calls = 0
+
+        def verify(self, question, answer, evidence):
+            self.calls += 1
+            assert len(answer.claims) == 1
+            assert "hallucination" in answer.claims[0].text
+            return ClaimSupportReport(
+                verdicts=[
+                    ClaimSupportVerdict(
+                        claim_index=1,
+                        supported=False,
+                        confidence=0.98,
+                        reason="The citation does not support this guarantee.",
+                    ),
+                ]
+            )
+
+    verifier = MixedClaimVerifier()
+    response = DocumentQuestionAgent(
+        FixedRetriever(),
+        answer_generator=MixedClaimGenerator(),
+        claim_support_verifier=verifier,
+    ).ask("What does question answering use?")
+
+    assert response.status == AgentStatus.ANSWERED
+    assert response.answer.startswith("Question answering uses evidence.")
+    assert "hallucination" not in response.answer
+    assert len(response.citations) == 1
+    assert response.citations[0].page == 2
+    assert response.confidence >= 0.96
+    assert verifier.calls == 1
+    fast_path = next(step for step in response.trace if step.name == "claim_fast_path")
+    assert "1/2 claim" in fast_path.detail
+    assert "chỉ gửi 1 claim" in fast_path.detail
+    filter_step = next(step for step in response.trace if step.name == "claim_filter")
+    assert filter_step.status == "completed"
+    assert "Đã loại 1 claim" in filter_step.detail
+
+
+def test_agent_defers_weak_heuristic_gate_to_claim_verifier_over_top_five():
+    class FiveCandidateRetriever:
+        ontology = None
+
+        def search(self, *args):
+            rows = [
+                "Đoạn nền không trả lời câu hỏi.",
+                "Một đoạn liên quan chung đến hệ thống.",
+                "Tài liệu mô tả một bộ dữ liệu hỏi đáp.",
+                "Đoạn này nói về tìm kiếm nhưng không nói về kiểm tra bằng chứng.",
+                (
+                    "Agent kiểm tra evidence có hỗ trợ kết luận hay không và từ chối "
+                    "khi evidence không đủ để hạn chế hallucination."
+                ),
+            ]
+            return [
+                SearchResult(
+                    chunk_id=f"paper:p{page}:c1",
+                    document_id="paper",
+                    filename="paper.pdf",
+                    page=page,
+                    text=text,
+                    method=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+                    score=0.3,
+                    semantic_score=0.3,
+                )
+                for page, text in enumerate(rows, start=1)
+            ]
+
+    class FifthEvidenceGenerator:
+        def generate(self, question, evidence):
+            assert len(evidence) == 5
+            return LocalAnswer.model_validate(
+                {
+                    "answerable": True,
+                    "claims": [
+                        {
+                            "text": (
+                                "Evidence Gate giúp từ chối khi bằng chứng không đủ, "
+                                "qua đó hạn chế hallucination."
+                            ),
+                            "sources": [{"sentence_id": "e5s1"}],
+                        }
+                    ],
+                }
+            )
+
+    class AcceptingClaimVerifier:
+        def verify(self, question, answer, evidence):
+            return ClaimSupportReport(
+                verdicts=[
+                    ClaimSupportVerdict(
+                        claim_index=1,
+                        supported=True,
+                        confidence=0.93,
+                        reason="The fifth passage directly states the purpose.",
+                    )
+                ]
+            )
+
+    response = DocumentQuestionAgent(
+        FiveCandidateRetriever(),
+        answer_generator=FifthEvidenceGenerator(),
+        claim_support_verifier=AcceptingClaimVerifier(),
+        generation_evidence_limit=5,
+    ).ask("Tại sao hệ thống cần Evidence Gate?")
+
+    assert response.status == AgentStatus.ANSWERED
+    assert response.citations[0].page == 5
+    assert response.confidence == 0.93
+    gate_step = next(step for step in response.trace if step.name == "evidence_gate")
+    assert gate_step.status == "deferred"
+    assert "kiểm tra từng claim" in gate_step.detail
+
+
+def test_agent_repairs_overclaimed_answer_to_exact_cited_sentence():
+    class OneResultRetriever:
+        ontology = None
+
+        def search(self, *args):
+            return [
+                SearchResult(
+                    chunk_id="paper:p7:c1",
+                    document_id="paper",
+                    filename="paper.pdf",
+                    page=7,
+                    text=(
+                        "Agent kiểm tra evidence có hỗ trợ kết luận hay không trước "
+                        "khi trả lời."
+                    ),
+                    method=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+                    score=0.3,
+                    semantic_score=0.3,
+                )
+            ]
+
+    class OverclaimingGenerator:
+        def generate(self, question, evidence):
+            return LocalAnswer.model_validate(
+                {
+                    "answerable": True,
+                    "claims": [
+                        {
+                            "text": (
+                                "Evidence Gate kiểm tra bằng chứng và loại bỏ hoàn toàn "
+                                "hallucination."
+                            ),
+                            "sources": [{"sentence_id": "e1s1"}],
+                        }
+                    ],
+                }
+            )
+
+    class RepairAwareVerifier:
+        def __init__(self):
+            self.calls = 0
+
+        def verify(self, question, answer, evidence):
+            self.calls += 1
+            exact = answer.claims[0].text == evidence[0].text
+            return ClaimSupportReport(
+                verdicts=[
+                    ClaimSupportVerdict(
+                        claim_index=1,
+                        supported=exact,
+                        confidence=0.91,
+                        reason=(
+                            "Exact cited sentence."
+                            if exact
+                            else "The claim adds an unsupported guarantee."
+                        ),
+                    )
+                ]
+            )
+
+    verifier = RepairAwareVerifier()
+    response = DocumentQuestionAgent(
+        OneResultRetriever(),
+        answer_generator=OverclaimingGenerator(),
+        claim_support_verifier=verifier,
+    ).ask("Tại sao hệ thống cần Evidence Gate?")
+
+    assert response.status == AgentStatus.ANSWERED
+    assert response.answer.startswith("Agent kiểm tra evidence")
+    assert response.citations[0].page == 7
+    assert verifier.calls == 2
+    assert any(step.name == "claim_repair" for step in response.trace)
+
+
 def test_evidence_gate_can_require_lexical_support_for_ontology_match():
     result = SearchResult(
         chunk_id="paper:1",
@@ -349,6 +1001,184 @@ def test_evidence_gate_can_require_lexical_support_for_ontology_match():
     decision = gate.evaluate("How does question answering use evidence?", [result])
 
     assert decision.accepted is False
+
+
+def test_evidence_gate_ignores_ontology_score_when_selective_gate_is_skipped():
+    result = SearchResult(
+        chunk_id="paper:1",
+        document_id="paper",
+        filename="paper.pdf",
+        page=1,
+        text="This passage discusses an unrelated experiment.",
+        method=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+        score=1.0,
+        semantic_score=0.1,
+        ontology_score=0.95,
+        ontology_gate_applied=False,
+        effective_ontology_weight=0.0,
+        query_concepts=["QuestionAnswering"],
+    )
+
+    skipped = EvidenceGate().evaluate(
+        "How does question answering use evidence?", [result]
+    )
+    applied = EvidenceGate().evaluate(
+        "How does question answering use evidence?",
+        [
+            result.model_copy(
+                update={
+                    "ontology_gate_applied": True,
+                    "effective_ontology_weight": 0.05,
+                }
+            )
+        ],
+    )
+
+    assert skipped.accepted is False
+    assert skipped.confidence == 0.1
+    assert applied.accepted is True
+    assert "Ontology" in applied.reason
+
+
+def test_evidence_gate_rejects_topic_only_evidence_for_list_question():
+    result = SearchResult(
+        chunk_id="paper:1",
+        document_id="paper",
+        filename="paper.pdf",
+        page=1,
+        text=(
+            "Mô hình ngôn ngữ không có truy hồi. Một mô hình ngôn ngữ có thể "
+            "tạo câu trả lời mà không đọc tài liệu của người dùng."
+        ),
+        method=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+        score=1.0,
+        semantic_score=0.8,
+        ontology_score=0.9,
+        query_concepts=["InformationRetrieval"],
+        chunk_concepts=["InformationRetrieval", "RetrievalAugmentedGeneration"],
+    )
+
+    decision = EvidenceGate().evaluate(
+        "Truy hồi thông tin có các phương pháp con nào?", [result]
+    )
+
+    assert decision.accepted is False
+    assert "yêu cầu liệt kê" in decision.reason
+
+
+def test_agent_extracts_explicit_composition_without_llm_verifier_drift():
+    class CompositionRetriever:
+        def search(self, *args):
+            return [
+                SearchResult(
+                    chunk_id="paper:p3:c1",
+                    document_id="paper",
+                    filename="paper.pdf",
+                    page=3,
+                    text=(
+                        "Hybrid Search kết hợp BM25 với Semantic Search để tận dụng "
+                        "cả từ khóa chính xác và sự tương đồng về ý nghĩa."
+                    ),
+                    method=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+                    score=1.0,
+                    ontology_score=1.0,
+                    query_concepts=["HybridSearch"],
+                    chunk_concepts=["HybridSearch", "KeywordSearch", "SemanticSearch"],
+                )
+            ]
+
+    class MustNotRun:
+        def generate(self, question, evidence):
+            raise AssertionError("Explicit composition must not call the LLM")
+
+        def verify(self, question, answer, evidence):
+            raise AssertionError("Explicit composition must not call the LLM verifier")
+
+    response = DocumentQuestionAgent(
+        CompositionRetriever(),
+        answer_generator=MustNotRun(),
+        claim_support_verifier=MustNotRun(),
+    ).ask("Hybrid Search kết hợp những phương pháp nào?")
+
+    assert response.status == AgentStatus.ANSWERED
+    assert response.answer == "Hybrid Search kết hợp BM25 với Semantic Search."
+    assert response.citations[0].page == 3
+    assert "Hybrid Search kết hợp BM25 với Semantic Search" in response.citations[0].quote
+    assert response.trace[-2].name == "claim_support_check"
+    assert response.trace[-2].status == "accepted"
+
+
+def test_evidence_gate_accepts_explicit_list_answer():
+    result = SearchResult(
+        chunk_id="paper:1",
+        document_id="paper",
+        filename="paper.pdf",
+        page=1,
+        text=(
+            "Các phương pháp truy hồi thông tin bao gồm Keyword Search, "
+            "Semantic Search và Hybrid Search."
+        ),
+        method=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+        score=1.0,
+        semantic_score=0.8,
+        ontology_score=0.9,
+        query_concepts=["InformationRetrieval"],
+        chunk_concepts=["KeywordSearch", "SemanticSearch", "HybridSearch"],
+    )
+
+    decision = EvidenceGate().evaluate(
+        "Truy hồi thông tin có các phương pháp con nào?", [result]
+    )
+
+    assert decision.accepted is True
+
+
+def test_agent_collects_direct_taxonomy_child_evidence_for_list_question():
+    agent = make_agent()
+    agent.retriever.add(
+        [
+            Chunk(
+                id=f"paper:p{page}:c1",
+                document_id="paper",
+                filename="paper.pdf",
+                page=page,
+                text=text,
+                concepts=[concept],
+            )
+            for page, concept, text in [
+                (1, "KeywordSearch", "Keyword search uses BM25 lexical ranking."),
+                (2, "SemanticSearch", "Semantic search uses vector embeddings."),
+                (3, "HybridSearch", "Hybrid search combines lexical and semantic ranks."),
+            ]
+        ]
+    )
+    question = "Truy hồi thông tin có các phương pháp con nào?"
+    original = agent.retriever.search(
+        question,
+        5,
+        SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+        "paper",
+    )
+
+    augmented, children = agent._augment_taxonomy_list_evidence(
+        question,
+        original,
+        limit=5,
+        document_id="paper",
+    )
+
+    assert children == ["HybridSearch", "KeywordSearch", "SemanticSearch"]
+    assert {item.page for item in augmented[:3]} == {1, 2, 3}
+
+    response = agent.ask(question, document_id="paper")
+
+    assert response.status == AgentStatus.ANSWERED
+    assert response.answer == (
+        "Các phương pháp con trực tiếp là Hybrid Search, Keyword Search "
+        "và Semantic Search."
+    )
+    assert {citation.page for citation in response.citations} == {1, 2, 3}
+    assert any(step.name == "taxonomy_evidence" for step in response.trace)
 
 
 def test_default_evidence_gate_uses_development_selected_thresholds():

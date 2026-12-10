@@ -4,11 +4,32 @@ from collections.abc import Iterable
 from app.models import Chunk
 
 _WHITESPACE = re.compile(r"\s+")
+_TERMINAL_PUNCTUATION = (".", "!", "?", ":", ";")
+
+
+def _join_pdf_lines(text: str) -> str:
+    """Keep paragraph boundaries readable without treating wrapped lines as sentences."""
+    lines = [_WHITESPACE.sub(" ", line).strip() for line in text.splitlines()]
+    lines = [line for line in lines if line]
+    joined: list[str] = []
+    for index, line in enumerate(lines):
+        joined.append(line)
+        if index == len(lines) - 1:
+            continue
+        next_line = lines[index + 1]
+        looks_like_heading = (
+            not line.endswith(_TERMINAL_PUNCTUATION)
+            and len(line) <= 80
+            and 4 <= len(line.split()) <= 12
+            and next_line[:1].isupper()
+        )
+        joined.append(". " if looks_like_heading else " ")
+    return "".join(joined)
 
 
 def normalize_text(text: str) -> str:
     """Collapse PDF line breaks and repeated whitespace into readable text."""
-    return _WHITESPACE.sub(" ", text).strip()
+    return _WHITESPACE.sub(" ", _join_pdf_lines(text)).strip()
 
 
 def chunk_pages(

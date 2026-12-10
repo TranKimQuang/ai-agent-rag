@@ -7,6 +7,18 @@ def test_normalize_text() -> None:
     assert normalize_text("AI\n  Agent\tRAG") == "AI Agent RAG"
 
 
+def test_normalize_text_separates_short_heading_from_paragraph() -> None:
+    text = (
+        "Mô hình ngôn ngữ không có truy hồi\n"
+        "Một mô hình ngôn ngữ có thể tạo câu trả lời từ tham số đã học."
+    )
+
+    assert normalize_text(text) == (
+        "Mô hình ngôn ngữ không có truy hồi. "
+        "Một mô hình ngôn ngữ có thể tạo câu trả lời từ tham số đã học."
+    )
+
+
 def test_chunks_keep_page_metadata_and_overlap() -> None:
     chunks = chunk_pages(
         [(2, "one two three four five six")],

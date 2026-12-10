@@ -52,6 +52,10 @@ class IngestResponse(BaseModel):
     concept_links: int = 0
 
 
+class ActiveDocumentResponse(IngestResponse):
+    ready: bool = True
+
+
 class SearchResult(BaseModel):
     chunk_id: str
     document_id: str
@@ -144,4 +148,12 @@ class AskResponse(BaseModel):
     citations: list[Citation] = Field(default_factory=list)
     query_concepts: list[str] = Field(default_factory=list)
     expanded_query: str | None = None
+    evidence: list[SearchResult] = Field(default_factory=list)
     trace: list[AgentStep] = Field(default_factory=list)
+    history_id: str | None = None
+
+
+class FeedbackRequest(BaseModel):
+    rating: str = Field(pattern="^(correct|incomplete|incorrect)$")
+    note: str = Field(default="", max_length=1000)
+    expected_answer: str = Field(default="", max_length=2000)

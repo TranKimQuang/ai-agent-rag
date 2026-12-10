@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Giao diện thử nghiệm Ontology-aware RAG" />
+    <meta name="description" content="Hỏi đáp PDF có kiểm chứng bằng citation" />
     <title>OntoRAG Workspace</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/styles.css?v=ux4" />
   </head>
   <body>
     <div class="ambient ambient-one"></div>
@@ -26,21 +26,25 @@
       </a>
       <div class="topbar-actions">
         <span class="server-status"><i></i> API đang hoạt động</span>
-        <a class="ghost-link" href="/docs" target="_blank" rel="noreferrer">Mở API Docs ↗</a>
+        <button class="topbar-button" id="historyToggle" type="button">Lịch sử <b id="historyCount">0</b></button>
+        <button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false">
+          <span>Chế độ người dùng</span>
+        </button>
+        <a class="ghost-link debug-only" href="/docs" target="_blank" rel="noreferrer">API ↗</a>
       </div>
     </header>
 
     <main class="shell">
       <section class="hero">
         <div>
-          <span class="eyebrow">AI Agent · RAG · Knowledge Graph</span>
-          <h1>Hỏi tài liệu.<br /><em>Hiểu cả mối liên hệ.</em></h1>
+          <span class="eyebrow">Hỏi đáp PDF có kiểm chứng</span>
+          <h1>Hỏi tài liệu.<br /><em>Kiểm chứng nguồn.</em></h1>
           <p>
             Tìm bằng chứng trong PDF bằng tìm kiếm từ khóa, ngữ nghĩa và Ontology.
             Mỗi kết quả đều giữ lại tài liệu, số trang và lý do được xếp hạng.
           </p>
         </div>
-        <div class="hero-stat" aria-label="Trạng thái pipeline">
+        <div class="hero-stat debug-only" aria-label="Trạng thái pipeline">
           <span>Pipeline hiện tại</span>
           <strong>Ontology-aware Retrieval</strong>
           <div class="pipeline-dots" aria-hidden="true">
@@ -71,9 +75,15 @@
             <span>Tạo chỉ mục tài liệu</span><i aria-hidden="true">→</i>
           </button>
 
-          <div class="upload-result hidden" id="uploadResult" aria-live="polite"></div>
+          <div class="upload-result hidden debug-only" id="uploadResult" aria-live="polite"></div>
 
-          <div class="mini-guide">
+          <div class="active-document hidden" id="activeDocument">
+            <span>Tài liệu đang sử dụng</span>
+            <strong id="activeDocumentName"></strong>
+            <small id="activeDocumentMeta"></small>
+          </div>
+
+          <div class="mini-guide debug-only">
             <span>Quy trình</span>
             <ol>
               <li><b>Trích xuất</b> văn bản và số trang</li>
@@ -87,8 +97,8 @@
           <div class="panel-heading search-heading">
             <span class="step">02</span>
             <div>
-              <h2>Khám phá bằng chứng</h2>
-              <p>Đặt câu hỏi và chọn cách hệ thống truy hồi.</p>
+              <h2>Hỏi tài liệu</h2>
+              <p id="scopeLabel">Hãy tạo chỉ mục cho một tệp PDF trước.</p>
             </div>
           </div>
 
@@ -102,12 +112,24 @@
                 placeholder="Ví dụ: Truy hồi thông tin có các phương pháp con nào?"
                 required
               ></textarea>
-              <button class="ask-button" type="submit" aria-label="Tìm kiếm">
-                <span>Tìm bằng chứng</span><i aria-hidden="true">↗</i>
-              </button>
+              <div class="question-actions">
+                <button class="agent-button" id="agentButton" type="button" disabled>
+                  <span>Hỏi Answer Agent</span><i aria-hidden="true">✦</i>
+                </button>
+                <button class="ask-button debug-only" type="submit" aria-label="Tìm kiếm">
+                  <span>Tìm bằng chứng</span><i aria-hidden="true">↗</i>
+                </button>
+              </div>
             </div>
 
-            <fieldset class="method-picker">
+            <p class="agent-note" id="agentNote">
+              Câu trả lời chỉ sử dụng nội dung trong PDF đang hoạt động và luôn kèm nguồn kiểm chứng.
+            </p>
+            <a class="debug-download debug-only" href="/debug/history/download" download>
+              ↓ Tải lịch sử test/debug (.jsonl)
+            </a>
+
+            <fieldset class="method-picker debug-only">
               <legend>Phương pháp truy hồi</legend>
               <label><input type="radio" name="method" value="bm25" /><span>BM25<small>Từ khóa</small></span></label>
               <label><input type="radio" name="method" value="semantic" /><span>Semantic<small>Ngữ nghĩa</small></span></label>
@@ -119,13 +141,64 @@
             </fieldset>
           </form>
 
+          <section class="agent-answer hidden" id="agentAnswer" aria-live="polite">
+            <div class="agent-answer-heading">
+              <div>
+                <span class="agent-kicker">Kết quả Answer Agent</span>
+                <h3 id="agentStatus">Đã trả lời</h3>
+              </div>
+              <span class="confidence-badge" id="agentConfidence"></span>
+            </div>
+            <p class="answer-text" id="agentAnswerText"></p>
+            <div class="answer-concepts debug-only" id="agentConcepts"></div>
+
+            <div class="agent-progress hidden" id="agentProgress" role="status">
+              <div class="progress-bar"><i id="progressBar"></i></div>
+              <ol id="progressSteps"></ol>
+            </div>
+
+            <div class="decision-grid debug-only">
+              <article class="decision-card" id="evidenceGateCard">
+                <span>Evidence gate</span>
+                <strong id="evidenceGateStatus"></strong>
+                <p id="evidenceGateReason"></p>
+              </article>
+              <article class="decision-card" id="ontologyGateCard">
+                <span>Ontology gate</span>
+                <strong id="ontologyGateStatus"></strong>
+                <p id="ontologyGateReason"></p>
+                <div class="gate-features" id="ontologyGateFeatures"></div>
+              </article>
+            </div>
+
+            <div class="citation-section">
+              <div class="subheading">
+                <h4>Citation và bằng chứng</h4>
+                <span id="citationCount"></span>
+              </div>
+              <div class="citation-list" id="citationList"></div>
+            </div>
+
+            <div class="feedback-bar hidden" id="feedbackBar">
+              <span>Kết quả này thế nào?</span>
+              <button type="button" data-rating="correct">Đúng</button>
+              <button type="button" data-rating="incomplete">Thiếu</button>
+              <button type="button" data-rating="incorrect">Sai</button>
+            </div>
+
+            <details class="agent-trace debug-only">
+              <summary>Xem luồng xử lý của Agent</summary>
+              <ol id="agentTrace"></ol>
+            </details>
+          </section>
+
           <div class="empty-state" id="emptyState">
             <span class="empty-orbit" aria-hidden="true"><i></i></span>
             <h3>Kết quả sẽ xuất hiện ở đây</h3>
             <p>Tải một tài liệu, đặt câu hỏi rồi hệ thống sẽ hiển thị các đoạn bằng chứng phù hợp nhất.</p>
           </div>
 
-          <div class="results hidden" id="results" aria-live="polite">
+          <div class="results hidden debug-only" id="results" aria-live="polite">
             <div class="results-toolbar">
               <div><span>Kết quả truy hồi</span><strong id="resultCount"></strong></div>
               <span class="method-badge" id="activeMethod"></span>
@@ -136,6 +209,17 @@
         </section>
       </section>
     </main>
+
+    <aside class="history-drawer" id="historyDrawer" aria-hidden="true">
+      <div class="history-heading">
+        <div><span>Lịch sử theo tài liệu</span><h2>Câu hỏi gần đây</h2></div>
+        <button id="historyClose" type="button" aria-label="Đóng lịch sử">×</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <p>Chưa có câu hỏi nào cho tài liệu này.</p>
+      </div>
+    </aside>
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
     <template id="resultTemplate">
       <article class="result-card">
@@ -159,6 +243,6 @@
     </template>
 
     <div class="toast hidden" id="toast" role="status"></div>
-    <script src="/static/app.js" defer></script>
+    <script src="/static/app.js?v=ux4" defer></script>
   </body>
 </html>
