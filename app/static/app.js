@@ -44,6 +44,13 @@ const agentProgress = document.querySelector("#agentProgress");
 const progressBar = document.querySelector("#progressBar");
 const progressSteps = document.querySelector("#progressSteps");
 const toast = document.querySelector("#toast");
+const questionReview = document.querySelector("#questionReview");
+const questionReviewReason = document.querySelector("#questionReviewReason");
+const questionSuggestion = document.querySelector("#questionSuggestion");
+const acceptQuestionSuggestion = document.querySelector("#acceptQuestionSuggestion");
+const editQuestion = document.querySelector("#editQuestion");
+const answerDetails = document.querySelector("#answerDetails");
+const answerDetailsList = document.querySelector("#answerDetailsList");
 
 let selectedFile = null;
 let currentDocumentId = null;
@@ -138,7 +145,7 @@ searchForm.addEventListener("submit", async (event) => {
 });
 
 agentButton.addEventListener("click", async () => {
-  const query = question.value.trim();
+  let query = question.value.trim();
   if (query.length < 2) {
     question.focus();
     showToast("Hãy nhập câu hỏi có ít nhất 2 ký tự.", true);
@@ -149,9 +156,13 @@ agentButton.addEventListener("click", async () => {
     return;
   }
 
-  showAgentLoading(query);
-  setLoading(agentButton, true, "Agent đang kiểm tra");
+  questionReview.classList.add("hidden");
+  setLoading(agentButton, true, "Đang kiểm tra câu hỏi");
   try {
+    query = await reviewQuestionBeforeAsk(query);
+    if (!query) return;
+    showAgentLoading(query);
+    setLoading(agentButton, true, "Agent đang kiểm tra");
     const payload = { question: query, limit: 5 };
     if (currentDocumentId) payload.document_id = currentDocumentId;
     const response = await fetch("/ask/stream", {
@@ -181,6 +192,41 @@ agentButton.addEventListener("click", async () => {
     setLoading(agentButton, false, "Hỏi Answer Agent");
   }
 });
+
+async function reviewQuestionBeforeAsk(query) {
+  const response = await fetch("/questions/review", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question: query }),
+  });
+  if (response.status === 404) return query;
+  const review = await parseResponse(response);
+  if (!review.needs_confirmation) return query;
+  return waitForQuestionConfirmation(review);
+}
+
+function waitForQuestionConfirmation(review) {
+  questionReviewReason.textContent = review.reason;
+  const suggestion = review.suggested_question;
+  questionSuggestion.textContent = suggestion || "Hãy bổ sung phần còn thiếu rồi gửi lại câu hỏi.";
+  questionSuggestion.classList.toggle("generic", !suggestion);
+  acceptQuestionSuggestion.classList.toggle("hidden", !suggestion);
+  questionReview.classList.remove("hidden");
+  questionReview.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  return new Promise((resolve) => {
+    acceptQuestionSuggestion.onclick = () => {
+      question.value = suggestion;
+      questionReview.classList.add("hidden");
+      resolve(suggestion);
+    };
+    editQuestion.onclick = () => {
+      questionReview.classList.add("hidden");
+      question.focus();
+      resolve(null);
+    };
+  });
+}
 
 question.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !event.shiftKey) {
@@ -310,6 +356,7 @@ function renderAgentAnswer(data) {
   agentConfidence.dataset.confidence = data.confidence;
   updateConfidenceLabel();
   agentAnswerText.textContent = data.answer;
+  renderAnswerDetails(data);
 
   agentConcepts.replaceChildren();
   (data.query_concepts || []).forEach((concept) => {
@@ -345,6 +392,38 @@ function renderAgentAnswer(data) {
   feedbackBar.classList.remove("hidden");
   feedbackBar.querySelectorAll("button").forEach((item) => item.classList.remove("selected"));
   agentAnswer.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderAnswerDetails(data) {
+  answerDetailsList.replaceChildren();
+  answerDetails.classList.add("hidden");
+  answerDetails.open = false;
+  if (data.status !== "answered") return;
+
+  const citations = data.citations || [];
+  const items = [];
+  for (const evidence of data.evidence || []) {
+    let text = String(evidence.text || "").trim();
+    for (const citation of citations) {
+      if (citation.chunk_id === evidence.chunk_id && citation.quote) {
+        text = text.replace(citation.quote, " ");
+      }
+    }
+    text = text.replace(/\s+/g, " ").trim();
+    if (text.length < 60) continue;
+    const key = text.toLocaleLowerCase();
+    if (items.some((item) => item.key === key)) continue;
+    items.push({ key, text: text.slice(0, 700), page: evidence.page, filename: evidence.filename });
+    if (items.length === 2) break;
+  }
+  if (!items.length) return;
+
+  items.forEach((item) => {
+    const article = document.createElement("article");
+    article.innerHTML = `<small>${escapeHtml(item.filename)} · trang ${item.page}</small><p>${escapeHtml(item.text)}</p>`;
+    answerDetailsList.append(article);
+  });
+  answerDetails.classList.remove("hidden");
 }
 
 function confidenceLabel(value) {
@@ -537,6 +616,8 @@ function clearAnswerState() {
   emptyState.classList.remove("hidden");
   feedbackBar.classList.add("hidden");
   question.value = "";
+  questionReview.classList.add("hidden");
+  answerDetails.classList.add("hidden");
 }
 
 async function loadHistory() {
@@ -610,7 +691,12 @@ function formatDuration(milliseconds) {
 async function parseResponse(response) {
   const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.detail || "Không thể xử lý yêu cầu.");
+    const detail = data.detail;
+    throw new Error(
+      typeof detail === "string"
+        ? detail
+        : detail?.message || "Không thể xử lý yêu cầu."
+    );
   }
   return data;
 }

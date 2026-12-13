@@ -388,6 +388,49 @@ def test_rationale_question_rescues_rare_bm25_evidence_for_generation():
     assert any(step.name == "lexical_evidence_rescue" for step in response.trace)
 
 
+def test_rationale_evidence_adds_explanatory_passage_not_only_premise() -> None:
+    premise = SearchResult(
+        chunk_id="paper:p3:premise",
+        document_id="paper",
+        filename="paper.pdf",
+        page=3,
+        text="We call the document index non-parametric memory.",
+        method=SearchMethod.HYBRID,
+        score=1.0,
+    )
+    explanation = SearchResult(
+        chunk_id="paper:p9:reason",
+        document_id="paper",
+        filename="paper.pdf",
+        page=9,
+        text=(
+            "The memory uses raw text, enabling the document index to be updated "
+            "without changing model parameters."
+        ),
+        method=SearchMethod.HYBRID,
+        score=0.8,
+    )
+
+    class RationaleCoverageRetriever:
+        def search(self, query, limit, method, document_id=None):
+            assert "because reason purpose" in query
+            return [explanation]
+
+    agent = DocumentQuestionAgent(RationaleCoverageRetriever())
+    augmented, added = agent._augment_rationale_evidence(
+        "Tại sao tác giả gọi document index là bộ nhớ phi tham số?",
+        [premise],
+        limit=3,
+        document_id="paper",
+    )
+
+    assert added == 1
+    assert [item.chunk_id for item in augmented] == [
+        "paper:p3:premise",
+        "paper:p9:reason",
+    ]
+
+
 def test_list_answer_can_keep_english_item_names_when_citation_matches_subject():
     citation = Citation(
         filename="paper.pdf",
@@ -404,6 +447,42 @@ def test_list_answer_can_keep_english_item_names_when_citation_matches_subject()
 
     assert relevant is True
     assert "citation" in detail
+
+
+def test_short_entity_answer_is_relevant_when_it_appears_in_verified_citation() -> None:
+    citation = Citation(
+        filename="paper.pdf",
+        page=3,
+        chunk_id="paper:p3:c1",
+        quote="We use BART-large, a pre-trained seq2seq transformer.",
+    )
+
+    relevant, detail = DocumentQuestionAgent._answer_addresses_question(
+        "Tác giả sử dụng mô hình nào làm generator cho RAG?",
+        "BART-large. [1]",
+        [citation],
+    )
+
+    assert relevant is True
+    assert "thực thể" in detail
+
+
+def test_number_answer_is_relevant_when_value_appears_in_verified_citation() -> None:
+    citation = Citation(
+        filename="paper.pdf",
+        page=6,
+        chunk_id="paper:p6:c1",
+        quote="RAG-Sequence outperforms BART by 2.6 Bleu points.",
+    )
+
+    relevant, detail = DocumentQuestionAgent._answer_addresses_question(
+        "RAG-Sequence vượt BART bao nhiêu điểm BLEU?",
+        "2.6. [1]",
+        [citation],
+    )
+
+    assert relevant is True
+    assert "Giá trị số" in detail
 
 
 def test_comparative_rationale_adds_same_chunk_anchor_sentence_to_sources():
@@ -523,6 +602,250 @@ def test_agent_can_expose_five_retrieved_chunks_to_generator():
     assert generator.seen == 5
     assert response.status == AgentStatus.ANSWERED
     assert response.citations[0].page == 5
+
+
+def test_agent_prunes_direct_question_context_for_adaptive_generator():
+    class FiveResultRetriever:
+        def search(self, *args):
+            return [
+                SearchResult(
+                    chunk_id=f"paper:p{page}:c1",
+                    document_id="paper",
+                    filename="paper.pdf",
+                    page=page,
+                    text=f"Retrieval collapse evidence from passage {page}.",
+                    method=SearchMethod.HYBRID_ONTOLOGY_RERANK,
+                    score=1.0,
+                    ontology_score=1.0,
+                    query_concepts=["InformationRetrieval"],
+                )
+                for page in range(1, 6)
+            ]
+
+    class AdaptiveGenerator:
+        supports_adaptive_context = True
+        seen = 0
+
+        def generate(self, question, evidence):
+            self.seen = len(evidence)
+            return evidence[0].text
+
+    generator = AdaptiveGenerator()
+    response = DocumentQuestionAgent(
+        FiveResultRetriever(),
+        answer_generator=generator,
+        generation_evidence_limit=5,
+    ).ask("Retrieval collapse là hiện tượng gì?")
+
+    assert generator.seen == 2
+    assert response.status == AgentStatus.ANSWERED
+    assert any(step.name == "context_pruning" for step in response.trace)
+
+
+def test_agent_keeps_full_context_for_generic_list_question():
+    class AdaptiveGenerator:
+        supports_adaptive_context = True
+
+        def generate(self, question, evidence):
+            return evidence[0].text
+
+    agent = DocumentQuestionAgent(
+        FixedRetriever(),
+        answer_generator=AdaptiveGenerator(),
+        generation_evidence_limit=5,
+    )
+    rows = FixedRetriever().search()
+    while len(rows) < 5:
+        rows.append(rows[-1].model_copy(update={"chunk_id": f"extra-{len(rows)}"}))
+
+    selected = agent._generation_evidence(
+        "Hệ thống được đánh giá trên những tác vụ nào?",
+        rows,
+    )
+
+    assert len(selected) == 5
+
+
+def test_agent_keeps_full_context_for_vietnamese_entity_question() -> None:
+    class AdaptiveGenerator:
+        supports_adaptive_context = True
+
+        def generate(self, question, evidence):
+            return evidence[0].text
+
+    agent = DocumentQuestionAgent(
+        FixedRetriever(),
+        answer_generator=AdaptiveGenerator(),
+        generation_evidence_limit=5,
+    )
+    rows = FixedRetriever().search()
+    while len(rows) < 5:
+        rows.append(rows[-1].model_copy(update={"chunk_id": f"entity-{len(rows)}"}))
+
+    selected = agent._generation_evidence(
+        "Tác giả sử dụng mô hình nào làm generator cho RAG?",
+        rows,
+    )
+
+    assert len(selected) == 5
+
+
+def test_list_evidence_augmentation_adds_relation_anchor_and_diverse_pages() -> None:
+    class ListRetriever:
+        ontology = None
+
+        def search(self, query, limit, method, document_id):
+            if method == SearchMethod.HYBRID:
+                return [
+                    SearchResult(
+                        chunk_id="paper:p4:anchor",
+                        document_id="paper",
+                        filename="paper.pdf",
+                        page=4,
+                        text=(
+                            "We evaluate the system in a range of tasks. "
+                            "The experiments include question answering."
+                        ),
+                        method=method,
+                        score=0.8,
+                    ),
+                    SearchResult(
+                        chunk_id="paper:p7:item",
+                        document_id="paper",
+                        filename="paper.pdf",
+                        page=7,
+                        text="Fact verification is another evaluation task.",
+                        method=method,
+                        score=0.7,
+                    ),
+                ]
+            return []
+
+    initial = [
+        SearchResult(
+            chunk_id="paper:p6:result",
+            document_id="paper",
+            filename="paper.pdf",
+            page=6,
+            text="The system reports strong results on a benchmark.",
+            method=SearchMethod.HYBRID_SELECTIVE_ONTOLOGY,
+            score=1.0,
+        )
+    ]
+    agent = DocumentQuestionAgent(ListRetriever(), generation_evidence_limit=5)
+
+    augmented, added = agent._augment_list_evidence(
+        "Hệ thống được đánh giá trên những tác vụ nào?",
+        initial,
+        limit=5,
+        document_id="paper",
+    )
+
+    assert added == 2
+    assert augmented[0].chunk_id == "paper:p4:anchor"
+    assert {item.page for item in augmented} >= {4, 6, 7}
+
+
+def test_comparison_intent_rejects_performance_fact_for_general_difference() -> None:
+    accepted, detail = DocumentQuestionAgent._answer_fulfills_intent(
+        "Method A và Method B khác nhau như thế nào?",
+        "Method A performs better than Method B on accuracy. [1]",
+    )
+
+    assert accepted is False
+    assert "hiệu năng" in detail or "kết quả" in detail
+
+
+def test_comparison_intent_does_not_treat_entity_name_as_mechanism() -> None:
+    accepted, _ = DocumentQuestionAgent._answer_fulfills_intent(
+        "Model-Token và Model-Sequence khác nhau như thế nào?",
+        "Model-Token performs better than Model-Sequence on accuracy. [1]",
+    )
+
+    assert accepted is False
+
+
+def test_comparison_intent_accepts_mechanism_contrast() -> None:
+    accepted, _ = DocumentQuestionAgent._answer_fulfills_intent(
+        "Method A và Method B khác nhau như thế nào?",
+        "Method A uses one document, while Method B can use a different document. [1]",
+    )
+
+    assert accepted is True
+
+
+def test_reason_intent_rejects_supported_restatement_without_reason() -> None:
+    accepted, detail = DocumentQuestionAgent._answer_fulfills_intent(
+        "Tại sao tác giả gọi chỉ mục là bộ nhớ phi tham số?",
+        "Tác giả gọi chỉ mục là bộ nhớ phi tham số. [1]",
+    )
+
+    assert accepted is False
+    assert "nguyên nhân" in detail
+
+
+def test_reason_intent_accepts_explicit_mechanism() -> None:
+    accepted, _ = DocumentQuestionAgent._answer_fulfills_intent(
+        "Tại sao tác giả gọi chỉ mục là bộ nhớ phi tham số?",
+        "Vì chỉ mục không chứa tham số có thể huấn luyện. [1]",
+    )
+
+    assert accepted is True
+
+
+def test_reason_intent_rejects_citation_that_only_repeats_premise() -> None:
+    citation = Citation(
+        filename="paper.pdf",
+        page=3,
+        chunk_id="paper:p3:c1",
+        quote="We refer to the document index as non-parametric memory.",
+    )
+
+    accepted, detail = DocumentQuestionAgent._answer_fulfills_intent(
+        "Tại sao tác giả gọi document index là bộ nhớ phi tham số?",
+        "Vì document index không chứa tham số có thể huấn luyện. [1]",
+        [citation],
+    )
+
+    assert accepted is False
+    assert "citation" in detail.lower()
+
+
+def test_reason_intent_accepts_citation_with_explicit_mechanism() -> None:
+    citation = Citation(
+        filename="paper.pdf",
+        page=9,
+        chunk_id="paper:p9:c1",
+        quote="Raw text enables the document index to be updated independently.",
+    )
+
+    accepted, _ = DocumentQuestionAgent._answer_fulfills_intent(
+        "Tại sao tác giả gọi document index là bộ nhớ phi tham số?",
+        "Vì tri thức nằm trong chỉ mục có thể cập nhật độc lập. [1]",
+        [citation],
+    )
+
+    assert accepted is True
+
+
+def test_reason_intent_accepts_no_improvement_and_simplicity_evidence() -> None:
+    citation = Citation(
+        filename="paper.pdf",
+        page=18,
+        chunk_id="paper:p18:c1",
+        quote=(
+            "We did not find that these improved performance, so in the interests "
+            "of simplicity, we omit them."
+        ),
+    )
+
+    accepted, _ = DocumentQuestionAgent._answer_fulfills_intent(
+        "Vì sao tác giả loại bỏ cơ chế null document?",
+        "Vì cơ chế này không cải thiện hiệu năng nên tác giả loại bỏ để đơn giản hóa. [1]",
+        [citation],
+    )
+
+    assert accepted is True
 
 
 @pytest.mark.parametrize("limit", [0, 6])
@@ -975,7 +1298,7 @@ def test_agent_repairs_overclaimed_answer_to_exact_cited_sentence():
         OneResultRetriever(),
         answer_generator=OverclaimingGenerator(),
         claim_support_verifier=verifier,
-    ).ask("Tại sao hệ thống cần Evidence Gate?")
+    ).ask("Hệ thống làm gì trước khi trả lời?")
 
     assert response.status == AgentStatus.ANSWERED
     assert response.answer.startswith("Agent kiểm tra evidence")

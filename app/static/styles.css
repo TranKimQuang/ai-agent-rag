@@ -120,6 +120,20 @@ body:not(.debug-mode) .debug-only { display: none !important; }
 .agent-answer h3 { font-family: "Source Serif 4", serif; font-size: 21px; margin: 4px 0 0; }
 .confidence-badge { background: white; border: 1px solid var(--line); border-radius: 99px; padding: 6px 9px; font-size: 8px; font-weight: 800; white-space: nowrap; }
 .answer-text { font-family: "Source Serif 4", serif; font-size: 16px; line-height: 1.65; margin: 18px 0 12px; white-space: pre-wrap; }
+.question-review { margin-top: 13px; padding: 13px; border: 1px solid rgba(204,126,43,.35); border-radius: 12px; background: #fff8ea; }
+.question-review > span { color: #9a5a18; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.question-review p { margin: 7px 0; font-size: 11px; color: var(--muted); }
+.question-review blockquote { margin: 8px 0 11px; padding: 10px 12px; border-left: 3px solid #cc7e2b; background: rgba(255,255,255,.72); font-family: "Source Serif 4", serif; font-size: 14px; }
+.question-review blockquote.generic { font-family: inherit; font-size: 11px; }
+.question-review > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.question-review button { border: 1px solid rgba(27,107,80,.22); border-radius: 8px; padding: 8px 11px; background: white; color: var(--green-dark); font-size: 10px; font-weight: 700; cursor: pointer; }
+.question-review button:first-child { background: var(--green); color: white; }
+.answer-details { margin: 12px 0 4px; border: 1px solid var(--line); border-radius: 11px; padding: 0 12px 11px; background: rgba(255,255,255,.55); }
+.answer-details > summary { cursor: pointer; padding: 11px 0 2px; color: var(--green-dark); font-size: 10px; font-weight: 800; }
+.answer-details > p { color: var(--muted); font-size: 8px; line-height: 1.55; }
+.answer-details article { border-top: 1px solid var(--line); padding: 9px 0 2px; }
+.answer-details article small { color: var(--muted); font-size: 8px; }
+.answer-details article p { margin: 5px 0 0; font-family: "Source Serif 4", serif; font-size: 11px; line-height: 1.55; }
 .answer-concepts { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .answer-concepts span { color: var(--green-dark); background: white; border: 1px solid rgba(27,107,80,0.14); padding: 4px 7px; border-radius: 6px; font-size: 8px; font-weight: 700; }
 .answer-concepts small { width: 100%; color: var(--muted); font-size: 8px; margin-top: 3px; }

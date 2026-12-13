@@ -231,6 +231,16 @@ class InMemoryHybridRetriever:
         self.bm25.add(chunks)
         self.semantic.add(chunks)
 
+    def document_terms(self, document_id: str | None = None) -> set[str]:
+        """Return original surface terms for conservative query typo review."""
+        return {
+            term
+            for chunk in self._chunks_by_id.values()
+            if document_id is None or chunk.document_id == document_id
+            for term in _TOKEN.findall(chunk.text)
+            if len(term) >= 5
+        }
+
     def search(
         self,
         query: str,

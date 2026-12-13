@@ -127,6 +127,17 @@ class AskRequest(BaseModel):
     )
 
 
+class QuestionReviewRequest(BaseModel):
+    question: str = Field(min_length=2)
+
+
+class QuestionReviewResponse(BaseModel):
+    needs_confirmation: bool
+    original_question: str
+    suggested_question: str | None = None
+    reason: str = ""
+
+
 class Citation(BaseModel):
     filename: str
     page: int = Field(ge=1)

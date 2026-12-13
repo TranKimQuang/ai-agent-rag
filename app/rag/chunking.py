@@ -20,7 +20,7 @@ def _join_pdf_lines(text: str) -> str:
         looks_like_heading = (
             not line.endswith(_TERMINAL_PUNCTUATION)
             and len(line) <= 80
-            and 4 <= len(line.split()) <= 12
+            and 2 <= len(line.split()) <= 12
             and next_line[:1].isupper()
         )
         joined.append(". " if looks_like_heading else " ")

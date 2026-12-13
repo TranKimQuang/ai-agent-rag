@@ -8,7 +8,7 @@ from app.agent.ollama import (
     ClaimSupportVerdict,
     LocalAnswer,
     SupportVerdict,
-    infer_answer_format,
+    infer_question_intent,
     sentence_sources,
 )
 from app.models import (
@@ -28,11 +28,6 @@ _PAGE_HEADER = re.compile(
     r"^Tài liệu kiểm thử AI Agent \+ RAG \+ Ontology Trang \d+\s+\d+\.\s*",
     re.IGNORECASE,
 )
-_LIST_CATEGORY = re.compile(
-    r"\b(?:method|methods|approach|approaches|type|types|component|components|"
-    r"dataset|datasets|model|models|phuong phap|loai|thanh phan|tap du lieu|mo hinh)\b"
-)
-_LIST_REQUEST = re.compile(r"\b(?:which|what|cac|nhung)\b.*\b(?:nao|gi|are|used)\b")
 _EXPLICIT_LIST_CUE = re.compile(
     r"\b(?:include|includes|including|such as|consists of|comprises|gom|bao gom|"
     r"vi du nhu|cac phuong phap la)\b"
@@ -74,7 +69,61 @@ _EVIDENCE_STOPWORDS = {
     "why",
 }
 _RATIONALE_PREFIXES = ("why", "for what reason", "vi sao", "tai sao")
+_RATIONALE_EVIDENCE_TERMS = {
+    "allow", "allows", "allowing", "because", "consequence", "due", "enable",
+    "enables", "enabling", "external", "fixed", "hence", "makes", "purpose",
+    "improve", "improved", "necessary", "omit", "omitted", "reason", "retrieval",
+    "revise", "revised", "simplicity", "therefore", "thus", "unnecessary", "update",
+    "boi", "cho", "dan", "de", "do", "giup", "nham", "qua", "vi",
+}
+_RATIONALE_QUERY_TERMS = (
+    "because reason purpose enables allows external retrieval fixed update consequence"
+)
+_RATIONALE_QUESTION_WORDS = {
+    "author", "authors", "call", "called", "consider", "considered", "gia", "goi",
+    "tac", "xem",
+}
 _COMPARATIVE_RATIONALE_TERMS = {"better", "compared", "hon", "than", "versus"}
+_LIST_RELATION_TERMS = {
+    "bao", "benchmark", "benchmarks", "comprise", "comprises", "consist",
+    "consists", "danh", "danh gia", "evaluate", "evaluated", "evaluation",
+    "experiment", "experiments", "gom", "include", "includes", "including",
+    "liet", "list", "reported", "su dung", "use", "used",
+}
+_LIST_SLOT_PROFILES = {
+    "task": {
+        "question": {"task", "tasks", "tac", "vu"},
+        "retrieval": {"task", "tasks", "experiment", "experiments", "evaluation"},
+    },
+    "dataset": {
+        "question": {"dataset", "datasets", "du", "lieu", "tap"},
+        "retrieval": {"dataset", "datasets", "benchmark", "benchmarks", "evaluation"},
+    },
+    "method": {
+        "question": {"approach", "approaches", "method", "methods", "phap", "phuong"},
+        "retrieval": {"approach", "approaches", "method", "methods", "propose", "use"},
+    },
+    "model": {
+        "question": {"model", "models", "hinh", "mo"},
+        "retrieval": {"model", "models", "baseline", "baselines", "compare"},
+    },
+    "metric": {
+        "question": {"metric", "metrics", "chi", "do", "so"},
+        "retrieval": {"metric", "metrics", "measure", "score", "scores", "evaluation"},
+    },
+    "component": {
+        "question": {"component", "components", "phan", "thanh"},
+        "retrieval": {"component", "components", "consist", "comprise", "include"},
+    },
+    "label": {
+        "question": {"label", "labels", "nhan"},
+        "retrieval": {"class", "classes", "classification", "label", "labels"},
+    },
+}
+_LIST_QUESTION_WORDS = {
+    "are", "cac", "co", "cua", "duoc", "danh", "gia", "gi", "is", "liet",
+    "nao", "nhung", "on", "required", "tren", "what", "which",
+}
 
 
 class AnswerGenerator(Protocol):
@@ -216,12 +265,11 @@ class EvidenceGate:
 
     @staticmethod
     def _requires_explicit_list(question: str) -> bool:
-        normalized = " ".join(tokenize(question))
-        return bool(_LIST_CATEGORY.search(normalized) and _LIST_REQUEST.search(normalized))
+        return infer_question_intent(question).requires_list
 
     @staticmethod
     def _has_list_support(results: list[SearchResult]) -> bool:
-        exposed = results[:3]
+        exposed = results[:5]
         normalized_text = " ".join(tokenize(" ".join(item.text for item in exposed)))
         if _EXPLICIT_LIST_CUE.search(normalized_text):
             return True
@@ -291,6 +339,53 @@ class DocumentQuestionAgent:
         self.retrieval_method = retrieval_method
         self.generation_evidence_limit = generation_evidence_limit
 
+    def _generation_evidence(self, question: str, results: list[SearchResult]) -> list[SearchResult]:
+        """Use less prompt context for direct questions, preserving recall for synthesis."""
+        if not getattr(self.answer_generator, "supports_adaptive_context", False):
+            return results[: self.generation_evidence_limit]
+
+        normalized = " ".join(tokenize(question))
+        rationale = any(
+            normalized == prefix or normalized.startswith(prefix + " ")
+            for prefix in _RATIONALE_PREFIXES
+        )
+        intent = infer_question_intent(question)
+        answer_format = intent.answer_format
+        if (
+            rationale
+            or answer_format in {"comparison", "short_phrase_or_list"}
+            or intent.requires_list
+        ):
+            limit = self.generation_evidence_limit
+        else:
+            limit = min(2, self.generation_evidence_limit)
+        selected = results[:limit]
+        if answer_format != "comparison":
+            return selected
+
+        performance_terms = {
+            "accuracy", "better", "outperform", "outperforming", "performance",
+            "performs", "result", "results", "score", "scores", "worse",
+            "chinh", "diem", "hieu", "ket", "nang", "qua", "tot",
+        }
+        mechanism_terms = {
+            "approach", "based", "different", "document", "documents", "each", "model",
+            "predict", "same", "token", "use", "uses", "work",
+            "co", "cung", "dung", "hoat", "khac", "moi", "su",
+        }
+        dimension = intent.comparison_dimension
+        question_terms = set(tokenize(question))
+
+        def intent_score(item: SearchResult) -> int:
+            terms = set(tokenize(item.text)) - question_terms
+            mechanism = len(terms.intersection(mechanism_terms))
+            performance = len(terms.intersection(performance_terms))
+            if dimension == "performance":
+                return (performance * 2) - mechanism
+            return (mechanism * 2) - performance
+
+        return sorted(selected, key=intent_score, reverse=True)
+
     def _rationale_lexical_rescue(
         self,
         question: str,
@@ -358,6 +453,162 @@ class DocumentQuestionAgent:
         merged.extend(item for item in results if item.chunk_id != rescued.chunk_id)
         return merged[:limit], rescued
 
+    def _augment_list_evidence(
+        self,
+        question: str,
+        results: list[SearchResult],
+        *,
+        limit: int,
+        document_id: str | None,
+    ) -> tuple[list[SearchResult], int]:
+        """Retrieve relation anchors and diverse sections for distributed list answers."""
+        intent = infer_question_intent(question)
+        if not intent.requires_list or not results:
+            return results, 0
+
+        profile = _LIST_SLOT_PROFILES.get(intent.list_slot or "")
+        slot_terms = set(profile["retrieval"]) if profile else {"items", "categories", "include"}
+        profile_question_terms = set(profile["question"]) if profile else set()
+        subject_terms = {
+            term
+            for term in tokenize(question)
+            if len(term) > 1
+            and term not in _EVIDENCE_STOPWORDS
+            and term not in _LIST_QUESTION_WORDS
+            and term not in profile_question_terms
+        }
+        if not subject_terms:
+            return results, 0
+
+        subject = " ".join(sorted(subject_terms))
+        supplemental_queries = [
+            f"{subject} {' '.join(sorted(slot_terms))}",
+            f"{subject} experiments evaluation include {' '.join(sorted(slot_terms))}",
+        ]
+        pool = list(results)
+        known_ids = {item.chunk_id for item in pool}
+        added = 0
+        for supplemental_query in supplemental_queries:
+            matches = self.retriever.search(
+                supplemental_query,
+                max(limit, self.generation_evidence_limit),
+                SearchMethod.HYBRID,
+                document_id,
+            )
+            for match in matches:
+                if match.chunk_id in known_ids:
+                    continue
+                pool.append(match)
+                known_ids.add(match.chunk_id)
+                added += 1
+
+        subject_terms_for_score = set(subject_terms)
+
+        def coverage_score(item: SearchResult) -> tuple[int, int, float]:
+            sentence_scores = []
+            for sentence in _SENTENCE_BOUNDARY.split(item.text):
+                terms = set(tokenize(sentence))
+                subject_hits = len(terms.intersection(subject_terms_for_score))
+                slot_hits = len(terms.intersection(slot_terms))
+                relation_hits = len(terms.intersection(_LIST_RELATION_TERMS))
+                sentence_scores.append(
+                    (
+                        min(subject_hits, 2) * 5
+                        + min(relation_hits, 3) * 3
+                        + min(slot_hits, 3) * 2,
+                        relation_hits + slot_hits,
+                    )
+                )
+            best_score, best_coverage = max(sentence_scores, default=(0, 0))
+            return best_score, best_coverage, item.score
+
+        ranked = sorted(pool, key=coverage_score, reverse=True)
+        selected: list[SearchResult] = []
+        selected_pages: set[int] = set()
+        for item in ranked:
+            if item.page in selected_pages and len(selected) < min(3, limit):
+                continue
+            selected.append(item)
+            selected_pages.add(item.page)
+            if len(selected) == limit:
+                break
+        if len(selected) < limit:
+            selected_ids = {item.chunk_id for item in selected}
+            selected.extend(
+                item
+                for item in ranked
+                if item.chunk_id not in selected_ids
+            )
+        return selected[:limit], added
+
+    def _augment_rationale_evidence(
+        self,
+        question: str,
+        results: list[SearchResult],
+        *,
+        limit: int,
+        document_id: str | None,
+    ) -> tuple[list[SearchResult], int]:
+        """Add explanatory passages for why questions, not only premise matches."""
+        intent = infer_question_intent(question)
+        if not intent.requires_reason or not results:
+            return results, 0
+
+        subject_terms = {
+            term
+            for term in tokenize(question)
+            if len(term) > 2
+            and term not in _EVIDENCE_STOPWORDS
+            and term not in _RATIONALE_QUESTION_WORDS
+        }
+        if not subject_terms:
+            return results, 0
+
+        supplemental_query = (
+            f"{' '.join(sorted(subject_terms))} {_RATIONALE_QUERY_TERMS}"
+        )
+        supplemental = self.retriever.search(
+            supplemental_query,
+            max(limit, self.generation_evidence_limit + 2),
+            SearchMethod.HYBRID,
+            document_id,
+        )
+        pool = list(results)
+        known_ids = {item.chunk_id for item in pool}
+        added = 0
+        for item in supplemental:
+            if item.chunk_id in known_ids:
+                continue
+            pool.append(item)
+            known_ids.add(item.chunk_id)
+            added += 1
+        if not added:
+            return results, 0
+
+        def explanation_score(item: SearchResult) -> tuple[int, int, float]:
+            best = (0, 0)
+            for sentence in _SENTENCE_BOUNDARY.split(item.text):
+                terms = set(tokenize(sentence))
+                subject_hits = len(terms.intersection(subject_terms))
+                reason_hits = len(terms.intersection(_RATIONALE_EVIDENCE_TERMS))
+                score = min(subject_hits, 3) * 4 + min(reason_hits, 3) * 5
+                best = max(best, (score, reason_hits))
+            return best[0], best[1], item.score
+
+        # Preserve the best premise match, then favor passages that actually state
+        # a mechanism/cause. This keeps "why" retrieval from returning only a
+        # sentence that repeats the proposition in the question.
+        selected = [results[0]]
+        selected_ids = {results[0].chunk_id}
+        for item in sorted(pool, key=explanation_score, reverse=True):
+            if item.chunk_id in selected_ids:
+                continue
+            selected.append(item)
+            selected_ids.add(item.chunk_id)
+            if len(selected) == limit:
+                break
+        return selected, added
+
     def ask(
         self,
         question: str,
@@ -384,6 +635,18 @@ class DocumentQuestionAgent:
             document_id,
         )
         results, lexical_rescue = self._rationale_lexical_rescue(
+            question,
+            results,
+            limit=limit,
+            document_id=document_id,
+        )
+        results, rationale_evidence_added = self._augment_rationale_evidence(
+            question,
+            results,
+            limit=limit,
+            document_id=document_id,
+        )
+        results, list_evidence_added = self._augment_list_evidence(
             question,
             results,
             limit=limit,
@@ -417,6 +680,28 @@ class DocumentQuestionAgent:
                     detail=(
                         "Đã bổ sung một đoạn BM25 chứa từ khóa hiếm của câu hỏi "
                         f"(trang {lexical_rescue.page})."
+                    ),
+                )
+            )
+        if rationale_evidence_added:
+            trace.append(
+                AgentStep(
+                    name="rationale_evidence_coverage",
+                    status="completed",
+                    detail=(
+                        "Đã truy hồi bổ sung các đoạn nêu nguyên nhân/cơ chế cho câu hỏi "
+                        f"tại sao; thêm {rationale_evidence_added} chunk ứng viên."
+                    ),
+                )
+            )
+        if list_evidence_added:
+            trace.append(
+                AgentStep(
+                    name="list_evidence_coverage",
+                    status="completed",
+                    detail=(
+                        "Đã truy hồi bổ sung và xếp hạng đa dạng cho câu hỏi danh sách; "
+                        f"thêm {list_evidence_added} chunk ứng viên trước khi chọn top-{limit}."
                     ),
                 )
             )
@@ -503,13 +788,47 @@ class DocumentQuestionAgent:
         if composition_response is not None:
             return composition_response
 
-        generation_evidence = results[: self.generation_evidence_limit]
+        generation_evidence = self._generation_evidence(question, results)
+        if len(generation_evidence) < min(len(results), self.generation_evidence_limit):
+            trace.append(
+                AgentStep(
+                    name="context_pruning",
+                    status="completed",
+                    detail=(
+                        f"Đã rút context sinh câu trả lời từ "
+                        f"{min(len(results), self.generation_evidence_limit)} xuống "
+                        f"{len(generation_evidence)} đoạn theo loại câu hỏi."
+                    ),
+                )
+            )
         progress(
             "answer_generation",
             f"Đang sinh câu trả lời từ {len(generation_evidence)} đoạn bằng chứng.",
             62,
         )
         generated = self.answer_generator.generate(question, generation_evidence)
+        run_info_getter = getattr(self.answer_generator, "last_run_info", None)
+        if callable(run_info_getter):
+            run_info = run_info_getter()
+            if run_info:
+                model = run_info.get("model", "local")
+                route = run_info.get("route", "direct")
+                attempts = int(run_info.get("attempts") or 1)
+                total_ms = float(run_info.get("total_ms") or 0)
+                load_ms = float(run_info.get("load_ms") or 0)
+                generated_tokens = int(run_info.get("generated_tokens") or 0)
+                trace.append(
+                    AgentStep(
+                        name="generation_timing",
+                        status="completed",
+                        detail=(
+                            f"Model {model}; route={route}; {attempts} lượt; "
+                            f"Ollama cộng dồn {total_ms / 1000:.2f}s "
+                            f"(nạp model {load_ms / 1000:.2f}s); "
+                            f"{generated_tokens} token đầu ra."
+                        ),
+                    )
+                )
         progress("answer_generation", "Đã sinh các claim ứng viên.", 76)
         # Source integrity is checked here; semantic entailment still needs evaluation.
         is_llm = isinstance(generated, LocalAnswer)
@@ -693,7 +1012,11 @@ class DocumentQuestionAgent:
                     )
                 )
             has_supported_claim = any(item.supported for item in report.verdicts)
-            if not report.all_supported and not has_supported_claim:
+            if (
+                not report.all_supported
+                and not has_supported_claim
+                and not infer_question_intent(question).requires_reason
+            ):
                 repaired = self._repair_claims_to_cited_evidence(
                     generated,
                     generation_evidence,
@@ -848,6 +1171,39 @@ class DocumentQuestionAgent:
                     trace=trace,
                 )
         if is_llm:
+            intent_ok, intent_detail = self._answer_fulfills_intent(
+                question,
+                answer,
+                citations,
+            )
+            if not intent_ok:
+                trace.extend(
+                    [
+                        AgentStep(
+                            name="answer_intent",
+                            status="rejected",
+                            detail=intent_detail,
+                        ),
+                        AgentStep(
+                            name="citation_validation",
+                            status="rejected",
+                            detail=(
+                                "Citation hỗ trợ claim nhưng claim không lấp đúng "
+                                "ô thông tin mà câu hỏi yêu cầu."
+                            ),
+                        ),
+                    ]
+                )
+                return AskResponse(
+                    question=question,
+                    status=AgentStatus.INSUFFICIENT_EVIDENCE,
+                    answer=INSUFFICIENT_EVIDENCE_MESSAGE,
+                    confidence=0.0,
+                    query_concepts=first.query_concepts if first else [],
+                    expanded_query=first.expanded_query if first else None,
+                    evidence=results,
+                    trace=trace,
+                )
             relevant, relevance_detail = self._answer_addresses_question(
                 question,
                 answer,
@@ -944,6 +1300,64 @@ class DocumentQuestionAgent:
         )
 
     @staticmethod
+    def _answer_fulfills_intent(
+        question: str,
+        answer: str,
+        citations: list[Citation] | None = None,
+    ) -> tuple[bool, str]:
+        """Reject a supported claim when it fills a different answer slot."""
+        intent = infer_question_intent(question)
+        normalized_answer = " ".join(tokenize(re.sub(r"\s*\[\d+\]", "", answer)))
+        answer_terms = set(tokenize(re.sub(r"\s*\[\d+\]", "", answer))) - set(
+            tokenize(question)
+        )
+        if intent.requires_reason:
+            reason_patterns = (
+                r"\b(?:because|due to|since|therefore|thus|allows|enables|so that|"
+                r"vi|do|boi|nham|de|giup|cho phep|qua do|dan den)\b"
+            )
+            if re.search(reason_patterns, normalized_answer) is None:
+                return False, (
+                    "Câu hỏi yêu cầu nguyên nhân/cơ chế nhưng câu trả lời chỉ nêu lại "
+                    "sự kiện hoặc tên gọi, chưa có quan hệ lý do."
+                )
+            if citations is not None:
+                cited_terms = set(
+                    tokenize(" ".join(citation.quote for citation in citations))
+                )
+                if not cited_terms.intersection(_RATIONALE_EVIDENCE_TERMS):
+                    return False, (
+                        "Câu trả lời có dạng nguyên nhân nhưng citation chỉ nêu lại tiền đề, "
+                        "chưa chứa phát biểu về nguyên nhân, cơ chế hoặc hệ quả."
+                    )
+        if intent.answer_format != "comparison":
+            return True, "Không phải câu so sánh nên không áp dụng comparison-slot guard."
+
+        performance_terms = {
+            "accuracy", "better", "outperform", "outperforming", "performance",
+            "performs", "result", "results", "score", "scores", "worse",
+            "chinh", "diem", "hieu", "ket", "nang", "qua", "tot",
+        }
+        mechanism_terms = {
+            "approach", "based", "different", "document", "documents", "each", "model",
+            "predict", "same", "token", "use", "uses", "work",
+            "co", "cung", "dung", "hoat", "khac", "moi", "su",
+        }
+        has_performance = bool(answer_terms.intersection(performance_terms))
+        has_mechanism = bool(answer_terms.intersection(mechanism_terms))
+        if intent.comparison_dimension in {"general", "mechanism"}:
+            if has_performance and not has_mechanism:
+                return False, (
+                    "Câu hỏi yêu cầu khác biệt cơ chế/đặc điểm nhưng câu trả lời chỉ "
+                    "nêu chênh lệch kết quả hoặc hiệu năng."
+                )
+            if not has_mechanism:
+                return False, "Câu trả lời chưa nêu hành vi hoặc cơ chế khác nhau của hai phía."
+        if intent.comparison_dimension == "performance" and not has_performance:
+            return False, "Câu hỏi yêu cầu so sánh kết quả nhưng câu trả lời không nêu metric/kết quả."
+        return True, "Câu trả lời phù hợp chiều so sánh được yêu cầu."
+
+    @staticmethod
     def _answer_addresses_question(
         question: str,
         answer: str,
@@ -985,7 +1399,25 @@ class DocumentQuestionAgent:
                 + ", ".join(sorted(shared))
                 + "."
             )
-        if infer_answer_format(question) == "short_phrase_or_list" and citations:
+        intent = infer_question_intent(question)
+        if intent.answer_format == "number" and citations:
+            answer_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)?\b", answer))
+            cited_numbers = set(
+                re.findall(
+                    r"\b\d+(?:[.,]\d+)?\b",
+                    " ".join(item.quote for item in citations),
+                )
+            )
+            if answer_numbers.intersection(cited_numbers):
+                return True, (
+                    "Giá trị số của đáp án xuất hiện trực tiếp trong citation đã xác minh."
+                )
+        if intent.requires_list and len(citations) >= 2:
+            return True, (
+                "Câu trả lời liệt kê nhiều mục có citation riêng; bỏ qua đối chiếu từ khóa "
+                "khác ngôn ngữ sau khi claim đã được xác minh."
+            )
+        if intent.answer_format == "short_phrase_or_list" and citations:
             cited_terms = set(tokenize(" ".join(item.quote for item in citations)))
             cited_shared = focus_terms.intersection(cited_terms)
             if cited_shared:
@@ -993,6 +1425,17 @@ class DocumentQuestionAgent:
                     "Các mục trả lời có citation giữ đúng chủ thể của câu hỏi: "
                     + ", ".join(sorted(cited_shared))
                     + "."
+                )
+            # A short entity/label can legitimately be in another language and
+            # share no words with a Vietnamese question. At this point its claim
+            # and citation have already passed support verification, so require
+            # the returned entity itself to occur in the cited text.
+            entity_terms = {
+                term for term in answer_terms if len(term) > 1 and term not in {"yes", "no"}
+            }
+            if entity_terms and entity_terms.issubset(cited_terms) and len(entity_terms) <= 6:
+                return True, (
+                    "Đáp án thực thể ngắn xuất hiện trực tiếp trong citation đã xác minh."
                 )
         missing = sorted(focus_terms - shared)
         return False, (

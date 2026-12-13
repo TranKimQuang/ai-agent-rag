@@ -19,6 +19,18 @@ def test_normalize_text_separates_short_heading_from_paragraph() -> None:
     )
 
 
+def test_normalize_text_separates_appendix_heading_from_paragraph() -> None:
+    text = (
+        "H Retrieval Collapse\n"
+        "In preliminary experiments, the retriever learned to return the same documents."
+    )
+
+    assert normalize_text(text) == (
+        "H Retrieval Collapse. "
+        "In preliminary experiments, the retriever learned to return the same documents."
+    )
+
+
 def test_chunks_keep_page_metadata_and_overlap() -> None:
     chunks = chunk_pages(
         [(2, "one two three four five six")],

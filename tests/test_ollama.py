@@ -10,8 +10,14 @@ from app.agent.ollama import (
     OllamaAnswerGenerator,
     OllamaAnswerSupportVerifier,
     OllamaClaimSupportVerifier,
+    RoutedOllamaAnswerGenerator,
+    RoutedOllamaClaimSupportVerifier,
+    answer_matches_question_language,
+    extractive_definition_answer,
     infer_answer_format,
+    infer_question_intent,
     ontology_relations,
+    requires_complex_answer_model,
 )
 from app.models import OntologyRelation, SearchMethod, SearchResult
 
@@ -96,7 +102,10 @@ def test_local_generation_uses_structured_local_request():
         ("Do they evaluate on QASPER?", "boolean"),
         ("How many papers are evaluated?", "number"),
         ("By how much does accuracy improve?", "number"),
+        ("RAG vượt BART bao nhiêu điểm BLEU?", "number"),
         ("What models are tested?", "short_phrase_or_list"),
+        ("Tác giả sử dụng mô hình nào làm generator?", "short_phrase_or_list"),
+        ("FEVER sử dụng ba nhãn phân loại nào?", "short_phrase_or_list"),
         ("Tác giả Jujutsu Kaisen là ai?", "short_phrase_or_list"),
         ("Jujutsu Kaisen do ai sáng tác?", "short_phrase_or_list"),
         ("Ai là đạo diễn của bộ phim?", "short_phrase_or_list"),
@@ -108,6 +117,256 @@ def test_local_generation_uses_structured_local_request():
 )
 def test_infer_answer_format(question, expected) -> None:
     assert infer_answer_format(question) == expected
+
+
+def test_question_intent_recognizes_generic_task_list() -> None:
+    intent = infer_question_intent("Hệ thống được đánh giá trên những tác vụ nào?")
+
+    assert intent.requires_list is True
+    assert intent.answer_format == "short_phrase_or_list"
+    assert intent.list_slot == "task"
+
+
+@pytest.mark.parametrize(
+    ("question", "slot"),
+    [
+        ("Những bộ dữ liệu nào được sử dụng?", "dataset"),
+        ("Các phương pháp nào được so sánh?", "method"),
+        ("Which metrics are reported?", "metric"),
+        ("What components are included?", "component"),
+        ("FEVER sử dụng ba nhãn phân loại nào?", "label"),
+    ],
+)
+def test_question_intent_preserves_requested_list_entity_type(question, slot) -> None:
+    assert infer_question_intent(question).list_slot == slot
+
+
+def test_question_intent_recognizes_reason_slot() -> None:
+    assert infer_question_intent("Tại sao hệ thống cần evidence?").requires_reason is True
+
+
+def test_question_intent_recognizes_quantified_label_list() -> None:
+    intent = infer_question_intent("FEVER sử dụng ba nhãn phân loại nào?")
+
+    assert intent.requires_list is True
+    assert intent.list_slot == "label"
+
+
+def test_language_guard_rejects_english_prose_for_vietnamese_question() -> None:
+    answer = LocalAnswer.model_validate(
+        {
+            "answerable": True,
+            "claims": [
+                {
+                    "text": "The model is more factual than the baseline.",
+                    "sources": [{"sentence_id": "e1s1"}],
+                }
+            ],
+        }
+    )
+
+    assert answer_matches_question_language("Mô hình khác baseline thế nào?", answer) is False
+
+
+def test_language_guard_allows_short_technical_labels() -> None:
+    answer = LocalAnswer.model_validate(
+        {
+            "answerable": True,
+            "claims": [
+                {
+                    "text": "supports, refutes, not enough info",
+                    "sources": [{"sentence_id": "e1s1"}],
+                }
+            ],
+        }
+    )
+
+    assert answer_matches_question_language("Các nhãn nào được sử dụng?", answer) is True
+
+
+def test_question_intent_distinguishes_comparison_dimension() -> None:
+    assert (
+        infer_question_intent("Method A và Method B khác nhau như thế nào?")
+        .comparison_dimension
+        == "general"
+    )
+    assert (
+        infer_question_intent("So sánh độ chính xác của Method A và Method B")
+        .comparison_dimension
+        == "performance"
+    )
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ("Retrieval collapse là hiện tượng gì?", False),
+        ("Tác giả của bài báo là ai?", False),
+        ("Vì sao retrieval collapse xảy ra?", True),
+        ("RAG-Sequence khác RAG-Token như thế nào?", True),
+        ("Hệ thống được đánh giá trên những tác vụ nào?", True),
+        ("FEVER sử dụng ba nhãn phân loại nào?", False),
+    ],
+)
+def test_complex_model_routing(question, expected) -> None:
+    assert requires_complex_answer_model(question) is expected
+
+
+def test_routed_generator_uses_small_model_for_direct_question():
+    class StubGenerator:
+        def __init__(self, name):
+            self.name = name
+            self.called = False
+
+        def generate(self, question, items):
+            self.called = True
+            return LocalAnswer.model_validate(output())
+
+        def last_run_info(self):
+            return {"model": self.name, "total_ms": 1200}
+
+    small = StubGenerator("small")
+    large = StubGenerator("large")
+    generator = RoutedOllamaAnswerGenerator(
+        simple_model="small",
+        complex_model="large",
+        simple_generator=small,
+        complex_generator=large,
+    )
+
+    generator.generate("BM25 là gì?", evidence())
+
+    assert small.called is True
+    assert large.called is False
+    assert generator.last_run_info()["route"] == "simple"
+
+
+def test_routed_generator_uses_large_model_directly_for_complex_question() -> None:
+    class StubGenerator:
+        def __init__(self, result):
+            self.result = result
+            self.called = False
+
+        def generate(self, question, items):
+            self.called = True
+            return self.result
+
+        def last_run_info(self):
+            return {"total_ms": 1000, "attempts": 1}
+
+    small = StubGenerator(LocalAnswer.model_validate(output()))
+    large = StubGenerator(LocalAnswer.model_validate(output()))
+    generator = RoutedOllamaAnswerGenerator(
+        simple_generator=small,
+        complex_generator=large,
+    )
+
+    generator.generate("Vì sao RAG cần retrieval?", evidence())
+
+    assert small.called is False
+    assert large.called is True
+    assert generator.last_run_info()["route"] == "complex"
+
+
+def test_routed_generator_keeps_bounded_label_list_on_small_model() -> None:
+    class StubGenerator:
+        def __init__(self, result, total_ms):
+            self.result = result
+            self.total_ms = total_ms
+            self.called = False
+
+        def generate(self, question, items):
+            self.called = True
+            return self.result
+
+        def last_run_info(self):
+            return {"total_ms": self.total_ms, "attempts": 1}
+
+    small = StubGenerator(LocalAnswer.model_validate(output()), 1000)
+    large = StubGenerator(LocalAnswer.model_validate(output()), 2000)
+    generator = RoutedOllamaAnswerGenerator(
+        simple_model="small",
+        complex_model="large",
+        simple_generator=small,
+        complex_generator=large,
+    )
+
+    result = generator.generate("FEVER sử dụng ba nhãn phân loại nào?", evidence())
+    info = generator.last_run_info()
+
+    assert result.answerable is True
+    assert small.called is True
+    assert large.called is False
+    assert info["route"] == "simple"
+    assert info["total_ms"] == 1000
+
+
+@pytest.mark.parametrize(
+    ("question", "expected_route"),
+    [
+        ("BM25 là gì?", "simple"),
+        ("FEVER sử dụng ba nhãn phân loại nào?", "simple"),
+        ("Vì sao RAG cần retrieval?", "complex"),
+        ("RAG-Sequence khác RAG-Token như thế nào?", "complex"),
+    ],
+)
+def test_routed_claim_verifier_matches_question_complexity(
+    question, expected_route
+) -> None:
+    class StubVerifier:
+        def __init__(self):
+            self.called = False
+
+        def verify(self, question, answer, items):
+            self.called = True
+            return ClaimSupportReport.model_validate(
+                {
+                    "verdicts": [
+                        {
+                            "claim_index": 1,
+                            "supported": True,
+                                "confidence": 1.0,
+                            "reason": "Evidence directly supports the claim.",
+                        }
+                    ]
+                }
+            )
+
+    simple = StubVerifier()
+    complex_ = StubVerifier()
+    verifier = RoutedOllamaClaimSupportVerifier(
+        simple_verifier=simple,
+        complex_verifier=complex_,
+    )
+
+    verifier.verify(question, LocalAnswer.model_validate(output()), evidence())
+
+    assert simple.called is (expected_route == "simple")
+    assert complex_.called is (expected_route == "complex")
+
+
+def test_verbatim_definition_can_skip_model_generation():
+    items = evidence()
+    items[0].text = (
+        "RAG là viết tắt của Retrieval-Augmented Generation. "
+        "Hệ thống truy hồi bằng chứng trước khi sinh câu trả lời."
+    )
+
+    result = extractive_definition_answer("RAG là gì?", items)
+
+    assert result is not None
+    text, citations = result.validated_answer(items)
+    assert text == "RAG là viết tắt của Retrieval-Augmented Generation. [1]"
+    assert citations[0].quote.startswith("RAG là viết tắt")
+
+
+def test_definition_fast_path_rejects_cross_language_evidence():
+    result = extractive_definition_answer(
+        "RAG là gì?",
+        evidence(),
+    )
+
+    assert result is None
 
 
 @pytest.mark.parametrize(
@@ -122,7 +381,7 @@ def test_comparison_generation_keeps_only_direct_contrast_claim():
         "answerable": True,
         "claims": [
             {
-                "text": "RAG-Sequence uses one document, while RAG-Token may vary it.",
+                "text": "RAG-Sequence dùng một tài liệu, còn RAG-Token có thể thay đổi.",
                 "sources": [{"sentence_id": "e1s1"}],
             },
             {
@@ -151,6 +410,41 @@ def test_comparison_generation_keeps_only_direct_contrast_claim():
 
     assert len(result.claims) == 1
     assert result.claims[0].text.startswith("RAG-Sequence")
+
+
+def test_explanation_generation_keeps_only_direct_claim():
+    data = {
+        "answerable": True,
+        "claims": [
+            {
+                "text": "Retrieval collapse là lỗi không truy hồi được bằng chứng liên quan.",
+                "sources": [{"sentence_id": "e1s1"}],
+            },
+            {
+                "text": "This background detail should not be in the main answer.",
+                "sources": [{"sentence_id": "e1s1"}],
+            },
+        ],
+    }
+
+    def handler(request):
+        body = json.loads(request.content)
+        assert body["format"]["properties"]["claims"]["maxItems"] == 1
+        assert body["options"]["num_predict"] == 180
+        assert "Omit background, causes and consequences" in body["messages"][0][
+            "content"
+        ]
+        return httpx.Response(
+            200,
+            json={"done": True, "message": {"content": json.dumps(data)}},
+        )
+
+    result = OllamaAnswerGenerator(transport=httpx.MockTransport(handler)).generate(
+        "Retrieval collapse là hiện tượng gì?",
+        evidence(),
+    )
+
+    assert len(result.claims) == 1
 
 
 @pytest.mark.parametrize(
@@ -202,6 +496,32 @@ def test_sentence_ids_can_reference_a_fifth_exposed_chunk():
     assert citations[0].chunk_id == "p5"
 
 
+def test_overlapping_chunks_with_same_quote_share_one_citation_marker() -> None:
+    items = [
+        evidence()[0].model_copy(update={"chunk_id": "p1"}),
+        evidence()[0].model_copy(update={"chunk_id": "p2"}),
+    ]
+    result = LocalAnswer.model_validate(
+        {
+            "answerable": True,
+            "claims": [
+                {
+                    "text": "BM25 uses keywords.",
+                    "sources": [
+                        {"sentence_id": "e1s1"},
+                        {"sentence_id": "e2s1"},
+                    ],
+                }
+            ],
+        }
+    )
+
+    text, citations = result.validated_answer(items)
+
+    assert text == "BM25 uses keywords. [1]"
+    assert len(citations) == 1
+
+
 def test_unseen_sentence_is_rejected():
     items = evidence()
     items[0].text = "x" * 1800 + ". Hidden sentence."
@@ -229,13 +549,85 @@ def test_transient_invalid_output_is_retried_once():
         content = "not json" if attempts == 1 else json.dumps(output())
         return httpx.Response(200, json={"done": True, "message": {"content": content}})
 
-    result = OllamaAnswerGenerator(
+    generator = OllamaAnswerGenerator(
         transport=httpx.MockTransport(handler),
         max_attempts=2,
-    ).generate("What does BM25 use?", evidence())
+    )
+    result = generator.generate("What does BM25 use?", evidence())
 
     assert attempts == 2
     assert result.answerable is True
+    assert generator.last_run_info()["attempts"] == 2
+
+
+def test_language_retry_includes_targeted_correction() -> None:
+    attempts = 0
+
+    def handler(request):
+        nonlocal attempts
+        attempts += 1
+        body = json.loads(request.content)
+        if attempts == 1:
+            content = {
+                "answerable": True,
+                "claims": [
+                    {
+                        "text": "The index is called non-parametric memory because it stores knowledge externally.",
+                        "sources": [{"sentence_id": "e1s1"}],
+                    }
+                ],
+            }
+        else:
+            assert body["messages"][-1]["role"] == "user"
+            assert "Write the claim in Vietnamese" in body["messages"][-1]["content"]
+            assert "This is a why question" in body["messages"][-1]["content"]
+            content = {
+                "answerable": True,
+                "claims": [
+                    {
+                        "text": "Vì chỉ mục lưu tri thức bên ngoài mô hình.",
+                        "sources": [{"sentence_id": "e1s1"}],
+                    }
+                ],
+            }
+        return httpx.Response(
+            200,
+            json={"done": True, "message": {"content": json.dumps(content)}},
+        )
+
+    result = OllamaAnswerGenerator(
+        transport=httpx.MockTransport(handler),
+        max_attempts=2,
+    ).generate("Tại sao chỉ mục là bộ nhớ phi tham số?", evidence())
+
+    assert attempts == 2
+    assert result.claims[0].text.startswith("Vì")
+
+
+def test_semantically_invalid_structured_output_becomes_safe_refusal() -> None:
+    data = {
+        "answerable": True,
+        "claims": [
+            {
+                "text": "The index is a memory.",
+                "sources": [{"sentence_id": "e1s1"}],
+            }
+        ],
+    }
+    generator = OllamaAnswerGenerator(
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(
+                200,
+                json={"done": True, "message": {"content": json.dumps(data)}},
+            )
+        ),
+        max_attempts=2,
+    )
+
+    result = generator.generate("Tại sao chỉ mục là bộ nhớ?", evidence())
+
+    assert result.answerable is False
+    assert result.claims == []
 
 
 def test_support_verifier_uses_exact_question_answer_and_quotes():

@@ -192,3 +192,17 @@ async def test_repeated_question_uses_verified_answer_cache(
     assert any(
         step["name"] == "answer_cache" for step in second.json()["trace"]
     )
+
+
+@pytest.mark.anyio
+async def test_question_review_stops_obvious_missing_prefix_before_retrieval(
+    client: httpx.AsyncClient,
+) -> None:
+    review = await client.post(
+        "/questions/review",
+        json={"question": "ì sao RAG cần retrieval?"},
+    )
+
+    assert review.status_code == 200
+    assert review.json()["needs_confirmation"] is True
+    assert review.json()["suggested_question"] == "Vì sao RAG cần retrieval?"

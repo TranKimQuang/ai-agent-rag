@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -308,7 +309,9 @@ class OllamaResultExtractor:
         for _attempt in range(self.max_attempts):
             try:
                 with httpx.Client(
-                    base_url="http://127.0.0.1:11434",
+                    base_url=os.getenv(
+                        "OLLAMA_BASE_URL", "http://127.0.0.1:11434"
+                    ).rstrip("/"),
                     timeout=240,
                     trust_env=False,
                     transport=self.transport,

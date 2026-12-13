@@ -1,6 +1,7 @@
 import json
 import os
 from collections import OrderedDict
+from contextlib import asynccontextmanager
 from hashlib import sha256
 from pathlib import Path
 from queue import Queue
@@ -13,9 +14,10 @@ from fastapi.staticfiles import StaticFiles
 
 from app.agent.ollama import (
     GenerationError,
-    OllamaAnswerGenerator,
     OllamaAnswerSupportVerifier,
-    OllamaClaimSupportVerifier,
+    RoutedOllamaAnswerGenerator,
+    RoutedOllamaClaimSupportVerifier,
+    preload_ollama_model,
 )
 from app.agent.service import DocumentQuestionAgent
 from app.debug_history import QueryHistoryStore
@@ -31,11 +33,14 @@ from app.models import (
     OntologyExpansionResponse,
     OntologyQueryResponse,
     OntologySummary,
+    QuestionReviewRequest,
+    QuestionReviewResponse,
     SearchMethod,
     SearchResponse,
 )
 from app.ontology.nli import SentenceTransformerNliScorer
 from app.ontology.service import OntologyService
+from app.question_review import review_question
 from app.rag.chunking import chunk_pages
 from app.rag.pdf_reader import PdfReadError, extract_pdf_pages
 from app.rag.reranker import (
@@ -56,7 +61,24 @@ ontology = OntologyService(
     query_linking_threshold=0.55,
     query_phrase_linking=True,
 )
-app = FastAPI(title="AI Agent + RAG")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if (
+        os.getenv("ANSWER_BACKEND", "ollama") == "ollama"
+        and os.getenv("OLLAMA_PRELOAD", "true").lower() != "false"
+    ):
+        Thread(
+            target=preload_ollama_model,
+            args=(os.getenv("OLLAMA_SIMPLE_MODEL", "qwen3:4b"),),
+            daemon=True,
+            name="ollama-preload",
+        ).start()
+    yield
+
+
+app = FastAPI(title="AI Agent + RAG", lifespan=lifespan)
 document_store: dict[str, tuple[str, bytes]] = {}
 active_document: IngestResponse | None = None
 runtime_lock = RLock()
@@ -103,6 +125,20 @@ def _store_cached_answer(request: AskRequest, response: AskResponse) -> None:
         answer_cache.move_to_end(key)
         while len(answer_cache) > ANSWER_CACHE_LIMIT:
             answer_cache.popitem(last=False)
+
+
+def _require_complete_question(question: str) -> None:
+    document_id = active_document.document_id if active_document else None
+    review = review_question(question, retriever.document_terms(document_id))
+    if review.needs_confirmation:
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "code": "question_confirmation_required",
+                "message": review.reason,
+                "suggested_question": review.suggested_question,
+            },
+        )
 retriever = InMemoryHybridRetriever(
     semantic_encoder=embedding_encoder,
     ontology_service=ontology,
@@ -122,6 +158,8 @@ if answer_support_check not in {"off", "ollama", "ollama_claim"}:
 if answer_support_check != "off" and answer_backend != "ollama":
     raise ValueError("ANSWER_SUPPORT_CHECK requires ANSWER_BACKEND=ollama")
 ollama_model = os.getenv("OLLAMA_MODEL", "qwen3:8b")
+ollama_simple_model = os.getenv("OLLAMA_SIMPLE_MODEL", "qwen3:4b")
+ollama_verifier_model = os.getenv("OLLAMA_VERIFIER_MODEL", ollama_simple_model)
 claim_nli_scorer = SentenceTransformerNliScorer(
     os.getenv(
         "CLAIM_NLI_MODEL",
@@ -143,17 +181,17 @@ agent_retrieval_method = SearchMethod(
 question_agent = DocumentQuestionAgent(
     retriever,
     answer_generator=(
-        OllamaAnswerGenerator(ollama_model)
+        RoutedOllamaAnswerGenerator(ollama_simple_model, ollama_model)
         if answer_backend == "ollama"
         else None
     ),
     answer_support_verifier=(
-        OllamaAnswerSupportVerifier(ollama_model)
+        OllamaAnswerSupportVerifier(ollama_verifier_model)
         if answer_support_check == "ollama"
         else None
     ),
     claim_support_verifier=(
-        OllamaClaimSupportVerifier(ollama_model)
+        RoutedOllamaClaimSupportVerifier(ollama_simple_model, ollama_model)
         if answer_support_check == "ollama_claim"
         else None
     ),
@@ -190,17 +228,17 @@ def build_document_runtime() -> tuple[
     new_agent = DocumentQuestionAgent(
         new_retriever,
         answer_generator=(
-            OllamaAnswerGenerator(ollama_model)
+            RoutedOllamaAnswerGenerator(ollama_simple_model, ollama_model)
             if answer_backend == "ollama"
             else None
         ),
         answer_support_verifier=(
-            OllamaAnswerSupportVerifier(ollama_model)
+            OllamaAnswerSupportVerifier(ollama_verifier_model)
             if answer_support_check == "ollama"
             else None
         ),
         claim_support_verifier=(
-            OllamaClaimSupportVerifier(ollama_model)
+            RoutedOllamaClaimSupportVerifier(ollama_simple_model, ollama_model)
             if answer_support_check == "ollama_claim"
             else None
         ),
@@ -327,8 +365,24 @@ def search(
     )
 
 
+@app.post("/questions/review", response_model=QuestionReviewResponse)
+def inspect_question(request: QuestionReviewRequest) -> QuestionReviewResponse:
+    document_id = active_document.document_id if active_document else None
+    review = review_question(
+        request.question,
+        retriever.document_terms(document_id),
+    )
+    return QuestionReviewResponse(
+        needs_confirmation=review.needs_confirmation,
+        original_question=request.question,
+        suggested_question=review.suggested_question,
+        reason=review.reason,
+    )
+
+
 @app.post("/ask", response_model=AskResponse)
 def ask(request: AskRequest) -> AskResponse:
+    _require_complete_question(request.question)
     if active_document is None:
         raise HTTPException(status_code=409, detail="Index a PDF before asking a question")
     if request.document_id is not None and request.document_id != active_document.document_id:
@@ -376,6 +430,7 @@ def ask(request: AskRequest) -> AskResponse:
 
 @app.post("/ask/stream", response_class=StreamingResponse)
 def ask_stream(request: AskRequest) -> StreamingResponse:
+    _require_complete_question(request.question)
     if active_document is None:
         raise HTTPException(status_code=409, detail="Index a PDF before asking a question")
     if request.document_id is not None and request.document_id != active_document.document_id:

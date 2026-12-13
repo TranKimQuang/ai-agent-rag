@@ -125,6 +125,15 @@
             <p class="agent-note" id="agentNote">
               Câu trả lời chỉ sử dụng nội dung trong PDF đang hoạt động và luôn kèm nguồn kiểm chứng.
             </p>
+            <section class="question-review hidden" id="questionReview" role="alert">
+              <span>Cần xác nhận câu hỏi</span>
+              <p id="questionReviewReason"></p>
+              <blockquote id="questionSuggestion"></blockquote>
+              <div>
+                <button id="acceptQuestionSuggestion" type="button">Đúng, dùng câu này</button>
+                <button id="editQuestion" type="button">Sửa lại câu hỏi</button>
+              </div>
+            </section>
             <a class="debug-download debug-only" href="/debug/history/download" download>
               ↓ Tải lịch sử test/debug (.jsonl)
             </a>
@@ -150,6 +159,11 @@
               <span class="confidence-badge" id="agentConfidence"></span>
             </div>
             <p class="answer-text" id="agentAnswerText"></p>
+            <details class="answer-details hidden" id="answerDetails">
+              <summary>Chi tiết mở rộng</summary>
+              <p>Các đoạn liên quan lấy trực tiếp từ tài liệu; phần này không làm chậm bước sinh câu trả lời chính.</p>
+              <div id="answerDetailsList"></div>
+            </details>
             <div class="answer-concepts debug-only" id="agentConcepts"></div>
 
             <div class="agent-progress hidden" id="agentProgress" role="status">
@@ -243,6 +257,6 @@
     </template>
 
     <div class="toast hidden" id="toast" role="status"></div>
-    <script src="/static/app.js?v=ux4" defer></script>
+    <script src="/static/app.js?v=ux5" defer></script>
   </body>
 </html>

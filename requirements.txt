@@ -13,6 +13,7 @@ pgvector
 rdflib
 owlrl
 pyshacl
+pyspellchecker>=0.8,<1
 httpx
 pytest
 ruff
