@@ -1,6 +1,17 @@
 # THEO DÕI TIẾN ĐỘ ĐỒ ÁN AI AGENT + RAG
 
-Cập nhật gần nhất: 08/12/2026
+Cập nhật gần nhất: mốc đóng gói 24/12/2026
+
+### Mốc 13–24/12/2026: Hoàn thiện báo cáo trước bảo vệ
+
+- [x] Cải thiện định tuyến Answer Agent và xử lý câu hỏi ở commit `bb74cbf`.
+- [x] Hoàn thành đối chứng whole-answer và claim-level trên tập độc lập. Giữ kết quả chấm tay 20 câu theo ba tiêu chí riêng: 8/20 câu trả lời đúng, 13/20 citation hỗ trợ trực tiếp hoặc một phần và 15/20 quyết định trả lời hoặc từ chối phù hợp. Tài liệu đối chiếu nằm trong gói bàn giao, mục `02_KetQua/ClaimVerification/`.
+- [x] Bổ sung vào Word/PDF công thức confidence, sáu thành phần và giả mã Selective Ontology, quy trình evidence path, hướng dẫn dùng ứng dụng và phân tích gate. Thống kê 26 ca không bật gồm 22 ca thiếu liên kết concept đủ tin cậy, 2 ca thiếu quan hệ hỗ trợ và 2 ca có liên kết yếu hoặc mơ hồ.
+- [x] Bổ sung kết quả pilot Result Graph với LLM và SHACL. Trên 15 context được rà soát có hiển thị đề xuất AI, exact-tuple Precision/Recall/F1 là 1,000/0,333/0,500. Đây là rà soát có hỗ trợ, chưa phải bộ nhãn mù độc lập.
+- [x] Giữ nguyên final unseen test đã khóa (20 paper, 28 câu). Recall@5 giữ ở 0,4286, MRR@5 từ 0,3286 lên 0,3315, nDCG@5 từ 0,3303 lên 0,3318. Gate bật 2/28 câu, cải thiện hạng bằng chứng chuẩn ở một câu và không làm xấu câu nào.
+- [x] Cập nhật mục lục, xuất PDF từ Word và đóng lại ZIP bàn giao gồm Word/PDF, OWL, kết quả thực nghiệm và link mã nguồn. Đã đối chiếu checksum với các tệp trong ZIP.
+- [ ] Quay video demo. Kịch bản đã có: tải và lập chỉ mục PDF, thử các chế độ truy hồi, minh họa gate bật/tắt, mở evidence path và citation đúng trang, thử một câu thiếu bằng chứng.
+- [ ] Rà lần cuối phần trình bày theo email ngày 02/12: bảng CI 95%, quan hệ và điểm trước–sau của hai ca gate bật, ví dụ SPARQL có đầu ra, độ đồng thuận và số liệu đối chứng verifier. Kiểm tra tài liệu tham khảo, cấu hình demo so với README và quyền mở repo. Không dùng final test để tinh chỉnh.
 
 ### Mới nhất: Ổn định API và hoàn thiện giao diện Answer Agent
 
@@ -1221,7 +1232,8 @@ Mỗi khi hoàn thành một phần:
 - [x] Hoàn thiện giao diện Answer Agent: hiển thị câu trả lời/từ chối, confidence,
   concept, evidence gate, Selective Ontology gate cùng feature, citation, evidence
   path, trace xử lý và liên kết mở đúng trang PDF đã tải trong phiên chạy.
-- [ ] Mở rộng báo cáo Word, kiểm tra lại checksum gói nộp và quay video demo.
+- [x] Mở rộng báo cáo Word và kiểm tra lại checksum gói nộp ở mốc 24/12.
+- [ ] Quay video demo theo kịch bản ở mốc 24/12.
 
 # Mốc 08/12/2026: UX hỏi đáp theo một tài liệu
 
