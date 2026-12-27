@@ -8,6 +8,7 @@ from numpy.typing import NDArray
 from rank_bm25 import BM25Okapi
 
 from app.models import Chunk, ConceptLinkingMethod, SearchMethod, SearchResult
+from app.ontology.dataset_evidence import asks_for_dataset, dataset_evidence
 from app.ontology.service import OntologyService
 
 _TOKEN = re.compile(r"\w+", re.UNICODE)
@@ -306,6 +307,22 @@ class InMemoryHybridRetriever:
             )
         if method == SearchMethod.HYBRID_ONTOLOGY_GRAPH:
             return self._search_with_graph_candidates(query, limit, document_id)
+        if method in (
+            SearchMethod.HYBRID_CONFIDENCE_ONTOLOGY_GRAPH,
+            SearchMethod.HYBRID_CONFIDENCE_RESULT_GRAPH,
+        ):
+            return self._search_confidence_graph(query, limit, document_id, method)
+        if method in (
+            SearchMethod.HYBRID_CROSS_ENCODER,
+            SearchMethod.HYBRID_EVIDENCE_ONTOLOGY,
+            SearchMethod.HYBRID_ROLE_EVIDENCE,
+        ):
+            baseline, ontology = self.rank_evidence_pair(
+                query, limit, document_id,
+                include_ontology=method != SearchMethod.HYBRID_CROSS_ENCODER,
+                role_aware=method == SearchMethod.HYBRID_ROLE_EVIDENCE,
+            )
+            return baseline if method == SearchMethod.HYBRID_CROSS_ENCODER else ontology
         if method == SearchMethod.HYBRID_ONTOLOGY_CROSS_ENCODER:
             if self.cross_encoder_reranker is None:
                 raise SemanticModelError("Cross-encoder reranker is not configured")
@@ -504,6 +521,178 @@ class InMemoryHybridRetriever:
                 )
             results.append(by_id[chunk_id].model_copy(update=update))
         return results
+
+    def rank_evidence_pair(
+        self, query: str, limit: int = 5, document_id: str | None = None,
+        *, include_ontology: bool = True, role_aware: bool = False,
+    ) -> tuple[list[SearchResult], list[SearchResult]]:
+        """Same Hybrid pool and cross-encoder scores for a paired ontology ablation."""
+        if self.cross_encoder_reranker is None:
+            raise SemanticModelError("Cross-encoder reranker is not configured")
+        depth = max(limit * 4, 20)
+        candidates = self._rank_hybrid_candidates(query, depth, document_id)
+        if not candidates:
+            return [], []
+        ranked = self.cross_encoder_reranker.rerank(query, candidates)
+        low = min(item.score for item in ranked)
+        high = max(item.score for item in ranked)
+        spread = high - low
+        baseline = [
+            item.model_copy(update={
+                "method": SearchMethod.HYBRID_CROSS_ENCODER,
+                "score": (item.score - low) / spread if spread > 0 else 1.0,
+            })
+            for item in ranked
+        ]
+        if role_aware:
+            return baseline[:limit], self.rank_dataset_role_evidence(query, baseline, limit)
+        if self.ontology is None or not include_ontology:
+            return baseline[:limit], [
+                item.model_copy(update={"method": SearchMethod.HYBRID_EVIDENCE_ONTOLOGY})
+                for item in baseline[:limit]
+            ]
+
+        expansion = self.ontology.expand_query(query, document_id=document_id)
+        graph_by_id = {}
+        for path in self.ontology.result_evidence_candidates(
+            query, document_id=document_id, limit=max(len(self._chunks_by_id), 1)
+        ):
+            previous = graph_by_id.get(path.chunk_id)
+            if previous is None or path.score > previous.score:
+                graph_by_id[path.chunk_id] = path
+        enhanced = []
+        for item in baseline:
+            match = self.ontology.score_context(
+                query, item.text, query_concepts=expansion.query_concepts,
+                chunk_concepts=item.chunk_concepts, chunk_id=item.chunk_id,
+            )
+            path = graph_by_id.get(item.chunk_id)
+            graph_score = path.score if path else 0.0
+            signal = min(max(match.score, graph_score, 0.0), 1.0)
+            # Ontology can distinguish near-tied evidence but cannot rescue
+            # a passage scored irrelevant by the question-passage model alone.
+            score = item.score * (1.0 + 0.10 * signal)
+            enhanced.append(item.model_copy(update={
+                "method": SearchMethod.HYBRID_EVIDENCE_ONTOLOGY,
+                "score": score, "ontology_score": signal,
+                "query_concepts": match.query_concepts,
+                "evidence_path": path.evidence_path if path else [],
+                "ontology_explanation": (
+                    f"{match.explanation} Result path score={graph_score:.3f}; "
+                    f"normalized cross-encoder={item.score:.3f}."
+                ),
+            }))
+        return baseline[:limit], sorted(enhanced, key=lambda item: item.score, reverse=True)[:limit]
+
+    @staticmethod
+    def rank_dataset_role_evidence(
+        query: str, baseline: list[SearchResult], limit: int,
+    ) -> list[SearchResult]:
+        """Use explicitly named dataset evidence only when Dataset is the target role."""
+        targeted = asks_for_dataset(query)
+        enhanced = []
+        for item in baseline:
+            evidence = dataset_evidence(item) if targeted else None
+            signal = evidence.score if evidence else 0.0
+            enhanced.append(item.model_copy(update={
+                "method": SearchMethod.HYBRID_ROLE_EVIDENCE,
+                "score": item.score * (1.0 + 0.10 * signal),
+                "ontology_score": signal,
+                "query_concepts": ["Dataset"] if targeted else [],
+                "evidence_path": list(evidence.path) if evidence else [],
+                "ontology_explanation": (
+                    "Named dataset evidence: " + ", ".join(evidence.names)
+                    if evidence else "No supported target-role evidence."
+                ),
+            }))
+        return sorted(enhanced, key=lambda item: item.score, reverse=True)[:limit]
+
+    def _search_confidence_graph(
+        self,
+        query: str,
+        limit: int,
+        document_id: str | None,
+        method: SearchMethod,
+    ) -> list[SearchResult]:
+        """Experimental bounded graph bonus with independent text relevance."""
+        depth = max(limit * 4, 20)
+        hybrid = self._rank_hybrid_candidates(query, depth, document_id)
+        if self.ontology is None or not hybrid:
+            return [item.model_copy(update={"method": method}) for item in hybrid[:limit]]
+
+        scoped_count = sum(
+            document_id is None or chunk.document_id == document_id
+            for chunk in self._chunks_by_id.values()
+        )
+        if method == SearchMethod.HYBRID_CONFIDENCE_RESULT_GRAPH:
+            graph = self.ontology.result_evidence_candidates(
+                query, document_id=document_id, limit=max(scoped_count, 1)
+            )
+        else:
+            graph = self.ontology.graph_chunk_candidates(
+                query, document_id=document_id,
+                include_related=self.graph_include_related,
+                limit=max(scoped_count, 1),
+            )
+        if not graph:
+            return [item.model_copy(update={"method": method}) for item in hybrid[:limit]]
+
+        # Query similarity breaks graph-score ties independently of chunk IDs.
+        lexical = self.bm25.search(query, scoped_count, document_id)
+        semantic = self.semantic.search(query, scoped_count, document_id)
+        bm25 = {item.chunk_id: item.score for item in lexical}
+        cosine = {item.chunk_id: item.score for item in semantic}
+        full_rrf: dict[str, float] = {}
+        for ranking in (lexical, semantic):
+            for rank, item in enumerate(ranking, 1):
+                full_rrf[item.chunk_id] = (
+                    full_rrf.get(item.chunk_id, 0.0) + 1 / (self.rrf_k + rank)
+                )
+        max_bm25 = max(bm25.values(), default=0.0) or 1.0
+        max_cosine = max(cosine.values(), default=0.0) or 1.0
+        max_rrf = hybrid[0].score
+        pool_floor = hybrid[-1].score
+        # One graph contribution per chunk, choosing the strongest path.
+        best = {}
+        for candidate in graph:
+            prior = best.get(candidate.chunk_id)
+            if prior is None or candidate.score > prior.score:
+                best[candidate.chunk_id] = candidate
+
+        results = {item.chunk_id: item.model_copy(update={"method": method}) for item in hybrid}
+        for chunk_id, candidate in best.items():
+            chunk = self._chunks_by_id.get(chunk_id)
+            if chunk is None or (document_id is not None and chunk.document_id != document_id):
+                continue
+            relevance = 0.5 * (
+                bm25.get(chunk_id, 0.0) / max_bm25
+                + cosine.get(chunk_id, 0.0) / max_cosine
+            )
+            confidence = min(max(candidate.score, 0.0), 1.0)
+            bonus = 0.15 * max_rrf * confidence * relevance
+            if bonus == 0:
+                continue
+            previous = results.get(chunk_id)
+            # An outside-pool candidate must earn promotion through graph evidence.
+            base = previous.score if previous else min(full_rrf.get(chunk_id, 0.0), pool_floor)
+            if previous is None:
+                previous = SearchResult(
+                    chunk_id=chunk_id, document_id=chunk.document_id,
+                    filename=chunk.filename, page=chunk.page, text=chunk.text,
+                    method=method, score=base, chunk_concepts=chunk.concepts,
+                    bm25_score=bm25.get(chunk_id), semantic_score=cosine.get(chunk_id),
+                )
+            results[chunk_id] = previous.model_copy(update={
+                "score": base + bonus,
+                "ontology_score": confidence,
+                "query_concepts": candidate.query_concepts,
+                "evidence_path": getattr(candidate, "evidence_path", []),
+                "ontology_explanation": (
+                    f"{candidate.explanation} Text relevance={relevance:.3f}; "
+                    f"graph bonus={bonus:.6f}; base RRF={base:.6f}."
+                ),
+            })
+        return sorted(results.values(), key=lambda item: item.score, reverse=True)[:limit]
 
     def _search_hybrid(
         self, query: str, limit: int, document_id: str | None = None

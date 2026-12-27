@@ -1,0 +1,62 @@
+{
+  "development": {
+    "hybrid_result_fact_cross_encoder_vs_hybrid25_cross_encoder": {
+      "macro_delta": 0.009009009009009009,
+      "wins": 1,
+      "losses": 0,
+      "ties": 73,
+      "paper_bootstrap_95ci": [
+        0.0,
+        0.02898550724637681
+      ]
+    },
+    "hybrid_selective_ontology_vs_hybrid": {
+      "macro_delta": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 74,
+      "paper_bootstrap_95ci": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "paper_disjoint_replay": {
+    "hybrid_result_fact_cross_encoder_vs_hybrid25_cross_encoder": {
+      "macro_delta": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 28,
+      "paper_bootstrap_95ci": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "prior_ai_audit_agreement": {
+    "sufficient": {
+      "minicheck_complete": 16,
+      "minicheck_incomplete": 2
+    },
+    "partial": {
+      "minicheck_complete": 1,
+      "minicheck_incomplete": 9
+    },
+    "alternative": {
+      "minicheck_complete": 0,
+      "minicheck_incomplete": 1
+    },
+    "unclear": {
+      "minicheck_complete": 0,
+      "minicheck_incomplete": 3
+    },
+    "probable": {
+      "minicheck_complete": 1,
+      "minicheck_incomplete": 2
+    },
+    "none": {
+      "minicheck_complete": 0,
+      "minicheck_incomplete": 5
+    }
+  }
+}

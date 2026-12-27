@@ -1,7 +1,7 @@
 import numpy as np
 
 from app.models import Chunk, SearchMethod
-from app.ontology.service import OntologyService
+from app.ontology.service import OntologyMatch, OntologyService, ResultEvidenceCandidate
 from app.rag.retriever import (
     InMemoryBM25Retriever,
     InMemoryHybridRetriever,
@@ -591,3 +591,74 @@ def test_result_graph_retrieval_returns_evidence_path() -> None:
     fused = next(result for result in hybrid_graph if result.chunk_id == "paper:p2:c1")
     assert fused.method == SearchMethod.HYBRID_RESULT_GRAPH
     assert fused.evidence_path
+
+
+def test_confidence_graph_caps_bonus_and_ignores_duplicate_paths(monkeypatch) -> None:
+    ontology = OntologyService()
+    retriever = InMemoryHybridRetriever(semantic_encoder=FakeEncoder(), ontology_service=ontology)
+    retriever.add([
+        Chunk(id="strong", document_id="paper", filename="p.pdf", page=1,
+              text="car vehicle automobile"),
+        Chunk(id="weak", document_id="paper", filename="p.pdf", page=2,
+              text="unrelated alternative"),
+        Chunk(id="foreign", document_id="other", filename="o.pdf", page=1,
+              text="car vehicle"),
+    ])
+    query = "car vehicle"
+    baseline = retriever.search(query, method=SearchMethod.HYBRID, document_id="paper")
+    candidate = ResultEvidenceCandidate("weak", 0.25, [], "r1", [], "weak role")
+    duplicate = ResultEvidenceCandidate("weak", 0.1, [], "r2", [], "weaker role")
+    foreign = ResultEvidenceCandidate("foreign", 1.0, [], "r3", [], "foreign")
+    monkeypatch.setattr(ontology, "result_evidence_candidates",
+                        lambda *args, **kwargs: [candidate, duplicate, foreign])
+    result = retriever.search(query, method=SearchMethod.HYBRID_CONFIDENCE_RESULT_GRAPH,
+                              document_id="paper")
+    assert result[0].chunk_id == baseline[0].chunk_id == "strong"
+    weak = next(item for item in result if item.chunk_id == "weak")
+    previous = next(item for item in baseline if item.chunk_id == "weak")
+    assert 0 < weak.score - previous.score <= baseline[0].score * 0.15 * 0.25
+    assert weak.ontology_score == 0.25
+    assert all(item.document_id == "paper" for item in result)
+
+
+def test_confidence_ontology_graph_preserves_hybrid_without_candidates(monkeypatch) -> None:
+    ontology = OntologyService()
+    retriever = InMemoryHybridRetriever(semantic_encoder=FakeEncoder(), ontology_service=ontology)
+    retriever.add([Chunk(id="a", document_id="paper", filename="p.pdf", page=1, text="car vehicle")])
+    monkeypatch.setattr(ontology, "graph_chunk_candidates", lambda *args, **kwargs: [])
+    baseline = retriever.search("car", method=SearchMethod.HYBRID, document_id="paper")
+    result = retriever.search("car", method=SearchMethod.HYBRID_CONFIDENCE_ONTOLOGY_GRAPH,
+                              document_id="paper")
+    assert [(r.chunk_id, r.score) for r in result] == [(r.chunk_id, r.score) for r in baseline]
+    assert result[0].method == SearchMethod.HYBRID_CONFIDENCE_ONTOLOGY_GRAPH
+
+
+def test_evidence_ranking_uses_same_pool_and_only_promotes_relevant_matches(monkeypatch) -> None:
+    class ScoredReranker:
+        def rerank(self, query, candidates):
+            scores = {"topic": 10.0, "answer": 9.5, "irrelevant": -10.0}
+            return sorted(
+                [candidate.model_copy(update={"score": scores[candidate.chunk_id]})
+                 for candidate in candidates],
+                key=lambda candidate: candidate.score, reverse=True,
+            )
+
+    ontology = OntologyService()
+    retriever = InMemoryHybridRetriever(
+        semantic_encoder=FakeEncoder(), ontology_service=ontology,
+        cross_encoder_reranker=ScoredReranker(),
+    )
+    retriever.add([
+        Chunk(id=key, document_id="paper", filename="p.pdf", page=i,
+              text=f"car {key}")
+        for i, key in enumerate(("topic", "answer", "irrelevant"), 1)
+    ])
+    monkeypatch.setattr(ontology, "result_evidence_candidates", lambda *args, **kwargs: [])
+    monkeypatch.setattr(ontology, "score_context", lambda *args, **kwargs: OntologyMatch(
+        score=0.0 if kwargs["chunk_id"] == "topic" else 1.0,
+        query_concepts=[], chunk_concepts=[], explanation="test",
+    ))
+    baseline, enhanced = retriever.rank_evidence_pair("car", 3, "paper")
+    assert [item.chunk_id for item in baseline] == ["topic", "answer", "irrelevant"]
+    assert [item.chunk_id for item in enhanced] == ["answer", "topic", "irrelevant"]
+    assert enhanced[-1].score == 0.0

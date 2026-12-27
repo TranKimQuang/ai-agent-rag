@@ -1,0 +1,41 @@
+{
+  "strata": {
+    "strict_miss": {
+      "partial": 5,
+      "sufficient": 7,
+      "probable": 1,
+      "none": 5,
+      "alternative": 1,
+      "unclear": 1
+    },
+    "strict_hit": {
+      "partial": 5,
+      "sufficient": 11,
+      "unclear": 2,
+      "probable": 2
+    }
+  },
+  "sufficient": {
+    "sample_count": 18,
+    "sample_rate": 0.45,
+    "miss_count": 7,
+    "hit_count": 11,
+    "stratified_weighted_estimate": 0.495945945945946
+  },
+  "sufficient_or_probable": {
+    "sample_count": 21,
+    "sample_rate": 0.525,
+    "miss_count": 8,
+    "hit_count": 13,
+    "stratified_weighted_estimate": 0.5824324324324325
+  },
+  "sufficient_probable_or_partial": {
+    "sample_count": 31,
+    "sample_rate": 0.775,
+    "miss_count": 13,
+    "hit_count": 18,
+    "stratified_weighted_estimate": 0.8324324324324325
+  },
+  "official_hit5": 0.7297297297297297,
+  "audit_sample_strict_hit5": 0.5
+}

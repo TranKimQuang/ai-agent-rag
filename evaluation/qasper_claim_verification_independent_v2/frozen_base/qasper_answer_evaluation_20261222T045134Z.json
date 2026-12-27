@@ -1,0 +1,1738 @@
+{
+  "metadata": {
+    "purpose": "development_answer_evaluation_not_heldout",
+    "source": "evaluation\\qasper_claim_verification_independent_v2\\source_papers.json",
+    "retrieval_dataset": "evaluation\\qasper_claim_verification_independent_v2\\qasper_claim_verification.json",
+    "split": "claim_verification_independent_v2",
+    "model": "qwen3:4b",
+    "retrieval_method": "hybrid_selective_ontology",
+    "generation_evidence_limit": 3,
+    "answer_support_mode": "off",
+    "reranker_model": null,
+    "selection": "one question per distinct paper first",
+    "concept_links": 359,
+    "created_at": "2026-12-22T04:51:33.999863+00:00"
+  },
+  "summary": {
+    "questions": 20,
+    "answerable_questions": 14,
+    "unanswerable_questions": 6,
+    "requested_unanswerable_questions": 6,
+    "answer_f1": 0.2611111111111111,
+    "evidence_f1": 0.3,
+    "citation_precision": 0.3,
+    "citation_recall": 0.3,
+    "answerable_answer_f1": 0.015873015873015872,
+    "answerable_evidence_f1": 0.07142857142857142,
+    "answerable_citation_precision": 0.07142857142857142,
+    "answerable_citation_recall": 0.07142857142857142,
+    "answerable_answered": 4,
+    "unanswerable_refused": 5,
+    "unanswerable_refusal_rate": 0.8333333333333334,
+    "generation_errors": 0,
+    "mean_elapsed_seconds": 8.74835
+  },
+  "cases": [
+    {
+      "question_id": "f4e17b14318b9f67d60a8a2dad1f6b506a10ab36",
+      "paper_id": "1606.01404",
+      "question": "How is the generative model evaluated?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Comparing BLEU score of model with and without attention",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1606.01404:s6:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 34.067,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "11ed8c4d98a4e8994990edba54319efe9c6745f2",
+      "paper_id": "1606.06361",
+      "question": "What knowledge bases do they use?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "NELL",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1606.06361:s0:p3"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "ontology\nknowledge base",
+      "citation_chunk_ids": [
+        "qasper:1606.06361:s1:p5"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 88.176,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ],
+      "generated_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "ontology",
+            "sources": [
+              {
+                "sentence_id": "e1s2"
+              }
+            ]
+          },
+          {
+            "text": "knowledge base",
+            "sources": [
+              {
+                "sentence_id": "e1s2"
+              }
+            ]
+          }
+        ]
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1606.06361:s1:p5",
+          "document_id": "1606.06361",
+          "filename": "qasper-1606.06361.json",
+          "page": 14,
+          "text": "Background. Our parser incorporates prior knowledge to guide its search, such as from an ontology and the set of beliefs in a knowledge base. Using this kind of approach, the parser can be biased to find context-appropriate interpretations in otherwise ambiguous or terse utterances. While systems such as DurrettK14, NakasholeM15, KimMoldovan1995, and Salloum09 use background knowledge about the semantic types of different noun phrases to improve their ability to perform entity linking, co-reference resolution, prepositional phrase attachment, information extraction, and question answering, and systems such as RatinovR12, DurrettK14, and ProkofyevTLVDC15 link noun phrases to Wikipedia entries to improve their ability to resolve co-references, these uses of background knowledge remain fragmentary. Krishnamurthy2014 developed a CCG parser that incorporates background knowledge from a knowledge base during training through distant supervision, but their method is not able to do so during parsing. Our parser can be trained once, and then applied to a variety of settings, each with a different context or semantic prior.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 7.57217259975466,
+          "semantic_score": 0.46722474694252014,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "DistantSupervision",
+            "EntityLinking",
+            "QuestionAnswering"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1606.06361:s0:p2",
+          "document_id": "1606.06361",
+          "filename": "qasper-1606.06361.json",
+          "page": 3,
+          "text": "Introduction. The thesis underlying our research is that natural language understanding requires a belief system; that is, a large set of pre-existing beliefs related to the domain of discourse. Clearly, young children have many beliefs about the world when they learn language, and in fact, the process of learning language is largely one of learning to ground the meanings of words and sentences in these non-linguistically acquired beliefs. In some ways, the idea that language understanding requires a belief system is not new, as natural language researchers have been saying for years that background knowledge is essential to reducing ambiguity in sentence meanings BIBREF8 , BIBREF9 , BIBREF10 , BIBREF11 . But despite this general acknowledgement of the importance of background knowledge, we see very few natural language understanding systems that actually employ a large belief system as the basis for comprehending sentence meanings, and for determining whether the meaning of a new sentence contradicts, extends, or is already present in its belief system.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9684999677377725,
+          "bm25_score": 4.435442001013983,
+          "semantic_score": 0.445392370223999,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1606.06361:s0:p1",
+          "document_id": "1606.06361",
+          "filename": "qasper-1606.06361.json",
+          "page": 2,
+          "text": "Introduction. Knowledge plays a critical role in natural language understanding. The formalisms used by most semantic parsing approaches require an ontology of entities and predicates, with which the semantic content of sentences can be represented. Moreover, even seemingly trivial sentences may have a large number of ambiguous interpretations. Consider the sentence “She started the machine with the GPU,” for example. Without additional knowledge, such as the fact that “machine” can refer to computing devices that contain GPUs, or that computers generally contain devices such as GPUs, the reader cannot determine whether the GPU is part of the machine or if the GPU is a device that is used to start machines.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9629899284067466,
+          "bm25_score": 3.250815911157244,
+          "semantic_score": 0.5730515122413635,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ]
+    },
+    {
+      "question_id": "281cb27cfa0eea12180fd82ae33035945476609e",
+      "paper_id": "1607.00424",
+      "question": "What do they learn jointly?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "relations",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1607.00424:s7:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Joint learning",
+      "citation_chunk_ids": [
+        "qasper:1607.00424:s7:p0"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 10.682,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ],
+      "generated_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Joint learning",
+            "sources": [
+              {
+                "sentence_id": "e1s1"
+              }
+            ]
+          }
+        ]
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1607.00424:s7:p0",
+          "document_id": "1607.00424",
+          "filename": "qasper-1607.00424.json",
+          "page": 22,
+          "text": "Joint learning. To address our next question, we assessed our pipeline when learning relations independently (i.e., individually) versus learning relations jointly within the RDN, displayed in Table TABREF22 . Recall and F1 are omitted for conciseness – the conclusions are the same across all metrics. Joint learning appears to help in about half of the relations (8/14). Particularly, in person category, joint learning with gold standard outperforms their individual learning counterparts. This is due to the fact that some relations such as parents, spouse, siblings etc. are inter-related and learning them jointly indeed improves performance. Hence Q2 can be answered affirmatively for half the relations.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 5.631997822384541,
+          "semantic_score": 0.6478362083435059,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1607.00424:s0:p3",
+          "document_id": "1607.00424",
+          "filename": "qasper-1607.00424.json",
+          "page": 4,
+          "text": "Introduction. We first present the proposed pipeline with all the different components of the learning system. Next we present the set of 14 relations that we learn on before presenting the experimental results. We finally discuss the results of these comparisons before concluding by presenting directions for future research.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9540566959921798,
+          "bm25_score": 3.7587121730058213,
+          "semantic_score": 0.3682335615158081,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1607.00424:s5:p0",
+          "document_id": "1607.00424",
+          "filename": "qasper-1607.00424.json",
+          "page": 18,
+          "text": "Incorporating Human Advice. While most relational learning methods restrict the human to merely annotating the data, we go beyond and request the human for advice. The intuition is that we as humans read certain patterns and use them to deduce the nature of the relation between two entities present in the text. The goal of our work is to capture such mental patterns of the humans as advice to the learning algorithm. We modified the work of Odom et al. odomAIME15,odomAAAI15 to learn RDNs in the presence of advice. The key idea is to explicitly represent advice in calculating gradients. This allows the system to trade-off between data and advice throughout the learning phase, rather than only consider advice in initial iterations. Advice, in particular, become influential in the presence of noisy or less amout of data. A few sample advice rules in English (these are converted to first-order logic format and given as input to our algorithm) are presented in Table TABREF11 . Note that some of the rules are “soft\" rules in that they are not true in many situations. Odom et al. odomAAAI15 weigh the effect of the rules against the data and hence allow for partially correct rules.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9317863805970149,
+          "bm25_score": 3.307717538500329,
+          "semantic_score": 0.3446611166000366,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ]
+    },
+    {
+      "question_id": "4b624064332072102ea674254d7098038edad572",
+      "paper_id": "1807.09000",
+      "question": "Did participants behave unexpectedly?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1807.09000:s5:p0",
+            "qasper:1807.09000:s6:p5",
+            "qasper:1807.09000:s7:p0",
+            "qasper:1807.09000:s7:p1"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.108,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "d8cecea477dfc5163dca6e2078a2fe6bc94ce09f",
+      "paper_id": "1811.00625",
+      "question": "Which metrics are they evaluating with?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "accuracy",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1811.00625:s10:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.186,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "list_evidence_coverage",
+          "status": "completed",
+          "detail": "Đã truy hồi bổ sung và xếp hạng đa dạng cho câu hỏi danh sách; thêm 3 chunk ứng viên trước khi chọn top-5."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "b2254f9dd0e416ee37b577cef75ffa36cbcb8293",
+      "paper_id": "1811.09529",
+      "question": "How many domains of ontologies do they gather data from?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "5 domains: software, stuff, african wildlife, healthcare, datatypes",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1811.09529:s2:p2"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "5",
+      "citation_chunk_ids": [
+        "qasper:1811.09529:s2:p1"
+      ],
+      "answer_f1": 0.2222222222222222,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 8.073,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ],
+      "generated_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "5",
+            "sources": [
+              {
+                "sentence_id": "e2s3"
+              }
+            ]
+          }
+        ]
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1811.09529:s0:p3",
+          "document_id": "1811.09529",
+          "filename": "qasper-1811.09529.json",
+          "page": 4,
+          "text": "Introduction. To clear up the CQ muddle and trying to understand the relation between CQs and the queries over the ontology to test the CQs on an ontology, we gather, analyse, and publicly release a larger set of CQs and their translations to SPARQL-OWL for several ontologies in different domains developed by different groups. For the analysis in particular, we seek to address the following research questions:",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 18.73257402827035,
+          "semantic_score": 0.574673593044281,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1811.09529:s2:p1",
+          "document_id": "1811.09529",
+          "filename": "qasper-1811.09529.json",
+          "page": 9,
+          "text": "Materials and Methods. There are multiple ontologies available over internet with competency questions provided, but since the focus of our research is on SPARQL-OWL queries, we selected only those ontologies with CQs stated against ontology schema (T-Box). As a result we selected 5 ontologies with 234 competency questions in total. Table TABREF8 summarizes our dataset size and source of each ontology.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 10.48724247799912,
+          "semantic_score": 0.7128050327301025,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1811.09529:s2:p2",
+          "document_id": "1811.09529",
+          "filename": "qasper-1811.09529.json",
+          "page": 10,
+          "text": "Materials and Methods. The Software Ontology (SWO) BIBREF5 is included because its set of CQs is of substantial size and it was part of Ren et al.'s set of analysed CQs. The CQ sets of Dem@Care BIBREF8 and OntoDT BIBREF9 were included because they were available. CQs for the Stuff BIBREF6 and African Wildlife (AWO) BIBREF7 ontologies were added to the set, because the ontologies were developed by one of the authors (therewith facilitating in-depth domain analysis, if needed), they cover other topics, and are of a different `type' (a tutorial ontology (AWO) and a core ontology (Stuff)), thus contributing to maximising diversity in source selection.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.96944470721786,
+          "bm25_score": 11.935835467699418,
+          "semantic_score": 0.504940390586853,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ]
+    },
+    {
+      "question_id": "f52ec4d68de91dba66668f0affc198706949ff90",
+      "paper_id": "1906.07668",
+      "question": "What other interesting correlations are observed?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Women-Yoga",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1906.07668:s12:p2"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.108,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "7bc993b32484d6ae3c86d0b351a68e59fd2757a5",
+      "paper_id": "1908.11425",
+      "question": "What language do they look at?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Spanish",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1908.11425:s3:p0"
+          ]
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Japanese",
+      "citation_chunk_ids": [
+        "qasper:1908.11425:s0:p0"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 8.903,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ],
+      "generated_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Japanese",
+            "sources": [
+              {
+                "sentence_id": "e2s3"
+              }
+            ]
+          }
+        ]
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1908.11425:s8:p1",
+          "document_id": "1908.11425",
+          "filename": "qasper-1908.11425.json",
+          "page": 19,
+          "text": "Related work. There has been some limited work on cross-lingual keyword spotting BIBREF23, where ASR is cascaded with text-based cross-lingual retrieval. Some recent studies have attempted to use vision as a complementary modality to do cross-lingual retrieval BIBREF24, BIBREF25. But cross-lingual topic classification for speech has not been considered elsewhere, as far as we know.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 3.413051955712797,
+          "semantic_score": 0.4226592481136322,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1908.11425:s0:p0",
+          "document_id": "1908.11425",
+          "filename": "qasper-1908.11425.json",
+          "page": 1,
+          "text": "Introduction. Quickly making sense of large amounts of linguistic data is an important application of language technology. For example, after the 2011 Japanese tsunami, natural language processing was used to quickly filter social media streams for messages about the safety of individuals, and to populate a person finder database BIBREF0. Japanese text is high-resource, but there are many cases where it would be useful to make sense of speech in low-resource languages. For example, in Uganda, as in many parts of the world, the primary source of news is local radio stations, which broadcast in many languages. A pilot study from the United Nations Global Pulse Lab identified these radio stations as a potentially useful source of information about a variety of urgent topics related to refugees, small-scale disasters, disease outbreaks, and healthcare BIBREF1. With many radio broadcasts coming in simultaneously, even simple classification of speech for known topics would be helpful to decision-makers working on humanitarian projects.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9690113972463472,
+          "bm25_score": 2.300544697991201,
+          "semantic_score": 0.4622022807598114,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "NaturalLanguageProcessing"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1908.11425:s17:p0",
+          "document_id": "1908.11425",
+          "filename": "qasper-1908.11425.json",
+          "page": 34,
+          "text": "Tracking topic drift over conversations. To measure how often speakers stray from assigned topic prompts, we take a closer look at the calls in train20h with the assigned prompt of religion. This is the most frequently assigned prompt in the Fisher dataset (17 calls in train20h). We also select this topic for further analysis as it contains terms which are strongly indicative, such as god, bible, etc. and should be relatively easier for our topic model to detect.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9515988790122466,
+          "bm25_score": 7.014070224188465,
+          "semantic_score": 0.19674625992774963,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "TopicModeling"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        }
+      ]
+    },
+    {
+      "question_id": "2ea382c676e418edd5327998e076a8c445d007a5",
+      "paper_id": "1909.05246",
+      "question": "Is human evaluation performed?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1909.05246:s12:p0",
+            "qasper:1909.05246:s12:p1",
+            "qasper:1909.05246:s12:p2",
+            "qasper:1909.05246:s12:p3"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.098,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "9508e9ec675b6512854e830fa89fa6a747b520c5",
+      "paper_id": "1910.03484",
+      "question": "Do they use attention?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1910.03484:s2:p2"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.105,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "aa1f605619b2487cc914fc2594c8efe2598d8555",
+      "paper_id": "1911.03514",
+      "question": "Is annotation done manually?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1911.03514:s3:p2",
+            "qasper:1911.03514:s5:p1",
+            "qasper:1911.03514:s5:p2",
+            "qasper:1911.03514:s5:p3",
+            "qasper:1911.03514:s5:p4",
+            "qasper:1911.03514:s5:p5",
+            "qasper:1911.03514:s5:p6",
+            "qasper:1911.03514:s5:p7",
+            "qasper:1911.03514:s5:p8",
+            "qasper:1911.03514:s5:p9"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.116,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "1c68d18b4b65c4d75dc199d2043079490f6310f8",
+      "paper_id": "1912.09152",
+      "question": "What are the two PharmaCoNER subtasks?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Entity identification with offset mapping and concept indexing",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1912.09152:s2:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 0.102,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "94bee0c58976b58b4fef9e0adf6856fe917232e5",
+      "paper_id": "2001.07263",
+      "question": "How much bigger is Switchboard-2000 than Switchboard-300 database?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Switchboard-2000 contains 1700 more hours of speech data.",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:2001.07263:s2:p0",
+            "qasper:2001.07263:s8:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 7.574,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng đồng thời khớp từ khóa và ngữ nghĩa."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "LLM không đưa ra câu trả lời có bằng chứng."
+        },
+        {
+          "name": "citation_validation",
+          "status": "rejected",
+          "detail": "Không có claim để trích dẫn."
+        }
+      ],
+      "generated_answer": {
+        "answerable": false,
+        "claims": []
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:2001.07263:s9:p0",
+          "document_id": "2001.07263",
+          "filename": "qasper-2001.07263.json",
+          "page": 31,
+          "text": "Comparison with the literature. For comparison with results in the literature we refer to the Switchboard-300 results in BIBREF3, BIBREF7, BIBREF51, BIBREF52 and the Switchboard-2000 results in BIBREF50, BIBREF51, BIBREF53, BIBREF54, BIBREF55, BIBREF56. Our 300-hour model not only outperforms the previous best attention based encoder-decoder model BIBREF3 by a large margin, it also surpasses the best hybrid systems with multiple LMs BIBREF7. Our result on Switchboard-2000 is also better than any single system results reported to date, and reaches the performance of the best system combinations.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 32.53766352745813,
+          "semantic_score": 0.44923460483551025,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:2001.07263:s8:p0",
+          "document_id": "2001.07263",
+          "filename": "qasper-2001.07263.json",
+          "page": 30,
+          "text": "Experimental results ::: Experiments on Switchboard-2000. As a contrast to our best results on Switchboard-300, we also train a seq2seq model on the 2000-hour Switchboard+Fisher data. This model consists of 10 encoder layers, and is trained for only 50 epochs. Our overall results on the Hub5'00 and other evaluation sets are summarized in Table TABREF14. The results in Fig. FIGREF12 and Table TABREF14 show that adding more training data greatly improves the system, by around 30% relative in some cases. For comparison with others, the 2000-hour system reaches 8.7% and 7.4% WER on rt02 and rt04. We observe that the regularization techniques, which are extremely important on the 300h setup, are still beneficial but have a significantly smaller effect.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 26.654333936814343,
+          "semantic_score": 0.551152229309082,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:2001.07263:s2:p0",
+          "document_id": "2001.07263",
+          "filename": "qasper-2001.07263.json",
+          "page": 17,
+          "text": "Experimental setup. This study focuses on Switchboard-300, a standard 300-hour English conversational speech recognition task. Our acoustic and text data preparation follows the Kaldi BIBREF29 s5c recipe. Our attention based seq2seq model is similar to BIBREF30, BIBREF31 and follows the structure of BIBREF32.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9684999677377725,
+          "bm25_score": 21.202650388198784,
+          "semantic_score": 0.3697512447834015,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ]
+    },
+    {
+      "question_id": "e1b36927114969f3b759cba056cfb3756de474e4",
+      "paper_id": "2003.01769",
+      "question": "By how much does using phonetic feedback improve state-of-the-art systems?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Improved AECNN-T by 2.1 and AECNN-T-SM BY 0.9",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:2003.01769:s7:p0"
+          ]
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 6.798,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "LLM không đưa ra câu trả lời có bằng chứng."
+        },
+        {
+          "name": "citation_validation",
+          "status": "rejected",
+          "detail": "Không có claim để trích dẫn."
+        }
+      ],
+      "generated_answer": {
+        "answerable": false,
+        "claims": []
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:2003.01769:s8:p0",
+          "document_id": "2003.01769",
+          "filename": "qasper-2003.01769.json",
+          "page": 28,
+          "text": "Conclusion. We have shown that phonetic feedback is valuable for speech enhancement systems. In addition, we show that our approach to this feedback, the mimic loss framework, is useful in many scenarios: with and without the presence of parallel data, in both the enhancement and robust ASR scenarios. Using this framework, we show improvement on a state-of-the-art model for speech enhancement. The methodology is agnostic to the enhancement technique, so may be applicable to other differentiably trained enhancement modules.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 27.62670055254914,
+          "semantic_score": 0.8025470972061157,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:2003.01769:s0:p0",
+          "document_id": "2003.01769",
+          "filename": "qasper-2003.01769.json",
+          "page": 1,
+          "text": "Introduction. Typical speech enhancement techniques focus on local criteria for improving speech intelligibility and quality. Time-frequency prediction techniques use local spectral quality estimates as an objective function; time domain methods directly predict clean output with a potential spectral quality metric BIBREF0. Such techniques have been extremely successful in predicting a speech denoising function, but also require parallel clean and noisy speech for training. The trained systems implicitly learn the phonetic patterns of the speech signal in the coordinated output of time-domain or time-frequency units. However, our hypothesis is that directly providing phonetic feedback can be a powerful additional signal for speech enhancement. For example, many local metrics will be more attuned to high-energy regions of speech, but not all phones of a language carry equal energy in production (compare /v/ to /ae/).",
+          "method": "hybrid_selective_ontology",
+          "score": 0.953125,
+          "bm25_score": 16.3208034429661,
+          "semantic_score": 0.5623786449432373,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:2003.01769:s0:p2",
+          "document_id": "2003.01769",
+          "filename": "qasper-2003.01769.json",
+          "page": 3,
+          "text": "Introduction. When no parallel data is available, but transcripts are available, a loss is easily computed against hard senone labels and backpropagated to the enhancement model trained from scratch. Since the clean acoustic model is frozen, the only way for the enhancement model to improve the loss is to make a signal that is more recognizable to the acoustic model. The improvement by this model demonstrates the power of phonetic feedback; very few neural enhancement techniques until now have been able to achieve improvements without parallel data.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9404648956356736,
+          "bm25_score": 17.610717729438406,
+          "semantic_score": 0.5045342445373535,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ]
+    },
+    {
+      "question_id": "5bb96b255dab3e47a8a68b1ffd7142d0e21ebe2a",
+      "paper_id": "1701.03051",
+      "question": "How is tweet subjectivity measured?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "answered",
+      "prediction": "Tweet subjectivity is measured by TextBlob's inbuilt function that provides a subjectivity level score between 0 and 1.",
+      "citation_chunk_ids": [
+        "qasper:1701.03051:s10:p5"
+      ],
+      "answer_f1": 0.0,
+      "evidence_f1": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "elapsed_seconds": 9.343,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "accepted",
+          "detail": "Bằng chứng có độ tương đồng ngữ nghĩa cao."
+        },
+        {
+          "name": "answer_generation",
+          "status": "completed",
+          "detail": "Đã sinh câu trả lời bằng LLM local."
+        },
+        {
+          "name": "citation_validation",
+          "status": "completed",
+          "detail": "Đã kiểm tra ID và quote; chưa xác minh ngữ nghĩa từng claim."
+        }
+      ],
+      "generated_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Tweet subjectivity is measured by TextBlob's inbuilt function that provides a subjectivity level score between 0 and 1.",
+            "sources": [
+              {
+                "sentence_id": "e1s6"
+              }
+            ]
+          }
+        ]
+      },
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1701.03051:s10:p5",
+          "document_id": "1701.03051",
+          "filename": "qasper-1701.03051.json",
+          "page": 60,
+          "text": "Evaluation. We now see the intricacies of the subjectivity threshold parameter. It is clear that more and more tweets get filtered as the subjectivity threshold parameter increases. This can be seen in the Figure 1 shown below. We have plotted the number of tweets that remain after filtering from two sources: TextBlob, Opinion Finder Tool. TextBlob has an inbuilt function that provides us the subjectivity level of a tweet. On the other hand, Opinion Finder only provides the information of which parts of the text are subjective, and which are objective. From that, we define the subjectivity level of that text as:",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 10.256424042622257,
+          "semantic_score": 0.788999080657959,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.46325530580111907,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.6578994393348694,
+            "ambiguity_margin": 0.022569826671055324,
+            "source_reliability": 0.75,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.463, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1701.03051:s5:p0",
+          "document_id": "1701.03051",
+          "filename": "qasper-1701.03051.json",
+          "page": 19,
+          "text": "Subjectivity Filtering. This is a new step we propose to achieve higher accuracy on a smaller training dataset. We use TextBlob to classify each tweet as subjective or objective. We then remove all tweets which have a subjectivity level/score (score lies between 0 and 1) below a specified threshold. The remaining tweets are used for training purposes. We observe that a considerable number of tweets are removed as the subjectivity threshold increases. We show the effect of doing this procedure on the overall accuracy in the evaluation section of the paper.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9764384920634921,
+          "bm25_score": 10.081386723102701,
+          "semantic_score": 0.7114931344985962,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.46325530580111907,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.6578994393348694,
+            "ambiguity_margin": 0.022569826671055324,
+            "source_reliability": 0.75,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.463, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1701.03051:s10:p9",
+          "document_id": "1701.03051",
+          "filename": "qasper-1701.03051.json",
+          "page": 64,
+          "text": "Evaluation. Figure 1: Number of tweets with subjectivity greater than the subjectivity threshold",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9510538641686184,
+          "bm25_score": 6.762287140616969,
+          "semantic_score": 0.847050666809082,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.46325530580111907,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.6578994393348694,
+            "ambiguity_margin": 0.022569826671055324,
+            "source_reliability": 0.75,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.463, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ]
+    },
+    {
+      "question_id": "762f2527f85c3ae6bbdf1f331311930ef1e1fa51",
+      "paper_id": "1707.08559",
+      "question": "What was the baseline?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.086,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "3996438cef34eb7bedaa6745b190c69553cf246b",
+      "paper_id": "1804.05868",
+      "question": "What is LAS metric?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.195,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "list_evidence_coverage",
+          "status": "completed",
+          "detail": "Đã truy hồi bổ sung và xếp hạng đa dạng cho câu hỏi danh sách; thêm 5 chunk ứng viên trước khi chọn top-5."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "351510da69ab6879df5ff5c7c5f49a8a7aea4632",
+      "paper_id": "1805.09055",
+      "question": "What languages are explored?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.081,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "ed4fb6bce855ca932548689e45fde21f26a71035",
+      "paper_id": "1901.00603",
+      "question": "What is coattention?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.079,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    },
+    {
+      "question_id": "8ec2ca6c7f60c46eedac1fe0530b5c4448800fec",
+      "paper_id": "1908.10383",
+      "question": "What is a facet?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "agent_status": "insufficient_evidence",
+      "prediction": "Unanswerable",
+      "citation_chunk_ids": [],
+      "answer_f1": 1.0,
+      "evidence_f1": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "elapsed_seconds": 0.087,
+      "error": null,
+      "trace": [
+        {
+          "name": "receive_question",
+          "status": "completed",
+          "detail": "Đã tiếp nhận và kiểm tra câu hỏi."
+        },
+        {
+          "name": "ontology_retrieval",
+          "status": "completed",
+          "detail": "Đã truy hồi 5 đoạn bằng hybrid_selective_ontology."
+        },
+        {
+          "name": "evidence_gate",
+          "status": "rejected",
+          "detail": "Tín hiệu từ khóa, ngữ nghĩa và Ontology chưa đủ mạnh."
+        },
+        {
+          "name": "answer_generation",
+          "status": "skipped",
+          "detail": "Không gọi bộ sinh câu trả lời vì evidence chưa đủ mạnh."
+        }
+      ],
+      "generated_answer": null,
+      "generation_evidence": []
+    }
+  ],
+  "limitations": [
+    "This is a development sample, not the locked held-out evaluation.",
+    "Answer F1 is token overlap and does not replace human correctness review.",
+    "Page values are paragraph ordinals because QASPER JSON has no PDF pages."
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "model": "sapienzanlp/relik-entity-linking-small",
+  "candidate_scope": [
+    "ArgumentMining",
+    "AuthorProfiling",
+    "CausalityExtraction",
+    "EntityLinking",
+    "GrammaticalErrorCorrection",
+    "HashtagPrediction",
+    "MachineReadingComprehension",
+    "MorphologicalTokenization",
+    "MultiHopQuestionAnswering",
+    "MultilingualNaturalLanguageProcessing",
+    "MultipleChoiceQuestionAnswering",
+    "NaturalLanguageInference",
+    "NaturalLanguageProcessing",
+    "OpenInformationExtraction",
+    "ParaphraseGeneration",
+    "QuestionAnswering",
+    "RevisionDetection",
+    "SemanticRoleInduction",
+    "SentimentAnalysis",
+    "SpamDetection",
+    "TextSummarization",
+    "WordSegmentation"
+  ],
+  "load_seconds": 105.26367450004909,
+  "mean_seconds": 0.36720179749827364,
+  "metrics": {
+    "relik": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "exact_match": 0.575,
+      "true_positive": 0,
+      "predicted": 0,
+      "gold": 17
+    },
+    "whole_query": {
+      "precision": 1.0,
+      "recall": 0.5882352941176471,
+      "f1": 0.7407407407407407,
+      "exact_match": 0.825,
+      "true_positive": 10,
+      "predicted": 10,
+      "gold": 17
+    },
+    "phrase_first": {
+      "precision": 0.9166666666666666,
+      "recall": 0.6470588235294118,
+      "f1": 0.7586206896551724,
+      "exact_match": 0.825,
+      "true_positive": 11,
+      "predicted": 12,
+      "gold": 17
+    }
+  },
+  "rows": [
+    {
+      "id": "CV-001",
+      "text": "How do you find the entity descriptions?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3691637999145314
+    },
+    {
+      "id": "CV-002",
+      "text": "What was the textual source to which OpenIE was applied?",
+      "gold": [
+        "OpenInformationExtraction"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.37908210000023246
+    },
+    {
+      "id": "CV-003",
+      "text": "What OpenIE method was used to generate the extractions?",
+      "gold": [
+        "OpenInformationExtraction"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3446129000512883
+    },
+    {
+      "id": "CV-004",
+      "text": "how are multiple answers from multiple reformulated questions aggregated?",
+      "gold": [
+        "QuestionAnswering"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.35701460007112473
+    },
+    {
+      "id": "CV-005",
+      "text": "What other non-neural baselines do the authors compare to? ",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.36744410009123385
+    },
+    {
+      "id": "CV-006",
+      "text": "Which components of QA and QG models are shared during training?",
+      "gold": [
+        "QuestionAnswering"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3944237999385223
+    },
+    {
+      "id": "CV-007",
+      "text": "Does the Agent ask for a value of a variable using natural language generated text?",
+      "gold": [
+        "NaturalLanguageProcessing"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.5369188000913709
+    },
+    {
+      "id": "CV-008",
+      "text": "What elements of natural language processing are proposed to analyze qualitative data?",
+      "gold": [
+        "NaturalLanguageProcessing"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3716254000319168
+    },
+    {
+      "id": "CV-009",
+      "text": "What two types the Chinese reading comprehension dataset consists of?",
+      "gold": [
+        "MachineReadingComprehension"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3386602000100538
+    },
+    {
+      "id": "CV-010",
+      "text": "Does this approach perform better than context-based word embeddings?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3798425999702886
+    },
+    {
+      "id": "CV-011",
+      "text": "What difficulties does sentiment analysis on Twitter have, compared to sentiment analysis in other domains?",
+      "gold": [
+        "SentimentAnalysis"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3714540000073612
+    },
+    {
+      "id": "CV-012",
+      "text": "What is the current SOTA for sentiment analysis on Twitter at the time of writing?",
+      "gold": [
+        "SentimentAnalysis"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.4301924000028521
+    },
+    {
+      "id": "CV-013",
+      "text": "How does the gatint mechanism combine word and character information?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.43598489998839796
+    },
+    {
+      "id": "CV-014",
+      "text": "How do they evaluate the sentence representations?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.40221490000840276
+    },
+    {
+      "id": "CV-015",
+      "text": "What data were they used to train the multilingual encoder?",
+      "gold": [
+        "MultilingualNaturalLanguageProcessing"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.4207504999358207
+    },
+    {
+      "id": "CV-016",
+      "text": "What news comment dataset was used?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.4148170999251306
+    },
+    {
+      "id": "CV-017",
+      "text": "What datasets did the authors use?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.366937099955976
+    },
+    {
+      "id": "CV-018",
+      "text": "what language models do they use?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.40810789994429797
+    },
+    {
+      "id": "CV-019",
+      "text": "What type and size of word embeddings were used?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3558526000706479
+    },
+    {
+      "id": "CV-020",
+      "text": "What are causal attribution networks?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3142857999773696
+    },
+    {
+      "id": "CV-021",
+      "text": "Do the images have multilingual annotations or monolingual ones?",
+      "gold": [
+        "MultilingualNaturalLanguageProcessing"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3715099999681115
+    },
+    {
+      "id": "CV-022",
+      "text": "What's the input representation of OpenIE tuples into the model?",
+      "gold": [
+        "OpenInformationExtraction"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3773036999627948
+    },
+    {
+      "id": "CV-023",
+      "text": "How are sentence embeddings incorporated into the speech recognition system?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3330255999462679
+    },
+    {
+      "id": "CV-024",
+      "text": "What contextual features are used?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3153867000946775
+    },
+    {
+      "id": "CV-025",
+      "text": "How is OpenBookQA different from other natural language QA?",
+      "gold": [
+        "QuestionAnswering"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.339107200037688
+    },
+    {
+      "id": "CV-026",
+      "text": "How do they select answer candidates for their QA task?",
+      "gold": [
+        "QuestionAnswering"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.34825209993869066
+    },
+    {
+      "id": "CV-027",
+      "text": "What types of word representations are they evaluating?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.32947240001522005
+    },
+    {
+      "id": "CV-028",
+      "text": "Which features do they use to model Twitter messages?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.348616800038144
+    },
+    {
+      "id": "CV-029",
+      "text": "What is the motivation behind the work? Why question generation is an important task?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.33981590007897466
+    },
+    {
+      "id": "CV-030",
+      "text": "What is the language model pre-trained on?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3604445999953896
+    },
+    {
+      "id": "CV-031",
+      "text": "How do they determine similarity between predicted word and topics?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3277360999491066
+    },
+    {
+      "id": "CV-032",
+      "text": "Which languages are evaluated?",
+      "gold": [
+        "MultilingualNaturalLanguageProcessing"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.31781359994784
+    },
+    {
+      "id": "CV-033",
+      "text": "How do they extract topics?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3194786000531167
+    },
+    {
+      "id": "CV-034",
+      "text": "What automated metrics authors investigate?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3386418999871239
+    },
+    {
+      "id": "CV-035",
+      "text": "What multilingual parallel data is used for training proposed model?",
+      "gold": [
+        "MultilingualNaturalLanguageProcessing"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.48140649998094887
+    },
+    {
+      "id": "CV-036",
+      "text": "What are the causal mapping methods employed?",
+      "gold": [
+        "CausalityExtraction"
+      ],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.35270099993795156
+    },
+    {
+      "id": "CV-037",
+      "text": "Are any experiments performed to try this approach to word embeddings?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3408625000156462
+    },
+    {
+      "id": "CV-038",
+      "text": "What are three possible phases for language formation?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.3260400000726804
+    },
+    {
+      "id": "CV-039",
+      "text": "What neural language models are explored?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.333776899962686
+    },
+    {
+      "id": "CV-040",
+      "text": "Which word frequencies reflect on the psychology of the twitter users, according to the authors?",
+      "gold": [],
+      "prediction": [],
+      "spans": [],
+      "seconds": 0.32729429996106774
+    }
+  ]
+}

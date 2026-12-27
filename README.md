@@ -1,6 +1,24 @@
 # AI Agent + RAG
 
-Starter project for building an AI Agent with Retrieval-Augmented Generation (RAG).
+Document-grounded scientific question answering using Hybrid RAG, Selective
+Ontology and claim-level citation verification.
+
+Research status and reproducibility:
+
+- `FINAL_EXPERIMENT_SUMMARY.md`: consolidated results, including the locked final
+  retrieval test, extraction pilot, independent claim verification and prior
+  unsuccessful retrieval experiments, oracle diagnostics, evidence-label audit,
+  and MiniCheck Claim Recall (sections 11–14).
+- `PROJECT_PROGRESS.md`: chronological implementation and submission history.
+- `PROJECT_FINISH_PLAN.md`: scope of the submitted thesis milestone and next
+  technical closure.
+- `SELECTIVE_ONTOLOGY_METHOD.md`: locked gate definition and pseudo-code.
+
+Technical freeze (27 December 2026): the locked final retrieval test and runtime
+configuration are preserved. Post-final retrieval variants are research artifacts;
+none have demonstrated sufficient independent gains to replace the main method.
+Experimental results and provenance are under `evaluation/`. Optional research
+models are only needed for their corresponding experiments.
 
 ## Development setup
 
@@ -43,7 +61,7 @@ The index is intentionally temporary at this stage and is cleared whenever the s
 
 ## Step 2: Semantic and hybrid retrieval
 
-The search endpoint supports eleven methods:
+The search endpoint supports sixteen methods:
 
 - `bm25`: exact keyword retrieval.
 - `semantic`: meaning-based retrieval with multilingual sentence embeddings.
@@ -56,6 +74,18 @@ The search endpoint supports eleven methods:
 - `result_graph`: structured retrieval through verified Result evidence paths.
 - `hybrid_result_graph`: RRF fusion of Hybrid and Result Graph candidates.
 - `hybrid_ontology_graph`: experimental Hybrid + exact concept-to-chunk graph candidates.
+- `hybrid_confidence_ontology_graph` and `hybrid_confidence_result_graph`:
+  experimental bounded graph bonuses weighted by graph score and text relevance.
+  Development results are in `evaluation/confidence_graph_development_v1/`;
+  these methods are not the default for Answer Agent.
+- `hybrid_cross_encoder` and `hybrid_evidence_ontology`: paired experimental
+  evidence ranking on the same Hybrid candidate pool, respectively text-only
+  and with a bounded ontology/Result-path signal. See
+  `evaluation/evidence_ranking_development_v1/`.
+- `hybrid_role_evidence`: experimental dataset-target ranking with a separate
+  paper-scoped dataset evidence path, including Experimental Setup. Other
+  query targets retain cross-encoder ranking. See
+  `evaluation/dataset_role_evidence_replay_v1/`.
 - `hybrid_ontology_cross_encoder`: experimental second-stage cross-encoder re-ranking.
 
 The embedding model is loaded lazily on CPU when semantic or hybrid search is used for the first

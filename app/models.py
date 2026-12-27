@@ -14,6 +14,11 @@ class SearchMethod(str, Enum):
     RESULT_GRAPH = "result_graph"
     HYBRID_RESULT_GRAPH = "hybrid_result_graph"
     HYBRID_ONTOLOGY_GRAPH = "hybrid_ontology_graph"
+    HYBRID_CONFIDENCE_ONTOLOGY_GRAPH = "hybrid_confidence_ontology_graph"
+    HYBRID_CONFIDENCE_RESULT_GRAPH = "hybrid_confidence_result_graph"
+    HYBRID_CROSS_ENCODER = "hybrid_cross_encoder"
+    HYBRID_EVIDENCE_ONTOLOGY = "hybrid_evidence_ontology"
+    HYBRID_ROLE_EVIDENCE = "hybrid_role_evidence"
     HYBRID_ONTOLOGY_CROSS_ENCODER = "hybrid_ontology_cross_encoder"
 
 

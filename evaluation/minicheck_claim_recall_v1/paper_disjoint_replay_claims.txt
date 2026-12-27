@@ -1,0 +1,28 @@
+1|The classification models include fastText.||The classification models include SVM.
+2|Naturalness is evaluated using mean opinion score judgments from crowdsourced raters.
+3|The models are trained using multiple pivot sentences.
+4|The image is split into a part for text input and a part for tabular data.
+5|Nextsum selects the next summary sentence based on the source text and previously selected summary sentences.
+6|STES had not been used previously in the literature to evaluate similar tasks.
+7|The baselines include Noun WordNet Semantic Text Exchange Model.||The baselines include General WordNet Semantic Text Exchange Model.||The baselines include Word2Vec Semantic Text Exchange Model.
+8|The tool is written in JavaScript.
+9|The sequentially aligned representations are evaluated on paper acceptance prediction.||They are evaluated on Named Entity Recognition.||They are evaluated on author stance prediction.
+10|The trained classifier predicts conceptual neighborhoods for categories with few known instances.
+11|The category induction experiment uses BabelNet categories with fewer than 50 known instances.||The known instances in each category are split into 90% training and 10% testing.
+12|The input is restructured in an entity-first way.||The input is restructured in an entity-last way.||The input is restructured at document level.||The input is restructured at sentence level.
+13|Model gradients show that verbs associated with entities are among the most important model inputs, supporting the shallow-clues hypothesis.
+14|The linguistic probes examine dependency relations between two words.||The linguistic probes examine word sense.
+15|Feature representations are evaluated using attention probes.||Feature representations are evaluated through visualizations of activations created by different pieces of text.
+16|Aspects are identified using an ensemble of deep learning and linguistic techniques.
+17|Changes are evaluated using intent recognition accuracy on the SNIPS dataset.||Changes are evaluated using entity recognition accuracy on the SNIPS dataset.
+18|The authors experimented with the tool.
+19|The software is publicly available.
+20|RNN-generated sentences often omitted some desired attributes.
+21|The website for cataloguing abusive language data is hatespeechdata.com.
+22|The sizes of the datasets range from 469 posts to 17 million posts.
+23|The authors measure system performance on datasets from various domains.||Managed judges familiar with the knowledge base evaluate relevance of user queries to QA pairs.
+24|QnAMaker includes a portal.||QnAMaker includes management APIs.||QnAMaker includes an Azure Search Index.||QnAMaker includes a WebApp.||QnAMaker includes a bot.
+25|The Dutch section consists of 2,333,816 sentences.||The Dutch section consists of 53,487,257 words.||The SONAR500 corpus consists of more than 500 million words.
+26|A neural question-answering technique is used to extract relations from story text.||The information extraction system also uses OpenIE5.
+27|The neural approach is preferred by more participants than the rule-based or random approaches.||The human-made game outperforms all automated approaches.
+28|The WNGT 2019 shared task aims to reduce parameter counts while minimizing performance degradation.

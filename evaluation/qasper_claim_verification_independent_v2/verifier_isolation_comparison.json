@@ -1,0 +1,1972 @@
+{
+  "metadata": {
+    "purpose": "claim_vs_whole_verifier_on_identical_frozen_generations",
+    "input": "evaluation\\qasper_claim_verification_independent_v2\\verifier_isolation_frozen.json",
+    "model": "qwen3:4b",
+    "created_at_utc": "2026-12-22T05:04:31.672249+00:00",
+    "manual_correctness_status": "PENDING"
+  },
+  "summary": {
+    "frozen_questions": 20,
+    "generated_and_verified": 18,
+    "not_generated_before_verification": 0,
+    "generation_refused_before_verification": 2,
+    "whole_accepted": 3,
+    "claim_accepted": 0,
+    "decisions_agree": 15,
+    "claim_more_conservative": 3,
+    "whole_more_conservative": 0,
+    "mean_whole_elapsed_seconds": 4.937333333333333,
+    "mean_claim_elapsed_seconds": 9.389222222222223
+  },
+  "cases": [
+    {
+      "question_id": "4b624064332072102ea674254d7098038edad572",
+      "paper_id": "1807.09000",
+      "question": "Did participants behave unexpectedly?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1807.09000:s5:p0",
+            "qasper:1807.09000:s6:p5",
+            "qasper:1807.09000:s7:p0",
+            "qasper:1807.09000:s7:p1"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Yes",
+            "sources": [
+              {
+                "sentence_id": "e1s4"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "Yes [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1807.09000:s5:p0",
+          "document_id": "1807.09000",
+          "filename": "qasper-1807.09000.json",
+          "page": 25,
+          "text": "Experiment 2: Comparing confederates to natural speakers. Experiment 1 directly tested the hypothesis that speakers increase their specificity in contexts with asymmetry in visual access. We found that speakers are not only context-sensitive in choosing referring expressions that distinguish target from distractors in a shared context, but are occlusion-sensitive, adaptively compensating for uncertainty. Critically, this resulted in systematic differences in behavior across the occlusion conditions that are difficult to explain under an egocentric theory: in the presence of occlusions, speakers were spontaneously willing to spend additional time and keystrokes to give further information beyond what they produce in the corresponding unoccluded contexts, even though that information is equally redundant given the visible objects in their display.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        },
+        {
+          "chunk_id": "qasper:1807.09000:s6:p5",
+          "document_id": "1807.09000",
+          "filename": "qasper-1807.09000.json",
+          "page": 32,
+          "text": "Results. These results strongly suggest that the speaker's informativity influences listener accuracy. In support of this hypothesis, we found a strong negative correlation between informativity and error rates across items and conditions: listeners make fewer errors when utterances are a better fit for the target relative to the distractor ( $\\rho = -0.81$ , bootstrapped 95% CI $= [-0.9, -0.7]$ ; Fig. 6 B). This result suggests that listener behavior is driven by an expectation of speaker informativity: listeners interpret utterances proportionally to how well they fit objects in context.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        },
+        {
+          "chunk_id": "qasper:1807.09000:s7:p0",
+          "document_id": "1807.09000",
+          "filename": "qasper-1807.09000.json",
+          "page": 33,
+          "text": "General Discussion. Are human adults expert mind-readers, or fundamentally egocentric? The longstanding debate over the role of theory of mind in communication has largely centered around whether listeners (or speakers) with private information consider their partner's perspective BIBREF30 , BIBREF16 . Our work presents a more nuanced picture of how a speaker and a listener use theory of mind to modulate their pragmatic expectations. The Gricean cooperative principle emphasizes a natural division of labor in how the joint effort of being cooperative is shared BIBREF4 , BIBREF60 . It can be asymmetric when one partner is expected to, and able to, take on more complex reasoning than the other, in the form of visual perspective-taking, pragmatic inference, or avoiding further exchanges of clarification and repair. One such case is when the speaker has uncertainty over what the listener can see, as in the director-matcher task. Our Rational Speech Act (RSA) formalization of cooperative reasoning in this context predicts that speakers (directors) naturally increase the informativity of their referring expressions to hedge against the increased risk of misunderstanding; Exp. 1 presents direct evidence in support of this hypothesis.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.8,
+        "reason": "The evidence describes systematic differences in behavior under occlusion conditions but does not explicitly state whether participants behaved unexpectedly. The answer 'Yes' requires a claim of unexpected behavior, which is not directly confirmed by the evidence."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The evidence describes systematic differences in behavior under occlusion conditions that are difficult to explain under an egocentric theory. However, it does not explicitly state that participants behaved unexpectedly. The claim 'Yes' requires direct evidence of unexpected behavior, which is not provided."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.832,
+      "claim_elapsed_seconds": 8.412,
+      "elapsed_seconds": 13.244,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 0.4
+    },
+    {
+      "question_id": "2ea382c676e418edd5327998e076a8c445d007a5",
+      "paper_id": "1909.05246",
+      "question": "Is human evaluation performed?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "No",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1909.05246:s12:p0",
+            "qasper:1909.05246:s12:p1",
+            "qasper:1909.05246:s12:p2",
+            "qasper:1909.05246:s12:p3"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Yes",
+            "sources": [
+              {
+                "sentence_id": "e1s5"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "Yes [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1909.05246:s12:p0",
+          "document_id": "1909.05246",
+          "filename": "qasper-1909.05246.json",
+          "page": 27,
+          "text": "Experiments ::: Evaluation Measures. BLEU: We use the Bilingual Evaluation Understudy (BLEU) BIBREF34 metric which is commonly used in machine translation tasks. The BLEU metric can be used to evaluate dialogue generation models as in BIBREF5, BIBREF35. The BLEU metric is a word-overlap metric which computes the co-occurrence of N-grams in the reference and the generated response and also applies the brevity penalty which tries to penalize far too short responses which are usually not desired in task-oriented chatbots. We compute the BLEU score using all generated responses of our systems.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        },
+        {
+          "chunk_id": "qasper:1909.05246:s12:p1",
+          "document_id": "1909.05246",
+          "filename": "qasper-1909.05246.json",
+          "page": 28,
+          "text": "Experiments ::: Evaluation Measures. Per-turn Accuracy: Per-turn accuracy measures the similarity of the system generated response versus the target response. Eric and Manning eric2017copy used this metric to evaluate their systems in which they considered their response to be correct if all tokens in the system generated response matched the corresponding token in the target response. This metric is a little bit harsh, and the results may be low since all the tokens in the generated response have to be exactly in the same position as in the target response.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        },
+        {
+          "chunk_id": "qasper:1909.05246:s12:p2",
+          "document_id": "1909.05246",
+          "filename": "qasper-1909.05246.json",
+          "page": 29,
+          "text": "Experiments ::: Evaluation Measures. Per-Dialogue Accuracy: We calculate per-dialogue accuracy as used in BIBREF8, BIBREF5. For this metric, we consider all the system generated responses and compare them to the target responses. A dialogue is considered to be true if all the turns in the system generated responses match the corresponding turns in the target responses. Note that this is a very strict metric in which all the utterances in the dialogue should be the same as the target and in the right order.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.9,
+        "reason": "The evidence states BLEU score computation but does not mention human evaluation. The question asks about human evaluation specifically, which is not addressed in the quote."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The cited sentence describes BLEU score computation using generated responses, but does not mention human evaluation. The claim 'Yes' requires explicit evidence of human evaluation being performed, which is absent."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.889,
+      "claim_elapsed_seconds": 5.387,
+      "elapsed_seconds": 10.276,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 0.4
+    },
+    {
+      "question_id": "9508e9ec675b6512854e830fa89fa6a747b520c5",
+      "paper_id": "1910.03484",
+      "question": "Do they use attention?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1910.03484:s2:p2"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Yes",
+            "sources": [
+              {
+                "sentence_id": "e1s2"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "Yes [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1910.03484:s2:p2",
+          "document_id": "1910.03484",
+          "filename": "qasper-1910.03484.json",
+          "page": 13,
+          "text": "Joint NLG/NLU learning scheme. The NLG model is a seq2seq model with attention as described in section SECREF2. It takes as input a MR and generates a natural language text. The objective is to find the model parameters $\\theta ^{nlg}$ such that they minimize the loss which is defined as follows:",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "whole": {
+        "supported": true,
+        "confidence": 0.95,
+        "reason": "The evidence explicitly states the NLG model uses attention (section SECREF2), directly answering 'Do they use attention?' with 'Yes'. No repetition, topical change, or assumptions."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The evidence states the NLG model uses attention (section SECREF2), but the question asks if they use attention. The claim 'Yes' is a direct answer to the question, and the evidence explicitly supports it without changing entities or scope. However, the evidence does not explicitly state that the NLG model uses attention; it only mentions that the model is a seq2seq model with attention as described in section SECREF2. This implies the model uses attention, but the claim is a direct answer to the question without requiring additional assumptions."
+          }
+        ]
+      },
+      "whole_accepted": true,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.844,
+      "claim_elapsed_seconds": 10.06,
+      "elapsed_seconds": 14.904,
+      "automatic_answer_f1_before_verification": 1.0,
+      "automatic_evidence_f1_before_verification": 1.0
+    },
+    {
+      "question_id": "aa1f605619b2487cc914fc2594c8efe2598d8555",
+      "paper_id": "1911.03514",
+      "question": "Is annotation done manually?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Yes",
+          "answer_type": "boolean",
+          "evidence_chunk_ids": [
+            "qasper:1911.03514:s3:p2",
+            "qasper:1911.03514:s5:p1",
+            "qasper:1911.03514:s5:p2",
+            "qasper:1911.03514:s5:p3",
+            "qasper:1911.03514:s5:p4",
+            "qasper:1911.03514:s5:p5",
+            "qasper:1911.03514:s5:p6",
+            "qasper:1911.03514:s5:p7",
+            "qasper:1911.03514:s5:p8",
+            "qasper:1911.03514:s5:p9"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Yes",
+            "sources": [
+              {
+                "sentence_id": "e1s3"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "Yes [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1911.03514:s3:p2",
+          "document_id": "1911.03514",
+          "filename": "qasper-1911.03514.json",
+          "page": 21,
+          "text": "Annotation for discourse parsing in multi-party dialogues ::: Edges between utterances. The biggest difference between discourse parsing for well-written document and dialogues is that discourse relations can exist on two nonadjacent utterances in dialogues. When we annotate dialogues, we should read dialogues from begin to the end. For each utterance, we should find its one parent node at least from all its previous utterances. We assume that the discourse structure is a connected graph and no utterance is isolated.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "DiscourseAnalysis"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": null
+        },
+        {
+          "chunk_id": "qasper:1911.03514:s5:p1",
+          "document_id": "1911.03514",
+          "filename": "qasper-1911.03514.json",
+          "page": 25,
+          "text": "Annotation for machine reading comprehension in multi-party dialogues. We propose three questions for eache dialogue and annotate the span of answers in the input dialogue. As we know, our dataset is the first corpus for multi-party dialogues reading comprehension.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "MachineReadingComprehension"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": null
+        },
+        {
+          "chunk_id": "qasper:1911.03514:s5:p2",
+          "document_id": "1911.03514",
+          "filename": "qasper-1911.03514.json",
+          "page": 26,
+          "text": "Annotation for machine reading comprehension in multi-party dialogues. We construct following questions and answers for the dialogue in Example 1:",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "MachineReadingComprehension"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.8,
+        "reason": "The evidence states a method for annotating dialogues (reading from begin to end) but does not address whether annotation is manual. The question asks about manual vs automated annotation, which the evidence does not cover."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The cited sentence describes the process of reading dialogues but does not address whether annotation is done manually. The claim 'Yes' requires explicit evidence that annotation is manual, which is absent."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.484,
+      "claim_elapsed_seconds": 6.126,
+      "elapsed_seconds": 10.611,
+      "automatic_answer_f1_before_verification": 1.0,
+      "automatic_evidence_f1_before_verification": 0.18181818181818182
+    },
+    {
+      "question_id": "281cb27cfa0eea12180fd82ae33035945476609e",
+      "paper_id": "1607.00424",
+      "question": "What do they learn jointly?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "relations",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1607.00424:s7:p0"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Joint learning",
+            "sources": [
+              {
+                "sentence_id": "e1s1"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "Joint learning [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1607.00424:s7:p0",
+          "document_id": "1607.00424",
+          "filename": "qasper-1607.00424.json",
+          "page": 22,
+          "text": "Joint learning. To address our next question, we assessed our pipeline when learning relations independently (i.e., individually) versus learning relations jointly within the RDN, displayed in Table TABREF22 . Recall and F1 are omitted for conciseness – the conclusions are the same across all metrics. Joint learning appears to help in about half of the relations (8/14). Particularly, in person category, joint learning with gold standard outperforms their individual learning counterparts. This is due to the fact that some relations such as parents, spouse, siblings etc. are inter-related and learning them jointly indeed improves performance. Hence Q2 can be answered affirmatively for half the relations.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.9,
+        "reason": "The evidence only states 'Joint learning.' as a direct quote, but the question asks what they learn jointly. The answer 'Joint learning' is a paraphrase of the question without specifying the content of joint learning. It does not explicitly answer what they learn jointly."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The claim 'Joint learning' is a direct repetition of the question's phrase without providing an answer to 'What do they learn jointly?'. The cited evidence only states 'Joint learning.' which does not explain what they learn jointly, failing to supply the requested answer."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 5.232,
+      "claim_elapsed_seconds": 9.364,
+      "elapsed_seconds": 14.596,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 1.0
+    },
+    {
+      "question_id": "11ed8c4d98a4e8994990edba54319efe9c6745f2",
+      "paper_id": "1606.06361",
+      "question": "What knowledge bases do they use?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "NELL",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1606.06361:s0:p3"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "NELL",
+            "sources": [
+              {
+                "sentence_id": "e1s2"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "NELL [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1606.06361:s0:p3",
+          "document_id": "1606.06361",
+          "filename": "qasper-1606.06361.json",
+          "page": 4,
+          "text": "Introduction. We present here a step in this direction: a probabilistic semantic parser that uses a large knowledge base (NELL) to form a prior probability distribution on the meanings of sentences it parses, and that \"understands\" each sentence either by identifying its existing beliefs that correspond to the sentence's meaning, or by creating new beliefs. More precisely, our semantic parser corresponds to a probabilistic generative model that assigns high probability to sentence semantic parses resulting in beliefs it already holds, lower prior probability to parses resulting in beliefs it does not hold but which are consistent with its more abstract knowledge about semantic types of arguments to different relations, and still lower prior probability to parses that contradict its beliefs about which entity types can participate in which relations.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.9,
+        "reason": "The evidence mentions NELL as a knowledge base used by the probabilistic semantic parser, but the question asks for knowledge bases they use (plural). The answer 'NELL' is singular and does not match the plural context of the question."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The claim 'NELL' is a specific knowledge base mentioned in the evidence, but the question asks for knowledge bases they use. The evidence states NELL is used by the parser, but does not explicitly state it is a knowledge base they use. The claim does not answer the question as it is a component of the parser, not the knowledge base they use."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 5.44,
+      "claim_elapsed_seconds": 11.735,
+      "elapsed_seconds": 17.175,
+      "automatic_answer_f1_before_verification": 1.0,
+      "automatic_evidence_f1_before_verification": 1.0
+    },
+    {
+      "question_id": "d8cecea477dfc5163dca6e2078a2fe6bc94ce09f",
+      "paper_id": "1811.00625",
+      "question": "Which metrics are they evaluating with?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "accuracy",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1811.00625:s10:p0"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "accuracy",
+            "sources": [
+              {
+                "sentence_id": "e1s2"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "accuracy [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1811.00625:s10:p0",
+          "document_id": "1811.00625",
+          "filename": "qasper-1811.00625.json",
+          "page": 57,
+          "text": "Results. We evaluated baselines and our model using accuracy as the metric on the ROCStories dataset, and summarized these results in Table 2 . The linear classifier with language model, Msap, achieved an accuracy of 75.2%. When adding additional features, such as sentiment trajectories and topic words to traditional machine learning methods, HCM achieved an accuracy of 77.6%. Recently, more neural network-based models are used. DSSM simply used a deep structured semantic model to learn representations for both bodies and endings only achieved an accuracy of 58.5%. Utilizing Cai improved neural model performance to 74.7% by applying attention mechanisms on a BiLSTM RNN structure. SeqMANN further improved the performance to 84.7%, when combining more information from embedding layers, like character features, part-of-speech (POS) tagging features, sentiment polarity, negation information and some external knowledge of semantic sequence. Researchers also improved model performance by pre-training word embeddings on external large corpus. FTLM pre-trained a language model on a large unlabeled corpus and fine-tuned on the ROCStories dataset, and achieved an accuracy of 86.5%.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "LanguageModel",
+            "MachineLearning",
+            "NeuralNetwork",
+            "RecurrentNeuralNetwork",
+            "WordEmbedding"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "whole": {
+        "supported": true,
+        "confidence": 0.95,
+        "reason": "The evidence explicitly states 'accuracy as the metric' for evaluation on ROCStories dataset, directly answering the question without paraphrasing or adding assumptions."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The claim 'accuracy' is a metric name, but the cited sentence states it was used as the metric for evaluation on ROCStories dataset. The question asks for metrics they are evaluating with, and the sentence explicitly names 'accuracy' as the metric. However, the claim is a single metric name, while the question implies a list. The sentence only mentions one metric, so the claim is correct for the metric but the question expects a list. The claim does not fully answer the question as it is a single metric, not a list."
+          }
+        ]
+      },
+      "whole_accepted": true,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.996,
+      "claim_elapsed_seconds": 14.505,
+      "elapsed_seconds": 19.501,
+      "automatic_answer_f1_before_verification": 1.0,
+      "automatic_evidence_f1_before_verification": 1.0
+    },
+    {
+      "question_id": "f52ec4d68de91dba66668f0affc198706949ff90",
+      "paper_id": "1906.07668",
+      "question": "What other interesting correlations are observed?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Women-Yoga",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1906.07668:s12:p2"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Yoga-Veganism",
+            "sources": [
+              {
+                "sentence_id": "e1s8"
+              }
+            ]
+          },
+          {
+            "text": "Women-Yoga",
+            "sources": [
+              {
+                "sentence_id": "e1s8"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "Yoga-Veganism [1]\nWomen-Yoga [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1906.07668:s12:p2",
+          "document_id": "1906.07668",
+          "filename": "qasper-1906.07668.json",
+          "page": 33,
+          "text": "Visualization. We observe interesting hidden correlation in data. Fig. FIGREF24 has Topic 2 as selected topic. Topic 2 contains top-4 co-occurring keywords \"vegan\", \"yoga\", \"job\", \"every_woman\" having the highest term frequency. We can infer different things from the topic that \"women usually practice yoga more than men\", \"women teach yoga and take it as a job\", \"Yogi follow vegan diet\". We would say there are noticeable correlation in data i.e. `Yoga-Veganism', `Women-Yoga'.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.8,
+        "reason": "The evidence lists two correlations: 'Yoga-Veganism' and 'Women-Yoga' without context or explanation. The proposed answer repeats these exact phrases but the question asks for 'other' interesting correlations, implying additional examples beyond what's cited. Evidence doesn't provide more correlations to support 'other'."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The claim 'Yoga-Veganism' is not an answer to the question 'What other interesting correlations are observed?'. The cited evidence only lists two terms without explaining their correlation or providing context for why they are interesting correlations. The evidence does not explicitly state that 'Yoga-Veganism' is a correlation observed."
+          },
+          {
+            "claim_index": 2,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The claim 'Women-Yoga' is not an answer to the question 'What other interesting correlations are observed?'. The cited evidence only lists two terms without explaining their correlation or providing context for why they are interesting correlations. The evidence does not explicitly state that 'Women-Yoga' is a correlation observed."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 6.925,
+      "claim_elapsed_seconds": 14.511,
+      "elapsed_seconds": 21.436,
+      "automatic_answer_f1_before_verification": 0.6666666666666666,
+      "automatic_evidence_f1_before_verification": 1.0
+    },
+    {
+      "question_id": "7bc993b32484d6ae3c86d0b351a68e59fd2757a5",
+      "paper_id": "1908.11425",
+      "question": "What language do they look at?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Spanish",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1908.11425:s3:p0"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "English",
+            "sources": [
+              {
+                "sentence_id": "e1s3"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "English [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1908.11425:s3:p0",
+          "document_id": "1908.11425",
+          "filename": "qasper-1908.11425.json",
+          "page": 6,
+          "text": "Experimental Setup ::: Data.. We use the Fisher Spanish speech corpus BIBREF11, which consists of 819 phone calls, with an average duration of 12 minutes, amounting to a total of 160 hours of data. We discard the associated transcripts and pair the speech with English translations BIBREF12, BIBREF13. To simulate a low-resource scenario, we sampled 90 calls (20h) of data (train20h) to train both ST and topic models, reserving 450 calls (100h) to evaluate topic models (eval100h). Our experiments required ST models of varying quality, so we also trained models with decreasing amounts of data: ST-10h, ST-5h, and ST-2.5h are trained on 10, 5, and 2.5 hours of data respectively, sampled from train20h. To evaluate ST only, we use the designated Fisher test set, as in previous work.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "TopicModeling"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.8,
+        "reason": "The evidence states that English translations are paired with speech, but does not explicitly state that the language they look at is English. The question asks what language they look at, implying the target language, but the evidence only mentions pairing with English translations without confirming the language they look at."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The evidence states 'English translations' but does not explicitly state that the language they look at is English. The claim 'English' is a possible answer but the evidence only mentions translations, not the language they look at."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.896,
+      "claim_elapsed_seconds": 5.556,
+      "elapsed_seconds": 10.452,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 1.0
+    },
+    {
+      "question_id": "1c68d18b4b65c4d75dc199d2043079490f6310f8",
+      "paper_id": "1912.09152",
+      "question": "What are the two PharmaCoNER subtasks?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Entity identification with offset mapping and concept indexing",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1912.09152:s2:p0"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "subtask 1",
+            "sources": [
+              {
+                "sentence_id": "e1s2"
+              }
+            ]
+          },
+          {
+            "text": "subtask 2",
+            "sources": [
+              {
+                "sentence_id": "e1s2"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "subtask 1 [1]\nsubtask 2 [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1912.09152:s2:p0",
+          "document_id": "1912.09152",
+          "filename": "qasper-1912.09152.json",
+          "page": 8,
+          "text": "Resource building ::: SNOMED CT. Although the competition proposes two different scenarios, in fact, both are guided by the snomed ct ontology —for subtask 1, entities must be identified with offsets and mapped to a predefined set of four classes (PROTEINAS, NORMALIZABLES, NO_NORMALIZABLES and UNCLEAR); for subtask 2, a list of all snomed ct ids (sctid) for entities occurring in the text must be given, which has been called concept indexing by the shared task organizers. Moreover, PharmaCoNER organizers decided to promote snomed ct substance ids over product, procedure or other possible interpretations also available in this medical ontology for a given entity. This selection must be done even if the context clearly refers to a different concept, according to the annotation guidelines (henceforth, AnnotGuide) and the praxis. Finally, PROTEINAS is ranked as the first choice for substances in this category.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.8,
+        "reason": "The evidence describes subtask 1 and subtask 2 but does not explicitly name the two subtasks as 'PharmaCoNER subtasks'. It explains their requirements without stating the subtask names directly."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The claim 'subtask 1' does not explicitly name the subtask. The evidence describes subtask 1's requirements but does not state 'subtask 1' as the answer to the question 'What are the two PharmaCoNER subtasks?'"
+          },
+          {
+            "claim_index": 2,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The claim 'subtask 2' does not explicitly name the subtask. The evidence describes subtask 2's requirements but does not state 'subtask 2' as the answer to the question 'What are the two PharmaCoNER subtasks?'"
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.726,
+      "claim_elapsed_seconds": 18.445,
+      "elapsed_seconds": 23.171,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 1.0
+    },
+    {
+      "question_id": "94bee0c58976b58b4fef9e0adf6856fe917232e5",
+      "question": "How much bigger is Switchboard-2000 than Switchboard-300 database?",
+      "status": "generation_refused_before_verification"
+    },
+    {
+      "question_id": "b2254f9dd0e416ee37b577cef75ffa36cbcb8293",
+      "paper_id": "1811.09529",
+      "question": "How many domains of ontologies do they gather data from?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "5 domains: software, stuff, african wildlife, healthcare, datatypes",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1811.09529:s2:p2"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "3",
+            "sources": [
+              {
+                "sentence_id": "e1s4"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "3 [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1811.09529:s2:p2",
+          "document_id": "1811.09529",
+          "filename": "qasper-1811.09529.json",
+          "page": 10,
+          "text": "Materials and Methods. The Software Ontology (SWO) BIBREF5 is included because its set of CQs is of substantial size and it was part of Ren et al.'s set of analysed CQs. The CQ sets of Dem@Care BIBREF8 and OntoDT BIBREF9 were included because they were available. CQs for the Stuff BIBREF6 and African Wildlife (AWO) BIBREF7 ontologies were added to the set, because the ontologies were developed by one of the authors (therewith facilitating in-depth domain analysis, if needed), they cover other topics, and are of a different `type' (a tutorial ontology (AWO) and a core ontology (Stuff)), thus contributing to maximising diversity in source selection.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.8,
+        "reason": "The evidence mentions two ontologies (Stuff and African Wildlife) but does not explicitly state the number of domains. The answer '3' is not supported by the quote which only references two ontologies."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The evidence sentence does not state a number of domains. It mentions two ontologies (Stuff and AWO) but does not specify how many domains they cover or how many domains the question is asking about. The claim '3' is not supported by the evidence."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.728,
+      "claim_elapsed_seconds": 7.169,
+      "elapsed_seconds": 11.897,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 1.0
+    },
+    {
+      "question_id": "e1b36927114969f3b759cba056cfb3756de474e4",
+      "question": "By how much does using phonetic feedback improve state-of-the-art systems?",
+      "status": "generation_refused_before_verification"
+    },
+    {
+      "question_id": "f4e17b14318b9f67d60a8a2dad1f6b506a10ab36",
+      "paper_id": "1606.01404",
+      "question": "How is the generative model evaluated?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Comparing BLEU score of model with and without attention",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1606.01404:s6:p0"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "The generative model is evaluated using BLEU score on the development set and test set, and manual accuracy checks on a subset of test sentences.",
+            "sources": [
+              {
+                "sentence_id": "e1s3"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "The generative model is evaluated using BLEU score on the development set and test set, and manual accuracy checks on a subset of test sentences. [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1606.01404:s6:p0",
+          "document_id": "1606.01404",
+          "filename": "qasper-1606.01404.json",
+          "page": 10,
+          "text": "Quantitative Evaluation. We train an LSTM with and without attention on the training set. After training, we take the best model in terms of BLEU score BIBREF16 on the development set and calculate the BLEU score on the test set. To our surprise, we found that using attention yields only a marginally higher BLEU score (43.1 vs. 42.8). We suspect that this is due to the fact that generating entailed sentences has a larger space of valid target sequences, which makes the use of BLEU problematic and penalizes correct solutions. Hence, we manually annotated 100 random test sentences and decided whether the generated sentence can indeed be inferred from the source sentence. We found that sentences generated by an LSTM with attention are substantially more accurate ( $82\\%$ accuracy) than those generated from an LSTM baseline ( $71.7\\%$ ). To gain more insights into the model's capabilities, we turn to a thorough qualitative analysis of the attention LSTM model in the remainder of this paper.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": null,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "LongShortTermMemory"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.8,
+        "reason": "The evidence only mentions BLEU score on development and test sets but does not mention manual accuracy checks. The proposed answer adds an unsupported element (manual checks) not in the evidence."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The cited sentence only mentions BLEU score on development and test sets but does not mention manual accuracy checks on a subset of test sentences. The claim adds an extra component (manual accuracy checks) not supported by evidence."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.205,
+      "claim_elapsed_seconds": 6.395,
+      "elapsed_seconds": 10.599,
+      "automatic_answer_f1_before_verification": 0.3225806451612903,
+      "automatic_evidence_f1_before_verification": 1.0
+    },
+    {
+      "question_id": "ed4fb6bce855ca932548689e45fde21f26a71035",
+      "paper_id": "1901.00603",
+      "question": "What is coattention?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "a codependent encoding of the supporting document and the query",
+            "sources": [
+              {
+                "sentence_id": "e1s2"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "a codependent encoding of the supporting document and the query [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1901.00603:s2:p10",
+          "document_id": "1901.00603",
+          "filename": "qasper-1901.00603.json",
+          "page": 20,
+          "text": "Coarse-grain module. Next, we summarize the coattention context — a codependent encoding of the supporting document and the query — using hierarchical self-attention. First, we use self-attention to create a fixed-length summary vector of the coattention context. We compute a score for each position of the coattention context using a two-layer multi-layer perceptron (MLP). This score is normalized and used to compute a weighted sum over the coattention context.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 9.430621958720963,
+          "semantic_score": 0.5076618194580078,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1901.00603:s2:p6",
+          "document_id": "1901.00603",
+          "filename": "qasper-1901.00603.json",
+          "page": 16,
+          "text": "Coarse-grain module. The coattention context is then the feature-wise concatenation of the document context $$ and the document summary vector $$ .",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9839979352174473,
+          "bm25_score": 8.508078678998832,
+          "semantic_score": 0.4000281095504761,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1901.00603:s2:p8",
+          "document_id": "1901.00603",
+          "filename": "qasper-1901.00603.json",
+          "page": 18,
+          "text": "Coarse-grain module. For ease of exposition, we abbreviate coattention, which takes as input a document encoding $$ and a query encoding $$ and produces the coattention context $$ , as",
+          "method": "hybrid_selective_ontology",
+          "score": 0.977110694183865,
+          "bm25_score": 7.791372370634636,
+          "semantic_score": 0.5160176753997803,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ],
+      "whole": {
+        "supported": true,
+        "confidence": 0.95,
+        "reason": "The evidence explicitly states 'coattention context — a codependent encoding of the supporting document and the query' which directly matches the proposed answer's definition without paraphrasing or adding assumptions."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The cited sentence explicitly states 'coattention context — a codependent encoding of the supporting document and the query', but the claim refers to 'coattention' without specifying it's the context. The claim's description is a paraphrase of the sentence's description without explicitly naming the component as 'coattention' in the context of the question."
+          }
+        ]
+      },
+      "whole_accepted": true,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.178,
+      "claim_elapsed_seconds": 8.033,
+      "elapsed_seconds": 12.211,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 0.0
+    },
+    {
+      "question_id": "762f2527f85c3ae6bbdf1f331311930ef1e1fa51",
+      "paper_id": "1707.08559",
+      "question": "What was the baseline?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "V-CNN-LSTM",
+            "sources": [
+              {
+                "sentence_id": "e1s4"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "V-CNN-LSTM [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1707.08559:s3:p0",
+          "document_id": "1707.08559",
+          "filename": "qasper-1707.08559.json",
+          "page": 11,
+          "text": "Model. In this section, we explain the proposed models and components. We first describe the notation and definition of the problem, plus the evaluation metric used. Next, we explain our vision model V-CNN-LSTM and language model L-Char-LSTM. Finally, we describe the joint multimodal model INLINEFORM0 -LSTM.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 2.8328900501704606,
+          "semantic_score": 0.26914042234420776,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "ConvolutionalNeuralNetwork",
+            "LanguageModel",
+            "LongShortTermMemory"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1707.08559:s0:p2",
+          "document_id": "1707.08559",
+          "filename": "qasper-1707.08559.json",
+          "page": 3,
+          "text": "Introduction. Highlight prediction is about capturing the exciting moments in a specific video (a game match in this case), and depends on the context, the state of play, and the players. This task of predicting the exciting moments is hence different from summarizing the entire match into a story summary. Hence, highlight prediction can benefit from the available real-time text commentary from fans, which is valuable in exposing more abstract background context, that may not be accessible with computer vision techniques that can easily identify some aspects of the state of play. As an example, computer vision may not understand why Michael Jordan's dunk is a highlight over that of another player, but concurrent fan commentary might reveal this.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9687344913151363,
+          "bm25_score": 2.742380365504127,
+          "semantic_score": 0.21585223078727722,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1707.08559:s2:p1",
+          "document_id": "1707.08559",
+          "filename": "qasper-1707.08559.json",
+          "page": 10,
+          "text": "Data Collection. Each game's video ranges from 30 to 50 minutes in length which contains image and chat data linked to the specific timestamp of the game. The average number of chats per video is 7490 with a standard deviation of 4922. The high value of standard deviation is mostly due to the fact that NALCS simultaneously broadcasts matches in two different channels (nalcs1 and nalcs2) which often leads to the majority of users watching the channel with a relatively more popular team causing an imbalance in the number of chats. If we only consider LMS which broadcasts with a single channel, the average number of chats are 7210 with standard deviation of 2719. The number of viewers for each game averages about 21526, and the number of unique users who type in chat is on average 2185, i.e., roughly 10% of the viewers.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9556336842749585,
+          "bm25_score": 2.868542340937456,
+          "semantic_score": 0.11973479390144348,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.9,
+        "reason": "The evidence only mentions V-CNN-LSTM as a vision model, not its baseline. The question asks for the baseline, but the evidence doesn't specify what V-CNN-LSTM is based on."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The cited sentence only mentions V-CNN-LSTM as part of a model explanation but does not explicitly state it as the baseline. The claim asks for the baseline, which requires a specific answer from the evidence, but the evidence here is a description of models without identifying V-CNN-LSTM as the baseline."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.952,
+      "claim_elapsed_seconds": 8.266,
+      "elapsed_seconds": 13.218,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 0.0
+    },
+    {
+      "question_id": "3996438cef34eb7bedaa6745b190c69553cf246b",
+      "paper_id": "1804.05868",
+      "question": "What is LAS metric?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "LAS",
+            "sources": [
+              {
+                "sentence_id": "e1s3"
+              }
+            ]
+          },
+          {
+            "text": "LAS points",
+            "sources": [
+              {
+                "sentence_id": "e1s6"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "LAS [1]\nLAS points [2]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1804.05868:s11:p0",
+          "document_id": "1804.05868",
+          "filename": "qasper-1804.05868.json",
+          "page": 35,
+          "text": "Results. In Table \"Results\" , we present the results of our main model that uses neural stacking for learning POS tagging and parsing and also for knowledge transfer from the Bilingual model. Transferring POS tagging and syntactic knowledge using neural stacking gives 1.5% LAS improvement over a naive approach of data augmentation. The Bilingual model which is trained on the union of Hindi and English data sets is least accurate of all our parsing models. However, it achieves better or near state-of-the-art results on the Hindi and English evaluation sets (see Table \"Results\" ). As compared to the best system in CoNLL 2017 Shared Task on Universal Dependencies BIBREF33 , BIBREF34 , our results for English are around 3% better in LAS, while for Hindi only 0.5% LAS points worse. The CS model trained only on the CS training data is slightly more accurate than the Bilingual model. Augmenting the CS data to Hindi-English data complements their syntactic structures relevant for parsing mixed grammar structures which are otherwise missing in the individual datasets. The average improvements of around $\\sim $ 5% LAS clearly show their complementary nature.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 9.69543530262994,
+          "semantic_score": 0.22993871569633484,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "Metric"
+          ],
+          "chunk_concepts": [
+            "MultilingualNaturalLanguageProcessing",
+            "TransferLearning"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Question requests Metric; no matching passage type. Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1804.05868:s4:p2",
+          "document_id": "1804.05868",
+          "filename": "qasper-1804.05868.json",
+          "page": 16,
+          "text": "Universal Dependencies for Hindi-English. skip=0.5em tableData Statistics. Dev set is used for tuning model parameters, while Test set is used for evaluation.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9852121212121212,
+          "bm25_score": 2.5279750213577206,
+          "semantic_score": 0.27617183327674866,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "Metric"
+          ],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Question requests Metric; no matching passage type. Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1804.05868:s12:p0",
+          "document_id": "1804.05868",
+          "filename": "qasper-1804.05868.json",
+          "page": 40,
+          "text": "Conclusion. In this paper, we have presented a dependency parser designed explicitly for Hindi-English CS data. The parser uses neural stacking architecture of zhang-weiss:2016:P16-1 and chen-zhang-liu:2016:EMNLP2016 for learning POS tagging and parsing and for knowledge transfer from Bilingual models trained on Hindi and English UD treebanks. We have also presented normalization and back-transliteration models with a decoding process tailored for CS data. Our neural stacking parser is 1.5% LAS points better than the augmented parsing model and 3.8% LAS points better than the one which uses first-best normalizations.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9041521918941272,
+          "bm25_score": 8.607091765971044,
+          "semantic_score": 0.1575983464717865,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [
+            "Metric"
+          ],
+          "chunk_concepts": [
+            "MultilingualNaturalLanguageProcessing"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Question requests Metric; no matching passage type. Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.9,
+        "reason": "The evidence mentions LAS points in context of improvement percentages but does not explicitly define what LAS metric is. The answer lists LAS and LAS points without explaining the metric's meaning, which is not supported by the evidence."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "Claim 'LAS' does not answer 'What is LAS metric?' as it only names the metric without defining it. Evidence mentions LAS improvement but not what LAS metric is."
+          },
+          {
+            "claim_index": 2,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "Claim 'LAS points' is ambiguous; evidence refers to 'LAS' as a metric value (e.g., '3% better in LAS'), not 'LAS points' as a unit. 'Points' implies a unit, but evidence uses LAS as a metric without specifying units."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 5.172,
+      "claim_elapsed_seconds": 11.589,
+      "elapsed_seconds": 16.76,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 0.0
+    },
+    {
+      "question_id": "351510da69ab6879df5ff5c7c5f49a8a7aea4632",
+      "paper_id": "1805.09055",
+      "question": "What languages are explored?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "English",
+            "sources": [
+              {
+                "sentence_id": "e1s5"
+              }
+            ]
+          },
+          {
+            "text": "Spanish",
+            "sources": [
+              {
+                "sentence_id": "e1s5"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "English [1]\nSpanish [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1805.09055:s0:p0",
+          "document_id": "1805.09055",
+          "filename": "qasper-1805.09055.json",
+          "page": 1,
+          "text": "Introduction. Human languages are intertwined with their cultures and societies, having evolved together, reflecting them and in turn shaping them BIBREF0 , BIBREF1 . Part-of-day nouns (e.g. ‘morning’ or ‘night’) are an example of this, as their meaning depends on how each language's speakers organize their daily schedule. For example, while the morning in English-speaking countries is assumed to end at noon, the Spanish term (‘mañana’) is understood to span until lunch time, which normally takes place between 13:00 and 15:00 in Spain. It is fair to relate this difference to cultural (lunch being the main meal of the day in Spain, as opposed to countries like the uk, and therefore being a milestone in the daily timetable) and sociopolitical factors (the late lunch time being influenced by work schedules and the displacement of the Spanish time zones with respect to solar time). Similar differences have been noted for different pairs of languages BIBREF2 and for cultures using the same language BIBREF3 , based on manual study, field research and interviews with natives. Work on automatically extracting the semantics of part-of-day nouns is scarce, as classic corpora are not timestamped. Reiter2003a,Reiter2003b overcome it by analyzing weather forecasts and aligning them to timestamped simulations, giving approximate groundings for time-of-day nouns and showing idiolectal variation on the term ‘evening’, but the work is limited to English.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 3.9130480625655775,
+          "semantic_score": 0.5337715148925781,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1805.09055:s2:p0",
+          "document_id": "1805.09055",
+          "filename": "qasper-1805.09055.json",
+          "page": 7,
+          "text": "Results and validation. Given a country, some of the tweets are written in foreign languages for reasons like tourism or immigration. This paper refers to tweets written in official or de facto languages, unless otherwise specified. Also, analyzing differences according to criteria such as gender or solar time can be relevant. As determining the impact of all those is a challenge on its own, we focus on the primary research question: can we learn semantics of the part-of-day nouns from simple analysis of tweets? To verify data quality, good morning tweets were revised: out of 1 000 random tweets from the usa, 97.9% were legitimate greetings and among the rest, some reflected somehow that the user just started the day (e.g ‘Didn't get any good morning sms’). We did the same for Spain (98,1% legitimate), Brazil (97.8%) and India (99.6%).",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9989921894683798,
+          "bm25_score": 4.588563397772739,
+          "semantic_score": 0.4301711916923523,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1805.09055:s4:p0",
+          "document_id": "1805.09055",
+          "filename": "qasper-1805.09055.json",
+          "page": 18,
+          "text": "Daily analysis. Twitter can be used to do a time-of-day analysis, e.g., as said in § SECREF6 , ‘bonjour’ is assumed to be used all along the day. To test this, we take Canada, where French and English are official languages. Figure FIGREF12 shows how ‘bonjour’ and ‘salut’ (‘hello’) are used all along the day, while ‘good morning’ is used in the morning hours. English and French hello's share a similar distribution.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.991679467485919,
+          "bm25_score": 4.607031713382193,
+          "semantic_score": 0.3965533971786499,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.9,
+        "reason": "The evidence mentions English and Spanish but does not explicitly list them as languages explored. It describes a cultural difference between the two languages, not the exploration of languages."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The evidence sentence describes English-speaking countries but does not explicitly state that English is explored. The claim 'English' is a language, but the evidence only mentions English-speaking countries, not the language itself being explored."
+          },
+          {
+            "claim_index": 2,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The evidence sentence mentions Spanish (‘mañana’), but the question asks for languages explored. The sentence describes how Spanish is used in Spain, not that Spanish is explored as a language."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.301,
+      "claim_elapsed_seconds": 10.666,
+      "elapsed_seconds": 14.967,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 0.0
+    },
+    {
+      "question_id": "8ec2ca6c7f60c46eedac1fe0530b5c4448800fec",
+      "paper_id": "1908.10383",
+      "question": "What is a facet?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "a minimum set of sentences in the document that express the meaning of a facet",
+            "sources": [
+              {
+                "sentence_id": "e3s7"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "a minimum set of sentences in the document that express the meaning of a facet [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1908.10383:s1:p0",
+          "document_id": "1908.10383",
+          "filename": "qasper-1908.10383.json",
+          "page": 7,
+          "text": "Revisit of State-of-the-art Methods. By utilizing the FAMs, we revisit extractive methods to see how well they perform on facet coverage. Specifically, we compare Lead-3, Refresh BIBREF3, FastRL(E) (E for extractive only) BIBREF0, UnifiedSum(E) BIBREF1, NeuSum BIBREF4, and BanditSum BIBREF5 using both ROUGE and FAMs. As these methods are facet-agnostic (i.e., their outputs are not organized by facets but flat extract sets), we consider one facet is covered as long as one of its support groups is extracted and measure the Facet-Aware Recall ($\\textbf {FAR} = \\frac{\\textrm {\\#covered}}{R}$). For a fair comparison, each method extracts three sentences since extracting all would result in a perfect FAR.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 11.215823966370188,
+          "semantic_score": 0.24374064803123474,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "ROUGE"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1908.10383:s0:p2",
+          "document_id": "1908.10383",
+          "filename": "qasper-1908.10383.json",
+          "page": 3,
+          "text": "Building Extractive CNN/Daily Mail. Random: The facet is quite random, either because the document itself is too hard to summarize (e.g., a report full of quotations) or the human editor was too subjective when writing the summary BIBREF2. Another possible reason is that the so-called “summaries” are in fact “story highlights”, which seems reasonable to contain details. We found that 41/150 (26%) samples have random facet(s), implying there are severe issues in the reference summaries of CNN/Daily Mail.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9689806128830518,
+          "bm25_score": 10.202056579883934,
+          "semantic_score": 0.2213135063648224,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "ConvolutionalNeuralNetwork"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1908.10383:s0:p0",
+          "document_id": "1908.10383",
+          "filename": "qasper-1908.10383.json",
+          "page": 1,
+          "text": "Building Extractive CNN/Daily Mail. In this section, we describe the procedure of annotating CNN/Daily Mail. For each facet (sentence) in the reference summary, we find all its support sentences in the document that can cover its meaning. Note that the support sentences are likely to be more verbose, but we only consider if the sentences cover the semantics of the facet regardless of their length. The reason is that we believe extractive summarization should focus on information coverage and once salient sentences are extracted, one can then compress them in an abstractive way BIBREF0, BIBREF1. Formally, we denote one document-summary pair as $\\lbrace d, r\\rbrace $, where $d = \\lbrace d^j\\rbrace _{j=1}^D$, $r = \\lbrace r^j\\rbrace _{j=1}^R$, and $D$, $R$ denote the number of sentences. We define one support group of facet $\\mathcal {F}$ as a minimum set of sentences in the document that express the meaning of $\\mathcal {F}$. For each $r^j$, we annotate a FAM $r^j \\rightarrow \\lbrace \\lbrace d^{s_{j, 1}^k}\\rbrace _{k=1}^{\\textrm {K}_1}, \\lbrace d^{s_{j, 2}^k}\\rbrace _{k=1}^{\\textrm {K}_2}, ..., \\lbrace d^{s_{j, N}^k}\\rbrace _{k=1}^{\\textrm {K}_N}\\rbrace $ in which each $\\lbrace d^{s_{j, n}^k}\\rbrace _{k=1}^{\\textrm {K}_n}$ is a support group and $s_{j, n}^k$ is the index of the $k$-th support sentence in group $n$.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9684999677377725,
+          "bm25_score": 8.184471649329154,
+          "semantic_score": 0.22846361994743347,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "ConvolutionalNeuralNetwork",
+            "TextSummarization"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.9,
+        "reason": "The evidence defines a 'support group of facet' as a minimum set of sentences expressing its meaning, but the proposed answer uses 'facet' without context. The question asks for 'a facet', not 'a support group of facet'. The answer rephrases the evidence's definition without clarifying the facet itself, so it doesn't directly answer what a facet is."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The cited sentence defines a support group of facet $\\mathcal {F}$ as a minimum set of sentences expressing its meaning, but the claim describes a facet itself as such a set. The claim misrepresents the facet as the set rather than the set being a support group for the facet."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 5.707,
+      "claim_elapsed_seconds": 6.871,
+      "elapsed_seconds": 12.578,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 0.0
+    },
+    {
+      "question_id": "5bb96b255dab3e47a8a68b1ffd7142d0e21ebe2a",
+      "paper_id": "1701.03051",
+      "question": "How is tweet subjectivity measured?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Tweet subjectivity is measured by TextBlob's inbuilt function that provides a subjectivity level score between 0 and 1.",
+            "sources": [
+              {
+                "sentence_id": "e1s6"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "Tweet subjectivity is measured by TextBlob's inbuilt function that provides a subjectivity level score between 0 and 1. [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1701.03051:s10:p5",
+          "document_id": "1701.03051",
+          "filename": "qasper-1701.03051.json",
+          "page": 60,
+          "text": "Evaluation. We now see the intricacies of the subjectivity threshold parameter. It is clear that more and more tweets get filtered as the subjectivity threshold parameter increases. This can be seen in the Figure 1 shown below. We have plotted the number of tweets that remain after filtering from two sources: TextBlob, Opinion Finder Tool. TextBlob has an inbuilt function that provides us the subjectivity level of a tweet. On the other hand, Opinion Finder only provides the information of which parts of the text are subjective, and which are objective. From that, we define the subjectivity level of that text as:",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 10.256424042622257,
+          "semantic_score": 0.788999080657959,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.46325530580111907,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.6578994393348694,
+            "ambiguity_margin": 0.022569826671055324,
+            "source_reliability": 0.75,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.463, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1701.03051:s5:p0",
+          "document_id": "1701.03051",
+          "filename": "qasper-1701.03051.json",
+          "page": 19,
+          "text": "Subjectivity Filtering. This is a new step we propose to achieve higher accuracy on a smaller training dataset. We use TextBlob to classify each tweet as subjective or objective. We then remove all tweets which have a subjectivity level/score (score lies between 0 and 1) below a specified threshold. The remaining tweets are used for training purposes. We observe that a considerable number of tweets are removed as the subjectivity threshold increases. We show the effect of doing this procedure on the overall accuracy in the evaluation section of the paper.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9764384920634921,
+          "bm25_score": 10.081386723102701,
+          "semantic_score": 0.7114931344985962,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.46325530580111907,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.6578994393348694,
+            "ambiguity_margin": 0.022569826671055324,
+            "source_reliability": 0.75,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.463, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1701.03051:s10:p9",
+          "document_id": "1701.03051",
+          "filename": "qasper-1701.03051.json",
+          "page": 64,
+          "text": "Evaluation. Figure 1: Number of tweets with subjectivity greater than the subjectivity threshold",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9510538641686184,
+          "bm25_score": 6.762287140616969,
+          "semantic_score": 0.847050666809082,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.46325530580111907,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.6578994393348694,
+            "ambiguity_margin": 0.022569826671055324,
+            "source_reliability": 0.75,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.463, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.8,
+        "reason": "The evidence states TextBlob provides subjectivity level, but the proposed answer claims it measures tweet subjectivity via a function giving 0-1 scores. Evidence doesn't specify the function's role in measurement or the score range."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The cited sentence says TextBlob provides subjectivity level, but does not specify it's a score between 0 and 1. The claim adds a detail (0-1 range) not explicitly stated in evidence."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.365,
+      "claim_elapsed_seconds": 5.916,
+      "elapsed_seconds": 10.281,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 0.0
+    }
+  ],
+  "limitations": [
+    "Verifier decisions are not correctness gold and require manual review.",
+    "Cases rejected by the upstream evidence gate have no frozen generation.",
+    "This small paper-disjoint pilot must not be interpreted as final test performance."
+  ]
+}

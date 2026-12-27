@@ -1,0 +1,1103 @@
+{
+  "dataset_sha256": "64708249727afe4264dacafd34d315a4d645573b67ff1bb9559fa1c9b9f5815a",
+  "source_sha256": "9af08092ee26c4f700202c1f90d1592b662926f23f3a308a10ff0a53345e37fe",
+  "oracle_sha256": "a05a5fde3bdf27c46c1bcd69a2585b700bfdd9901e62133625ba542820563700",
+  "rows": [
+    {
+      "case": 1,
+      "question_id": "bdc6664cec2b94b0b3769bc70a60914795f39574",
+      "paper": "1907.08501",
+      "question": "How do they measure performance?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": null,
+          "free_form_answer": "",
+          "extractive_spans": [
+            "average INLINEFORM0 , INLINEFORM1 , and INLINEFORM2 values"
+          ],
+          "evidence_count": 1
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1907.08501:s4:p5",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 22,
+          "text": "Evaluation Setup. For DQA four participants answered each question, therefore we took the average INLINEFORM0 , INLINEFORM1 , and INLINEFORM2 values over the four evaluators as the result per question. The detailed answers by the participants and available online.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1907.08501:s4:p4",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 21,
+          "text": "Evaluation Setup. To assess the correctness of the answers given both by participants in the DQA experiments, and by the QALD system, we use the classic information retrieval metrics of precision (P), recall (R), and F1. INLINEFORM0 measures the fraction of relevant (correct) answer (items) given versus all answers (answer items) given. INLINEFORM1 is the faction of correct answer (parts) given divided by all correct ones in the gold answer, and INLINEFORM2 is the harmonic mean of INLINEFORM3 and INLINEFORM4 . As an example, if the question is “Where was Albert Einstein born?” (gold answer: “Ulm”), and the system gives two answers “Ulm” and “Bern”, then INLINEFORM5 , INLINEFORM6 and INLINEFORM7 .",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1907.08501:s0:p3",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 4,
+          "text": "INTRODUCTION. In a nutshell, users that applied DQA found the correct answer with an F1-score of 79.5%, compared to a maximum of 59.2% for the best performing QALD system. Furthermore, for the subset of questions where the QALD system could not provide a correct answer, users found the answer with 70% F1-score with DQA. We further analyze the characteristics of questions where the QALD or DQA, respectively, approach is better suited.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1907.08501:s4:p3",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 20,
+          "text": "Evaluation Setup. For the QALD tools, a human evaluator pasted the questions as is into the natural language Web interfaces, and submitted them to the systems. Typically QALD tools provide a distinct answer, which may be a simple literal, or a set of entities which represent the answer, and which can be compared to the gold standard result. However, the WDAqua system, sometimes, additionally to the direct answer to the question, provides links to documents related to the question. We always chose the answer available via direct answer.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1907.08501:s5:p0",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 23,
+          "text": "Evaluation Results and Discussion. Table TABREF8 presents the overall evaluation metrics of DQA, and the four QALD tools studied. With the given dataset, WDAqua (56.1% F1) and gAnswer (59.2% F1) clearly outperform askplatyp.us (8.6% F1) and QAKiS (27.5% F1). Detailed results per question including the calculation of INLINEFORM0 , INLINEFORM1 and INLINEFORM2 scores are available online. DQA led to 79.5% F1 (80.1% precision and 78.5% recall).",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1907.08501:s6:p0",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 31,
+          "text": "CONCLUSIONS. In this work, we compare two approaches to answer questions over Linked Data datasets: a visual diagrammatic approach (DQA) which involves iterative exploration of the graph, and a natural language-based (QALD). The evaluations show, that DQA can be a helpful addition to pure QALD systems, both regarding evaluation metrics (precision, recall, and F1), and also for dataset understanding and further exploration. The contributions include: i) a comparative evaluation of four QALD tools and DQA with a dataset extracted from the QALD7 benchmark, ii) an investigation into the differences and potential complementary aspects of the two approaches, and iii) the proposition of integration scenarios for QALD and DQA.",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "question_id": "412aff0b2113b7d61c914edf90b90f2994390088",
+      "paper": "1907.08501",
+      "question": "Do they test performance of their approaches using human judgements?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": true,
+          "free_form_answer": "",
+          "extractive_spans": [],
+          "evidence_count": 2
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1907.08501:s4:p4",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 21,
+          "text": "Evaluation Setup. To assess the correctness of the answers given both by participants in the DQA experiments, and by the QALD system, we use the classic information retrieval metrics of precision (P), recall (R), and F1. INLINEFORM0 measures the fraction of relevant (correct) answer (items) given versus all answers (answer items) given. INLINEFORM1 is the faction of correct answer (parts) given divided by all correct ones in the gold answer, and INLINEFORM2 is the harmonic mean of INLINEFORM3 and INLINEFORM4 . As an example, if the question is “Where was Albert Einstein born?” (gold answer: “Ulm”), and the system gives two answers “Ulm” and “Bern”, then INLINEFORM5 , INLINEFORM6 and INLINEFORM7 .",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1907.08501:s4:p5",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 22,
+          "text": "Evaluation Setup. For DQA four participants answered each question, therefore we took the average INLINEFORM0 , INLINEFORM1 , and INLINEFORM2 values over the four evaluators as the result per question. The detailed answers by the participants and available online.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1907.08501:s4:p3",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 20,
+          "text": "Evaluation Setup. For the QALD tools, a human evaluator pasted the questions as is into the natural language Web interfaces, and submitted them to the systems. Typically QALD tools provide a distinct answer, which may be a simple literal, or a set of entities which represent the answer, and which can be compared to the gold standard result. However, the WDAqua system, sometimes, additionally to the direct answer to the question, provides links to documents related to the question. We always chose the answer available via direct answer.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1907.08501:s5:p5",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 28,
+          "text": "Evaluation Results and Discussion. Overall, the experiments indicate, that additionally to the use cases where QALD and DQA are useful on their own, there is a lot of potential in combining the two approaches, especially by providing a user the opportunity to explore the dataset with DQA if QALD did not find a correct answer, or when a user wants to confirm the QALD answer by checking in the underlying knowledge base. Furthermore, visually exploring the dataset provides added benefits, like understanding the dataset characteristics, sharing of resulting diagrams (if supported by the tool), and finding more information related to the original information need.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1907.08501:s5:p1",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 24,
+          "text": "Evaluation Results and Discussion. In further evaluations, we compare DQA results to WDAqua in order to study the differences and potential complementary aspects of the approaches. We selected WDAqua as representative of QALD tools, as it provides state-of-the-art results, and is well grounded in the Semantic Web community.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1907.08501:s5:p3",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 26,
+          "text": "Evaluation Results and Discussion. As expected, questions that are difficult to answer with one approach are also harder for the other approach – as some questions in the dataset or just more complex to process and understand than others. However, almost 70% of questions not answered by WDAqua could still be answered by DQA. As examples of cases which are easier to answer for one approach than the other, a question that DQA users could answer, but where WDAqua failed is: “What is the name of the school where Obama's wife studied?”. This complex question formulation is hard to interpret correctly for a machine. In contrast to DQA, QALD systems also struggled with “Who is the son of Sonny and Cher?”. This question needs a lot of real-world knowledge to map the names Sonny and Cher to their corresponding entities. The QALD system needs to select the correct Cher entity from multiple options in Wikidata, and also to understand that “Sonny” refers to the entity Sonny Bono. The resulting answer diagram is given in Figure FIGREF17 . More simple questions, like “Who is the mayor of Paris?” were correctly answered by WDAqua, but not by all DQA users. DQA participants in this case struggled to make the leap from the noun “mayor” to the head-of-government property in Wikidata.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1907.08501:s0:p3",
+          "document_id": "1907.08501",
+          "filename": "qasper-1907.08501.json",
+          "page": 4,
+          "text": "INTRODUCTION. In a nutshell, users that applied DQA found the correct answer with an F1-score of 79.5%, compared to a maximum of 59.2% for the best performing QALD system. Furthermore, for the subset of questions where the QALD system could not provide a correct answer, users found the answer with 70% F1-score with DQA. We further analyze the characteristics of questions where the QALD or DQA, respectively, approach is better suited.",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "question_id": "1383ddd4619cf81227c72f3d9f30c10c47a0cdad",
+      "paper": "1812.02802",
+      "question": "What previous approaches are considered?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": null,
+          "free_form_answer": "",
+          "extractive_spans": [
+            "Our baseline system (Baseline_1850K) is taken from BIBREF13 . "
+          ],
+          "evidence_count": 1
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1812.02802:s6:p0",
+          "document_id": "1812.02802",
+          "filename": "qasper-1812.02802.json",
+          "page": 17,
+          "text": "Baseline model setup. Our baseline system (Baseline_1850K) is taken from BIBREF13 . It consists of a DNN trained to predict subword targets within the keywords. The input to the DNN consists of a sequence with INLINEFORM0 frames of left and INLINEFORM1 frames of right context; each with a stride of INLINEFORM2 . The topology consists of a 1-D convolutional layer with 92 filters (of shape 8x8 and stride 8x8), followed by 3 fully-connected layers with 512 nodes and a rectified linear unit activation each. A final softmax output predicts the 7 subword targets, obtained from the same forced alignment process described in SECREF5 . This results in the baseline DNN containing 1.7M parameters, and performing 1.8M multiply-accumulate operations per inference (every 30ms of streaming audio). A keyword spotting score between 0 and 1 is computed by first smoothing the posterior values, averaging them over a sliding window of the previous 100 frames with respect to the current INLINEFORM3 ; the score is then defined as the largest product of the smoothed posteriors in the sliding window as originally proposed in BIBREF6 .",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1812.02802:s10:p0",
+          "document_id": "1812.02802",
+          "filename": "qasper-1812.02802.json",
+          "page": 21,
+          "text": "Conclusion. We presented a system for keyword spotting that by combining an efficient topology and two types of end-to-end training can significantly ourperform previous appraoches, at a much lower cost of size and computation. We specifically show how it beats the performance of a setup taken from BIBREF13 with models over 5 times smaller, and even get close to the same performance with a model over 40 times smaller. Our approach provides further benefits of not requiring anything other than a front-end and a neural network to perform the detection, and thus it is easier to extend to newer keywords and/or fine-tune with new training data. Future work includes exploring other loss-functions, as well as generalizing multi-channel support.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1812.02802:s0:p1",
+          "document_id": "1812.02802",
+          "filename": "qasper-1812.02802.json",
+          "page": 2,
+          "text": "Introduction. Neural networks are core to the state of-the-art keyword spotting systems. These solutions, however, are not developed as a single deep neural network (DNN). Instead, they are traditionally comprised of different subsystems, independently trained, and/or manually designed. For example, a typical system is composed by three main components: 1) a signal processing frontend, 2) an acoustic encoder, and 3) a separate decoder. Of those components, it is the last two that make use of DNNs along with a wide variety of decoding implementations. They range from traditional approaches that make use of a Hidden Markov Model (HMM) to characterize acoustic features from a DNN into both \"keyword\" and \"background\" (i.e. non-keyword speech and noise) classes BIBREF0 , BIBREF1 , BIBREF2 , BIBREF3 , BIBREF4 . Simpler derivatives of that approach perform a temporal integration computation that verifies the outputs of the acoustic model are high in the right sequence for the target keyword in order to produce a single detection likelyhood score BIBREF5 , BIBREF6 , BIBREF7 , BIBREF8 , BIBREF9 . Other recent systems make use of CTC-trained DNNs –typically recurrent neural networks (RNNs) BIBREF10 , or even sequence-to-sequence trained models that rely on beam search decoding BIBREF11 . This last family of systems is the closest to be considered end-to-end, however they are generally too computationally complex for many embedded applications.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1812.02802:s2:p2",
+          "document_id": "1812.02802",
+          "filename": "qasper-1812.02802.json",
+          "page": 8,
+          "text": "Efficient memoized neural network topology. A more general and efficient interpretation, depicted in Figure FIGREF3 , is that the layer is just processing a single input vector INLINEFORM0 at a time. Thus for each node INLINEFORM1 , the input INLINEFORM2 goes through the feature filter INLINEFORM3 , and the resulting scalar output gets concatenated to those INLINEFORM4 computed in previous inference steps. The memory is either initialized to zeros during training for the first INLINEFORM5 inferences. Finally the time filter INLINEFORM6 is applied to them. This is how stateful networks work, where the layer is able to memorize the past within its state. Different from typical recurrent approaches though, and other types of stateful layers BIBREF15 , the SVDF does not recur the outputs into the state (memory), nor rewrites the entirety of the state with each iteration. Instead, the memory keeps each inference's state isolated from subsequent runs, just pushing new entries and popping old ones based on the memory size INLINEFORM7 configured for the layer. This also means that by stacking SVDF layers we are extending the receptive field of the network. For example, a DNN with INLINEFORM8 stacked layers, each with a memory of INLINEFORM9 , means that the DNN is taking into account inputs as old as INLINEFORM10 . This approach works very well for streaming execution, like in speech, text, and other sequential processing, where we constantly process new inputs from a large, possibly infinite sequence but do not want to attend to all of it. An implementation is available at BIBREF16 .",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1812.02802:s9:p0",
+          "document_id": "1812.02802",
+          "filename": "qasper-1812.02802.json",
+          "page": 20,
+          "text": "Results. Our goal is to compare the efectiviness of the proposed approach against the baseline system described in BIBREF13 . We evaluate the false-reject (FR) and false-accept (FA) tradeoff across several end-to-end models of distinct sizes and computational complexities. As can be seen in the Receiver Operating Characteristic (ROC) curves in Figure FIGREF14 , the 2 largest end-to-end models, with 2-stage training, significantly outperform the recognition quality of the much larger and complex Baseline_1850K system. More specifically, E2E_318K_2stage and E2E_700K_2stage show up to 60% relative FR rate reduction over Baseline_1850K in most test conditions. Moreover, E2E_318K_2stage uses only about 26% of the computations that Baseline_1850K uses (once normalizing their execution rates over time), but still shows significant improvements. We also explore end-to-end models at a size that, as described in BIBREF7 , is small enough, in both size and computation, to be executed continuously with very little power consumption. These 2 models, E2E_40K_1stage and E2E_40K_2stage, also explore the capacity of end-to-end training (1stage) versus encoder+decoder training (2stage). As can be appreciated in the ROC curves, 1stage training outperforms 2stage training on all conditions, but particularly on both \"clean\" environments where it gets fairly close to the performance of the baseline setup. That is a significant achievement considering E2E_40K_1stage has 2.3% the parameters and performs 3.2% the computations of Baseline_1850K. Table TABREF13 compares the recognition quality of all setups by fixing on a very low false-accept rate of 0.1 FA per hour on a dataset containing only negative (i.e. non-keyword) utterances. Thus the table shows the false-reject rates at that operating point. Here we can appreciate similar trends as those described above: the 2 largest end-to-end models outperforms the baseline across all datasets, reducing FR rate about 40% on the clean conditions and 40%-20% on the other 2 sets depending on the model size. This table also shows how 1stage outperforms 2stage for small size models, and presents similar FR rates as Baseline_1850K on clean conditions.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1812.02802:s2:p3",
+          "document_id": "1812.02802",
+          "filename": "qasper-1812.02802.json",
+          "page": 9,
+          "text": "Efficient memoized neural network topology. This layer topology offers a number of benefits over other approaches. Compared with the convolutions use in BIBREF13 , it allows finer-grained control of the number of parameters and computation, given that the SVDF is composed by several relatively small filters. This is useful when selecting a tradeoff between quality, size and computation. Moreover, because of this characteristic, the SVDF allows creating very small networks that outperform other topologies which operate at larger granularity (e.g. our first stage, always-on network has about 13K parameters BIBREF7 ). The SVDF also pairs very well with linear “bottleneck” layers to significantly reduce the parameter count as in BIBREF17 , BIBREF18 , and more recently in BIBREF9 . And because it allows for creating evenly sized deep networks, we can insert them throughout the network as in Figure FIGREF8 . Another benefit is that due to the explicit sizing of the receptive field it allows for a fine grained control over how much to remember from the past. This has resulted in SVDF outperforming RNN-LSTMs, which do not benefit from, and are potentially hurt by, paying attention to theoretically infinite past. It also avoids having complex logic to reset the state every few seconds as in BIBREF11 .",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "question_id": "1fd969f53bc714d9b5e6604a7780cbd6b12fd616",
+      "paper": "1911.06171",
+      "question": "How strategy-based methods handle obstacles in NLG?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": null,
+          "free_form_answer": "",
+          "extractive_spans": [
+            "fine-tuning schedules that elaborately design the control of learning rates for optimization",
+            "proxy tasks that leverage labeled data to help the pre-trained model better fit the target data distribution",
+            "knowledge distillation approaches that ditch the paradigm of initialization with pre-trained parameters by adopting the pre-trained model as a teacher network"
+          ],
+          "evidence_count": 1
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1911.06171:s0:p2",
+          "document_id": "1911.06171",
+          "filename": "qasper-1911.06171.json",
+          "page": 3,
+          "text": "Introduction. In response to the above challenges, two lines of work are proposed by resorting to architecture-based and strategy-based solutions, respectively. Architecture-based methods either try to induce task-specific architecture during pre-training (task-specific methods), or aim at building a general pre-training architecture to fit all downstream tasks (task-agnostic methods). Strategy-based methods depart from the pre-training stage, seeking to take advantage of the pre-trained models during the process of target task learning. The approaches include fine-tuning schedules that elaborately design the control of learning rates for optimization, proxy tasks that leverage labeled data to help the pre-trained model better fit the target data distribution, and knowledge distillation approaches that ditch the paradigm of initialization with pre-trained parameters by adopting the pre-trained model as a teacher network.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1911.06171:s9:p1",
+          "document_id": "1911.06171",
+          "filename": "qasper-1911.06171.json",
+          "page": 22,
+          "text": "Strategy-based Methods ::: Proxy Tasks for Adaption. For some particular NLG tasks, existing proxy tasks designed under the supervised setup can also work with unsupervised pre-training models. For instance, in neural text summarization, the combination of extractive and abstractive objectives can generate better summaries BIBREF26, BIBREF27. Inspired by this, BIBREF12 introduced extractive summarization as a proxy task to fine-tune the pre-trained BERT, before adopting it as the abstractive summarization encoder. Compared with the original BERT features, the representations learned from extractive summarization contain more task-specific information, therefore conveying the meaning of source texts better.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.06171:s11:p0",
+          "document_id": "1911.06171",
+          "filename": "qasper-1911.06171.json",
+          "page": 30,
+          "text": "Discussions ::: The Relationship between Architecture- and Strategy-based Methods. We have analysed two major challenges faced by the application of unsupervised pre-training to NLG (see Section SECREF1). On this basis, we introduced existing methodologies from the architecture and strategy considerations. The architecture-based methods are mainly proposed in response to the first challenge. Since the architecture of pre-trained model has a significant effect on the downstream task (when the pre-trained parameters are used for initialization), architecture designings have to plan in advance to narrow the discrepancy between pre-training and training on target tasks. This motivation has shown great effectiveness on the Seq2Seq framework BIBREF17, BIBREF18, BIBREF19. The strategy-based methods focus on the second challenge. They take a postprocessing point of view, with the aim to make the best of the pre-trained model at the target task training stage. It is noteworthy that the challenges are not independent inherently, and the two types of methods can actually work as complement to each other. For example, the fine-tuning schedules can alleviate the negative effects caused by the modification of pre-trained structures, and the catastrophic forgetting problem can also seek solution by devising a general task-agnostic architecture.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.06171:s0:p3",
+          "document_id": "1911.06171",
+          "filename": "qasper-1911.06171.json",
+          "page": 4,
+          "text": "Introduction. The remainder of this review is organized as follows: In Section SECREF2, we will introduce the background knowledge about unsupervised pre-training for NLU, followed by a sketch of how the pre-trained models are employed through parameter initialization for NLG in Section SECREF3. In Section SECREF4, we will describe the architecture-based methods, and the strategy-based methods are presented in Section SECREF5. Section SECREF6 provides some in-depth discussions, and Section SECREF7 concludes this review.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.06171:s14:p0",
+          "document_id": "1911.06171",
+          "filename": "qasper-1911.06171.json",
+          "page": 42,
+          "text": "Conclusion. Unsupervised pre-training has defined the state-of-the-arts on a variety NLP tasks. However, in the field of NLG, the diversity of context information is still impeding the the application of unsupervised pre-training. The major challenges exist in designing model architectures to cater for the assorted context, and retaining the general knowledge learned from pre-training. In this review, we survey the recent unsupervised methods to utilize large-scale corpora for NLG purposes, with a highlight on those aiming at facilitating the integration of pre-trained models with downstream tasks. We propose to classify them into architecture- and strategy-based methods, followed with detailed introductions and discussions of their pros and cons. Based on the comparison of these methods and analyses of some informative experimental results from previous publications, we summarize some scientific questions that has not yet been well understood, and suggest attention being paid to these questions by future work.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.06171:s3:p0",
+          "document_id": "1911.06171",
+          "filename": "qasper-1911.06171.json",
+          "page": 12,
+          "text": "Architecture-based Methods ::: Inducing Task-Specific Architecture in Pre-training. Separately initializing the encoder and the decoder with LMs neglects the interaction between the two modules at the pre-training stage, which is sub-optimal. For NLG tasks that can be modeled as Seq2Seq learning, it is feasible to jointly pre-train the encoder and the decoder. Existing approaches for this sake can be categorized into three variants: Denoising autoencoders (DAEs), conditional masked language models (CMLMs) and sequence to sequence language models (Seq2Seq LMs).",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "question_id": "de2d33760dc05f9d28e9dabc13bab2b3264cadb7",
+      "paper": "1812.06705",
+      "question": "Does the new objective perform better than the original objective bert is trained on?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": true,
+          "free_form_answer": "",
+          "extractive_spans": [],
+          "evidence_count": 1
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1812.06705:s8:p6",
+          "document_id": "1812.06705",
+          "filename": "qasper-1812.06705.json",
+          "page": 34,
+          "text": "Text classification. Table 2 lists the accuracies of the all methods on two classifier architectures. The results show that, for various datasets on different classifier architectures, our conditional BERT contextual augmentation improves the model performances most. BERT can also augments sentences to some extent, but not as much as conditional BERT does. For we masked words randomly, the masked words may be label-sensitive or label-insensitive. If label-insensitive words are masked, words predicted through BERT may not be compatible with original labels. The improvement over all benchmark datasets also shows that conditional BERT is a general augmentation method for multi-labels sentence classification tasks.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1812.06705:s0:p3",
+          "document_id": "1812.06705",
+          "filename": "qasper-1812.06705.json",
+          "page": 4,
+          "text": "Introduction. This paper focuses on the replacement-based methods, by proposing a novel data augmentation method called conditional BERT contextual augmentation. The method applies contextual augmentation by conditional BERT, which is fine-tuned on BERT. We adopt BERT as our pre-trained language model with two reasons. First, BERT is based on Transformer. Transformer provides us with a more structured memory for handling long-term dependencies in text. Second, BERT, as a deep bidirectional model, is strictly more powerful than the shallow concatenation of a left-to-right and right-to left model. So we apply BERT to contextual augmentation for labeled sentences, by offering a wider range of substitute words predicted by the masked language model task. However, the masked language model predicts the masked word based only on its context, so the predicted word maybe incompatible with the annotated labels of the original sentences. In order to address this issue, we introduce a new fine-tuning objective: the \"conditional masked language model\"(C-MLM). The conditional masked language model randomly masks some of the tokens from an input, and the objective is to predict a label-compatible word based on both its context and sentence label. Unlike Kobayashi's work, the C-MLM objective allows a deep bidirectional representations by jointly conditioning on both left and right context in all layers. In order to evaluate how well our augmentation method improves performance of deep neural network models, following Kobayashi BIBREF6 , we experiment it on two most common neural network structures, LSTM-RNN and CNN, on text classification tasks. Through the experiments on six various different text classification tasks, we demonstrate that the proposed conditional BERT model augments sentence better than baselines, and conditional BERT contextual augmentation method can be easily applied to both convolutional or recurrent neural networks classifier. We further explore our conditional MLM task’s connection with style transfer task and demonstrate that our conditional BERT can also be applied to style transfer too.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1812.06705:s0:p2",
+          "document_id": "1812.06705",
+          "filename": "qasper-1812.06705.json",
+          "page": 3,
+          "text": "Introduction. BERT, which stands for Bidirectional Encoder Representations from Transformers, pre-trained deep bidirectional representations by jointly conditioning on both left and right context in all layers. BERT addressed the unidirectional constraint by proposing a “masked language model\" (MLM) objective by masking some percentage of the input tokens at random, and predicting the masked words based on its context. This is very similar to how contextual augmentation predict the replacement words. But BERT was proposed to pre-train text representations, so MLM task is performed in an unsupervised way, taking no label variance into consideration.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1812.06705:s4:p2",
+          "document_id": "1812.06705",
+          "filename": "qasper-1812.06705.json",
+          "page": 17,
+          "text": "Conditional BERT. The conditional masked language model randomly masks some of the tokens from the labeled sentence, and the objective is to predict the original vocabulary index of the masked word based on both its context and its label. Given a masked token ${t_i}$ , the context ${\\textbf {\\textit {S}}\\backslash \\lbrace t_i \\rbrace }$ and label ${y}$ are both considered, aiming to calculate ${p(\\cdot |y,\\textbf {\\textit {S}}\\backslash \\lbrace t_i \\rbrace )}$ , instead of calculating ${p(\\cdot |\\textbf {\\textit {S}}\\backslash \\lbrace t_i \\rbrace )}$ . Unlike MLM pre-training, the conditional MLM objective allows the representation to fuse the context information and the label information, which allows us to further train a label-conditional deep bidirectional representations.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1812.06705:s6:p0",
+          "document_id": "1812.06705",
+          "filename": "qasper-1812.06705.json",
+          "page": 21,
+          "text": "Experiment. In this section, we present conditional BERT parameter settings and, following Kobayashi BIBREF6 , we apply different augmentation methods on two types of neural models through six text classification tasks. The pre-trained BERT model we used in our experiment is BERT $_{BASE}$ , with number of layers (i.e., Transformer blocks) $L = 12$ , the hidden size $ H = 768$ , and the number of self-attention heads $A = 12$ , total parameters $= 110M$ . Detailed pre-train parameters setting can be found in original paper BIBREF11 . For each task, we perform the following steps independently. First, we evaluate the augmentation ability of original BERT model pre-trained on MLM task. We use pre-trained BERT to augment dataset, by predicted masked words only condition on context for each sentence. Second, we fine-tune the original BERT model to a conditional BERT. Well-trained conditional BERT augments each sentence in dataset by predicted masked words condition on both context and label. Third, we compare the performance of the two methods with Kobayashi's BIBREF6 contextual augmentation results. Note that the original BERT’s segmentation embeddings layer is compatible with two-label dataset. When the task-specific dataset is with more than two different labels, we should re-train a label size compatible label embeddings layer instead of directly fine-tuning the pre-trained one.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1812.06705:s5:p0",
+          "document_id": "1812.06705",
+          "filename": "qasper-1812.06705.json",
+          "page": 19,
+          "text": "Conditional BERT Contextual Augmentation. After the conditional BERT is well-trained, we utilize it to augment sentences. Given a labeled sentence from the corpus, we randomly mask a few words in the sentence. Through conditional BERT, various words compatibly with the label of the sentence are predicted by conditional BERT. After substituting the masked words with predicted words, a new sentences is generated, which shares similar context and same label with original sentence. Then new sentences are added to original corpus. We elaborate the entire process in algorithm \"Conditional BERT Contextual Augmentation\" .",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "question_id": "22c36082b00f677e054f0f0395ed685808965a02",
+      "paper": "1910.10408",
+      "question": "Do they conduct any human evaluation?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": true,
+          "free_form_answer": "",
+          "extractive_spans": [],
+          "evidence_count": 1
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1910.10408:s0:p4",
+          "document_id": "1910.10408",
+          "filename": "qasper-1910.10408.json",
+          "page": 5,
+          "text": "Introduction. We investigate both methods, either in isolation or combined, on two translation directions (En-It and En-De) for which the length of the target is on average longer than the length of the source. Our ultimate goal is to generate translations whose length is not longer than that of the source string (see example in Table FIGREF1). While generating translations that are just a few words shorter might appear as a simple task, it actually implies good control of the target language. As the reported examples show, the network has to implicitly apply strategies such as choosing shorter rephrasing, avoiding redundant adverbs and adjectives, using different verb tenses, etc. We report MT performance results under two training data conditions, small and large, which show limited degradation in BLEU score and n-gram precision as we vary the target length ratio of our models. We also run a manual evaluation which shows for the En-It task a slight quality degradation in exchange of a statistically significant reduction in the average length ratio, from 1.05 to 1.01.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1910.10408:s15:p0",
+          "document_id": "1910.10408",
+          "filename": "qasper-1910.10408.json",
+          "page": 36,
+          "text": "Results ::: Human Evaluation and Analysis. After manually inspecting the outputs of the best performing models under the large data condition, we decided to run a human evaluation only for the En-It Len-Tok model. As our ultimate goal is to be able to generate shorter translations and as close as possible to the length of the source sentences, we focused the manual evaluation on the Short output class and aimed to verify possible losses in quality with respect to the baseline system. We ran a head-to-head evaluation on the first 10 sentences of each test talk, for a total of 270 sentences, by asking annotators to blindly rank the two system outputs (ties were also permitted) in terms of quality with respect to a reference translation. We collected three judgments for each output, from 19 annotators, for a total of 807 scores (one sentence had to be discarded). Inter-annotator agreement measured with Fleiss' kappa was 0.35 (= fair agreement). Results reported in Table TABREF32 confirm the small differences observed in BLEU scores: there are only a 4% more wins for the Baseline and almost 60% of ties. The small degradation in quality of the shorter translations is statistically significant ($p<0.05$), as well as their difference in length ($p<0.001$).",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1910.10408:s15:p1",
+          "document_id": "1910.10408",
+          "filename": "qasper-1910.10408.json",
+          "page": 37,
+          "text": "Results ::: Human Evaluation and Analysis. Notice that the evaluation was quite severe towards the shorter translations, as even small changes of the meaning could affect the ranking. After the manual evaluation, we analyzed sentences in which shorter translations were unanimously judged equal or better than the standard translations. We hence tried to identify the linguistic skills involved in the generation of shorter translations, namely: (i) use of abbreviations, (ii) preference of simple verb tenses over compound tenses, (iii) avoidance of not relevant adjective, adverbs, pronouns and articles, (iv) use of paraphrases. Table TABREF33 shows examples of the application of the above strategies as found in the test set.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1910.10408:s9:p2",
+          "document_id": "1910.10408",
+          "filename": "qasper-1910.10408.json",
+          "page": 20,
+          "text": "Experiments ::: Data and Settings. For evaluation we take the best performing checkpoint on the dev set according to the loss. The size of the data clusters used for the length token method and their corresponding target-source length ratios are reported in Table TABREF19. The value of $N$ of the relative encoding is set to a small value (5), as in preliminary experiments we observed that a high value (100) produces results similar to the absolute encoding.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1910.10408:s11:p1",
+          "document_id": "1910.10408",
+          "filename": "qasper-1910.10408.json",
+          "page": 24,
+          "text": "Experiments ::: Evaluation. The impact on translation lengths is evaluated with the mean sentence-level length ratios between MT output and source (LR$^{src}$) and between MT output and reference (LR$^{ref}$).",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1910.10408:s11:p0",
+          "document_id": "1910.10408",
+          "filename": "qasper-1910.10408.json",
+          "page": 23,
+          "text": "Experiments ::: Evaluation. To evaluate all models' performance we compute BLEU BIBREF30 with the multi-bleu.perl implementation on the single-reference test sets of the En-It and En-De pairs. Given the absence of multiple references covering different length ratios, we also report n-gram precision scores (BLEU$^*$), by multiplying the BLEU score by the inverse of the brevity penalty BIBREF30. BLEU$^*$ scores is meant to measure to what extent shorter translations are subset of longer translations.",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "question_id": "f52b2ca49d98a37a6949288ec5f281a3217e5ae8",
+      "paper": "1910.10408",
+      "question": "How do they condition the output to a given target-source class?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": null,
+          "free_form_answer": "They use three groups short/normal/long translation classes to learn length token, which is in inference used to bias network to generate desired length group.",
+          "extractive_spans": [],
+          "evidence_count": 2
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1910.10408:s5:p0",
+          "document_id": "1910.10408",
+          "filename": "qasper-1910.10408.json",
+          "page": 11,
+          "text": "Methods ::: Length Token Method. Our first approach to control the length is inspired by target forcing in multilingual NMT BIBREF15, BIBREF16. We first split the training sentence pairs into three groups according to the target/source length ratio (in terms of characters). Ideally, we want a group where the target is shorter than the source (short), one where they are equally-sized (normal) and a last group where the target is longer than the source (long). In practice, we select two thresholds $t_\\text{min}$ and $t_\\text{max}$ according to the length ratio distribution. All the sentence pairs with length ratio between $t_\\text{min}$ and $t_\\text{max}$ are in the normal group, the ones with ratio below $t_\\text{min}$ in short and the remaining in long. At training time we prepend a length token to each source sentence according to its group ($<$short$>$, $<$normal$>$, or $<$long$>$), in order to let a single network to discriminate between the groups (see Figure FIGREF2). At inference time, the length token is used to bias the network to generate a translation that belongs to the desired length group.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1910.10408:s14:p4",
+          "document_id": "1910.10408",
+          "filename": "qasper-1910.10408.json",
+          "page": 34,
+          "text": "Results ::: Large data condition. Controlling output length. In order to achieve LR$^\\text{src}$ as close as possible to 1.0, we set the target length during generation equal to the source length when using the length encoding methods. However, one advantage of length encoding is the possibility to set the target length to modify the average output length. We illustrate this option by using the Tok+Enc Rel system for En-It, and translating with the tokens normal or short and different scaling factors for the target length. The results, listed in Table TABREF27, show that we are able to approach an LR$^{src}$ of 1.0 with both tokens and the BLEU score is not affected with token normal (35.45) or improves with token short (35.11).",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1910.10408:s0:p3",
+          "document_id": "1910.10408",
+          "filename": "qasper-1910.10408.json",
+          "page": 4,
+          "text": "Introduction. In this work, we propose two approaches to control the output length of a transformer NMT model. In the first approach, we augment the source side with a token representing a specific length-ratio class, i.e. short, normal, and long, which at training time corresponds to the observed ratio and at inference time to the desired ratio. In the second approach, inspired by recent work in text summarization BIBREF11, we enrich the position encoding used by the transformer model with information representing the position of words with respect to the end of the target string.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1910.10408:s15:p0",
+          "document_id": "1910.10408",
+          "filename": "qasper-1910.10408.json",
+          "page": 36,
+          "text": "Results ::: Human Evaluation and Analysis. After manually inspecting the outputs of the best performing models under the large data condition, we decided to run a human evaluation only for the En-It Len-Tok model. As our ultimate goal is to be able to generate shorter translations and as close as possible to the length of the source sentences, we focused the manual evaluation on the Short output class and aimed to verify possible losses in quality with respect to the baseline system. We ran a head-to-head evaluation on the first 10 sentences of each test talk, for a total of 270 sentences, by asking annotators to blindly rank the two system outputs (ties were also permitted) in terms of quality with respect to a reference translation. We collected three judgments for each output, from 19 annotators, for a total of 807 scores (one sentence had to be discarded). Inter-annotator agreement measured with Fleiss' kappa was 0.35 (= fair agreement). Results reported in Table TABREF32 confirm the small differences observed in BLEU scores: there are only a 4% more wins for the Baseline and almost 60% of ties. The small degradation in quality of the shorter translations is statistically significant ($p<0.05$), as well as their difference in length ($p<0.001$).",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1910.10408:s0:p2",
+          "document_id": "1910.10408",
+          "filename": "qasper-1910.10408.json",
+          "page": 3,
+          "text": "Introduction. Sequence-to-sequence models have been also applied to text summarization BIBREF7 to map the relevant information found in a long text into a limited-length summary. Such models have shown promising results by directly controlling the output length BIBREF8, BIBREF9, BIBREF10, BIBREF11. However, differently from MT, text summarization (besides being a monolingual task) is characterized by target sentences that are always much shorter than the corresponding source sentences. While in MT, the distribution of the relative lengths of source and target depends on the two languages and can significantly vary from one sentence pair to another due to stylistic decisions of the translator and linguistic constraints (e.g. idiomatic expressions).",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1910.10408:s9:p2",
+          "document_id": "1910.10408",
+          "filename": "qasper-1910.10408.json",
+          "page": 20,
+          "text": "Experiments ::: Data and Settings. For evaluation we take the best performing checkpoint on the dev set according to the loss. The size of the data clusters used for the length token method and their corresponding target-source length ratios are reported in Table TABREF19. The value of $N$ of the relative encoding is set to a small value (5), as in preliminary experiments we observed that a high value (100) produces results similar to the absolute encoding.",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "question_id": "dfbab3cd991f86d998223726617d61113caa6193",
+      "paper": "1905.06906",
+      "question": "For the purposes of this paper, how is something determined to be domain specific knowledge?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": null,
+          "free_form_answer": "reviews under distinct product categories are considered specific domain knowledge",
+          "extractive_spans": [],
+          "evidence_count": 1
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1905.06906:s6:p1",
+          "document_id": "1905.06906",
+          "filename": "qasper-1905.06906.json",
+          "page": 18,
+          "text": "Datasets. Amazon Reviews Dataset BIBREF24 is a large dataset with millions of reviews from different product categories. For our experiments, we consider a subset of 20000 reviews from the domains Cell Phones and Accessories(C), Clothing and Shoes(S), Home and Kitchen(H) and Tools and Home Improvement(T). Out of 20000 reviews, 10000 are positive and 10000 are negative. We use 12800 reviews for training, 3200 reviews for validation and 4000 reviews for testing from each domain.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1905.06906:s11:p0",
+          "document_id": "1905.06906",
+          "filename": "qasper-1905.06906.json",
+          "page": 36,
+          "text": "Conclusion. In this paper, we proposed Gated Convolutional Neural Network(GCN) model for Domain Adaptation in Sentiment Analysis. We show that gates in GCN, filter out domain dependant knowledge, hence performing better at an unseen target domain. Our experiments reveal that gated architectures outperform other popular recurrent and non-gated architectures. Furthermore, because these architectures rely on convolutions, they take advantage of parellalization, vastly reducing time complexity.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1905.06906:s0:p1",
+          "document_id": "1905.06906",
+          "filename": "qasper-1905.06906.json",
+          "page": 2,
+          "text": "Introduction. All these architectures have been successful in performing sentiment classification for a specific domain utilizing large amounts of labelled data. However, there exists insufficient labelled data for a target domain of interest. Therefore, Domain Adaptation (DA) exploits knowledge from a relevant domain with abundant labeled data to perform sentiment classification on an unseen target domain. However, expressions of sentiment vary in each domain. For example, in $\\textit {Books}$ domain, words $\\textit {thoughtful}$ and $\\textit {comprehensive}$ are used to express sentiment whereas $\\textit {cheap}$ and $\\textit {costly}$ are used in $\\textit {Electronics}$ domain. Hence, models should generalize well for all domains. Several methods have been introduced for performing Domain Adaptation. Blitzer BIBREF12 proposed Structural Correspondence Learning (SCL) which relies on pivot features between source and target domains. Pan BIBREF13 performed Domain Adaptation using Spectral Feature Alignment (SFA) that aligns features across different domains. Glorot BIBREF14 proposed Stacked Denoising Autoencoder (SDA) that learns generalized feature representations across domains. Zheng BIBREF15 proposed end-to-end adversarial network for Domain Adaptation. Qi BIBREF16 proposed a memory network for Domain Adaptation. Zheng BIBREF17 proposed a Hierarchical transfer network relying on attention for Domain Adaptation.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1905.06906:s10:p1",
+          "document_id": "1905.06906",
+          "filename": "qasper-1905.06906.json",
+          "page": 33,
+          "text": "Discussion. In Figure 3 , we have illustrated the visualization of convolution outputs(kernel size = 3) from the sigmoid gate in GLU across domains. As the kernel size is 3, each row in the output corresponds to a trigram from input sentence. This heat map visualizes values of all 100 filters and their average for every input trigram. These examples demonstrate what the convolution gate learns. Trigrams with domain independent but heavy polarity like “_ _ good” and “_ costly would” have higher weightage. Meanwhile, Trigrams with domain specific terms like “quality functional case” and “sell entire kitchen” get some of the least weights. In Figure 3 (b) example, the trigram “would have to” just consists of function words, hence gets the least weight. While “sell entire kitchen” gets more weight comparatively. This might be because while function words are merely grammatical units which contribute minimal to overall sentiment, domain specific terms like “sell” may contain sentiment level knowledge only relevant within the domain. In such a case it is possible that the filters effectively propagate sentiment level knowledge from domain specific terms as well.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1905.06906:s0:p2",
+          "document_id": "1905.06906",
+          "filename": "qasper-1905.06906.json",
+          "page": 3,
+          "text": "Introduction. However, all the above architectures use a different sub-network altogether to incorporate domain agnostic knowledge and is combined with main network in the final layers. This makes these architectures computationally intensive. To address this issue, we propose a Gated Convolutional Neural Network (GCN) model that learns domain agnostic knowledge using gated mechanism BIBREF18 . Convolution layers learns the higher level representations for source domain and gated layer selects domain agnostic representations. Unlike other models, GCN doesn't rely on a special sub-network for learning domain agnostic representations. As, gated mechanism is applied on Convolution layers, GCN is computationally efficient.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1905.06906:s10:p0",
+          "document_id": "1905.06906",
+          "filename": "qasper-1905.06906.json",
+          "page": 32,
+          "text": "Discussion. We find that gated architectures vastly outperform non gated CNN model. The effectiveness of gated architectures rely on the idea of training a gate with sole purpose of identifying a weightage. In the task of sentiment analysis this weightage corresponds to what weights will lead to a decrement in final loss or in other words, most accurate prediction of sentiment. In doing so, the gate architecture learns which words or n-grams contribute to the sentiment the most, these words or n-grams often co-relate with domain independent words. On the other hand the gate gives less weightage to n-grams which are largely either specific to domain or function word chunks which contribute negligible to the overall sentiment. This is what makes gated architectures effective at Domain Adaptation.",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "question_id": "a5418e4af99a2cbd6b7a2b8041388a2d01b8efb2",
+      "paper": "1911.05343",
+      "question": "How do they evaluate generated text quality?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": null,
+          "free_form_answer": "",
+          "extractive_spans": [
+            "Loss analysis. To conduct a more thorough evaluation, we further investigate model behaviours in terms of both reconstruction loss and KL loss, as shown in Figure FIGREF14. These plots were obtained based on the E2E training set using the inputless setting."
+          ],
+          "evidence_count": 1
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1911.05343:s6:p2",
+          "document_id": "1911.05343",
+          "filename": "qasper-1911.05343.json",
+          "page": 21,
+          "text": "Experimental Results. Loss analysis. To conduct a more thorough evaluation, we further investigate model behaviours in terms of both reconstruction loss and KL loss, as shown in Figure FIGREF14. These plots were obtained based on the E2E training set using the inputless setting.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1911.05343:s0:p4",
+          "document_id": "1911.05343",
+          "filename": "qasper-1911.05343.json",
+          "page": 5,
+          "text": "Introduction. We evaluate our model against several strong baselines which apply VAE for text modelling BIBREF0, BIBREF7, BIBREF5. We conducted experiments based on two public benchmark datasets, namely, the Penn Treebank dataset BIBREF9 and the end-to-end (E2E) text generation dataset BIBREF10. Experimental results show that our HR-VAE model not only can effectively mitigate the latent variable collapse issue with a stable training process, but also can give better predictive performance than the baselines, as evidenced by both quantitative (e.g., negative log likelihood and perplexity) and qualitative evaluation. The code for our model is available online.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.05343:s3:p0",
+          "document_id": "1911.05343",
+          "filename": "qasper-1911.05343.json",
+          "page": 13,
+          "text": "Experimental Setup ::: Datasets. We evaluate our model on two public datasets, namely, Penn Treebank (PTB) BIBREF9 and the end-to-end (E2E) text generation corpus BIBREF10, which have been used in a number of previous works for text generation BIBREF0, BIBREF5, BIBREF11, BIBREF12. PTB consists of more than 40,000 sentences from Wall Street Journal articles whereas the E2E dataset contains over 50,000 sentences of restaurant reviews. The statistics of these two datasets are summarised in Table TABREF11.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.05343:s6:p0",
+          "document_id": "1911.05343",
+          "filename": "qasper-1911.05343.json",
+          "page": 19,
+          "text": "Experimental Results. We evaluate our HR-VAE model in two experimental settings, following the setup of BIBREF0, BIBREF5. In the standard setting, the input to the decoder at each time stamp is the concatenation of latent variable $\\mathbf {z}$ and the ground truth word of the previous time stamp. Under this setting, the decoder will be more powerful because it uses the ground truth word as input, resulting in little information of the training data captured by latent variable $\\mathbf {z}$. The inputless setting, in contrast, does not use the previous ground truth word as input for the decoder. In other words, the decoder needs to predict the entire sequence with only the help of the given latent variable $\\mathbf {z}$. In this way, a high-quality representation abstracting the information of the input sentence is much needed for the decoder, and hence enforcing $\\mathbf {z}$ to learn the required information.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.05343:s0:p0",
+          "document_id": "1911.05343",
+          "filename": "qasper-1911.05343.json",
+          "page": 1,
+          "text": "Introduction. Variational Autoencoder (VAE) BIBREF1 is a powerful method for learning representations of high-dimensional data. However, recent attempts of applying VAEs to text modelling are still far less successful compared to its application to image and speech BIBREF2, BIBREF3, BIBREF4. When applying VAEs for text modelling, recurrent neural networks (RNNs) are commonly used as the architecture for both encoder and decoder BIBREF0, BIBREF5, BIBREF6. While such a VAE-RNN based architecture allows encoding and generating sentences (in the decoding phase) with variable-length effectively, it is also vulnerable to an issue known as latent variable collapse (or KL loss vanishing), where the posterior collapses to the prior and the model will ignore the latent codes in generative tasks.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.05343:s6:p4",
+          "document_id": "1911.05343",
+          "filename": "qasper-1911.05343.json",
+          "page": 23,
+          "text": "Experimental Results. Sentence reconstruction. Lastly, we show some sentence examples reconstructed by vMF-VAE (i.e., the best baseline) and our model in the inputless setting using sentences from the E2E test set as input. As shown in Table TABREF15, the sentences generated by vMF-VAE contain repeated words in quite a few cases, such as `city city area' and `blue spice spice'. In addition, vMF-VAE also tends to generate unnecessary or unrelated words at the end of sentences, making the generated sentences ungrammatical. The sentences reconstructed by our model, in contrast, are more grammatical and more similar to the corresponding ground truth sentences than vMF-VAE.",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 10,
+      "question_id": "40e3639b79e2051bf6bce300d06548e7793daee0",
+      "paper": "1901.04899",
+      "question": "Did they compare against other systems?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": true,
+          "free_form_answer": "",
+          "extractive_spans": [],
+          "evidence_count": 2
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1901.04899:s2:p0",
+          "document_id": "1901.04899",
+          "filename": "qasper-1901.04899.json",
+          "page": 5,
+          "text": "Experimental Results. The slot extraction and intent keywords extraction results are given in Table TABREF1 and Table TABREF2 , respectively. Table TABREF3 summarizes the results of various approaches we investigated for utterance-level intent understanding. Table TABREF4 shows the intent-wise detection results for our AMIE scenarios with the best performing utterance-level intent recognizer.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1901.04899:s0:p0",
+          "document_id": "1901.04899",
+          "filename": "qasper-1901.04899.json",
+          "page": 1,
+          "text": "Introduction. Understanding passenger intents and extracting relevant slots are important building blocks towards developing a contextual dialogue system responsible for handling certain vehicle-passenger interactions in autonomous vehicles (AV). When the passengers give instructions to AMIE (Automated-vehicle Multimodal In-cabin Experience), the agent should parse such commands properly and trigger the appropriate functionality of the AV system. In our AMIE scenarios, we describe usages and support various natural commands for interacting with the vehicle. We collected a multimodal in-cabin data-set with multi-turn dialogues between the passengers and AMIE using a Wizard-of-Oz scheme. We explored various recent Recurrent Neural Networks (RNN) based techniques and built our own hierarchical models to recognize passenger intents along with relevant slots associated with the action to be performed in AV scenarios. Our experimental results achieved F1-score of 0.91 on utterance-level intent recognition and 0.96 on slot extraction models.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1901.04899:s3:p0",
+          "document_id": "1901.04899",
+          "filename": "qasper-1901.04899.json",
+          "page": 6,
+          "text": "Conclusion. After exploring various recent Recurrent Neural Networks (RNN) based techniques, we built our own hierarchical joint models to recognize passenger intents along with relevant slots associated with the action to be performed in AV scenarios. Our experimental results outperformed certain competitive baselines and achieved overall F1-scores of 0.91 for utterance-level intent recognition and 0.96 for slot extraction tasks.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1901.04899:s1:p0",
+          "document_id": "1901.04899",
+          "filename": "qasper-1901.04899.json",
+          "page": 2,
+          "text": "Methodology. Our AV in-cabin data-set includes 30 hours of multimodal data collected from 30 passengers (15 female, 15 male) in 20 rides/sessions. 10 types of passenger intents are identified and annotated as: Set/Change Destination, Set/Change Route (including turn-by-turn instructions), Go Faster, Go Slower, Stop, Park, Pull Over, Drop Off, Open Door, and Other (turn music/radio on/off, open/close window/trunk, change AC/temp, show map, etc.). Relevant slots are identified and annotated as: Location, Position/Direction, Object, Time-Guidance, Person, Gesture/Gaze (this, that, over there, etc.), and None. In addition to utterance-level intent types and their slots, word-level intent keywords are annotated as Intent as well. We obtained 1260 unique utterances having commands to AMIE from our in-cabin data-set. We expanded this data-set via Amazon Mechanical Turk and ended up with 3347 utterances having intents. The annotations for intents and slots are obtained on the transcribed utterances by majority voting of 3 annotators.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1901.04899:s1:p2",
+          "document_id": "1901.04899",
+          "filename": "qasper-1901.04899.json",
+          "page": 4,
+          "text": "Methodology. For utterance-level intent detection, we experimented with mainly 5 models: (1) Hybrid: RNN + Rule-based, (2) Separate: Seq2one Bi-LSTM + Attention, (3) Joint: Seq2seq Bi-LSTM for slots/intent keywords & utterance-level intents, (4) Hierarchical + Separate, (5) Hierarchical + Joint. For (1), we extract intent keywords/slots (Bi-LSTM) and map them into utterance-level intent types (rule-based via term frequencies for each intent). For (2), we feed the whole utterance as input sequence and intent-type as single target. For (3), we experiment with the joint learning models BIBREF0 , BIBREF1 , BIBREF2 where we jointly train word-level intent keywords/slots and utterance-level intents (adding <BOU>/<EOU> terms to the start/end of utterances with intent types). For (4) and (5), we experiment with the hierarchical models BIBREF3 , BIBREF4 , BIBREF5 where we extract intent keywords/slots first, and then only feed the predicted keywords/slots as a sequence into (2) and (3), respectively.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1901.04899:s1:p1",
+          "document_id": "1901.04899",
+          "filename": "qasper-1901.04899.json",
+          "page": 3,
+          "text": "Methodology. For slot filling and intent keywords extraction tasks, we experimented with seq2seq LSTMs and GRUs, and also Bidirectional LSTM/GRUs. The passenger utterance is fed into a Bi-LSTM network via an embedding layer as a sequence of words, which are transformed into word vectors. We also experimented with GloVe, word2vec, and fastText as pre-trained word embeddings. To prevent overfitting, a dropout layer is used for regularization. Best performing results are obtained with Bi-LSTMs and GloVe embeddings (6B tokens, 400K vocab size, dim 100).",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 11,
+      "question_id": "16fa6896cf4597154363a6c9a98deb49fffef15f",
+      "paper": "1904.07342",
+      "question": "Do they report results only on English data?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": true,
+          "free_form_answer": "",
+          "extractive_spans": [],
+          "evidence_count": 1
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1904.07342:s1:p0",
+          "document_id": "1904.07342",
+          "filename": "qasper-1904.07342.json",
+          "page": 3,
+          "text": "Data. We henceforth refer to a tweet affirming climate change as a “positive\" sample (labeled as 1 in the data), and a tweet denying climate change as a “negative\" sample (labeled as -1 in the data). All data were downloaded from Twitter in two separate batches using the “twint\" scraping tool BIBREF5 to sample historical tweets for several different search terms; queries always included either “climate change\" or “global warming\", and further included disaster-specific search terms (e.g., “bomb cyclone,\" “blizzard,\" “snowstorm,\" etc.). We refer to the first data batch as “influential\" tweets, and the second data batch as “event-related\" tweets.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1904.07342:s3:p1",
+          "document_id": "1904.07342",
+          "filename": "qasper-1904.07342.json",
+          "page": 10,
+          "text": "Outcome Analysis. In Figure FIGREF3 , we map 4-clustering results on three dimensions: predicted sentiments, latitude, and longitude. The clusters correspond to four major regions of the U.S.: the Northeast (green), Southeast (yellow), Midwest (blue), and West Coast (purple); centroids are designated by crosses. Average sentiments within each cluster confirm prior knowledge BIBREF1 : the Southeast and Midwest have lower average sentiments ( INLINEFORM0 and INLINEFORM1 , respectively) than the West Coast and Northeast (0.22 and 0.09, respectively). In Figure FIGREF5 , we plot predicted sentiment averaged by U.S. city of event-related tweeters. The majority of positive tweets emanate from traditionally liberal hubs (e.g. San Francisco, Los Angeles, Austin), while most negative tweets come from the Philadelphia metropolitan area. These regions aside, rural areas tended to see more negative sentiment tweeters post-event, whereas urban regions saw more positive sentiment tweeters; however, overall average climate change sentiment pre- and post-event was relatively stable geographically. This map further confirms findings that coastal cities tend to be more aware of climate change BIBREF8 .",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1904.07342:s1:p2",
+          "document_id": "1904.07342",
+          "filename": "qasper-1904.07342.json",
+          "page": 5,
+          "text": "Data. The second data batch consists of event-related tweets for five natural disasters occurring in the U.S. in 2018. These are: the East Coast Bomb Cyclone (Jan. 2 - 6); the Mendocino, California wildfires (Jul. 27 - Sept. 18); Hurricane Florence (Aug. 31 - Sept. 19); Hurricane Michael (Oct. 7 - 16); and the California Camp Fires (Nov. 8 - 25). For each disaster, we scraped tweets starting from two weeks prior to the beginning of the event, and continuing through two weeks after the end of the event. Summary statistics on the downloaded event-specific tweets are provided in Table TABREF1 . Note that the number of tweets occurring prior to the two 2018 sets of California fires are relatively small. This is because the magnitudes of these wildfires were relatively unpredictable, whereas blizzards and hurricanes are often forecast weeks in advance alongside public warnings. The first (influential tweet data) and second (event-related tweet data) batches are de-duplicated to be mutually exclusive. In Section SECREF2 , we perform geographic analysis on the event-related tweets from which we can scrape self-reported user city from Twitter user profile header cards; overall this includes 840 pre-event and 5,984 post-event tweets.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1904.07342:s4:p2",
+          "document_id": "1904.07342",
+          "filename": "qasper-1904.07342.json",
+          "page": 14,
+          "text": "Results & Discussion. There are several caveats in our work: first, tweet sentiment is rarely binary (this work could be extended to a multinomial or continuous model). Second, our results are constrained to Twitter users, who are known to be more negative than the general U.S. population BIBREF9 . Third, we do not take into account the aggregate effects of continued natural disasters over time. Going forward, there is clear demand in discovering whether social networks can indicate environmental metrics in a “nowcasting\" fashion. As climate change becomes more extreme, it remains to be seen what degree of predictive power exists in our current model regarding climate change sentiments with regards to natural disasters.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1904.07342:s1:p1",
+          "document_id": "1904.07342",
+          "filename": "qasper-1904.07342.json",
+          "page": 4,
+          "text": "Data. The first data batch consists of tweets relevant to blizzards, hurricanes, and wildfires, under the constraint that they are tweeted by “influential\" tweeters, who we define as individuals certain to have a classifiable sentiment regarding the topic at hand. For example, we assume that any tweet composed by Al Gore regarding climate change is a positive sample, whereas any tweet from conspiracy account @ClimateHiJinx is a negative sample. The assumption we make in ensuing methods (confirmed as reasonable in Section SECREF2 ) is that influential tweeters can be used to label tweets in bulk in the absence of manually-labeled tweets. Here, we enforce binary labels for all tweets composed by each of the 133 influential tweeters that we identified on Twitter (87 of whom accept climate change), yielding a total of 16,360 influential tweets.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1904.07342:s3:p2",
+          "document_id": "1904.07342",
+          "filename": "qasper-1904.07342.json",
+          "page": 11,
+          "text": "Outcome Analysis. From these mapping exercises, we claim that our “influential tweet\" labeling is reasonable. We now discuss our final method on outcomes: comparing average Twitter sentiment pre-event to post-event. In Figure FIGREF8 , we display these metrics in two ways: first, as an overall average of tweet binary sentiment, and second, as a within-cohort average of tweet sentiment for the subset of tweets by users who tweeted both before and after the event (hence minimizing awareness bias). We use Student's t-test to calculate the significance of mean sentiment differences pre- and post-event (see Section SECREF4 ). Note that we perform these mean comparisons on all event-related data, since the low number of geo-tagged samples would produce an underpowered study.",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 12,
+      "question_id": "f0e8f045e2e33a2129e67fb32f356242db1dc280",
+      "paper": "1910.01363",
+      "question": "What recommendations are made to improve the performance in future?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": null,
+          "free_form_answer": "",
+          "extractive_spans": [
+            "applying reasoning BIBREF36 or irony detection methods BIBREF37"
+          ],
+          "evidence_count": 1
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1910.01363:s19:p2",
+          "document_id": "1910.01363",
+          "filename": "qasper-1910.01363.json",
+          "page": 38,
+          "text": "Error Analysis ::: Category III Errors. From the error analysis, we conclude that category I errors need further investigation, as here the model makes mistakes on seemingly easy instances. This might be due to the model not being able to correctly represent Twitter specific language or unknown words, such as Eukraine in example e). Category II and III errors are harder to avoid and could be improved by applying reasoning BIBREF36 or irony detection methods BIBREF37.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1910.01363:s14:p1",
+          "document_id": "1910.01363",
+          "filename": "qasper-1910.01363.json",
+          "page": 25,
+          "text": "Results ::: Per-Class Performance. Considering these results, we conclude that the CNN is the best performing model and also the classifier that best serves our goals, as we want to produce accurate predictions for the pro-Russian and pro-Ukrainian class without confusing between them. Even though the CNN can improve over the other models, the classification performance for the pro-Russian and pro-Ukrainian class is rather low. One obvious reason for this might be the small amount of training data, in particular for the pro-Russian class.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1910.01363:s14:p0",
+          "document_id": "1910.01363",
+          "filename": "qasper-1910.01363.json",
+          "page": 24,
+          "text": "Results ::: Per-Class Performance. With respect to the per class performance, we observe a similar trend across models, which is that the models perform best for the neutral class, whereas performance is lower for the pro-Ukrainian and pro-Russian classes. All models perform worst on the pro-Russian class, which might be due to the fact that it is the class with the fewest instances in the dataset.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1910.01363:s2:p0",
+          "document_id": "1910.01363",
+          "filename": "qasper-1910.01363.json",
+          "page": 8,
+          "text": "Introduction ::: Contributions. We evaluate different classifiers that predict frames for unlabeled tweets in BIBREF4's dataset, in order to increase the number of polarized edges in the retweet network derived from the data. This is challenging due to a skewed data distribution and the small amount of training data for the pro-Russian class. We try to combat the data sparsity using a data augmentation approach, but have to report a negative result as we find that data augmentation in this particular case does not improve classification results. While our best neural classifier clearly outperforms a hashtag-based baseline, generating high quality predictions for the pro-Russian class is difficult: In order to make predictions at a precision level of 80%, recall has to be decreased to 23%. Finally, we examine the applicability of the classifier for finding new polarized edges in a retweet network and show how, with manual filtering, the number of pro-Russian edges can be increased by 29%. We make our code, trained models and predictions publicly available.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1910.01363:s14:p2",
+          "document_id": "1910.01363",
+          "filename": "qasper-1910.01363.json",
+          "page": 26,
+          "text": "Results ::: Per-Class Performance. In the following, we briefly report a negative result on an attempt to combat the data sparseness with cross-lingual transfer. We then perform an error analysis on the CNN classifications to shed light on the difficulties of the task.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1910.01363:s13:p0",
+          "document_id": "1910.01363",
+          "filename": "qasper-1910.01363.json",
+          "page": 23,
+          "text": "Results ::: Comparison Between Models. We observe that the hashtag baseline performs poorly and does not improve over the random baseline. The CNN classifier outperforms the baselines as well as the LogReg model. It shows the highest improvement over the LogReg for the pro-Russian class. Looking at the confusion matrices, we observe that for the LogReg model, the fraction of True Positives is equal between the pro-Russian and the pro-Ukrainian class. The CNN model produces a higher amount of correct predictions for the pro-Ukrainian than for the pro-Russian class. The absolute number of pro-Russian True Positives is lower for the CNN, but so is in return the amount of misclassifications between the pro-Russian and pro-Ukrainian class.",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 13,
+      "question_id": "317a6f211ecf48c58f008c12fbd5d41901db3e36",
+      "paper": "1911.03154",
+      "question": "Has there been previous work on SNMT?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": true,
+          "free_form_answer": "",
+          "extractive_spans": [],
+          "evidence_count": 1
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1911.03154:s0:p1",
+          "document_id": "1911.03154",
+          "filename": "qasper-1911.03154.json",
+          "page": 2,
+          "text": "Introduction. Recently, a number of researchers have endeavored to explore methods for simultaneous translation in the context of NMT BIBREF6, BIBREF7, BIBREF8, BIBREF9. Some of them propose sophisticated training frameworks explicitly designed for simultaneous translation BIBREF5, BIBREF10. These approaches are either memory inefficient during training BIBREF5 or hard to implement BIBREF10. Others utilize a full-sentence base model to perform simultaneous translation by modifications to the encoder and the decoding process. To match the incremental source context, they replace the bidirectional encoder with a left-to-right encoder BIBREF3, BIBREF11, BIBREF4, BIBREF12 or recompute the encoder hidden states BIBREF13. On top of that, heuristic algorithms BIBREF3, BIBREF14 or a READ/WRITE model trained with reinforcement learning BIBREF11, BIBREF4, BIBREF12 or supervised learning BIBREF13 are used to decide, at every step, whether to wait for the next source token or output a target token. However, these models either cannot directly use a pretrained vanilla CNMT model with bidirectional encoder as the base model or work in a sub-optimal way in the decoding stage.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1911.03154:s3:p2",
+          "document_id": "1911.03154",
+          "filename": "qasper-1911.03154.json",
+          "page": 19,
+          "text": "Simultaneous NMT ::: Prefix Translation. However, a major problem comes from the above translation method: how can we obtain the encoder hidden states $\\mathbf {h}^s$ and decoder hidden states $\\mathbf {z}_{\\tau \\left[ s\\right]-1}^s$ at the beginning of prefix translation? In CNMT, the encoder hidden states and previous decoder hidden states are reused at each decoding time step. Different from CNMT, SNMT is fed with an incremental source side context. On the encoder side, we can address this by either reusing previous encoder hidden states BIBREF3, BIBREF4, BIBREF14, BIBREF12:",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.03154:s2:p0",
+          "document_id": "1911.03154",
+          "filename": "qasper-1911.03154.json",
+          "page": 8,
+          "text": "Simultaneous NMT. In SNMT, we receive streaming input tokens, and learn to translate them in real-time. We formulate simultaneous translation as two nested loops: the outer loop that updates an input buffer with newly observed source tokens and the inner loop that translates source tokens in the buffer updated at each outer step.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.03154:s9:p0",
+          "document_id": "1911.03154",
+          "filename": "qasper-1911.03154.json",
+          "page": 44,
+          "text": "Experiments ::: Settings ::: Dataset. We compare our approach with the baselines on WMT15 German-English (DE-EN) translation in both directions. This is also the most widely used dataset to evaluate SNMT's performance BIBREF3, BIBREF4, BIBREF5, BIBREF10, BIBREF13. To further evaluate our approach's efficacy in trading off translation quality and latency on other language pair and spoken language, we also conduct experiments with the proposed LE and TN method on NIST Chinese-to-English (ZH$\\rightarrow $EN) translation and IWSLT16 German-English (DE-EN) translation in both directions. For WMT15, we use newstest2014 for validation and newstest2015 for test. For NIST, we use MT02 for validation, and MT05, MT06, MT08 for test. For IWSLT16, we use tst13 for validation and tst14 for test. Table TABREF32 shows the details. All the data is tokenized and segmented into subword symbols using byte-pair encoding BIBREF19 to restrict the size of the vocabulary. We use 40,000 joint merge operations on WMT15, and 24,000 on IWSLT16. For NIST, we use 30,000 merge operations for source and target side separately. Without explicitly mention, we simulate simultaneous translation scenario at inference time with these datasets by assuming that the system observes one new source token at each outer step, i.e., $c_s=1$.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.03154:s2:p5",
+          "document_id": "1911.03154",
+          "filename": "qasper-1911.03154.json",
+          "page": 13,
+          "text": "Simultaneous NMT. For the outer loop, we make no assumption about the value of $c_s$, while all previous work assumes $c_s=1$. This setting is more realistic because a) increasing $c_s$ can reduce the number of outer steps, thus reducing computation cost; b) in a real speech translation application, an ASR system may generate multiple tokens at a time.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.03154:s14:p0",
+          "document_id": "1911.03154",
+          "filename": "qasper-1911.03154.json",
+          "page": 54,
+          "text": "Experiments ::: Analyze. We analyze the effect of different ways (Eq. DISPLAY_FORM10-DISPLAY_FORM13) to obtain the encoder and decoder hidden states at the beginning of prefix translation with the LE controller. Fig. FIGREF42 shows the result. We try three variants: a) dynamically rebuild all encoder/decoder hidden states (none); b) reuse decoder hidden states and rebuild all encoder hidden states (decoder); c) reuse previous encoder hidden states and rebuild all decoder hidden states (encoder). The left Y axis and X axis show BLEU-vs-AL curve. We observe that if reusing previous encoder hidden states (encoder), the translation fails. We ascribe this to the discrepancy between training and decoding for the encoder. We also observe that when $d=0,2$, reusing decoder hidden states (decoder) obtain negative AL. To analyze this, we plot the translation to reference length ratio versus AL curve with the right Y axis and X axis. It shows that with decoder, the decoding process stops too early and generates too short translations. Therefore, to avoid such problem and to be consistent with the training process of the CNMT model, it is important to dynamically rebuild all encoder/decoder hidden states for prefix translation.",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 14,
+      "question_id": "a726046eec1e2efa5fe3926963863bf755e64682",
+      "paper": "1911.03154",
+      "question": "Which languages do they experiment on?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": null,
+          "free_form_answer": "",
+          "extractive_spans": [
+            "German",
+            "English",
+            "Chinese"
+          ],
+          "evidence_count": 1
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1911.03154:s0:p2",
+          "document_id": "1911.03154",
+          "filename": "qasper-1911.03154.json",
+          "page": 3,
+          "text": "Introduction. In this paper, we study the problem of how to do simultaneous translation better with a pretrained vanilla CNMT model. We formulate simultaneous translation as two nested loops: an outer loop that updates input buffer with newly observed source tokens and an inner loop that translates source tokens in the buffer updated at each outer step. For the outer loop, the input buffer can be updated by an ASR system with an arbitrary update schedule. For the inner loop, we perform prefix translation using the pretrained CNMT model with dynamically built encoder and decoder hidden states. We also design two novel stopping criteria for the inner loop: Length and EOS (LE) controller that stops with heuristics, and Trainable (TN) controller that learns to stop with a better quality and latency balance. We evaluate our method on IWSLT16 German-English (DE-EN) translation in both directions, WMT15 English-German (EN-DE) translation in both directions, and NIST Chinese-to-English (ZH$\\rightarrow $EN) translation. The result shows our method consistently improves over the de-facto baselines, and achieves low latency and reasonable BLEU scores.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1911.03154:s9:p0",
+          "document_id": "1911.03154",
+          "filename": "qasper-1911.03154.json",
+          "page": 44,
+          "text": "Experiments ::: Settings ::: Dataset. We compare our approach with the baselines on WMT15 German-English (DE-EN) translation in both directions. This is also the most widely used dataset to evaluate SNMT's performance BIBREF3, BIBREF4, BIBREF5, BIBREF10, BIBREF13. To further evaluate our approach's efficacy in trading off translation quality and latency on other language pair and spoken language, we also conduct experiments with the proposed LE and TN method on NIST Chinese-to-English (ZH$\\rightarrow $EN) translation and IWSLT16 German-English (DE-EN) translation in both directions. For WMT15, we use newstest2014 for validation and newstest2015 for test. For NIST, we use MT02 for validation, and MT05, MT06, MT08 for test. For IWSLT16, we use tst13 for validation and tst14 for test. Table TABREF32 shows the details. All the data is tokenized and segmented into subword symbols using byte-pair encoding BIBREF19 to restrict the size of the vocabulary. We use 40,000 joint merge operations on WMT15, and 24,000 on IWSLT16. For NIST, we use 30,000 merge operations for source and target side separately. Without explicitly mention, we simulate simultaneous translation scenario at inference time with these datasets by assuming that the system observes one new source token at each outer step, i.e., $c_s=1$.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.03154:s13:p1",
+          "document_id": "1911.03154",
+          "filename": "qasper-1911.03154.json",
+          "page": 53,
+          "text": "Experiments ::: Results. We show the model's efficacy in trading off quality and latency on other language pair and spoken language in Fig. FIGREF41. The TN controller obtains better performance on all translation tasks, especially at the low latency region. For example, on IWSLT16 EN$\\rightarrow $ DE translation, it is +$2.5$ to +$3.3$ BLEU ahead of the LE method. TN also obtains promising translation quality with acceptable latency: with a lag of $<7$ tokens, TN obtains 96.95%, 97.20% and 94.03% BLEU with respect to consecutive greedy decoding for IWSLT16 EN$\\rightarrow $DE, IWSLT16 DE$\\rightarrow $EN and NIST ZH$\\rightarrow $EN translation, respectively.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.03154:s14:p3",
+          "document_id": "1911.03154",
+          "filename": "qasper-1911.03154.json",
+          "page": 57,
+          "text": "Experiments ::: Analyze. In speech translation, listeners are also concerned with long silences during which no translation occurs. Following BIBREF4, BIBREF5, we use Consecutive Wait (CW) to measure this:",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.03154:s15:p0",
+          "document_id": "1911.03154",
+          "filename": "qasper-1911.03154.json",
+          "page": 59,
+          "text": "Experiments ::: Translation Examples. Fig. FIGREF55 shows three translation examples with the LE and TN controllers on the test set of NIST ZH$\\rightarrow $EN and WMT15 EN$\\rightarrow $DE translation. In manual inspection of these examples and others, we find that the TN controller learns a conservative timing for stopping prefix translation. For example, in example 2, our method outputs translation “wu bangguo attended the signing ceremony” when observing “吴邦国 出席 签字 仪式 并”, instead of a more radical translation “wu bangguo attended the signing ceremony and”. Such strategy helps to alleviate the problem of premature translation, i.e., translating before observing enough future context.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1911.03154:s14:p0",
+          "document_id": "1911.03154",
+          "filename": "qasper-1911.03154.json",
+          "page": 54,
+          "text": "Experiments ::: Analyze. We analyze the effect of different ways (Eq. DISPLAY_FORM10-DISPLAY_FORM13) to obtain the encoder and decoder hidden states at the beginning of prefix translation with the LE controller. Fig. FIGREF42 shows the result. We try three variants: a) dynamically rebuild all encoder/decoder hidden states (none); b) reuse decoder hidden states and rebuild all encoder hidden states (decoder); c) reuse previous encoder hidden states and rebuild all decoder hidden states (encoder). The left Y axis and X axis show BLEU-vs-AL curve. We observe that if reusing previous encoder hidden states (encoder), the translation fails. We ascribe this to the discrepancy between training and decoding for the encoder. We also observe that when $d=0,2$, reusing decoder hidden states (decoder) obtain negative AL. To analyze this, we plot the translation to reference length ratio versus AL curve with the right Y axis and X axis. It shows that with decoder, the decoding process stops too early and generates too short translations. Therefore, to avoid such problem and to be consistent with the training process of the CNMT model, it is important to dynamically rebuild all encoder/decoder hidden states for prefix translation.",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 15,
+      "question_id": "1af4d56eeaf74460ca2c621a2ad8a5d8dbac491c",
+      "paper": "1810.05334",
+      "question": "Did they use a crowdsourcing platform for the summaries?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": false,
+          "free_form_answer": "",
+          "extractive_spans": [],
+          "evidence_count": 1
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1810.05334:s2:p0",
+          "document_id": "1810.05334",
+          "filename": "qasper-1810.05334.json",
+          "page": 8,
+          "text": "IndoSum: a new benchmark dataset. We used a dataset provided by Shortir, an Indonesian news aggregator and summarizer company. The dataset contains roughly 20K news articles. Each article has the title, category, source (e.g., CNN Indonesia, Kumparan), URL to the original article, and an abstractive summary which was created manually by a total of 2 native speakers of Indonesian. There are 6 categories in total: Entertainment, Inspiration, Sport, Showbiz, Headline, and Tech. A sample article-summary pair is shown in Fig. FIGREF4 .",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1810.05334:s1:p0",
+          "document_id": "1810.05334",
+          "filename": "qasper-1810.05334.json",
+          "page": 5,
+          "text": "Related work. Fachrurrozi et al. BIBREF3 proposed some scoring methods and used them with TF-IDF to rank and summarize news articles. Another work BIBREF4 used latent Dirichlet allocation coupled with genetic algorithm to produce summaries for online news articles. Simple methods like naive Bayes has also been used for Indonesian news summarization BIBREF2 , although for English, naive Bayes has been used almost two decades earlier BIBREF5 . A more recent work BIBREF6 employed a summarization algorithm called TextTeaser with some predefined features for news articles as well. Slamet et al. BIBREF7 used TF-IDF to convert sentences into vectors, and their similarities are then computed against another vector obtained from some keywords. They used these similarity scores to extract important sentences as the summary. Unfortunately, all these work do not seem to be evaluated using ROUGE, despite being the standard metric for text summarization research.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1810.05334:s1:p2",
+          "document_id": "1810.05334",
+          "filename": "qasper-1810.05334.json",
+          "page": 7,
+          "text": "Related work. An attempt to make a public summarization dataset has been done in BIBREF9 . They compiled a chat dataset along with its summary, which has both the extractive and abstractive versions. This work is a good step toward standardizing summarization research for Indonesian. However, to the best of our knowledge, for news dataset, there has not been a publicly available dataset, let alone a standard.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1810.05334:s1:p1",
+          "document_id": "1810.05334",
+          "filename": "qasper-1810.05334.json",
+          "page": 6,
+          "text": "Related work. An example of Indonesian text summarization research which used ROUGE is BIBREF8 . They employed the best method on TAC 2011 competition for news dataset and achieved ROUGE-2 scores that are close to that of humans. However, their dataset consists of only 56 articles which is very small, and the dataset is not available publicly.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1810.05334:s8:p1",
+          "document_id": "1810.05334",
+          "filename": "qasper-1810.05334.json",
+          "page": 34,
+          "text": "Conclusion and future work. Future work in this area may focus on improving the summarizer performance by employing newer neural models such as SummaRuNNer BIBREF10 or incorporating side information BIBREF26 . Since the gold summaries are abstractive, abstractive summarization techniques such as attention-based neural models BIBREF27 , seq2seq models BIBREF28 , pointer networks BIBREF29 , or reinforcement learning-based approach BIBREF30 can also be interesting directions for future avenue. Other tasks such as further investigation on the out-of-domain issue, human evaluation, or even extending the corpus to include more than one summary per article are worth exploring as well.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1810.05334:s2:p4",
+          "document_id": "1810.05334",
+          "filename": "qasper-1810.05334.json",
+          "page": 12,
+          "text": "IndoSum: a new benchmark dataset. Since there can be many valid summaries for a given article, having only a single abstractive summary for an article is a limitation of our dataset which we acknowledge. Nevertheless, we feel that the existence of such dataset is a crucial step toward a fair benchmark for Indonesian text summarization research. Therefore, we make the dataset publicly available for others to use.",
+          "concepts": []
+        }
+      ]
+    },
+    {
+      "case": 16,
+      "question_id": "14634943d96ea036725898ab2e652c2948bd33eb",
+      "paper": "1909.13362",
+      "question": "What is the accuracy of the model for the six languages tested?",
+      "answers": [
+        {
+          "unanswerable": false,
+          "yes_no": null,
+          "free_form_answer": "Authors report their best models have following accuracy: English CELEX (98.5%), Dutch CELEX (99.47%), Festival (99.990%), OpenLexique (100%), IIT-Guwahat (95.4%), E-Hitz (99.83%)",
+          "extractive_spans": [],
+          "evidence_count": 2
+        }
+      ],
+      "gold": [
+        {
+          "id": "qasper:1909.13362:s12:p0",
+          "document_id": "1909.13362",
+          "filename": "qasper-1909.13362.json",
+          "page": 34,
+          "text": "Experiments ::: Results. We tested three model versions against all datasets. The model we call Base is the BiLSTM-CNN-CRF model described in Section SECREF2 with the associated hyperparameters. Another model, Small, uses the same architecture as Base but reduces the number of convolutional layers to 1, the convolutional filters to 40, the LSTM dimension $l$ to 50, and the phone embedding size $d$ to 100. We also tested a Base-Softmax model, which replaces the CRF output of the Base model with a softmax. A comparison of the results of these three models can be seen in Table TABREF25. This comparison empirically motivates the CRF output because Base almost always outperforms Base-Softmax. Of these three models, the Base model performed the best with the exception of the French and Manipuri datasets. The differences in the French results can be considered negligible because the accuracies are all near $100\\%$. The Small model performed best on Manipuri, which may suggest that reducing the number of parameters of the Base model leads to better accuracy on smaller datasets.",
+          "concepts": []
+        }
+      ],
+      "predicted": [
+        {
+          "id": "qasper:1909.13362:s8:p0",
+          "document_id": "1909.13362",
+          "filename": "qasper-1909.13362.json",
+          "page": 27,
+          "text": "Materials ::: Datasets. To produce a language-agnostic syllabifier, it is crucial to test syllabification accuracy across different language families and language groupings within families. We selected six evaluation languages: English, Dutch, Italian, French, Basque, and Manipuri. These represent two language families (Indo-European, Sino-Tibetan), a language isolate thought to be unrelated to any existing language (Basque), and two different subfamilies within the Indo-European family (West Germanic, Romance). The primary constraint was the availability of syllabified datasets for training and testing. Table TABREF17 presents details of each dataset.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1909.13362:s0:p5",
+          "document_id": "1909.13362",
+          "filename": "qasper-1909.13362.json",
+          "page": 6,
+          "text": "Introduction. Data-driven models are evaluated by word accuracy against transcribed datasets. Commonly, only one language or languages of the same family are used. The CELEX lexical database from BIBREF16 contains syllabifications of phone sequences for English, Dutch, and German. These three languages fall into the West Germanic language family, so the phonologies of each are closely related. Evaluating a model solely on these three languages, the approach taken in BIBREF13 and others, does not adequately test a model's generalized ability to learn diverse syllable structures.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1909.13362:s14:p0",
+          "document_id": "1909.13362",
+          "filename": "qasper-1909.13362.json",
+          "page": 38,
+          "text": "Conclusion. We proposed a sequential neural network model that is capable of syllabifying phonetic sequences. This model is independent of any hand-crafted linguistic knowledge. We showed that this model performs at or near state of the art levels on a variety of datasets sampled from two Indo-European, one Sino-Tibetan, and an apparently family-less language. Specifically, the proposed model achieved accuracies higher than any other we could find on datasets from Dutch, Italian, French, and Basque languages and close to the best-reported accuracy for English and Manipuri. Evaluating the performance of the syllabifier across diverse languages provides strong evidence that the proposed model is language-agnostic.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1909.13362:s12:p1",
+          "document_id": "1909.13362",
+          "filename": "qasper-1909.13362.json",
+          "page": 35,
+          "text": "Experiments ::: Results. When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12. Best-known results are also obtained on the Italian, French, and Basque datasets. Our reported accuracy of $94.9 \\pm 0.3\\%$ on the Manipuri dataset is furthest from state of the art. We suspect this to be due to having limited amounts of training data; the $97.5\\%$ accurate system from BIBREF35 supplemented their data-driven approach with rules of syllabification.",
+          "concepts": []
+        },
+        {
+          "id": "qasper:1909.13362:s9:p0",
+          "document_id": "1909.13362",
+          "filename": "qasper-1909.13362.json",
+          "page": 30,
+          "text": "Experiments. Each dataset used to evaluate the model was split into three groups: training, development, and test. Each training epoch iterated over the training set to optimize the model parameters. The development set was used to tune the hyperparameters of the model, such as the batch size and the phone embedding dimension. The test set was exclusively used for reporting the model accuracy. The datasets were split randomly by percentages 80 (training), 10 (development), and 10 (test). For the English CELEX dataset of $89,402$ words, this resulted in $71,522$ words for training and $8,940$ words for each development and training.",
+          "concepts": []
+        }
+      ]
+    }
+  ]
+}

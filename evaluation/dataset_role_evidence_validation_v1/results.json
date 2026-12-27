@@ -1,0 +1,1880 @@
+{
+  "dataset_sha256": "547ab50546ca077cc9a3070349fc6259717bd33c72f2ed09dfcaf1c428548a9a",
+  "summary": {
+    "hybrid": {
+      "recall@5": 0.5075000000000001,
+      "mrr@5": 0.4141666666666667,
+      "ndcg@5": 0.36798620868313,
+      "hit5": 14
+    },
+    "cross_encoder": {
+      "recall@5": 0.7091666666666667,
+      "mrr@5": 0.6208333333333333,
+      "ndcg@5": 0.5481390128377924,
+      "hit5": 18
+    },
+    "dataset_role": {
+      "recall@5": 0.7091666666666667,
+      "mrr@5": 0.6458333333333333,
+      "ndcg@5": 0.5665925251592195,
+      "hit5": 18
+    }
+  },
+  "pairwise": {
+    "better": 1,
+    "worse": 0,
+    "same": 19
+  },
+  "candidate_hit": 18,
+  "elapsed_seconds": 57.930889899958856,
+  "rows": [
+    {
+      "question_id": "7aae4533dbf097992f23fb2e0574ec5c891ca236",
+      "paper": "1609.04186",
+      "query": "Which dataset do they use?",
+      "gold": [
+        "qasper:1609.04186:s6:p0",
+        "qasper:1609.04186:s7:p0"
+      ],
+      "pool": [
+        "qasper:1609.04186:s1:p6",
+        "qasper:1609.04186:s3:p0",
+        "qasper:1609.04186:s6:p17",
+        "qasper:1609.04186:s5:p0",
+        "qasper:1609.04186:s4:p8",
+        "qasper:1609.04186:s0:p1",
+        "qasper:1609.04186:s6:p11",
+        "qasper:1609.04186:s7:p0",
+        "qasper:1609.04186:s6:p12",
+        "qasper:1609.04186:s0:p0",
+        "qasper:1609.04186:s7:p2",
+        "qasper:1609.04186:s6:p13",
+        "qasper:1609.04186:s8:p0",
+        "qasper:1609.04186:s8:p1",
+        "qasper:1609.04186:s3:p1",
+        "qasper:1609.04186:s6:p0",
+        "qasper:1609.04186:s1:p2",
+        "qasper:1609.04186:s6:p14",
+        "qasper:1609.04186:s1:p1",
+        "qasper:1609.04186:s6:p16"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1609.04186:s1:p6",
+          "qasper:1609.04186:s3:p0",
+          "qasper:1609.04186:s6:p17",
+          "qasper:1609.04186:s5:p0",
+          "qasper:1609.04186:s4:p8"
+        ],
+        "cross_encoder": [
+          "qasper:1609.04186:s6:p17",
+          "qasper:1609.04186:s6:p0",
+          "qasper:1609.04186:s7:p0",
+          "qasper:1609.04186:s6:p11",
+          "qasper:1609.04186:s1:p6"
+        ],
+        "dataset_role": [
+          "qasper:1609.04186:s6:p17",
+          "qasper:1609.04186:s6:p0",
+          "qasper:1609.04186:s7:p0",
+          "qasper:1609.04186:s6:p11",
+          "qasper:1609.04186:s1:p6"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1609.04186:s6:p17",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1609.04186:s6:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1609.04186:s7:p0",
+          "score": 0.8,
+          "explanation": "Named dataset evidence: BTEC",
+          "evidence_path": [
+            {
+              "subject": "https://example.org/document-qa#paper-entity-1609.04186-Dataset-btec",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "object": "https://example.org/document-qa#Dataset"
+            },
+            {
+              "subject": "https://example.org/document-qa#document-1609.04186",
+              "predicate": "https://example.org/document-qa#usesDataset",
+              "object": "https://example.org/document-qa#paper-entity-1609.04186-Dataset-btec"
+            },
+            {
+              "subject": "https://example.org/document-qa#chunk-qasper:1609.04186:s7:p0",
+              "predicate": "https://example.org/document-qa#mentionsConcept",
+              "object": "https://example.org/document-qa#paper-entity-1609.04186-Dataset-btec"
+            },
+            {
+              "subject": "https://example.org/document-qa#paper-entity-1609.04186-Dataset-btec",
+              "predicate": "http://www.w3.org/2004/02/skos/core#prefLabel",
+              "object": "BTEC"
+            }
+          ]
+        },
+        {
+          "chunk_id": "qasper:1609.04186:s6:p11",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1609.04186:s1:p6",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "a9610cbcca813f4376fbfbf21cc14689c7fbd677",
+      "paper": "1909.07863",
+      "query": "What statistics on the VIST dataset are reported?",
+      "gold": [
+        "qasper:1909.07863:s2:p0"
+      ],
+      "pool": [
+        "qasper:1909.07863:s9:p0",
+        "qasper:1909.07863:s1:p0",
+        "qasper:1909.07863:s4:p0",
+        "qasper:1909.07863:s0:p2",
+        "qasper:1909.07863:s2:p0",
+        "qasper:1909.07863:s13:p0",
+        "qasper:1909.07863:s1:p2",
+        "qasper:1909.07863:s0:p1",
+        "qasper:1909.07863:s4:p2",
+        "qasper:1909.07863:s3:p0",
+        "qasper:1909.07863:s4:p1",
+        "qasper:1909.07863:s8:p0",
+        "qasper:1909.07863:s12:p0",
+        "qasper:1909.07863:s10:p0",
+        "qasper:1909.07863:s4:p3",
+        "qasper:1909.07863:s7:p0",
+        "qasper:1909.07863:s5:p0",
+        "qasper:1909.07863:s6:p0",
+        "qasper:1909.07863:s1:p3",
+        "qasper:1909.07863:s1:p1"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1909.07863:s9:p0",
+          "qasper:1909.07863:s1:p0",
+          "qasper:1909.07863:s4:p0",
+          "qasper:1909.07863:s0:p2",
+          "qasper:1909.07863:s2:p0"
+        ],
+        "cross_encoder": [
+          "qasper:1909.07863:s4:p0",
+          "qasper:1909.07863:s2:p0",
+          "qasper:1909.07863:s9:p0",
+          "qasper:1909.07863:s1:p0",
+          "qasper:1909.07863:s0:p2"
+        ],
+        "dataset_role": [
+          "qasper:1909.07863:s4:p0",
+          "qasper:1909.07863:s2:p0",
+          "qasper:1909.07863:s9:p0",
+          "qasper:1909.07863:s1:p0",
+          "qasper:1909.07863:s0:p2"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1909.07863:s4:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.07863:s2:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.07863:s9:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.07863:s1:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.07863:s0:p2",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "2cfcc5864a30259fd35f1cc035fab956802c1c5b",
+      "paper": "1906.09777",
+      "query": "What datasets or tasks do they conduct experiments on?",
+      "gold": [
+        "qasper:1906.09777:s10:p1",
+        "qasper:1906.09777:s12:p0",
+        "qasper:1906.09777:s9:p0"
+      ],
+      "pool": [
+        "qasper:1906.09777:s0:p7",
+        "qasper:1906.09777:s9:p0",
+        "qasper:1906.09777:s0:p5",
+        "qasper:1906.09777:s10:p1",
+        "qasper:1906.09777:s10:p0",
+        "qasper:1906.09777:s0:p0",
+        "qasper:1906.09777:s13:p1",
+        "qasper:1906.09777:s8:p2",
+        "qasper:1906.09777:s11:p3",
+        "qasper:1906.09777:s12:p0",
+        "qasper:1906.09777:s5:p9",
+        "qasper:1906.09777:s1:p0",
+        "qasper:1906.09777:s4:p0",
+        "qasper:1906.09777:s6:p0",
+        "qasper:1906.09777:s3:p2",
+        "qasper:1906.09777:s5:p4",
+        "qasper:1906.09777:s13:p0",
+        "qasper:1906.09777:s0:p6",
+        "qasper:1906.09777:s8:p0",
+        "qasper:1906.09777:s5:p10"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1906.09777:s0:p7",
+          "qasper:1906.09777:s9:p0",
+          "qasper:1906.09777:s0:p5",
+          "qasper:1906.09777:s10:p1",
+          "qasper:1906.09777:s10:p0"
+        ],
+        "cross_encoder": [
+          "qasper:1906.09777:s9:p0",
+          "qasper:1906.09777:s0:p7",
+          "qasper:1906.09777:s12:p0",
+          "qasper:1906.09777:s11:p3",
+          "qasper:1906.09777:s10:p0"
+        ],
+        "dataset_role": [
+          "qasper:1906.09777:s9:p0",
+          "qasper:1906.09777:s0:p7",
+          "qasper:1906.09777:s12:p0",
+          "qasper:1906.09777:s11:p3",
+          "qasper:1906.09777:s10:p0"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1906.09777:s9:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1906.09777:s0:p7",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1906.09777:s12:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1906.09777:s11:p3",
+          "score": 0.8,
+          "explanation": "Named dataset evidence: WikiText-103, PTB",
+          "evidence_path": [
+            {
+              "subject": "https://example.org/document-qa#paper-entity-1906.09777-Dataset-wikitext-103",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "object": "https://example.org/document-qa#Dataset"
+            },
+            {
+              "subject": "https://example.org/document-qa#document-1906.09777",
+              "predicate": "https://example.org/document-qa#usesDataset",
+              "object": "https://example.org/document-qa#paper-entity-1906.09777-Dataset-wikitext-103"
+            },
+            {
+              "subject": "https://example.org/document-qa#chunk-qasper:1906.09777:s11:p3",
+              "predicate": "https://example.org/document-qa#mentionsConcept",
+              "object": "https://example.org/document-qa#paper-entity-1906.09777-Dataset-wikitext-103"
+            },
+            {
+              "subject": "https://example.org/document-qa#paper-entity-1906.09777-Dataset-wikitext-103",
+              "predicate": "http://www.w3.org/2004/02/skos/core#prefLabel",
+              "object": "WikiText-103"
+            },
+            {
+              "subject": "https://example.org/document-qa#paper-entity-1906.09777-Dataset-ptb",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "object": "https://example.org/document-qa#Dataset"
+            },
+            {
+              "subject": "https://example.org/document-qa#document-1906.09777",
+              "predicate": "https://example.org/document-qa#usesDataset",
+              "object": "https://example.org/document-qa#paper-entity-1906.09777-Dataset-ptb"
+            },
+            {
+              "subject": "https://example.org/document-qa#chunk-qasper:1906.09777:s11:p3",
+              "predicate": "https://example.org/document-qa#mentionsConcept",
+              "object": "https://example.org/document-qa#paper-entity-1906.09777-Dataset-ptb"
+            },
+            {
+              "subject": "https://example.org/document-qa#paper-entity-1906.09777-Dataset-ptb",
+              "predicate": "http://www.w3.org/2004/02/skos/core#prefLabel",
+              "object": "PTB"
+            }
+          ]
+        },
+        {
+          "chunk_id": "qasper:1906.09777:s10:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "d71937fa5da853f7529f767730547ccfb70e5908",
+      "paper": "1908.09951",
+      "query": "What datasets did they use?",
+      "gold": [
+        "qasper:1908.09951:s0:p0",
+        "qasper:1908.09951:s8:p0",
+        "qasper:1908.09951:s9:p0"
+      ],
+      "pool": [
+        "qasper:1908.09951:s9:p0",
+        "qasper:1908.09951:s7:p0",
+        "qasper:1908.09951:s11:p0",
+        "qasper:1908.09951:s8:p0",
+        "qasper:1908.09951:s13:p0",
+        "qasper:1908.09951:s12:p5",
+        "qasper:1908.09951:s2:p0",
+        "qasper:1908.09951:s12:p1",
+        "qasper:1908.09951:s14:p6",
+        "qasper:1908.09951:s1:p9",
+        "qasper:1908.09951:s14:p9",
+        "qasper:1908.09951:s14:p8",
+        "qasper:1908.09951:s12:p2",
+        "qasper:1908.09951:s1:p4",
+        "qasper:1908.09951:s1:p8",
+        "qasper:1908.09951:s14:p10",
+        "qasper:1908.09951:s10:p1",
+        "qasper:1908.09951:s13:p2",
+        "qasper:1908.09951:s1:p7",
+        "qasper:1908.09951:s1:p0"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1908.09951:s9:p0",
+          "qasper:1908.09951:s7:p0",
+          "qasper:1908.09951:s11:p0",
+          "qasper:1908.09951:s8:p0",
+          "qasper:1908.09951:s13:p0"
+        ],
+        "cross_encoder": [
+          "qasper:1908.09951:s8:p0",
+          "qasper:1908.09951:s9:p0",
+          "qasper:1908.09951:s7:p0",
+          "qasper:1908.09951:s11:p0",
+          "qasper:1908.09951:s13:p0"
+        ],
+        "dataset_role": [
+          "qasper:1908.09951:s8:p0",
+          "qasper:1908.09951:s9:p0",
+          "qasper:1908.09951:s7:p0",
+          "qasper:1908.09951:s11:p0",
+          "qasper:1908.09951:s13:p0"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1908.09951:s8:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1908.09951:s9:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1908.09951:s7:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1908.09951:s11:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1908.09951:s13:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "4146e1d8f79902c0bc034695998b724515b6ac81",
+      "paper": "1905.10238",
+      "query": "What dataset do they evaluate their model on?",
+      "gold": [
+        "qasper:1905.10238:s6:p0"
+      ],
+      "pool": [
+        "qasper:1905.10238:s8:p9",
+        "qasper:1905.10238:s11:p1",
+        "qasper:1905.10238:s10:p0",
+        "qasper:1905.10238:s4:p0",
+        "qasper:1905.10238:s4:p1",
+        "qasper:1905.10238:s10:p1",
+        "qasper:1905.10238:s6:p0",
+        "qasper:1905.10238:s0:p4",
+        "qasper:1905.10238:s0:p3",
+        "qasper:1905.10238:s8:p10",
+        "qasper:1905.10238:s10:p2",
+        "qasper:1905.10238:s9:p1",
+        "qasper:1905.10238:s11:p0",
+        "qasper:1905.10238:s2:p0",
+        "qasper:1905.10238:s3:p1",
+        "qasper:1905.10238:s8:p4",
+        "qasper:1905.10238:s8:p6",
+        "qasper:1905.10238:s7:p3",
+        "qasper:1905.10238:s13:p0",
+        "qasper:1905.10238:s14:p0"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1905.10238:s8:p9",
+          "qasper:1905.10238:s11:p1",
+          "qasper:1905.10238:s10:p0",
+          "qasper:1905.10238:s4:p0",
+          "qasper:1905.10238:s4:p1"
+        ],
+        "cross_encoder": [
+          "qasper:1905.10238:s0:p4",
+          "qasper:1905.10238:s10:p2",
+          "qasper:1905.10238:s10:p0",
+          "qasper:1905.10238:s6:p0",
+          "qasper:1905.10238:s4:p0"
+        ],
+        "dataset_role": [
+          "qasper:1905.10238:s0:p4",
+          "qasper:1905.10238:s10:p2",
+          "qasper:1905.10238:s10:p0",
+          "qasper:1905.10238:s6:p0",
+          "qasper:1905.10238:s4:p0"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1905.10238:s0:p4",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1905.10238:s10:p2",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1905.10238:s10:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1905.10238:s6:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1905.10238:s4:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "78577fd1c09c0766f6e7d625196adcc72ddc8438",
+      "paper": "1912.00955",
+      "query": "What dataset is used for train/test of this method?",
+      "gold": [
+        "qasper:1912.00955:s10:p0",
+        "qasper:1912.00955:s10:p1",
+        "qasper:1912.00955:s11:p0",
+        "qasper:1912.00955:s11:p1",
+        "qasper:1912.00955:s11:p2"
+      ],
+      "pool": [
+        "qasper:1912.00955:s6:p1",
+        "qasper:1912.00955:s6:p4",
+        "qasper:1912.00955:s11:p1",
+        "qasper:1912.00955:s1:p1",
+        "qasper:1912.00955:s10:p0",
+        "qasper:1912.00955:s12:p0",
+        "qasper:1912.00955:s4:p0",
+        "qasper:1912.00955:s11:p2",
+        "qasper:1912.00955:s13:p4",
+        "qasper:1912.00955:s8:p1",
+        "qasper:1912.00955:s11:p0",
+        "qasper:1912.00955:s7:p4",
+        "qasper:1912.00955:s13:p0",
+        "qasper:1912.00955:s13:p2",
+        "qasper:1912.00955:s0:p2",
+        "qasper:1912.00955:s7:p0",
+        "qasper:1912.00955:s6:p7",
+        "qasper:1912.00955:s10:p1",
+        "qasper:1912.00955:s6:p5",
+        "qasper:1912.00955:s8:p0"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1912.00955:s6:p1",
+          "qasper:1912.00955:s6:p4",
+          "qasper:1912.00955:s11:p1",
+          "qasper:1912.00955:s1:p1",
+          "qasper:1912.00955:s10:p0"
+        ],
+        "cross_encoder": [
+          "qasper:1912.00955:s10:p0",
+          "qasper:1912.00955:s10:p1",
+          "qasper:1912.00955:s1:p1",
+          "qasper:1912.00955:s6:p4",
+          "qasper:1912.00955:s11:p0"
+        ],
+        "dataset_role": [
+          "qasper:1912.00955:s10:p0",
+          "qasper:1912.00955:s10:p1",
+          "qasper:1912.00955:s1:p1",
+          "qasper:1912.00955:s6:p4",
+          "qasper:1912.00955:s11:p0"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1912.00955:s10:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1912.00955:s10:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1912.00955:s1:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1912.00955:s6:p4",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1912.00955:s11:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "6dcbe941a3b0d5193f950acbdc574f1cfb007845",
+      "paper": "1909.05855",
+      "query": "What are the domains covered in the dataset?",
+      "gold": [
+        "qasper:1909.05855:s2:p1"
+      ],
+      "pool": [
+        "qasper:1909.05855:s2:p1",
+        "qasper:1909.05855:s6:p1",
+        "qasper:1909.05855:s2:p0",
+        "qasper:1909.05855:s3:p0",
+        "qasper:1909.05855:s0:p3",
+        "qasper:1909.05855:s3:p1",
+        "qasper:1909.05855:s6:p0",
+        "qasper:1909.05855:s0:p2",
+        "qasper:1909.05855:s19:p0",
+        "qasper:1909.05855:s9:p0",
+        "qasper:1909.05855:s4:p2",
+        "qasper:1909.05855:s7:p1",
+        "qasper:1909.05855:s4:p3",
+        "qasper:1909.05855:s3:p2",
+        "qasper:1909.05855:s7:p2",
+        "qasper:1909.05855:s0:p0",
+        "qasper:1909.05855:s5:p0",
+        "qasper:1909.05855:s10:p0",
+        "qasper:1909.05855:s5:p2",
+        "qasper:1909.05855:s0:p4"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1909.05855:s2:p1",
+          "qasper:1909.05855:s6:p1",
+          "qasper:1909.05855:s2:p0",
+          "qasper:1909.05855:s3:p0",
+          "qasper:1909.05855:s0:p3"
+        ],
+        "cross_encoder": [
+          "qasper:1909.05855:s0:p2",
+          "qasper:1909.05855:s6:p1",
+          "qasper:1909.05855:s2:p1",
+          "qasper:1909.05855:s0:p3",
+          "qasper:1909.05855:s2:p0"
+        ],
+        "dataset_role": [
+          "qasper:1909.05855:s0:p2",
+          "qasper:1909.05855:s6:p1",
+          "qasper:1909.05855:s2:p1",
+          "qasper:1909.05855:s0:p3",
+          "qasper:1909.05855:s2:p0"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1909.05855:s0:p2",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.05855:s6:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.05855:s2:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.05855:s0:p3",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.05855:s2:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "955ca31999309685c1daa5cb03867971ca99ec52",
+      "paper": "1606.08140",
+      "query": "What datasets are used to evaluate the model?",
+      "gold": [
+        "qasper:1606.08140:s0:p5"
+      ],
+      "pool": [
+        "qasper:1606.08140:s3:p0",
+        "qasper:1606.08140:s2:p0",
+        "qasper:1606.08140:s5:p1",
+        "qasper:1606.08140:s0:p5",
+        "qasper:1606.08140:s1:p0",
+        "qasper:1606.08140:s4:p2",
+        "qasper:1606.08140:s5:p0",
+        "qasper:1606.08140:s0:p4",
+        "qasper:1606.08140:s0:p1",
+        "qasper:1606.08140:s1:p2",
+        "qasper:1606.08140:s6:p0",
+        "qasper:1606.08140:s4:p1",
+        "qasper:1606.08140:s5:p2",
+        "qasper:1606.08140:s0:p3",
+        "qasper:1606.08140:s4:p0",
+        "qasper:1606.08140:s5:p3",
+        "qasper:1606.08140:s0:p2",
+        "qasper:1606.08140:s2:p1",
+        "qasper:1606.08140:s0:p0",
+        "qasper:1606.08140:s2:p2"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1606.08140:s3:p0",
+          "qasper:1606.08140:s2:p0",
+          "qasper:1606.08140:s5:p1",
+          "qasper:1606.08140:s0:p5",
+          "qasper:1606.08140:s1:p0"
+        ],
+        "cross_encoder": [
+          "qasper:1606.08140:s3:p0",
+          "qasper:1606.08140:s0:p5",
+          "qasper:1606.08140:s4:p2",
+          "qasper:1606.08140:s5:p0",
+          "qasper:1606.08140:s2:p0"
+        ],
+        "dataset_role": [
+          "qasper:1606.08140:s3:p0",
+          "qasper:1606.08140:s0:p5",
+          "qasper:1606.08140:s4:p2",
+          "qasper:1606.08140:s5:p0",
+          "qasper:1606.08140:s2:p0"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1606.08140:s3:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1606.08140:s0:p5",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1606.08140:s4:p2",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1606.08140:s5:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1606.08140:s2:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "5fb348b2d7b012123de93e79fd46a7182fd062bd",
+      "paper": "1909.01515",
+      "query": "What datasets are used to evaluate the approach?",
+      "gold": [
+        "qasper:1909.01515:s10:p0"
+      ],
+      "pool": [
+        "qasper:1909.01515:s10:p3",
+        "qasper:1909.01515:s5:p0",
+        "qasper:1909.01515:s10:p0",
+        "qasper:1909.01515:s10:p2",
+        "qasper:1909.01515:s7:p0",
+        "qasper:1909.01515:s0:p6",
+        "qasper:1909.01515:s10:p1",
+        "qasper:1909.01515:s12:p0",
+        "qasper:1909.01515:s15:p0",
+        "qasper:1909.01515:s0:p3",
+        "qasper:1909.01515:s5:p1",
+        "qasper:1909.01515:s4:p6",
+        "qasper:1909.01515:s14:p2",
+        "qasper:1909.01515:s9:p0",
+        "qasper:1909.01515:s4:p0",
+        "qasper:1909.01515:s4:p3",
+        "qasper:1909.01515:s0:p4",
+        "qasper:1909.01515:s4:p2",
+        "qasper:1909.01515:s3:p1",
+        "qasper:1909.01515:s4:p5"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1909.01515:s10:p3",
+          "qasper:1909.01515:s5:p0",
+          "qasper:1909.01515:s10:p0",
+          "qasper:1909.01515:s10:p2",
+          "qasper:1909.01515:s7:p0"
+        ],
+        "cross_encoder": [
+          "qasper:1909.01515:s10:p3",
+          "qasper:1909.01515:s10:p0",
+          "qasper:1909.01515:s10:p1",
+          "qasper:1909.01515:s10:p2",
+          "qasper:1909.01515:s0:p6"
+        ],
+        "dataset_role": [
+          "qasper:1909.01515:s10:p3",
+          "qasper:1909.01515:s10:p0",
+          "qasper:1909.01515:s10:p1",
+          "qasper:1909.01515:s10:p2",
+          "qasper:1909.01515:s0:p6"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1909.01515:s10:p3",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.01515:s10:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.01515:s10:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.01515:s10:p2",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.01515:s0:p6",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "08cbc9b8a8df56ec7be626f89285a621e1350f63",
+      "paper": "1910.14254",
+      "query": "Which dataset do they use?",
+      "gold": [
+        "qasper:1910.14254:s1:p0"
+      ],
+      "pool": [
+        "qasper:1910.14254:s1:p0",
+        "qasper:1910.14254:s1:p23",
+        "qasper:1910.14254:s1:p17",
+        "qasper:1910.14254:s1:p30",
+        "qasper:1910.14254:s1:p10",
+        "qasper:1910.14254:s1:p32",
+        "qasper:1910.14254:s1:p16",
+        "qasper:1910.14254:s1:p11",
+        "qasper:1910.14254:s1:p29",
+        "qasper:1910.14254:s1:p22",
+        "qasper:1910.14254:s1:p33",
+        "qasper:1910.14254:s1:p3",
+        "qasper:1910.14254:s1:p4",
+        "qasper:1910.14254:s10:p1",
+        "qasper:1910.14254:s4:p1",
+        "qasper:1910.14254:s1:p13",
+        "qasper:1910.14254:s9:p3",
+        "qasper:1910.14254:s1:p19",
+        "qasper:1910.14254:s1:p7",
+        "qasper:1910.14254:s5:p0"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1910.14254:s1:p0",
+          "qasper:1910.14254:s1:p23",
+          "qasper:1910.14254:s1:p17",
+          "qasper:1910.14254:s1:p30",
+          "qasper:1910.14254:s1:p10"
+        ],
+        "cross_encoder": [
+          "qasper:1910.14254:s1:p0",
+          "qasper:1910.14254:s1:p33",
+          "qasper:1910.14254:s1:p30",
+          "qasper:1910.14254:s1:p11",
+          "qasper:1910.14254:s1:p23"
+        ],
+        "dataset_role": [
+          "qasper:1910.14254:s1:p0",
+          "qasper:1910.14254:s1:p33",
+          "qasper:1910.14254:s1:p30",
+          "qasper:1910.14254:s1:p11",
+          "qasper:1910.14254:s1:p23"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1910.14254:s1:p0",
+          "score": 0.8,
+          "explanation": "Named dataset evidence: Switchboard",
+          "evidence_path": [
+            {
+              "subject": "https://example.org/document-qa#paper-entity-1910.14254-Dataset-switchboard",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "object": "https://example.org/document-qa#Dataset"
+            },
+            {
+              "subject": "https://example.org/document-qa#document-1910.14254",
+              "predicate": "https://example.org/document-qa#usesDataset",
+              "object": "https://example.org/document-qa#paper-entity-1910.14254-Dataset-switchboard"
+            },
+            {
+              "subject": "https://example.org/document-qa#chunk-qasper:1910.14254:s1:p0",
+              "predicate": "https://example.org/document-qa#mentionsConcept",
+              "object": "https://example.org/document-qa#paper-entity-1910.14254-Dataset-switchboard"
+            },
+            {
+              "subject": "https://example.org/document-qa#paper-entity-1910.14254-Dataset-switchboard",
+              "predicate": "http://www.w3.org/2004/02/skos/core#prefLabel",
+              "object": "Switchboard"
+            }
+          ]
+        },
+        {
+          "chunk_id": "qasper:1910.14254:s1:p33",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1910.14254:s1:p30",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1910.14254:s1:p11",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1910.14254:s1:p23",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "ac148fb921cce9c8e7b559bba36e54b63ef86350",
+      "paper": "1908.08566",
+      "query": "What dataset they use for evaluation?",
+      "gold": [
+        "qasper:1908.08566:s8:p0"
+      ],
+      "pool": [
+        "qasper:1908.08566:s7:p1",
+        "qasper:1908.08566:s11:p0",
+        "qasper:1908.08566:s8:p0",
+        "qasper:1908.08566:s1:p1",
+        "qasper:1908.08566:s3:p1",
+        "qasper:1908.08566:s7:p0",
+        "qasper:1908.08566:s1:p0",
+        "qasper:1908.08566:s3:p0",
+        "qasper:1908.08566:s0:p0",
+        "qasper:1908.08566:s9:p0",
+        "qasper:1908.08566:s5:p0",
+        "qasper:1908.08566:s4:p0",
+        "qasper:1908.08566:s1:p2",
+        "qasper:1908.08566:s6:p2",
+        "qasper:1908.08566:s6:p0",
+        "qasper:1908.08566:s5:p1",
+        "qasper:1908.08566:s0:p1",
+        "qasper:1908.08566:s2:p2",
+        "qasper:1908.08566:s2:p1",
+        "qasper:1908.08566:s9:p1"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1908.08566:s7:p1",
+          "qasper:1908.08566:s11:p0",
+          "qasper:1908.08566:s8:p0",
+          "qasper:1908.08566:s1:p1",
+          "qasper:1908.08566:s3:p1"
+        ],
+        "cross_encoder": [
+          "qasper:1908.08566:s7:p1",
+          "qasper:1908.08566:s0:p0",
+          "qasper:1908.08566:s8:p0",
+          "qasper:1908.08566:s7:p0",
+          "qasper:1908.08566:s1:p1"
+        ],
+        "dataset_role": [
+          "qasper:1908.08566:s7:p1",
+          "qasper:1908.08566:s0:p0",
+          "qasper:1908.08566:s8:p0",
+          "qasper:1908.08566:s7:p0",
+          "qasper:1908.08566:s1:p1"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1908.08566:s7:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1908.08566:s0:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1908.08566:s8:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1908.08566:s7:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1908.08566:s1:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "2f4acd34eb2d09db9b5ad9b1eb82cb4a88c13f5b",
+      "paper": "2004.01878",
+      "query": "What is dataset used for news-driven stock movement prediction?",
+      "gold": [
+        "qasper:2004.01878:s9:p0"
+      ],
+      "pool": [
+        "qasper:2004.01878:s0:p0",
+        "qasper:2004.01878:s0:p2",
+        "qasper:2004.01878:s17:p0",
+        "qasper:2004.01878:s15:p1",
+        "qasper:2004.01878:s0:p1",
+        "qasper:2004.01878:s1:p7",
+        "qasper:2004.01878:s0:p3",
+        "qasper:2004.01878:s0:p6",
+        "qasper:2004.01878:s15:p0",
+        "qasper:2004.01878:s5:p5",
+        "qasper:2004.01878:s6:p0",
+        "qasper:2004.01878:s1:p8",
+        "qasper:2004.01878:s3:p0",
+        "qasper:2004.01878:s16:p2",
+        "qasper:2004.01878:s15:p2",
+        "qasper:2004.01878:s0:p4",
+        "qasper:2004.01878:s16:p0",
+        "qasper:2004.01878:s14:p2",
+        "qasper:2004.01878:s1:p0",
+        "qasper:2004.01878:s6:p5"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:2004.01878:s0:p0",
+          "qasper:2004.01878:s0:p2",
+          "qasper:2004.01878:s17:p0",
+          "qasper:2004.01878:s15:p1",
+          "qasper:2004.01878:s0:p1"
+        ],
+        "cross_encoder": [
+          "qasper:2004.01878:s0:p0",
+          "qasper:2004.01878:s17:p0",
+          "qasper:2004.01878:s1:p7",
+          "qasper:2004.01878:s0:p2",
+          "qasper:2004.01878:s0:p6"
+        ],
+        "dataset_role": [
+          "qasper:2004.01878:s0:p0",
+          "qasper:2004.01878:s17:p0",
+          "qasper:2004.01878:s1:p7",
+          "qasper:2004.01878:s0:p2",
+          "qasper:2004.01878:s0:p6"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:2004.01878:s0:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:2004.01878:s17:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:2004.01878:s1:p7",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:2004.01878:s0:p2",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:2004.01878:s0:p6",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "3cca26a9474d3b0d278e4dd57e24b227e7c2cd41",
+      "paper": "1811.09353",
+      "query": "What dataset is used?",
+      "gold": [
+        "qasper:1811.09353:s6:p0",
+        "qasper:1811.09353:s7:p0",
+        "qasper:1811.09353:s7:p1",
+        "qasper:1811.09353:s8:p0",
+        "qasper:1811.09353:s8:p1",
+        "qasper:1811.09353:s8:p2"
+      ],
+      "pool": [
+        "qasper:1811.09353:s13:p0",
+        "qasper:1811.09353:s6:p0",
+        "qasper:1811.09353:s2:p2",
+        "qasper:1811.09353:s2:p6",
+        "qasper:1811.09353:s2:p3",
+        "qasper:1811.09353:s0:p2",
+        "qasper:1811.09353:s2:p1",
+        "qasper:1811.09353:s14:p0",
+        "qasper:1811.09353:s1:p0",
+        "qasper:1811.09353:s2:p4",
+        "qasper:1811.09353:s1:p2",
+        "qasper:1811.09353:s7:p1",
+        "qasper:1811.09353:s2:p0",
+        "qasper:1811.09353:s7:p0",
+        "qasper:1811.09353:s8:p1",
+        "qasper:1811.09353:s1:p1",
+        "qasper:1811.09353:s14:p1",
+        "qasper:1811.09353:s8:p2",
+        "qasper:1811.09353:s15:p0",
+        "qasper:1811.09353:s0:p3"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1811.09353:s13:p0",
+          "qasper:1811.09353:s6:p0",
+          "qasper:1811.09353:s2:p2",
+          "qasper:1811.09353:s2:p6",
+          "qasper:1811.09353:s2:p3"
+        ],
+        "cross_encoder": [
+          "qasper:1811.09353:s6:p0",
+          "qasper:1811.09353:s13:p0",
+          "qasper:1811.09353:s7:p1",
+          "qasper:1811.09353:s14:p1",
+          "qasper:1811.09353:s7:p0"
+        ],
+        "dataset_role": [
+          "qasper:1811.09353:s6:p0",
+          "qasper:1811.09353:s13:p0",
+          "qasper:1811.09353:s7:p1",
+          "qasper:1811.09353:s14:p1",
+          "qasper:1811.09353:s7:p0"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1811.09353:s6:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1811.09353:s13:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1811.09353:s7:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1811.09353:s14:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1811.09353:s7:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "43878a6a8fc36aaae29d95815355aaa7d25c3b53",
+      "paper": "1811.04604",
+      "query": "What datasets did they use?",
+      "gold": [
+        "qasper:1811.04604:s0:p4"
+      ],
+      "pool": [
+        "qasper:1811.04604:s5:p3",
+        "qasper:1811.04604:s8:p7",
+        "qasper:1811.04604:s13:p0",
+        "qasper:1811.04604:s11:p1",
+        "qasper:1811.04604:s15:p0",
+        "qasper:1811.04604:s8:p3",
+        "qasper:1811.04604:s2:p4",
+        "qasper:1811.04604:s8:p0",
+        "qasper:1811.04604:s17:p0",
+        "qasper:1811.04604:s2:p6",
+        "qasper:1811.04604:s0:p0",
+        "qasper:1811.04604:s8:p4",
+        "qasper:1811.04604:s5:p7",
+        "qasper:1811.04604:s8:p1",
+        "qasper:1811.04604:s16:p0",
+        "qasper:1811.04604:s8:p5",
+        "qasper:1811.04604:s13:p1",
+        "qasper:1811.04604:s11:p5",
+        "qasper:1811.04604:s5:p0",
+        "qasper:1811.04604:s11:p0"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1811.04604:s5:p3",
+          "qasper:1811.04604:s8:p7",
+          "qasper:1811.04604:s13:p0",
+          "qasper:1811.04604:s11:p1",
+          "qasper:1811.04604:s15:p0"
+        ],
+        "cross_encoder": [
+          "qasper:1811.04604:s8:p7",
+          "qasper:1811.04604:s8:p1",
+          "qasper:1811.04604:s8:p0",
+          "qasper:1811.04604:s8:p5",
+          "qasper:1811.04604:s8:p4"
+        ],
+        "dataset_role": [
+          "qasper:1811.04604:s8:p7",
+          "qasper:1811.04604:s8:p1",
+          "qasper:1811.04604:s8:p0",
+          "qasper:1811.04604:s8:p5",
+          "qasper:1811.04604:s8:p4"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1811.04604:s8:p7",
+          "score": 1.0,
+          "explanation": "Named dataset evidence: There",
+          "evidence_path": [
+            {
+              "subject": "https://example.org/document-qa#paper-entity-1811.04604-Dataset-there",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "object": "https://example.org/document-qa#Dataset"
+            },
+            {
+              "subject": "https://example.org/document-qa#document-1811.04604",
+              "predicate": "https://example.org/document-qa#usesDataset",
+              "object": "https://example.org/document-qa#paper-entity-1811.04604-Dataset-there"
+            },
+            {
+              "subject": "https://example.org/document-qa#chunk-qasper:1811.04604:s8:p7",
+              "predicate": "https://example.org/document-qa#mentionsConcept",
+              "object": "https://example.org/document-qa#paper-entity-1811.04604-Dataset-there"
+            },
+            {
+              "subject": "https://example.org/document-qa#paper-entity-1811.04604-Dataset-there",
+              "predicate": "http://www.w3.org/2004/02/skos/core#prefLabel",
+              "object": "There"
+            }
+          ]
+        },
+        {
+          "chunk_id": "qasper:1811.04604:s8:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1811.04604:s8:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1811.04604:s8:p5",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1811.04604:s8:p4",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "21cbcd24863211b02b436f21deaf02125f34da4c",
+      "paper": "1909.00107",
+      "query": "On which dataset is model trained?",
+      "gold": [
+        "qasper:1909.00107:s11:p0",
+        "qasper:1909.00107:s6:p0"
+      ],
+      "pool": [
+        "qasper:1909.00107:s8:p0",
+        "qasper:1909.00107:s1:p0",
+        "qasper:1909.00107:s5:p0",
+        "qasper:1909.00107:s10:p0",
+        "qasper:1909.00107:s12:p0",
+        "qasper:1909.00107:s3:p1",
+        "qasper:1909.00107:s13:p0",
+        "qasper:1909.00107:s6:p0",
+        "qasper:1909.00107:s2:p1",
+        "qasper:1909.00107:s6:p1",
+        "qasper:1909.00107:s2:p0",
+        "qasper:1909.00107:s3:p0",
+        "qasper:1909.00107:s9:p0",
+        "qasper:1909.00107:s7:p0",
+        "qasper:1909.00107:s6:p2",
+        "qasper:1909.00107:s15:p0",
+        "qasper:1909.00107:s15:p1",
+        "qasper:1909.00107:s11:p0",
+        "qasper:1909.00107:s0:p1",
+        "qasper:1909.00107:s0:p0"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1909.00107:s8:p0",
+          "qasper:1909.00107:s1:p0",
+          "qasper:1909.00107:s5:p0",
+          "qasper:1909.00107:s10:p0",
+          "qasper:1909.00107:s12:p0"
+        ],
+        "cross_encoder": [
+          "qasper:1909.00107:s12:p0",
+          "qasper:1909.00107:s6:p0",
+          "qasper:1909.00107:s13:p0",
+          "qasper:1909.00107:s8:p0",
+          "qasper:1909.00107:s11:p0"
+        ],
+        "dataset_role": [
+          "qasper:1909.00107:s12:p0",
+          "qasper:1909.00107:s6:p0",
+          "qasper:1909.00107:s13:p0",
+          "qasper:1909.00107:s8:p0",
+          "qasper:1909.00107:s11:p0"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1909.00107:s12:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.00107:s6:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.00107:s13:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.00107:s8:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1909.00107:s11:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "a4ff1b91643e0c8a0d4cc1502d25ca85995cf428",
+      "paper": "1809.02494",
+      "query": "Which two datasets does the resource come from?",
+      "gold": [
+        "qasper:1809.02494:s1:p0",
+        "qasper:1809.02494:s1:p1",
+        "qasper:1809.02494:s1:p2"
+      ],
+      "pool": [
+        "qasper:1809.02494:s1:p0",
+        "qasper:1809.02494:s1:p4",
+        "qasper:1809.02494:s4:p0",
+        "qasper:1809.02494:s1:p2",
+        "qasper:1809.02494:s1:p3",
+        "qasper:1809.02494:s2:p0",
+        "qasper:1809.02494:s5:p0",
+        "qasper:1809.02494:s3:p0",
+        "qasper:1809.02494:s0:p2",
+        "qasper:1809.02494:s1:p1",
+        "qasper:1809.02494:s5:p2",
+        "qasper:1809.02494:s0:p1",
+        "qasper:1809.02494:s2:p1",
+        "qasper:1809.02494:s2:p2",
+        "qasper:1809.02494:s2:p3",
+        "qasper:1809.02494:s5:p1",
+        "qasper:1809.02494:s6:p0",
+        "qasper:1809.02494:s6:p1",
+        "qasper:1809.02494:s3:p3",
+        "qasper:1809.02494:s3:p1"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1809.02494:s1:p0",
+          "qasper:1809.02494:s1:p4",
+          "qasper:1809.02494:s4:p0",
+          "qasper:1809.02494:s1:p2",
+          "qasper:1809.02494:s1:p3"
+        ],
+        "cross_encoder": [
+          "qasper:1809.02494:s1:p0",
+          "qasper:1809.02494:s1:p4",
+          "qasper:1809.02494:s4:p0",
+          "qasper:1809.02494:s2:p0",
+          "qasper:1809.02494:s1:p2"
+        ],
+        "dataset_role": [
+          "qasper:1809.02494:s1:p0",
+          "qasper:1809.02494:s1:p4",
+          "qasper:1809.02494:s4:p0",
+          "qasper:1809.02494:s2:p0",
+          "qasper:1809.02494:s1:p2"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1809.02494:s1:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1809.02494:s1:p4",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1809.02494:s4:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1809.02494:s2:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1809.02494:s1:p2",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "86cd1228374721db67c0653f2052b1ada6009641",
+      "paper": "2003.07758",
+      "query": "What domain does the dataset fall into?",
+      "gold": [
+        "qasper:2003.07758:s17:p0"
+      ],
+      "pool": [
+        "qasper:2003.07758:s17:p1",
+        "qasper:2003.07758:s16:p0",
+        "qasper:2003.07758:s17:p0",
+        "qasper:2003.07758:s14:p0",
+        "qasper:2003.07758:s0:p4",
+        "qasper:2003.07758:s19:p1",
+        "qasper:2003.07758:s21:p0",
+        "qasper:2003.07758:s3:p1",
+        "qasper:2003.07758:s12:p1",
+        "qasper:2003.07758:s10:p1",
+        "qasper:2003.07758:s0:p3",
+        "qasper:2003.07758:s8:p1",
+        "qasper:2003.07758:s12:p0",
+        "qasper:2003.07758:s9:p1",
+        "qasper:2003.07758:s4:p2",
+        "qasper:2003.07758:s24:p3",
+        "qasper:2003.07758:s0:p2",
+        "qasper:2003.07758:s4:p1",
+        "qasper:2003.07758:s16:p4",
+        "qasper:2003.07758:s4:p0"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:2003.07758:s17:p1",
+          "qasper:2003.07758:s16:p0",
+          "qasper:2003.07758:s17:p0",
+          "qasper:2003.07758:s14:p0",
+          "qasper:2003.07758:s0:p4"
+        ],
+        "cross_encoder": [
+          "qasper:2003.07758:s17:p1",
+          "qasper:2003.07758:s17:p0",
+          "qasper:2003.07758:s3:p1",
+          "qasper:2003.07758:s19:p1",
+          "qasper:2003.07758:s0:p4"
+        ],
+        "dataset_role": [
+          "qasper:2003.07758:s17:p0",
+          "qasper:2003.07758:s17:p1",
+          "qasper:2003.07758:s3:p1",
+          "qasper:2003.07758:s19:p1",
+          "qasper:2003.07758:s0:p4"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:2003.07758:s17:p0",
+          "score": 1.0,
+          "explanation": "Named dataset evidence: ActivityNet Captions",
+          "evidence_path": [
+            {
+              "subject": "https://example.org/document-qa#paper-entity-2003.07758-Dataset-activitynet%20captions",
+              "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "object": "https://example.org/document-qa#Dataset"
+            },
+            {
+              "subject": "https://example.org/document-qa#document-2003.07758",
+              "predicate": "https://example.org/document-qa#usesDataset",
+              "object": "https://example.org/document-qa#paper-entity-2003.07758-Dataset-activitynet%20captions"
+            },
+            {
+              "subject": "https://example.org/document-qa#chunk-qasper:2003.07758:s17:p0",
+              "predicate": "https://example.org/document-qa#mentionsConcept",
+              "object": "https://example.org/document-qa#paper-entity-2003.07758-Dataset-activitynet%20captions"
+            },
+            {
+              "subject": "https://example.org/document-qa#paper-entity-2003.07758-Dataset-activitynet%20captions",
+              "predicate": "http://www.w3.org/2004/02/skos/core#prefLabel",
+              "object": "ActivityNet Captions"
+            }
+          ]
+        },
+        {
+          "chunk_id": "qasper:2003.07758:s17:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:2003.07758:s3:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:2003.07758:s19:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:2003.07758:s0:p4",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "9174aded45bc36915f2e2adb6f352f3c7d9ada8b",
+      "paper": "2003.08529",
+      "query": "Which real-world datasets did they use?",
+      "gold": [
+        "qasper:2003.08529:s11:p0",
+        "qasper:2003.08529:s11:p1"
+      ],
+      "pool": [
+        "qasper:2003.08529:s9:p0",
+        "qasper:2003.08529:s12:p0",
+        "qasper:2003.08529:s0:p4",
+        "qasper:2003.08529:s0:p0",
+        "qasper:2003.08529:s0:p1",
+        "qasper:2003.08529:s16:p0",
+        "qasper:2003.08529:s10:p2",
+        "qasper:2003.08529:s2:p1",
+        "qasper:2003.08529:s11:p4",
+        "qasper:2003.08529:s7:p6",
+        "qasper:2003.08529:s14:p3",
+        "qasper:2003.08529:s11:p0",
+        "qasper:2003.08529:s6:p0",
+        "qasper:2003.08529:s2:p0",
+        "qasper:2003.08529:s13:p0",
+        "qasper:2003.08529:s0:p3",
+        "qasper:2003.08529:s11:p1",
+        "qasper:2003.08529:s8:p0",
+        "qasper:2003.08529:s4:p3",
+        "qasper:2003.08529:s10:p1"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:2003.08529:s9:p0",
+          "qasper:2003.08529:s12:p0",
+          "qasper:2003.08529:s0:p4",
+          "qasper:2003.08529:s0:p0",
+          "qasper:2003.08529:s0:p1"
+        ],
+        "cross_encoder": [
+          "qasper:2003.08529:s9:p0",
+          "qasper:2003.08529:s11:p0",
+          "qasper:2003.08529:s0:p1",
+          "qasper:2003.08529:s16:p0",
+          "qasper:2003.08529:s12:p0"
+        ],
+        "dataset_role": [
+          "qasper:2003.08529:s9:p0",
+          "qasper:2003.08529:s11:p0",
+          "qasper:2003.08529:s0:p1",
+          "qasper:2003.08529:s16:p0",
+          "qasper:2003.08529:s12:p0"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:2003.08529:s9:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:2003.08529:s11:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:2003.08529:s0:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:2003.08529:s16:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:2003.08529:s12:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "d86c7faf5a61d73a19397a4afa2d53206839b8ad",
+      "paper": "1802.00923",
+      "query": "What modalities are being used in different datasets?",
+      "gold": [
+        "qasper:1802.00923:s9:p0",
+        "qasper:1802.00923:s9:p1",
+        "qasper:1802.00923:s9:p2",
+        "qasper:1802.00923:s9:p3"
+      ],
+      "pool": [
+        "qasper:1802.00923:s9:p0",
+        "qasper:1802.00923:s17:p4",
+        "qasper:1802.00923:s0:p1",
+        "qasper:1802.00923:s11:p10",
+        "qasper:1802.00923:s9:p4",
+        "qasper:1802.00923:s11:p0",
+        "qasper:1802.00923:s5:p0",
+        "qasper:1802.00923:s10:p0",
+        "qasper:1802.00923:s0:p0",
+        "qasper:1802.00923:s13:p0",
+        "qasper:1802.00923:s5:p1",
+        "qasper:1802.00923:s0:p2",
+        "qasper:1802.00923:s4:p0",
+        "qasper:1802.00923:s12:p0",
+        "qasper:1802.00923:s17:p1",
+        "qasper:1802.00923:s11:p11",
+        "qasper:1802.00923:s1:p4",
+        "qasper:1802.00923:s17:p0",
+        "qasper:1802.00923:s9:p1",
+        "qasper:1802.00923:s11:p12"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1802.00923:s9:p0",
+          "qasper:1802.00923:s17:p4",
+          "qasper:1802.00923:s0:p1",
+          "qasper:1802.00923:s11:p10",
+          "qasper:1802.00923:s9:p4"
+        ],
+        "cross_encoder": [
+          "qasper:1802.00923:s9:p0",
+          "qasper:1802.00923:s17:p4",
+          "qasper:1802.00923:s17:p1",
+          "qasper:1802.00923:s10:p0",
+          "qasper:1802.00923:s9:p4"
+        ],
+        "dataset_role": [
+          "qasper:1802.00923:s9:p0",
+          "qasper:1802.00923:s17:p4",
+          "qasper:1802.00923:s17:p1",
+          "qasper:1802.00923:s10:p0",
+          "qasper:1802.00923:s9:p4"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1802.00923:s9:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1802.00923:s17:p4",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1802.00923:s17:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1802.00923:s10:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1802.00923:s9:p4",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    },
+    {
+      "question_id": "bd3ccb63fd8ce5575338d7332e96def7a3fabad6",
+      "paper": "1910.00912",
+      "query": "Which publicly available NLU dataset is used?",
+      "gold": [
+        "qasper:1910.00912:s10:p0",
+        "qasper:1910.00912:s8:p0",
+        "qasper:1910.00912:s9:p0"
+      ],
+      "pool": [
+        "qasper:1910.00912:s4:p2",
+        "qasper:1910.00912:s9:p0",
+        "qasper:1910.00912:s12:p0",
+        "qasper:1910.00912:s3:p1",
+        "qasper:1910.00912:s12:p1",
+        "qasper:1910.00912:s17:p0",
+        "qasper:1910.00912:s3:p0",
+        "qasper:1910.00912:s10:p1",
+        "qasper:1910.00912:s13:p0",
+        "qasper:1910.00912:s4:p3",
+        "qasper:1910.00912:s1:p0",
+        "qasper:1910.00912:s0:p1",
+        "qasper:1910.00912:s4:p0",
+        "qasper:1910.00912:s12:p2",
+        "qasper:1910.00912:s15:p0",
+        "qasper:1910.00912:s14:p0",
+        "qasper:1910.00912:s12:p4",
+        "qasper:1910.00912:s18:p0",
+        "qasper:1910.00912:s0:p0",
+        "qasper:1910.00912:s11:p0"
+      ],
+      "rankings": {
+        "hybrid": [
+          "qasper:1910.00912:s4:p2",
+          "qasper:1910.00912:s9:p0",
+          "qasper:1910.00912:s12:p0",
+          "qasper:1910.00912:s3:p1",
+          "qasper:1910.00912:s12:p1"
+        ],
+        "cross_encoder": [
+          "qasper:1910.00912:s9:p0",
+          "qasper:1910.00912:s4:p2",
+          "qasper:1910.00912:s3:p1",
+          "qasper:1910.00912:s12:p0",
+          "qasper:1910.00912:s12:p1"
+        ],
+        "dataset_role": [
+          "qasper:1910.00912:s9:p0",
+          "qasper:1910.00912:s4:p2",
+          "qasper:1910.00912:s3:p1",
+          "qasper:1910.00912:s12:p0",
+          "qasper:1910.00912:s12:p1"
+        ]
+      },
+      "role_candidates": [
+        {
+          "chunk_id": "qasper:1910.00912:s9:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1910.00912:s4:p2",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1910.00912:s3:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1910.00912:s12:p0",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        },
+        {
+          "chunk_id": "qasper:1910.00912:s12:p1",
+          "score": 0.0,
+          "explanation": "No supported target-role evidence.",
+          "evidence_path": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,809 @@
+{
+  "metadata": {
+    "purpose": "claim_vs_whole_verifier_on_identical_frozen_generations",
+    "input": "evaluation\\qasper_claim_verification_independent_v2\\frozen_base\\qasper_answer_evaluation_20261222T045134Z.json",
+    "model": "qwen3:4b",
+    "created_at_utc": "2026-12-22T04:53:55.833529+00:00",
+    "manual_correctness_status": "PENDING"
+  },
+  "summary": {
+    "frozen_questions": 20,
+    "generated_and_verified": 5,
+    "not_generated_before_verification": 13,
+    "generation_refused_before_verification": 2,
+    "whole_accepted": 0,
+    "claim_accepted": 0,
+    "decisions_agree": 5,
+    "claim_more_conservative": 0,
+    "whole_more_conservative": 0,
+    "mean_whole_elapsed_seconds": 4.7272,
+    "mean_claim_elapsed_seconds": 6.9772
+  },
+  "cases": [
+    {
+      "question_id": "f4e17b14318b9f67d60a8a2dad1f6b506a10ab36",
+      "question": "How is the generative model evaluated?",
+      "status": "not_generated_before_verification"
+    },
+    {
+      "question_id": "11ed8c4d98a4e8994990edba54319efe9c6745f2",
+      "paper_id": "1606.06361",
+      "question": "What knowledge bases do they use?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "NELL",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1606.06361:s0:p3"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "ontology",
+            "sources": [
+              {
+                "sentence_id": "e1s2"
+              }
+            ]
+          },
+          {
+            "text": "knowledge base",
+            "sources": [
+              {
+                "sentence_id": "e1s2"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "ontology [1]\nknowledge base [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1606.06361:s1:p5",
+          "document_id": "1606.06361",
+          "filename": "qasper-1606.06361.json",
+          "page": 14,
+          "text": "Background. Our parser incorporates prior knowledge to guide its search, such as from an ontology and the set of beliefs in a knowledge base. Using this kind of approach, the parser can be biased to find context-appropriate interpretations in otherwise ambiguous or terse utterances. While systems such as DurrettK14, NakasholeM15, KimMoldovan1995, and Salloum09 use background knowledge about the semantic types of different noun phrases to improve their ability to perform entity linking, co-reference resolution, prepositional phrase attachment, information extraction, and question answering, and systems such as RatinovR12, DurrettK14, and ProkofyevTLVDC15 link noun phrases to Wikipedia entries to improve their ability to resolve co-references, these uses of background knowledge remain fragmentary. Krishnamurthy2014 developed a CCG parser that incorporates background knowledge from a knowledge base during training through distant supervision, but their method is not able to do so during parsing. Our parser can be trained once, and then applied to a variety of settings, each with a different context or semantic prior.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 7.57217259975466,
+          "semantic_score": 0.46722474694252014,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "DistantSupervision",
+            "EntityLinking",
+            "QuestionAnswering"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1606.06361:s0:p2",
+          "document_id": "1606.06361",
+          "filename": "qasper-1606.06361.json",
+          "page": 3,
+          "text": "Introduction. The thesis underlying our research is that natural language understanding requires a belief system; that is, a large set of pre-existing beliefs related to the domain of discourse. Clearly, young children have many beliefs about the world when they learn language, and in fact, the process of learning language is largely one of learning to ground the meanings of words and sentences in these non-linguistically acquired beliefs. In some ways, the idea that language understanding requires a belief system is not new, as natural language researchers have been saying for years that background knowledge is essential to reducing ambiguity in sentence meanings BIBREF8 , BIBREF9 , BIBREF10 , BIBREF11 . But despite this general acknowledgement of the importance of background knowledge, we see very few natural language understanding systems that actually employ a large belief system as the basis for comprehending sentence meanings, and for determining whether the meaning of a new sentence contradicts, extends, or is already present in its belief system.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9684999677377725,
+          "bm25_score": 4.435442001013983,
+          "semantic_score": 0.445392370223999,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1606.06361:s0:p1",
+          "document_id": "1606.06361",
+          "filename": "qasper-1606.06361.json",
+          "page": 2,
+          "text": "Introduction. Knowledge plays a critical role in natural language understanding. The formalisms used by most semantic parsing approaches require an ontology of entities and predicates, with which the semantic content of sentences can be represented. Moreover, even seemingly trivial sentences may have a large number of ambiguous interpretations. Consider the sentence “She started the machine with the GPU,” for example. Without additional knowledge, such as the fact that “machine” can refer to computing devices that contain GPUs, or that computers generally contain devices such as GPUs, the reader cannot determine whether the GPU is part of the machine or if the GPU is a device that is used to start machines.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9629899284067466,
+          "bm25_score": 3.250815911157244,
+          "semantic_score": 0.5730515122413635,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.8,
+        "reason": "The evidence mentions 'ontology' and 'knowledge base' as examples of knowledge sources, but the question asks for knowledge bases they use. The answer lists 'ontology' and 'knowledge base' without clarifying if these are the specific knowledge bases used or just general terms. The evidence does not explicitly state which knowledge bases are used, only that they incorporate these concepts."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The claim 'ontology' does not explicitly answer the question 'What knowledge bases do they use?'. The evidence mentions 'ontology' as a source of prior knowledge but does not specify knowledge bases used. The question asks for knowledge bases, not ontologies."
+          },
+          {
+            "claim_index": 2,
+            "supported": true,
+            "confidence": 1.0,
+            "reason": "The evidence explicitly states 'the set of beliefs in a knowledge base' as a source of prior knowledge. This directly answers the question by identifying a knowledge base as one of the sources used."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 6.906,
+      "claim_elapsed_seconds": 12.122,
+      "elapsed_seconds": 19.028,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 0.0
+    },
+    {
+      "question_id": "281cb27cfa0eea12180fd82ae33035945476609e",
+      "paper_id": "1607.00424",
+      "question": "What do they learn jointly?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "relations",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1607.00424:s7:p0"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Joint learning",
+            "sources": [
+              {
+                "sentence_id": "e1s1"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "Joint learning [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1607.00424:s7:p0",
+          "document_id": "1607.00424",
+          "filename": "qasper-1607.00424.json",
+          "page": 22,
+          "text": "Joint learning. To address our next question, we assessed our pipeline when learning relations independently (i.e., individually) versus learning relations jointly within the RDN, displayed in Table TABREF22 . Recall and F1 are omitted for conciseness – the conclusions are the same across all metrics. Joint learning appears to help in about half of the relations (8/14). Particularly, in person category, joint learning with gold standard outperforms their individual learning counterparts. This is due to the fact that some relations such as parents, spouse, siblings etc. are inter-related and learning them jointly indeed improves performance. Hence Q2 can be answered affirmatively for half the relations.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 5.631997822384541,
+          "semantic_score": 0.6478362083435059,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1607.00424:s0:p3",
+          "document_id": "1607.00424",
+          "filename": "qasper-1607.00424.json",
+          "page": 4,
+          "text": "Introduction. We first present the proposed pipeline with all the different components of the learning system. Next we present the set of 14 relations that we learn on before presenting the experimental results. We finally discuss the results of these comparisons before concluding by presenting directions for future research.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9540566959921798,
+          "bm25_score": 3.7587121730058213,
+          "semantic_score": 0.3682335615158081,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1607.00424:s5:p0",
+          "document_id": "1607.00424",
+          "filename": "qasper-1607.00424.json",
+          "page": 18,
+          "text": "Incorporating Human Advice. While most relational learning methods restrict the human to merely annotating the data, we go beyond and request the human for advice. The intuition is that we as humans read certain patterns and use them to deduce the nature of the relation between two entities present in the text. The goal of our work is to capture such mental patterns of the humans as advice to the learning algorithm. We modified the work of Odom et al. odomAIME15,odomAAAI15 to learn RDNs in the presence of advice. The key idea is to explicitly represent advice in calculating gradients. This allows the system to trade-off between data and advice throughout the learning phase, rather than only consider advice in initial iterations. Advice, in particular, become influential in the presence of noisy or less amout of data. A few sample advice rules in English (these are converted to first-order logic format and given as input to our algorithm) are presented in Table TABREF11 . Note that some of the rules are “soft\" rules in that they are not true in many situations. Odom et al. odomAAAI15 weigh the effect of the rules against the data and hence allow for partially correct rules.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9317863805970149,
+          "bm25_score": 3.307717538500329,
+          "semantic_score": 0.3446611166000366,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.9,
+        "reason": "The evidence only states 'Joint learning.' as a direct quote, but the question asks what they learn jointly. The answer 'Joint learning' is a paraphrase of the question without specifying the content of joint learning. It does not explicitly answer what they learn jointly."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The claim 'Joint learning' is a direct repetition of the question's phrase without providing an answer to 'What do they learn jointly?'. The cited evidence only states 'Joint learning.' which does not explain what they learn jointly, failing to supply the requested answer."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.365,
+      "claim_elapsed_seconds": 5.684,
+      "elapsed_seconds": 10.049,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 1.0
+    },
+    {
+      "question_id": "4b624064332072102ea674254d7098038edad572",
+      "question": "Did participants behave unexpectedly?",
+      "status": "not_generated_before_verification"
+    },
+    {
+      "question_id": "d8cecea477dfc5163dca6e2078a2fe6bc94ce09f",
+      "question": "Which metrics are they evaluating with?",
+      "status": "not_generated_before_verification"
+    },
+    {
+      "question_id": "b2254f9dd0e416ee37b577cef75ffa36cbcb8293",
+      "paper_id": "1811.09529",
+      "question": "How many domains of ontologies do they gather data from?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "5 domains: software, stuff, african wildlife, healthcare, datatypes",
+          "answer_type": "abstractive",
+          "evidence_chunk_ids": [
+            "qasper:1811.09529:s2:p2"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "5",
+            "sources": [
+              {
+                "sentence_id": "e2s3"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "5 [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1811.09529:s0:p3",
+          "document_id": "1811.09529",
+          "filename": "qasper-1811.09529.json",
+          "page": 4,
+          "text": "Introduction. To clear up the CQ muddle and trying to understand the relation between CQs and the queries over the ontology to test the CQs on an ontology, we gather, analyse, and publicly release a larger set of CQs and their translations to SPARQL-OWL for several ontologies in different domains developed by different groups. For the analysis in particular, we seek to address the following research questions:",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 18.73257402827035,
+          "semantic_score": 0.574673593044281,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1811.09529:s2:p1",
+          "document_id": "1811.09529",
+          "filename": "qasper-1811.09529.json",
+          "page": 9,
+          "text": "Materials and Methods. There are multiple ontologies available over internet with competency questions provided, but since the focus of our research is on SPARQL-OWL queries, we selected only those ontologies with CQs stated against ontology schema (T-Box). As a result we selected 5 ontologies with 234 competency questions in total. Table TABREF8 summarizes our dataset size and source of each ontology.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 10.48724247799912,
+          "semantic_score": 0.7128050327301025,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1811.09529:s2:p2",
+          "document_id": "1811.09529",
+          "filename": "qasper-1811.09529.json",
+          "page": 10,
+          "text": "Materials and Methods. The Software Ontology (SWO) BIBREF5 is included because its set of CQs is of substantial size and it was part of Ren et al.'s set of analysed CQs. The CQ sets of Dem@Care BIBREF8 and OntoDT BIBREF9 were included because they were available. CQs for the Stuff BIBREF6 and African Wildlife (AWO) BIBREF7 ontologies were added to the set, because the ontologies were developed by one of the authors (therewith facilitating in-depth domain analysis, if needed), they cover other topics, and are of a different `type' (a tutorial ontology (AWO) and a core ontology (Stuff)), thus contributing to maximising diversity in source selection.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.96944470721786,
+          "bm25_score": 11.935835467699418,
+          "semantic_score": 0.504940390586853,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.9,
+        "reason": "The evidence states 5 ontologies but does not specify the number of domains. The question asks for domains, not ontologies. This is a category mismatch."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The evidence states 5 ontologies, not domains of ontologies. The claim asks for domains of ontologies, but the evidence specifies the number of ontologies selected (5), not the number of domains within ontologies."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 3.54,
+      "claim_elapsed_seconds": 5.696,
+      "elapsed_seconds": 9.236,
+      "automatic_answer_f1_before_verification": 0.2222222222222222,
+      "automatic_evidence_f1_before_verification": 0.0
+    },
+    {
+      "question_id": "f52ec4d68de91dba66668f0affc198706949ff90",
+      "question": "What other interesting correlations are observed?",
+      "status": "not_generated_before_verification"
+    },
+    {
+      "question_id": "7bc993b32484d6ae3c86d0b351a68e59fd2757a5",
+      "paper_id": "1908.11425",
+      "question": "What language do they look at?",
+      "expected_kind": "answerable",
+      "references": [
+        {
+          "answer": "Spanish",
+          "answer_type": "extractive",
+          "evidence_chunk_ids": [
+            "qasper:1908.11425:s3:p0"
+          ]
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Japanese",
+            "sources": [
+              {
+                "sentence_id": "e2s3"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "Japanese [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1908.11425:s8:p1",
+          "document_id": "1908.11425",
+          "filename": "qasper-1908.11425.json",
+          "page": 19,
+          "text": "Related work. There has been some limited work on cross-lingual keyword spotting BIBREF23, where ASR is cascaded with text-based cross-lingual retrieval. Some recent studies have attempted to use vision as a complementary modality to do cross-lingual retrieval BIBREF24, BIBREF25. But cross-lingual topic classification for speech has not been considered elsewhere, as far as we know.",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 3.413051955712797,
+          "semantic_score": 0.4226592481136322,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1908.11425:s0:p0",
+          "document_id": "1908.11425",
+          "filename": "qasper-1908.11425.json",
+          "page": 1,
+          "text": "Introduction. Quickly making sense of large amounts of linguistic data is an important application of language technology. For example, after the 2011 Japanese tsunami, natural language processing was used to quickly filter social media streams for messages about the safety of individuals, and to populate a person finder database BIBREF0. Japanese text is high-resource, but there are many cases where it would be useful to make sense of speech in low-resource languages. For example, in Uganda, as in many parts of the world, the primary source of news is local radio stations, which broadcast in many languages. A pilot study from the United Nations Global Pulse Lab identified these radio stations as a potentially useful source of information about a variety of urgent topics related to refugees, small-scale disasters, disease outbreaks, and healthcare BIBREF1. With many radio broadcasts coming in simultaneously, even simple classification of speech for known topics would be helpful to decision-makers working on humanitarian projects.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9690113972463472,
+          "bm25_score": 2.300544697991201,
+          "semantic_score": 0.4622022807598114,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "NaturalLanguageProcessing"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1908.11425:s17:p0",
+          "document_id": "1908.11425",
+          "filename": "qasper-1908.11425.json",
+          "page": 34,
+          "text": "Tracking topic drift over conversations. To measure how often speakers stray from assigned topic prompts, we take a closer look at the calls in train20h with the assigned prompt of religion. This is the most frequently assigned prompt in the Fisher dataset (17 calls in train20h). We also select this topic for further analysis as it contains terms which are strongly indicative, such as god, bible, etc. and should be relatively easier for our topic model to detect.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9515988790122466,
+          "bm25_score": 7.014070224188465,
+          "semantic_score": 0.19674625992774963,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.15,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.0,
+            "ambiguity_margin": 0.0,
+            "source_reliability": 0.0,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "TopicModeling"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.150, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=1.00, specificity=1.00."
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.8,
+        "reason": "The evidence mentions Japanese tsunami and natural language processing for social media, but does not explicitly state that Japanese is the language they look at. The question asks for the language, but the evidence focuses on the context of the tsunami response, not language identification."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The cited sentence describes NLP applications post-2011 tsunami but does not specify the language of the social media streams being analyzed. The claim 'Japanese' is not explicitly stated or implied as the language they look at."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.488,
+      "claim_elapsed_seconds": 5.649,
+      "elapsed_seconds": 10.137,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 0.0
+    },
+    {
+      "question_id": "2ea382c676e418edd5327998e076a8c445d007a5",
+      "question": "Is human evaluation performed?",
+      "status": "not_generated_before_verification"
+    },
+    {
+      "question_id": "9508e9ec675b6512854e830fa89fa6a747b520c5",
+      "question": "Do they use attention?",
+      "status": "not_generated_before_verification"
+    },
+    {
+      "question_id": "aa1f605619b2487cc914fc2594c8efe2598d8555",
+      "question": "Is annotation done manually?",
+      "status": "not_generated_before_verification"
+    },
+    {
+      "question_id": "1c68d18b4b65c4d75dc199d2043079490f6310f8",
+      "question": "What are the two PharmaCoNER subtasks?",
+      "status": "not_generated_before_verification"
+    },
+    {
+      "question_id": "94bee0c58976b58b4fef9e0adf6856fe917232e5",
+      "question": "How much bigger is Switchboard-2000 than Switchboard-300 database?",
+      "status": "generation_refused_before_verification"
+    },
+    {
+      "question_id": "e1b36927114969f3b759cba056cfb3756de474e4",
+      "question": "By how much does using phonetic feedback improve state-of-the-art systems?",
+      "status": "generation_refused_before_verification"
+    },
+    {
+      "question_id": "5bb96b255dab3e47a8a68b1ffd7142d0e21ebe2a",
+      "paper_id": "1701.03051",
+      "question": "How is tweet subjectivity measured?",
+      "expected_kind": "unanswerable",
+      "references": [
+        {
+          "answer": "Unanswerable",
+          "answer_type": "none",
+          "evidence_chunk_ids": []
+        }
+      ],
+      "frozen_answer": {
+        "answerable": true,
+        "claims": [
+          {
+            "text": "Tweet subjectivity is measured by TextBlob's inbuilt function that provides a subjectivity level score between 0 and 1.",
+            "sources": [
+              {
+                "sentence_id": "e1s6"
+              }
+            ]
+          }
+        ]
+      },
+      "frozen_answer_text": "Tweet subjectivity is measured by TextBlob's inbuilt function that provides a subjectivity level score between 0 and 1. [1]",
+      "generation_evidence": [
+        {
+          "chunk_id": "qasper:1701.03051:s10:p5",
+          "document_id": "1701.03051",
+          "filename": "qasper-1701.03051.json",
+          "page": 60,
+          "text": "Evaluation. We now see the intricacies of the subjectivity threshold parameter. It is clear that more and more tweets get filtered as the subjectivity threshold parameter increases. This can be seen in the Figure 1 shown below. We have plotted the number of tweets that remain after filtering from two sources: TextBlob, Opinion Finder Tool. TextBlob has an inbuilt function that provides us the subjectivity level of a tweet. On the other hand, Opinion Finder only provides the information of which parts of the text are subjective, and which are objective. From that, we define the subjectivity level of that text as:",
+          "method": "hybrid_selective_ontology",
+          "score": 1.0,
+          "bm25_score": 10.256424042622257,
+          "semantic_score": 0.788999080657959,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.46325530580111907,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.6578994393348694,
+            "ambiguity_margin": 0.022569826671055324,
+            "source_reliability": 0.75,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.463, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1701.03051:s5:p0",
+          "document_id": "1701.03051",
+          "filename": "qasper-1701.03051.json",
+          "page": 19,
+          "text": "Subjectivity Filtering. This is a new step we propose to achieve higher accuracy on a smaller training dataset. We use TextBlob to classify each tweet as subjective or objective. We then remove all tweets which have a subjectivity level/score (score lies between 0 and 1) below a specified threshold. The remaining tweets are used for training purposes. We observe that a considerable number of tweets are removed as the subjectivity threshold increases. We show the effect of doing this procedure on the overall accuracy in the evaluation section of the paper.",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9764384920634921,
+          "bm25_score": 10.081386723102701,
+          "semantic_score": 0.7114931344985962,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.46325530580111907,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.6578994393348694,
+            "ambiguity_margin": 0.022569826671055324,
+            "source_reliability": 0.75,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.463, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        },
+        {
+          "chunk_id": "qasper:1701.03051:s10:p9",
+          "document_id": "1701.03051",
+          "filename": "qasper-1701.03051.json",
+          "page": 64,
+          "text": "Evaluation. Figure 1: Number of tweets with subjectivity greater than the subjectivity threshold",
+          "method": "hybrid_selective_ontology",
+          "score": 0.9510538641686184,
+          "bm25_score": 6.762287140616969,
+          "semantic_score": 0.847050666809082,
+          "ontology_score": 0.0,
+          "ontology_confidence": 0.46325530580111907,
+          "ontology_gate_applied": false,
+          "effective_ontology_weight": 0.0,
+          "ontology_gate_features": {
+            "link_confidence": 0.6578994393348694,
+            "ambiguity_margin": 0.022569826671055324,
+            "source_reliability": 0.75,
+            "specificity": 1.0,
+            "relation_strength": 0.0,
+            "result_context": 0.0
+          },
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": "Selective gate skipped (confidence=0.463, threshold=0.850, lambda=0.000). Context reliability: query=0.00, passage=0.00, specificity=1.00."
+        }
+      ],
+      "whole": {
+        "supported": false,
+        "confidence": 0.8,
+        "reason": "The evidence states TextBlob provides subjectivity level, but the proposed answer claims it measures tweet subjectivity via a function giving 0-1 scores. Evidence doesn't specify the function's role in measurement or the score range."
+      },
+      "claim": {
+        "verdicts": [
+          {
+            "claim_index": 1,
+            "supported": false,
+            "confidence": 0.0,
+            "reason": "The cited sentence says TextBlob provides subjectivity level, but does not specify it's a score between 0 and 1. The claim adds a detail (0-1 range) not explicitly stated in evidence."
+          }
+        ]
+      },
+      "whole_accepted": false,
+      "claim_accepted": false,
+      "whole_elapsed_seconds": 4.337,
+      "claim_elapsed_seconds": 5.735,
+      "elapsed_seconds": 10.073,
+      "automatic_answer_f1_before_verification": 0.0,
+      "automatic_evidence_f1_before_verification": 0.0
+    },
+    {
+      "question_id": "762f2527f85c3ae6bbdf1f331311930ef1e1fa51",
+      "question": "What was the baseline?",
+      "status": "not_generated_before_verification"
+    },
+    {
+      "question_id": "3996438cef34eb7bedaa6745b190c69553cf246b",
+      "question": "What is LAS metric?",
+      "status": "not_generated_before_verification"
+    },
+    {
+      "question_id": "351510da69ab6879df5ff5c7c5f49a8a7aea4632",
+      "question": "What languages are explored?",
+      "status": "not_generated_before_verification"
+    },
+    {
+      "question_id": "ed4fb6bce855ca932548689e45fde21f26a71035",
+      "question": "What is coattention?",
+      "status": "not_generated_before_verification"
+    },
+    {
+      "question_id": "8ec2ca6c7f60c46eedac1fe0530b5c4448800fec",
+      "question": "What is a facet?",
+      "status": "not_generated_before_verification"
+    }
+  ],
+  "limitations": [
+    "Verifier decisions are not correctness gold and require manual review.",
+    "Cases rejected by the upstream evidence gate have no frozen generation.",
+    "This small paper-disjoint pilot must not be interpreted as final test performance."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "selection": "Seeded random paper order, up to two randomly selected evidence-bearing questions per paper, no retrieval results used for selection.",
+  "seed": 20261227,
+  "source_sha256": "9af08092ee26c4f700202c1f90d1592b662926f23f3a308a10ff0a53345e37fe",
+  "excluded_source_papers": 632,
+  "papers": 20,
+  "questions": 28,
+  "overlap": [],
+  "dataset_sha256": "39de98ca9d00582df643ce0a8228d0f493f74eb73476495282924e2201d4f005",
+  "locked_files": {
+    "scripts/benchmark_passage_seeded_ontology.py": "5e88295b184d591b84a2f4f7096192b296cb2312100d8803a925dcd6a3eaf93f",
+    "scripts/benchmark_query_to_fact.py": "93012c95b257a0e49f05541238dbc5daa750741c44f28df405d6f8055d48dee4",
+    "scripts/validate_query_to_fact.py": "77dca5c607e024b0bef25d3e2b66bd0befa6d3343febb8b902573aa5ea6203cd",
+    "app/ontology/service.py": "63bcadae3593232dd76575b3007ef70a6d75fa32025c26056c61aa4f7d992dee",
+    "app/rag/retriever.py": "a44e476944c22dd8d3a2dda4a48751bad9a081faede349d6464d3c54b119f532",
+    "app/rag/reranker.py": "d6489fb36b858007ae593c73934f6409b141b8bd0e59b2f5b8f44b50df849ecc",
+    "ontology/document_qa.ttl": "d541e49294581b5ff7898956a9525a8a185019820f35b014dfaf22a7ff540539"
+  }
+}

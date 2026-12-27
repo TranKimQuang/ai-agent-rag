@@ -1,0 +1,2981 @@
+{
+  "split": "development",
+  "dataset_sha256": "64708249727afe4264dacafd34d315a4d645573b67ff1bb9559fa1c9b9f5815a",
+  "claims_sha256": "75c50913c3ee352616a010237e4eec0b1c5a1d7f6d735ff8546e1dc97d0018b4",
+  "packet_sha256": "327b1056ec912d6bf9a572ba1f95c03ad5c038125ccd92dcc1743110833963c4",
+  "runner_sha256": "2c1563fc0a5c0bf5267fef4540d83eb035ff2ba6ebfee64b7870d9d37a917b85",
+  "model": "lytang/MiniCheck-DeBERTa-v3-Large",
+  "revision": "2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb",
+  "threshold": 0.5,
+  "device": "NVIDIA GeForce GTX 1650",
+  "torch_version": "2.9.1+cu126",
+  "precision": "FP16 weights, FP32 softmax",
+  "max_length": 2048,
+  "completed_questions": 74,
+  "summary": {
+    "hybrid25_cross_encoder": {
+      "macro_claim_recall": 0.6184899184899184,
+      "micro_claim_recall": 0.6043956043956044,
+      "complete_support": 0.5405405405405406,
+      "supported_claims": 110,
+      "total_claims": 182,
+      "complete_questions": 40,
+      "questions": 74,
+      "gold_supported_claim_recall": 0.6893939393939394
+    },
+    "hybrid_result_fact_cross_encoder": {
+      "macro_claim_recall": 0.6274989274989276,
+      "micro_claim_recall": 0.6153846153846154,
+      "complete_support": 0.5405405405405406,
+      "supported_claims": 112,
+      "total_claims": 182,
+      "complete_questions": 40,
+      "questions": 74,
+      "gold_supported_claim_recall": 0.696969696969697
+    },
+    "hybrid": {
+      "macro_claim_recall": 0.6145431145431145,
+      "micro_claim_recall": 0.5769230769230769,
+      "complete_support": 0.5135135135135135,
+      "supported_claims": 105,
+      "total_claims": 182,
+      "complete_questions": 38,
+      "questions": 74,
+      "gold_supported_claim_recall": 0.6590909090909091
+    },
+    "hybrid_ontology_rerank": {
+      "macro_claim_recall": 0.6145431145431145,
+      "micro_claim_recall": 0.5769230769230769,
+      "complete_support": 0.5135135135135135,
+      "supported_claims": 105,
+      "total_claims": 182,
+      "complete_questions": 38,
+      "questions": 74,
+      "gold_supported_claim_recall": 0.6590909090909091
+    },
+    "hybrid_selective_ontology": {
+      "macro_claim_recall": 0.6145431145431145,
+      "micro_claim_recall": 0.5769230769230769,
+      "complete_support": 0.5135135135135135,
+      "supported_claims": 105,
+      "total_claims": 182,
+      "complete_questions": 38,
+      "questions": 74,
+      "gold_supported_claim_recall": 0.6590909090909091
+    },
+    "gold_reference": {
+      "macro_claim_recall": 0.6292471042471043,
+      "micro_claim_recall": 0.7252747252747253,
+      "complete_support": 0.5945945945945946,
+      "supported_claims": 132,
+      "total_claims": 182,
+      "complete_questions": 44,
+      "questions": 74,
+      "gold_supported_claim_recall": 1.0
+    }
+  },
+  "rows": [
+    {
+      "index": 1,
+      "question_id": "bdc6664cec2b94b0b3769bc70a60914795f39574",
+      "paper": "1907.08501",
+      "claims": [
+        "Performance per question is measured by averaging the precision, recall, and F1 values across the evaluators."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.8208287358283997
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.8208287358283997
+        ],
+        "hybrid": [
+          0.959307074546814
+        ],
+        "hybrid_ontology_rerank": [
+          0.9312752485275269
+        ],
+        "hybrid_selective_ontology": [
+          0.959307074546814
+        ],
+        "gold_reference": [
+          0.013454154133796692
+        ]
+      },
+      "seconds": 7.051002799998969
+    },
+    {
+      "index": 2,
+      "question_id": "9653c89a93ac5c717a0a26cf80e9aa98a5ccf910",
+      "paper": "1907.08501",
+      "claims": [
+        "The QA systems include WDAqua.",
+        "The QA systems include QAKiS.",
+        "The QA systems include gAnswer.",
+        "The QA systems include Platypus."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9757624268531799,
+          0.9719393253326416,
+          0.9725192785263062,
+          0.9730108976364136
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9757624268531799,
+          0.9719393253326416,
+          0.9725192785263062,
+          0.9730108976364136
+        ],
+        "hybrid": [
+          0.9676556587219238,
+          0.9720985889434814,
+          0.9773492217063904,
+          0.9745561480522156
+        ],
+        "hybrid_ontology_rerank": [
+          0.8174288272857666,
+          0.8847382068634033,
+          0.9476239681243896,
+          0.9264369606971741
+        ],
+        "hybrid_selective_ontology": [
+          0.9676556587219238,
+          0.9720985889434814,
+          0.9773492217063904,
+          0.9745561480522156
+        ],
+        "gold_reference": [
+          0.9282138347625732,
+          0.9167826771736145,
+          0.888372004032135,
+          0.930268406867981
+        ]
+      },
+      "seconds": 20.314467299962416
+    },
+    {
+      "index": 3,
+      "question_id": "412aff0b2113b7d61c914edf90b90f2994390088",
+      "paper": "1907.08501",
+      "claims": [
+        "The authors test the performance of their approaches using human judgments or human participants."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.23828420042991638
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.23828420042991638
+        ],
+        "hybrid": [
+          0.2606716752052307
+        ],
+        "hybrid_ontology_rerank": [
+          0.2606716752052307
+        ],
+        "hybrid_selective_ontology": [
+          0.2606716752052307
+        ],
+        "gold_reference": [
+          0.07807815819978714
+        ]
+      },
+      "seconds": 5.205051299999468
+    },
+    {
+      "index": 4,
+      "question_id": "a779d452d11f368c66f7b51f7190d0fe9402f505",
+      "paper": "1812.02802",
+      "claims": [
+        "The presented models have approximately 700K parameters.",
+        "One presented model has approximately 318K parameters.",
+        "One presented model has approximately 40K parameters."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.866528332233429,
+          0.8826303482055664,
+          0.9221324920654297
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.866528332233429,
+          0.8826303482055664,
+          0.9221324920654297
+        ],
+        "hybrid": [
+          0.8156734108924866,
+          0.8215457201004028,
+          0.907230019569397
+        ],
+        "hybrid_ontology_rerank": [
+          0.8156734108924866,
+          0.8215457201004028,
+          0.907230019569397
+        ],
+        "hybrid_selective_ontology": [
+          0.8156734108924866,
+          0.8215457201004028,
+          0.907230019569397
+        ],
+        "gold_reference": [
+          0.852506160736084,
+          0.9419752359390259,
+          0.8726732134819031
+        ]
+      },
+      "seconds": 30.15640340000391
+    },
+    {
+      "index": 5,
+      "question_id": "cdc5a998cb73262594cdae1dda49576044da3d3d",
+      "paper": "1812.02802",
+      "claims": [
+        "The quality of detection is measured by the false-reject versus false-accept tradeoff."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9443824291229248
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9443824291229248
+        ],
+        "hybrid": [
+          0.9622852206230164
+        ],
+        "hybrid_ontology_rerank": [
+          0.9622852206230164
+        ],
+        "hybrid_selective_ontology": [
+          0.9622852206230164
+        ],
+        "gold_reference": [
+          0.9177460074424744
+        ]
+      },
+      "seconds": 8.775961700011976
+    },
+    {
+      "index": 6,
+      "question_id": "1383ddd4619cf81227c72f3d9f30c10c47a0cdad",
+      "paper": "1812.02802",
+      "claims": [
+        "The baseline system Baseline_1850K is taken from BIBREF13."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.50128173828125
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.50128173828125
+        ],
+        "hybrid": [
+          0.954008936882019
+        ],
+        "hybrid_ontology_rerank": [
+          0.954008936882019
+        ],
+        "hybrid_selective_ontology": [
+          0.954008936882019
+        ],
+        "gold_reference": [
+          0.9851861596107483
+        ]
+      },
+      "seconds": 8.914784400025383
+    },
+    {
+      "index": 7,
+      "question_id": "dbf606cb6fc1d070418cc25e38ae57bbbb7087a0",
+      "paper": "1911.06171",
+      "claims": [
+        "The authors discuss incorporating unsupervised pre-training into NLG with cross-modal context.",
+        "They discuss a generic pre-training algorithm for diverse NLG tasks.",
+        "They discuss reducing computing resources for large-scale pre-training.",
+        "They discuss what knowledge pretrained models provide for improved language generation."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9690031409263611,
+          0.9543505907058716,
+          0.9805434346199036,
+          0.9580301642417908
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9690031409263611,
+          0.9543505907058716,
+          0.9805434346199036,
+          0.9580301642417908
+        ],
+        "hybrid": [
+          0.9764007329940796,
+          0.9765353798866272,
+          0.9764904975891113,
+          0.836821436882019
+        ],
+        "hybrid_ontology_rerank": [
+          0.9764007329940796,
+          0.9765353798866272,
+          0.9764904975891113,
+          0.836821436882019
+        ],
+        "hybrid_selective_ontology": [
+          0.9764007329940796,
+          0.9765353798866272,
+          0.9764904975891113,
+          0.836821436882019
+        ],
+        "gold_reference": [
+          0.9807657599449158,
+          0.9762653708457947,
+          0.9845160245895386,
+          0.9796676635742188
+        ]
+      },
+      "seconds": 16.594074900029227
+    },
+    {
+      "index": 8,
+      "question_id": "9651fbd887439bf12590244c75e714f15f50f73d",
+      "paper": "1911.06171",
+      "claims": [
+        "The advantage of pre-training diminishes as labeled data increases.",
+        "Fixed representations can outperform fine-tuning in some cases.",
+        "Pre-training the Seq2Seq encoder outperforms pre-training the decoder."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9522199034690857,
+          0.9863631129264832,
+          0.9864417314529419
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9522199034690857,
+          0.9863631129264832,
+          0.9864417314529419
+        ],
+        "hybrid": [
+          0.9871044158935547,
+          0.9860442876815796,
+          0.02630528248846531
+        ],
+        "hybrid_ontology_rerank": [
+          0.9871044158935547,
+          0.9860442876815796,
+          0.02630528248846531
+        ],
+        "hybrid_selective_ontology": [
+          0.9871044158935547,
+          0.9860442876815796,
+          0.02630528248846531
+        ],
+        "gold_reference": [
+          0.9787126779556274,
+          0.9730620980262756,
+          0.9792749285697937
+        ]
+      },
+      "seconds": 7.518151100026444
+    },
+    {
+      "index": 9,
+      "question_id": "1fd969f53bc714d9b5e6604a7780cbd6b12fd616",
+      "paper": "1911.06171",
+      "claims": [
+        "Strategy-based methods use fine-tuning schedules controlling learning rates.",
+        "Strategy-based methods use proxy tasks leveraging labeled data to fit the target distribution.",
+        "Strategy-based methods use knowledge distillation with the pre-trained model as a teacher."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.0749729722738266,
+          0.11357959359884262,
+          0.08779820054769516
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.0749729722738266,
+          0.11357959359884262,
+          0.08779820054769516
+        ],
+        "hybrid": [
+          0.9677472114562988,
+          0.8682134747505188,
+          0.8622937202453613
+        ],
+        "hybrid_ontology_rerank": [
+          0.9677472114562988,
+          0.8682134747505188,
+          0.8622937202453613
+        ],
+        "hybrid_selective_ontology": [
+          0.9677472114562988,
+          0.8682134747505188,
+          0.8622937202453613
+        ],
+        "gold_reference": [
+          0.986415684223175,
+          0.9824735522270203,
+          0.9732407331466675
+        ]
+      },
+      "seconds": 17.505591400084086
+    },
+    {
+      "index": 10,
+      "question_id": "cd37ad149d500e1c7d2de9de1f4bae8dcc443a72",
+      "paper": "1911.06171",
+      "claims": [
+        "Architecture-based methods induce task-specific architecture during pre-training.",
+        "Architecture-based methods also aim to build a general pre-training architecture for downstream tasks."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.8963421583175659,
+          0.9217811226844788
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.8963421583175659,
+          0.9217811226844788
+        ],
+        "hybrid": [
+          0.9257014989852905,
+          0.9476239681243896
+        ],
+        "hybrid_ontology_rerank": [
+          0.9257014989852905,
+          0.9476239681243896
+        ],
+        "hybrid_selective_ontology": [
+          0.9257014989852905,
+          0.9476239681243896
+        ],
+        "gold_reference": [
+          0.9687675833702087,
+          0.9127477407455444
+        ]
+      },
+      "seconds": 12.427227000007406
+    },
+    {
+      "index": 11,
+      "question_id": "df8cc1f395486a12db98df805248eb37c087458b",
+      "paper": "1812.06705",
+      "claims": [
+        "The new model is evaluated on SST (Stanford Sentiment Treebank).",
+        "The new model is evaluated on Subj (Subjectivity dataset).",
+        "The new model is evaluated on the MPQA Opinion Corpus.",
+        "The new model is evaluated on RT movie review sentiment data.",
+        "The new model is evaluated on TREC question classification."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.03426161780953407,
+          0.09097748249769211,
+          0.04216654226183891,
+          0.036700353026390076,
+          0.9732153415679932
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.03426161780953407,
+          0.09097748249769211,
+          0.04216654226183891,
+          0.036700353026390076,
+          0.9732153415679932
+        ],
+        "hybrid": [
+          0.015380123630166054,
+          0.9559813141822815,
+          0.014629741199314594,
+          0.014378489926457405,
+          0.9814000129699707
+        ],
+        "hybrid_ontology_rerank": [
+          0.015380123630166054,
+          0.9559813141822815,
+          0.014629741199314594,
+          0.014378489926457405,
+          0.9814000129699707
+        ],
+        "hybrid_selective_ontology": [
+          0.015380123630166054,
+          0.9559813141822815,
+          0.014629741199314594,
+          0.014378489926457405,
+          0.9814000129699707
+        ],
+        "gold_reference": [
+          0.22051022946834564,
+          0.22962157428264618,
+          0.20930802822113037,
+          0.23031330108642578,
+          0.2613309323787689
+        ]
+      },
+      "seconds": 19.75795940007083
+    },
+    {
+      "index": 12,
+      "question_id": "de2d33760dc05f9d28e9dabc13bab2b3264cadb7",
+      "paper": "1812.06705",
+      "claims": [
+        "Conditional BERT's new objective performs better than BERT's original objective in the reported evaluation."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.09001296758651733
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.09001296758651733
+        ],
+        "hybrid": [
+          0.7925444841384888
+        ],
+        "hybrid_ontology_rerank": [
+          0.7925444841384888
+        ],
+        "hybrid_selective_ontology": [
+          0.7925444841384888
+        ],
+        "gold_reference": [
+          0.12179017066955566
+        ]
+      },
+      "seconds": 6.137213899986818
+    },
+    {
+      "index": 13,
+      "question_id": "6333845facb22f862ffc684293eccc03002a4830",
+      "paper": "1812.06705",
+      "claims": [
+        "The authors report performance of conditional BERT on tasks without data augmentation."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.16191568970680237
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.16191568970680237
+        ],
+        "hybrid": [
+          0.16191568970680237
+        ],
+        "hybrid_ontology_rerank": [
+          0.16191568970680237
+        ],
+        "hybrid_selective_ontology": [
+          0.16191568970680237
+        ],
+        "gold_reference": [
+          0.02054743468761444
+        ]
+      },
+      "seconds": 4.908753599971533
+    },
+    {
+      "index": 14,
+      "question_id": "c4a6b727769328333bb48d59d3fc4036a084875d",
+      "paper": "1808.09920",
+      "claims": [
+        "Entity-GCN is compared with a human baseline.",
+        "Entity-GCN is compared with FastQA.",
+        "Entity-GCN is compared with BiDAF.",
+        "Entity-GCN is compared with Coref-GRU.",
+        "Entity-GCN is compared with MHPGM.",
+        "Entity-GCN is compared with Weaver and Jenga.",
+        "Entity-GCN is compared with MHQA-GRN."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.5608389973640442,
+          0.6052742004394531,
+          0.9681711792945862,
+          0.9667888283729553,
+          0.8526289463043213,
+          0.06114313751459122,
+          0.9499951004981995
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.5608389973640442,
+          0.6052742004394531,
+          0.9681711792945862,
+          0.9667888283729553,
+          0.8526289463043213,
+          0.06114313751459122,
+          0.9499951004981995
+        ],
+        "hybrid": [
+          0.05717659369111061,
+          0.2543700337409973,
+          0.5837076902389526,
+          0.4920927882194519,
+          0.17016297578811646,
+          0.06742378324270248,
+          0.24976733326911926
+        ],
+        "hybrid_ontology_rerank": [
+          0.05717659369111061,
+          0.2543700337409973,
+          0.5837076902389526,
+          0.4920927882194519,
+          0.17016297578811646,
+          0.06742378324270248,
+          0.24976733326911926
+        ],
+        "hybrid_selective_ontology": [
+          0.05717659369111061,
+          0.2543700337409973,
+          0.5837076902389526,
+          0.4920927882194519,
+          0.17016297578811646,
+          0.06742378324270248,
+          0.24976733326911926
+        ],
+        "gold_reference": [
+          0.17567944526672363,
+          0.9020070433616638,
+          0.9218515157699585,
+          0.9282138347625732,
+          0.9031234383583069,
+          0.021553464233875275,
+          0.915808916091919
+        ]
+      },
+      "seconds": 29.84491079999134
+    },
+    {
+      "index": 15,
+      "question_id": "93e8ce62361b9f687d5200d2e26015723721a90f",
+      "paper": "1808.09920",
+      "claims": [
+        "The authors do not use relation extraction to construct the graph edges."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.3390612304210663
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.3390612304210663
+        ],
+        "hybrid": [
+          0.10525652021169662
+        ],
+        "hybrid_ontology_rerank": [
+          0.10525652021169662
+        ],
+        "hybrid_selective_ontology": [
+          0.10525652021169662
+        ],
+        "gold_reference": [
+          0.02878887951374054
+        ]
+      },
+      "seconds": 6.053239400032908
+    },
+    {
+      "index": 16,
+      "question_id": "d05d667822cb49cefd03c24a97721f1fe9dc0f4c",
+      "paper": "1808.09920",
+      "claims": [
+        "Mention relations depend on whether mentions occur in the same document.",
+        "Mention relations depend on whether mentions are identical.",
+        "Mention relations depend on whether mentions belong to the same coreference chain."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.974190354347229,
+          0.9609150886535645,
+          0.9028668403625488
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.974190354347229,
+          0.9609150886535645,
+          0.9028668403625488
+        ],
+        "hybrid": [
+          0.9754368662834167,
+          0.9732153415679932,
+          0.960878312587738
+        ],
+        "hybrid_ontology_rerank": [
+          0.9754368662834167,
+          0.9732153415679932,
+          0.960878312587738
+        ],
+        "hybrid_selective_ontology": [
+          0.9754368662834167,
+          0.9732153415679932,
+          0.960878312587738
+        ],
+        "gold_reference": [
+          0.9845753908157349,
+          0.9860442876815796,
+          0.9620718955993652
+        ]
+      },
+      "seconds": 24.021206900011748
+    },
+    {
+      "index": 17,
+      "question_id": "2a1e6a69e06da2328fc73016ee057378821e0754",
+      "paper": "1808.09920",
+      "claims": [
+        "Entity mentions are detected by exact matches to entity strings.",
+        "Entity mentions are detected with predictions from a coreference resolution system."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9716179370880127,
+          0.5396732091903687
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9716179370880127,
+          0.5396732091903687
+        ],
+        "hybrid": [
+          0.9772841930389404,
+          0.8035594820976257
+        ],
+        "hybrid_ontology_rerank": [
+          0.9772841930389404,
+          0.8035594820976257
+        ],
+        "hybrid_selective_ontology": [
+          0.9772841930389404,
+          0.8035594820976257
+        ],
+        "gold_reference": [
+          0.9758315682411194,
+          0.9829055070877075
+        ]
+      },
+      "seconds": 11.06717369996477
+    },
+    {
+      "index": 18,
+      "question_id": "22c36082b00f677e054f0f0395ed685808965a02",
+      "paper": "1910.10408",
+      "claims": [
+        "The authors conduct a human evaluation."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9772408604621887
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9772408604621887
+        ],
+        "hybrid": [
+          0.9759923219680786
+        ],
+        "hybrid_ontology_rerank": [
+          0.9759923219680786
+        ],
+        "hybrid_selective_ontology": [
+          0.9759923219680786
+        ],
+        "gold_reference": [
+          0.6902459859848022
+        ]
+      },
+      "seconds": 5.154753800015897
+    },
+    {
+      "index": 19,
+      "question_id": "85a7dbf6c2e21bfb7a3a938381890ac0ec2a19e0",
+      "paper": "1910.10408",
+      "claims": [
+        "The authors experiment on the English-to-Italian and English-to-German portions of MuST-C.",
+        "Additional English-Italian training data consists of about 16 million sentence pairs.",
+        "Additional English-German training data consists of 4.4 million WMT14 sentence pairs."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.8669794797897339,
+          0.7804952263832092,
+          0.6023247241973877
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.8669794797897339,
+          0.7804952263832092,
+          0.6023247241973877
+        ],
+        "hybrid": [
+          0.8472740650177002,
+          0.6388352513313293,
+          0.434086412191391
+        ],
+        "hybrid_ontology_rerank": [
+          0.8472740650177002,
+          0.6388352513313293,
+          0.434086412191391
+        ],
+        "hybrid_selective_ontology": [
+          0.8472740650177002,
+          0.6388352513313293,
+          0.434086412191391
+        ],
+        "gold_reference": [
+          0.79653000831604,
+          0.9785287380218506,
+          0.9590777158737183
+        ]
+      },
+      "seconds": 18.426214200095274
+    },
+    {
+      "index": 20,
+      "question_id": "90bc60320584ebba11af980ed92a309f0c1b5507",
+      "paper": "1910.10408",
+      "claims": [
+        "The authors modify trigonometric positional encoding to incorporate absolute or relative length information."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9662516117095947
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9662516117095947
+        ],
+        "hybrid": [
+          0.5810059309005737
+        ],
+        "hybrid_ontology_rerank": [
+          0.5810059309005737
+        ],
+        "hybrid_selective_ontology": [
+          0.5810059309005737
+        ],
+        "gold_reference": [
+          0.39277347922325134
+        ]
+      },
+      "seconds": 5.268957499996759
+    },
+    {
+      "index": 21,
+      "question_id": "f52b2ca49d98a37a6949288ec5f281a3217e5ae8",
+      "paper": "1910.10408",
+      "claims": [
+        "The authors use short, normal, and long translation classes to learn length tokens.",
+        "At inference, the length token biases the network toward the desired translation length class."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.8993868231773376,
+          0.22807052731513977
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.8993868231773376,
+          0.22807052731513977
+        ],
+        "hybrid": [
+          0.7879312038421631,
+          0.9430860280990601
+        ],
+        "hybrid_ontology_rerank": [
+          0.7879312038421631,
+          0.9430860280990601
+        ],
+        "hybrid_selective_ontology": [
+          0.7879312038421631,
+          0.9430860280990601
+        ],
+        "gold_reference": [
+          0.802942156791687,
+          0.9845606088638306
+        ]
+      },
+      "seconds": 13.12919799995143
+    },
+    {
+      "index": 22,
+      "question_id": "228425783a4830e576fb98696f76f4c7c0a1b906",
+      "paper": "1910.10408",
+      "claims": [
+        "The authors focus on English-to-Italian translation.",
+        "The authors focus on English-to-German translation."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9671630263328552,
+          0.9491062164306641
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9671630263328552,
+          0.9491062164306641
+        ],
+        "hybrid": [
+          0.9719393253326416,
+          0.9601374864578247
+        ],
+        "hybrid_ontology_rerank": [
+          0.9719393253326416,
+          0.9601374864578247
+        ],
+        "hybrid_selective_ontology": [
+          0.9719393253326416,
+          0.9601374864578247
+        ],
+        "gold_reference": [
+          0.011597362346947193,
+          0.013415323570370674
+        ]
+      },
+      "seconds": 12.337020099977963
+    },
+    {
+      "index": 23,
+      "question_id": "ba6422e22297c7eb0baa381225a2f146b9621791",
+      "paper": "1909.02480",
+      "claims": [
+        "The proposed method performs about one BLEU point lower on average than state-of-the-art methods."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.17217186093330383
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.17217186093330383
+        ],
+        "hybrid": [
+          0.06142403930425644
+        ],
+        "hybrid_ontology_rerank": [
+          0.06142403930425644
+        ],
+        "hybrid_selective_ontology": [
+          0.06142403930425644
+        ],
+        "gold_reference": [
+          0.08050192147493362
+        ]
+      },
+      "seconds": 6.391870299936272
+    },
+    {
+      "index": 24,
+      "question_id": "65e72ad72a9cbfc379f126b10b0ce80cfe44579b",
+      "paper": "1909.02480",
+      "claims": [
+        "The non-autoregressive comparison baselines include NAT with Fertility.",
+        "The baselines include NAT-IR.",
+        "The baselines include NAT-REG.",
+        "The baselines include LV NAR.",
+        "The baselines include CTC Loss.",
+        "The baselines include CMLM."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.06325051933526993,
+          0.0978204756975174,
+          0.13318955898284912,
+          0.11148280650377274,
+          0.04720576852560043,
+          0.0630771592259407
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.06325051933526993,
+          0.0978204756975174,
+          0.13318955898284912,
+          0.11148280650377274,
+          0.04720576852560043,
+          0.0630771592259407
+        ],
+        "hybrid": [
+          0.03327393904328346,
+          0.03547750413417816,
+          0.04381363466382027,
+          0.03864719718694687,
+          0.029986508190631866,
+          0.0361519381403923
+        ],
+        "hybrid_ontology_rerank": [
+          0.03327393904328346,
+          0.03547750413417816,
+          0.04381363466382027,
+          0.03864719718694687,
+          0.029986508190631866,
+          0.0361519381403923
+        ],
+        "hybrid_selective_ontology": [
+          0.03327393904328346,
+          0.03547750413417816,
+          0.04381363466382027,
+          0.03864719718694687,
+          0.029986508190631866,
+          0.0361519381403923
+        ],
+        "gold_reference": [
+          0.1630452573299408,
+          0.9352874159812927,
+          0.9246196150779724,
+          0.8147170543670654,
+          0.24077460169792175,
+          0.5990160703659058
+        ]
+      },
+      "seconds": 21.329649099963717
+    },
+    {
+      "index": 25,
+      "question_id": "cf8edc6e8c4d578e2bd9965579f0ee81f4bf35a9",
+      "paper": "1909.02480",
+      "claims": [
+        "The NMT evaluation uses WMT2014.",
+        "The NMT evaluation uses WMT2016.",
+        "The NMT evaluation uses IWSLT-2014."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9686195850372314,
+          0.9577940106391907,
+          0.8856314420700073
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9686195850372314,
+          0.9577940106391907,
+          0.8856314420700073
+        ],
+        "hybrid": [
+          0.9599125981330872,
+          0.9207183718681335,
+          0.915658175945282
+        ],
+        "hybrid_ontology_rerank": [
+          0.9599125981330872,
+          0.9207183718681335,
+          0.915658175945282
+        ],
+        "hybrid_selective_ontology": [
+          0.9599125981330872,
+          0.9207183718681335,
+          0.915658175945282
+        ],
+        "gold_reference": [
+          0.21526823937892914,
+          0.08826860785484314,
+          0.15412120521068573
+        ]
+      },
+      "seconds": 15.956841100007296
+    },
+    {
+      "index": 26,
+      "question_id": "dfbab3cd991f86d998223726617d61113caa6193",
+      "paper": "1905.06906",
+      "claims": [
+        "Reviews in distinct product categories are considered to belong to distinct domains of knowledge."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.11294206976890564
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.11294206976890564
+        ],
+        "hybrid": [
+          0.07999736815690994
+        ],
+        "hybrid_ontology_rerank": [
+          0.07999736815690994
+        ],
+        "hybrid_selective_ontology": [
+          0.07999736815690994
+        ],
+        "gold_reference": [
+          0.03283695504069328
+        ]
+      },
+      "seconds": 6.674204200040549
+    },
+    {
+      "index": 27,
+      "question_id": "df510c85c277afc67799abcb503caa248c448ad2",
+      "paper": "1905.06906",
+      "claims": [
+        "The success of GCNs does not establish that the task is simpler than previously thought."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.19178137183189392
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.19178137183189392
+        ],
+        "hybrid": [
+          0.049085184931755066
+        ],
+        "hybrid_ontology_rerank": [
+          0.049085184931755066
+        ],
+        "hybrid_selective_ontology": [
+          0.049085184931755066
+        ],
+        "gold_reference": [
+          0.0427221953868866
+        ]
+      },
+      "seconds": 7.111717100022361
+    },
+    {
+      "index": 28,
+      "question_id": "d95180d72d329a27ddf2fd5cc6919f469632a895",
+      "paper": "1905.06906",
+      "claims": [
+        "There are conceptual benefits to using GCNs over more complex architectures such as attention."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.8487215638160706
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.8487215638160706
+        ],
+        "hybrid": [
+          0.9242786765098572
+        ],
+        "hybrid_ontology_rerank": [
+          0.9242786765098572
+        ],
+        "hybrid_selective_ontology": [
+          0.9242786765098572
+        ],
+        "gold_reference": [
+          0.235723614692688
+        ]
+      },
+      "seconds": 6.594989700010046
+    },
+    {
+      "index": 29,
+      "question_id": "ee31c8a94e07b3207ca28caef3fbaf9a38d94964",
+      "paper": "1909.06762",
+      "claims": [
+        "The evaluation metrics include BLEU.",
+        "The evaluation metrics include Micro Entity F1.",
+        "Human judges rate correctness, fluency, and humanlikeness on a scale of 1 to 5."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9856352806091309,
+          0.1711997240781784,
+          0.9793738126754761
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9856352806091309,
+          0.1711997240781784,
+          0.9793738126754761
+        ],
+        "hybrid": [
+          0.9813465476036072,
+          0.370652437210083,
+          0.9699281454086304
+        ],
+        "hybrid_ontology_rerank": [
+          0.9813465476036072,
+          0.370652437210083,
+          0.9699281454086304
+        ],
+        "hybrid_selective_ontology": [
+          0.9813465476036072,
+          0.370652437210083,
+          0.9699281454086304
+        ],
+        "gold_reference": [
+          0.9858275651931763,
+          0.9793738126754761,
+          0.9825742840766907
+        ]
+      },
+      "seconds": 11.881747500039637
+    },
+    {
+      "index": 30,
+      "question_id": "66d743b735ba75589486e6af073e955b6bb9d2a4",
+      "paper": "1909.06762",
+      "claims": [
+        "The baselines include Attn seq2seq.",
+        "The baselines include Ptr-UNK.",
+        "The baselines include KV Net.",
+        "The baselines include Mem2Seq.",
+        "The baselines include DSR."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.2058544158935547,
+          0.23466961085796356,
+          0.1444503217935562,
+          0.22592855989933014,
+          0.22025857865810394
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.2058544158935547,
+          0.23466961085796356,
+          0.1444503217935562,
+          0.22592855989933014,
+          0.22025857865810394
+        ],
+        "hybrid": [
+          0.9498556852340698,
+          0.9617859125137329,
+          0.8175016045570374,
+          0.915658175945282,
+          0.9245515465736389
+        ],
+        "hybrid_ontology_rerank": [
+          0.9498556852340698,
+          0.9617859125137329,
+          0.8175016045570374,
+          0.915658175945282,
+          0.9245515465736389
+        ],
+        "hybrid_selective_ontology": [
+          0.9498556852340698,
+          0.9617859125137329,
+          0.8175016045570374,
+          0.915658175945282,
+          0.9245515465736389
+        ],
+        "gold_reference": [
+          0.9385196566581726,
+          0.8725647330284119,
+          0.9111006855964661,
+          0.7921428084373474,
+          0.9104658365249634
+        ]
+      },
+      "seconds": 12.19394959998317
+    },
+    {
+      "index": 31,
+      "question_id": "b9f852256113ef468d60e95912800fab604966f6",
+      "paper": "1909.06762",
+      "claims": [
+        "The dialogue experiments use CamRest.",
+        "The dialogue experiments use InCar Assistant."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9678689241409302,
+          0.9166334867477417
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9678689241409302,
+          0.9166334867477417
+        ],
+        "hybrid": [
+          0.5676819682121277,
+          0.05670464038848877
+        ],
+        "hybrid_ontology_rerank": [
+          0.5676819682121277,
+          0.05670464038848877
+        ],
+        "hybrid_selective_ontology": [
+          0.5676819682121277,
+          0.05670464038848877
+        ],
+        "gold_reference": [
+          0.9645559191703796,
+          0.5401811599731445
+        ]
+      },
+      "seconds": 12.501774000003934
+    },
+    {
+      "index": 32,
+      "question_id": "859e0bed084f47796417656d7a68849eb9cb324f",
+      "paper": "1806.09103",
+      "claims": [
+        "Rare words are defined as low-frequency words."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.21967211365699768
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.21967211365699768
+        ],
+        "hybrid": [
+          0.1748325228691101
+        ],
+        "hybrid_ontology_rerank": [
+          0.17433996498584747
+        ],
+        "hybrid_selective_ontology": [
+          0.1748325228691101
+        ],
+        "gold_reference": [
+          0.1882493495941162
+        ]
+      },
+      "seconds": 6.6712266999529675
+    },
+    {
+      "index": 33,
+      "question_id": "04e90c93d046cd89acef5a7c58952f54de689103",
+      "paper": "1806.09103",
+      "claims": [
+        "The public datasets include CMRC-2017.",
+        "The public datasets include People's Daily.",
+        "The public datasets include Children Fairy Tales.",
+        "The public datasets include Children's Book Test."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9784466028213501,
+          0.9746769666671753,
+          0.969353199005127,
+          0.9755069613456726
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9784466028213501,
+          0.9746769666671753,
+          0.969353199005127,
+          0.9755069613456726
+        ],
+        "hybrid": [
+          0.8267817497253418,
+          0.8158934712409973,
+          0.16865147650241852,
+          0.05170163884758949
+        ],
+        "hybrid_ontology_rerank": [
+          0.8267817497253418,
+          0.8158934712409973,
+          0.16865147650241852,
+          0.05170163884758949
+        ],
+        "hybrid_selective_ontology": [
+          0.8267817497253418,
+          0.8158934712409973,
+          0.16865147650241852,
+          0.05170163884758949
+        ],
+        "gold_reference": [
+          0.6632874011993408,
+          0.4653494954109192,
+          0.3120030462741852,
+          0.3470943868160248
+        ]
+      },
+      "seconds": 18.929950900026597
+    },
+    {
+      "index": 34,
+      "question_id": "f513e27db363c28d19a29e01f758437d7477eb24",
+      "paper": "1806.09103",
+      "claims": [
+        "The baselines include AS Reader.",
+        "The baselines include GA Reader.",
+        "The baselines include CAS Reader."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.04031343758106232,
+          0.03701234608888626,
+          0.04945112764835358
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9325147271156311,
+          0.9668514132499695,
+          0.34372711181640625
+        ],
+        "hybrid": [
+          0.3605172038078308,
+          0.9105454087257385,
+          0.8708171844482422
+        ],
+        "hybrid_ontology_rerank": [
+          0.3605172038078308,
+          0.9105454087257385,
+          0.8708171844482422
+        ],
+        "hybrid_selective_ontology": [
+          0.3605172038078308,
+          0.9105454087257385,
+          0.8708171844482422
+        ],
+        "gold_reference": [
+          0.9319595694541931,
+          0.02595735713839531,
+          0.10288913547992706
+        ]
+      },
+      "seconds": 19.36899930005893
+    },
+    {
+      "index": 35,
+      "question_id": "a93196fb0fb5f8202912971e14552fd7828976db",
+      "paper": "1911.05343",
+      "claims": [
+        "The text modelling datasets include Penn Treebank.",
+        "The text modelling datasets include the end-to-end (E2E) text generation corpus."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9745561480522156,
+          0.7842364311218262
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9745561480522156,
+          0.7842364311218262
+        ],
+        "hybrid": [
+          0.973418116569519,
+          0.8250970244407654
+        ],
+        "hybrid_ontology_rerank": [
+          0.973418116569519,
+          0.8250970244407654
+        ],
+        "hybrid_selective_ontology": [
+          0.973418116569519,
+          0.8250970244407654
+        ],
+        "gold_reference": [
+          0.9812029004096985,
+          0.9627782702445984
+        ]
+      },
+      "seconds": 9.428623700048774
+    },
+    {
+      "index": 36,
+      "question_id": "983c2fe7bdbf471bb8b15db858fd2cbec86b96a5",
+      "paper": "1911.05343",
+      "claims": [
+        "The authors compare against state-of-the-art text generation systems."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9725714921951294
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9725714921951294
+        ],
+        "hybrid": [
+          0.9755768775939941
+        ],
+        "hybrid_ontology_rerank": [
+          0.9755768775939941
+        ],
+        "hybrid_selective_ontology": [
+          0.9755768775939941
+        ],
+        "gold_reference": [
+          0.05797139182686806
+        ]
+      },
+      "seconds": 4.546849000034854
+    },
+    {
+      "index": 37,
+      "question_id": "a5418e4af99a2cbd6b7a2b8041388a2d01b8efb2",
+      "paper": "1911.05343",
+      "claims": [
+        "The authors evaluate model behavior using reconstruction loss.",
+        "The authors evaluate model behavior using KL loss.",
+        "The loss plots use the E2E training set with the inputless setting."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.5348554849624634,
+          0.8508408069610596,
+          0.13511791825294495
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.5348554849624634,
+          0.8508408069610596,
+          0.13511791825294495
+        ],
+        "hybrid": [
+          0.1137271597981453,
+          0.12283853441476822,
+          0.06572467088699341
+        ],
+        "hybrid_ontology_rerank": [
+          0.1137271597981453,
+          0.12283853441476822,
+          0.06572467088699341
+        ],
+        "hybrid_selective_ontology": [
+          0.1137271597981453,
+          0.12283853441476822,
+          0.06572467088699341
+        ],
+        "gold_reference": [
+          0.9707987308502197,
+          0.9758545756340027,
+          0.9380673170089722
+        ]
+      },
+      "seconds": 16.195671499939635
+    },
+    {
+      "index": 38,
+      "question_id": "c6e63e3b807474e29bfe32542321d015009e7148",
+      "paper": "1901.04899",
+      "claims": [
+        "Supported commands include setting or changing destination.",
+        "Supported commands include setting or changing route.",
+        "Supported commands include going faster.",
+        "Supported commands include going slower.",
+        "Supported commands include stopping.",
+        "Supported commands include parking.",
+        "Supported commands include pulling over.",
+        "Supported commands include dropping off.",
+        "Supported commands include opening doors.",
+        "Supported commands include an Other category."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.8523219227790833,
+          0.8233283758163452,
+          0.36240488290786743,
+          0.07470250874757767,
+          0.36285629868507385,
+          0.10753116011619568,
+          0.2840295732021332,
+          0.1278158277273178,
+          0.7663810849189758,
+          0.28318628668785095
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.8523219227790833,
+          0.8233283758163452,
+          0.36240488290786743,
+          0.07470250874757767,
+          0.36285629868507385,
+          0.10753116011619568,
+          0.2840295732021332,
+          0.1278158277273178,
+          0.7663810849189758,
+          0.28318628668785095
+        ],
+        "hybrid": [
+          0.8668103814125061,
+          0.8260111808776855,
+          0.2494015246629715,
+          0.049681156873703,
+          0.22329238057136536,
+          0.13799647986888885,
+          0.22627031803131104,
+          0.04616273194551468,
+          0.8364877700805664,
+          0.4424256980419159
+        ],
+        "hybrid_ontology_rerank": [
+          0.8668103814125061,
+          0.8260111808776855,
+          0.2494015246629715,
+          0.049681156873703,
+          0.22329238057136536,
+          0.13799647986888885,
+          0.22627031803131104,
+          0.04616273194551468,
+          0.8364877700805664,
+          0.4424256980419159
+        ],
+        "hybrid_selective_ontology": [
+          0.8668103814125061,
+          0.8260111808776855,
+          0.2494015246629715,
+          0.049681156873703,
+          0.22329238057136536,
+          0.13799647986888885,
+          0.22627031803131104,
+          0.04616273194551468,
+          0.8364877700805664,
+          0.4424256980419159
+        ],
+        "gold_reference": [
+          0.9815951585769653,
+          0.9802241325378418,
+          0.9677472114562988,
+          0.9321451187133789,
+          0.9534053802490234,
+          0.9444848895072937,
+          0.8791986107826233,
+          0.9002670049667358,
+          0.9566342234611511,
+          0.9132132530212402
+        ]
+      },
+      "seconds": 55.44806600001175
+    },
+    {
+      "index": 39,
+      "question_id": "4ef2fd79d598accc54c084f0cca8ad7c1b3f892a",
+      "paper": "1901.04899",
+      "claims": [
+        "The collected dataset contains 3347 unique utterances."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.5271035432815552
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.5271035432815552
+        ],
+        "hybrid": [
+          0.5271035432815552
+        ],
+        "hybrid_ontology_rerank": [
+          0.5271035432815552
+        ],
+        "hybrid_selective_ontology": [
+          0.5271035432815552
+        ],
+        "gold_reference": [
+          0.9465473294258118
+        ]
+      },
+      "seconds": 4.915586299961433
+    },
+    {
+      "index": 40,
+      "question_id": "40e3639b79e2051bf6bce300d06548e7793daee0",
+      "paper": "1901.04899",
+      "claims": [
+        "The authors compare against other systems."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.589716374874115
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.589716374874115
+        ],
+        "hybrid": [
+          0.9251623749732971
+        ],
+        "hybrid_ontology_rerank": [
+          0.9251623749732971
+        ],
+        "hybrid_selective_ontology": [
+          0.9251623749732971
+        ],
+        "gold_reference": [
+          0.68668532371521
+        ]
+      },
+      "seconds": 7.077826999942772
+    },
+    {
+      "index": 41,
+      "question_id": "8383e52b2adbbfb533fbe8179bc8dae11b3ed6da",
+      "paper": "1901.04899",
+      "claims": [
+        "The passenger intents include setting or changing destination.",
+        "The passenger intents include setting or changing route.",
+        "The passenger intents include going faster.",
+        "The passenger intents include going slower.",
+        "The passenger intents include stopping.",
+        "The passenger intents include parking.",
+        "The passenger intents include pulling over.",
+        "The passenger intents include dropping off.",
+        "The passenger intents include opening doors.",
+        "The passenger intents include an Other category."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9223425984382629,
+          0.8901033401489258,
+          0.16364581882953644,
+          0.04332530498504639,
+          0.42347291111946106,
+          0.18795107305049896,
+          0.2512800693511963,
+          0.0593191459774971,
+          0.8329852819442749,
+          0.6625781655311584
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9223425984382629,
+          0.8901033401489258,
+          0.16364581882953644,
+          0.04332530498504639,
+          0.42347291111946106,
+          0.18795107305049896,
+          0.2512800693511963,
+          0.0593191459774971,
+          0.8329852819442749,
+          0.6625781655311584
+        ],
+        "hybrid": [
+          0.9223425984382629,
+          0.8901033401489258,
+          0.16364581882953644,
+          0.04332530498504639,
+          0.42347291111946106,
+          0.18795107305049896,
+          0.2512800693511963,
+          0.0593191459774971,
+          0.8329852819442749,
+          0.6625781655311584
+        ],
+        "hybrid_ontology_rerank": [
+          0.9223425984382629,
+          0.8901033401489258,
+          0.16364581882953644,
+          0.04332530498504639,
+          0.42347291111946106,
+          0.18795107305049896,
+          0.2512800693511963,
+          0.0593191459774971,
+          0.8329852819442749,
+          0.6625781655311584
+        ],
+        "hybrid_selective_ontology": [
+          0.9223425984382629,
+          0.8901033401489258,
+          0.16364581882953644,
+          0.04332530498504639,
+          0.42347291111946106,
+          0.18795107305049896,
+          0.2512800693511963,
+          0.0593191459774971,
+          0.8329852819442749,
+          0.6625781655311584
+        ],
+        "gold_reference": [
+          0.9849274158477783,
+          0.9849274158477783,
+          0.9650533199310303,
+          0.7769615650177002,
+          0.9819099307060242,
+          0.9741412401199341,
+          0.9787126779556274,
+          0.9782188534736633,
+          0.9831337332725525,
+          0.974531888961792
+        ]
+      },
+      "seconds": 31.036940299905837
+    },
+    {
+      "index": 42,
+      "question_id": "16fa6896cf4597154363a6c9a98deb49fffef15f",
+      "paper": "1904.07342",
+      "claims": [
+        "The authors report results only on English-language data."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.043002646416425705
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.043002646416425705
+        ],
+        "hybrid": [
+          0.029986508190631866
+        ],
+        "hybrid_ontology_rerank": [
+          0.029986508190631866
+        ],
+        "hybrid_selective_ontology": [
+          0.029986508190631866
+        ],
+        "gold_reference": [
+          0.01552871335297823
+        ]
+      },
+      "seconds": 7.620404900051653
+    },
+    {
+      "index": 43,
+      "question_id": "0f60864503ecfd5b048258e21d548ab5e5e81772",
+      "paper": "1904.07342",
+      "claims": [
+        "The authors do not mention any confounds to their study."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.06058494374155998
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.06058494374155998
+        ],
+        "hybrid": [
+          0.06859986484050751
+        ],
+        "hybrid_ontology_rerank": [
+          0.06859986484050751
+        ],
+        "hybrid_selective_ontology": [
+          0.06859986484050751
+        ],
+        "gold_reference": [
+          0.01842254213988781
+        ]
+      },
+      "seconds": 6.5269872000208125
+    },
+    {
+      "index": 44,
+      "question_id": "fe578842021ccfc295209a28cf2275ca18f8d155",
+      "paper": "1904.07342",
+      "claims": [
+        "The machine learning models include RNNs.",
+        "The models include CNNs.",
+        "The models include Naive Bayes with Laplace smoothing.",
+        "The methods include k-clustering.",
+        "The models include a linear-kernel SVM."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9787736535072327,
+          0.9616780281066895,
+          0.9712384939193726,
+          0.8607792258262634,
+          0.9750834703445435
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9787736535072327,
+          0.9616780281066895,
+          0.9712384939193726,
+          0.8607792258262634,
+          0.9750834703445435
+        ],
+        "hybrid": [
+          0.9790357351303101,
+          0.9569973349571228,
+          0.9734938144683838,
+          0.9139072895050049,
+          0.9770007133483887
+        ],
+        "hybrid_ontology_rerank": [
+          0.9790357351303101,
+          0.9569973349571228,
+          0.9734938144683838,
+          0.9139072895050049,
+          0.9770007133483887
+        ],
+        "hybrid_selective_ontology": [
+          0.9790357351303101,
+          0.9569973349571228,
+          0.9734938144683838,
+          0.9139072895050049,
+          0.9770007133483887
+        ],
+        "gold_reference": [
+          0.9788343906402588,
+          0.957833468914032,
+          0.9530133008956909,
+          0.9026095867156982,
+          0.9716179370880127
+        ]
+      },
+      "seconds": 23.11832859995775
+    },
+    {
+      "index": 45,
+      "question_id": "00ef9cc1d1d60f875969094bb246be529373cb1d",
+      "paper": "1904.07342",
+      "claims": [
+        "Influential tweeters whose sentiment is known are used to label tweets in bulk when manually labeled tweets are unavailable."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.16178321838378906
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.16178321838378906
+        ],
+        "hybrid": [
+          0.15052762627601624
+        ],
+        "hybrid_ontology_rerank": [
+          0.15052762627601624
+        ],
+        "hybrid_selective_ontology": [
+          0.15052762627601624
+        ],
+        "gold_reference": [
+          0.7898017168045044
+        ]
+      },
+      "seconds": 6.564246600028127
+    },
+    {
+      "index": 46,
+      "question_id": "279b633b90fa2fd69e84726090fadb42ebdf4c02",
+      "paper": "1904.07342",
+      "claims": [
+        "The examined disasters include the East Coast Bomb Cyclone.",
+        "The disasters include the Mendocino California wildfires.",
+        "The disasters include Hurricane Florence.",
+        "The disasters include Hurricane Michael.",
+        "The disasters include the California Camp Fires."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9494354724884033,
+          0.9640854597091675,
+          0.9682613611221313,
+          0.9632651209831238,
+          0.9000915288925171
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9494354724884033,
+          0.9640854597091675,
+          0.9682613611221313,
+          0.9632651209831238,
+          0.9000915288925171
+        ],
+        "hybrid": [
+          0.9494354724884033,
+          0.9640854597091675,
+          0.9682613611221313,
+          0.9632651209831238,
+          0.9000915288925171
+        ],
+        "hybrid_ontology_rerank": [
+          0.9494354724884033,
+          0.9640854597091675,
+          0.9682613611221313,
+          0.9632651209831238,
+          0.9000915288925171
+        ],
+        "hybrid_selective_ontology": [
+          0.9494354724884033,
+          0.9640854597091675,
+          0.9682613611221313,
+          0.9632651209831238,
+          0.9000915288925171
+        ],
+        "gold_reference": [
+          0.9835969805717468,
+          0.9856352806091309,
+          0.9866748452186584,
+          0.9863894581794739,
+          0.9832144975662231
+        ]
+      },
+      "seconds": 14.797872900031507
+    },
+    {
+      "index": 47,
+      "question_id": "5e997d4499b18f1ee1ef6fa145cadbc018b8dd87",
+      "paper": "1910.02334",
+      "claims": [
+        "The memes come from Google Images.",
+        "The memes come from the Reddit Memes Dataset."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9830526113510132,
+          0.9791157841682434
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9830526113510132,
+          0.9791157841682434
+        ],
+        "hybrid": [
+          0.9830526113510132,
+          0.9791157841682434
+        ],
+        "hybrid_ontology_rerank": [
+          0.9830526113510132,
+          0.9791157841682434
+        ],
+        "hybrid_selective_ontology": [
+          0.9830526113510132,
+          0.9791157841682434
+        ],
+        "gold_reference": [
+          0.986954391002655,
+          0.9851576089859009
+        ]
+      },
+      "seconds": 5.964293099939823
+    },
+    {
+      "index": 48,
+      "question_id": "12c7d79d2a26af2d445229d0c8ba3ba1aab3f5b5",
+      "paper": "1910.02334",
+      "claims": [
+        "The dataset is multimodal."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9065704345703125
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9065704345703125
+        ],
+        "hybrid": [
+          0.9721250534057617
+        ],
+        "hybrid_ontology_rerank": [
+          0.9721250534057617
+        ],
+        "hybrid_selective_ontology": [
+          0.9721250534057617
+        ],
+        "gold_reference": [
+          0.9788140654563904
+        ]
+      },
+      "seconds": 4.189827500027604
+    },
+    {
+      "index": 49,
+      "question_id": "98daaa9eaa1e1e574be336b8933b861bfd242e5e",
+      "paper": "1910.02334",
+      "claims": [
+        "Each meme is weakly labeled as hate or non-hate depending on its source."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.793906033039093
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.793906033039093
+        ],
+        "hybrid": [
+          0.9044819474220276
+        ],
+        "hybrid_ontology_rerank": [
+          0.9044819474220276
+        ],
+        "hybrid_selective_ontology": [
+          0.9044819474220276
+        ],
+        "gold_reference": [
+          0.9753665924072266
+        ]
+      },
+      "seconds": 6.549025499960408
+    },
+    {
+      "index": 50,
+      "question_id": "4c026715ee365c709381c5da770bdc8297eed19f",
+      "paper": "1907.11062",
+      "claims": [
+        "Candidates liked or shortlisted by recruiters are considered hirable."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.05536169931292534
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.05536169931292534
+        ],
+        "hybrid": [
+          0.0631926879286766
+        ],
+        "hybrid_ontology_rerank": [
+          0.0631926879286766
+        ],
+        "hybrid_selective_ontology": [
+          0.0631926879286766
+        ],
+        "gold_reference": [
+          0.9850716590881348
+        ]
+      },
+      "seconds": 8.521243699942715
+    },
+    {
+      "index": 51,
+      "question_id": "4ef3bfebabda83a6d5ca55d30de0e05893f241e3",
+      "paper": "1907.11062",
+      "claims": [
+        "Candidates consented to the use of their videos for research."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.25949710607528687
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.25949710607528687
+        ],
+        "hybrid": [
+          0.2366926372051239
+        ],
+        "hybrid_ontology_rerank": [
+          0.2366926372051239
+        ],
+        "hybrid_selective_ontology": [
+          0.2366926372051239
+        ],
+        "gold_reference": [
+          0.5809762477874756
+        ]
+      },
+      "seconds": 10.15019289997872
+    },
+    {
+      "index": 52,
+      "question_id": "db264e363f3b3aa83526952bef02f826dff70042",
+      "paper": "1907.11062",
+      "claims": [
+        "The authors do not analyze bias in their system."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.24903608858585358
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.24903608858585358
+        ],
+        "hybrid": [
+          0.18631704151630402
+        ],
+        "hybrid_ontology_rerank": [
+          0.17773950099945068
+        ],
+        "hybrid_selective_ontology": [
+          0.18631704151630402
+        ],
+        "gold_reference": [
+          0.019889742136001587
+        ]
+      },
+      "seconds": 11.342742599896155
+    },
+    {
+      "index": 53,
+      "question_id": "e8e6986365f899dead0768ecf7b1eca8a2699f2f",
+      "paper": "1907.11062",
+      "claims": [
+        "The research does not include an ethical consideration."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.16132023930549622
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.16132023930549622
+        ],
+        "hybrid": [
+          0.04292234033346176
+        ],
+        "hybrid_ontology_rerank": [
+          0.04292234033346176
+        ],
+        "hybrid_selective_ontology": [
+          0.04292234033346176
+        ],
+        "gold_reference": [
+          0.014447852969169617
+        ]
+      },
+      "seconds": 8.66628879995551
+    },
+    {
+      "index": 54,
+      "question_id": "0ee20a3a343e1e251b74a804e9aa1393d17b46d6",
+      "paper": "1910.01363",
+      "claims": [
+        "The classifier facilitates human annotation compared with annotating unfiltered tweets.",
+        "The classifier predictions are too unreliable for immediate integration into network analysis."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9438672661781311,
+          0.9391365647315979
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9438672661781311,
+          0.9391365647315979
+        ],
+        "hybrid": [
+          0.9612802267074585,
+          0.13106197118759155
+        ],
+        "hybrid_ontology_rerank": [
+          0.9612802267074585,
+          0.13106197118759155
+        ],
+        "hybrid_selective_ontology": [
+          0.9612802267074585,
+          0.13106197118759155
+        ],
+        "gold_reference": [
+          0.9785287380218506,
+          0.9412234425544739
+        ]
+      },
+      "seconds": 10.78544249990955
+    },
+    {
+      "index": 55,
+      "question_id": "f0e8f045e2e33a2129e67fb32f356242db1dc280",
+      "paper": "1910.01363",
+      "claims": [
+        "The authors recommend reasoning methods to improve performance in future.",
+        "The authors recommend irony detection methods to improve performance in future."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.16357898712158203,
+          0.025035424157977104
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.16357898712158203,
+          0.025035424157977104
+        ],
+        "hybrid": [
+          0.31399795413017273,
+          0.02482178807258606
+        ],
+        "hybrid_ontology_rerank": [
+          0.31399795413017273,
+          0.02482178807258606
+        ],
+        "hybrid_selective_ontology": [
+          0.31399795413017273,
+          0.02482178807258606
+        ],
+        "gold_reference": [
+          0.9701551795005798,
+          0.9434518814086914
+        ]
+      },
+      "seconds": 8.53356619994156
+    },
+    {
+      "index": 56,
+      "question_id": "b6c235d5986914b380c084d9535a7b01310c0278",
+      "paper": "1910.01363",
+      "claims": [
+        "One error category concerns examples where the correct class is evident from the text alone.",
+        "One error category concerns examples requiring event-specific knowledge.",
+        "One error category concerns examples where the correct class requires interpreting the text correctly."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9224823713302612,
+          0.05823862925171852,
+          0.9840782880783081
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9224823713302612,
+          0.05823862925171852,
+          0.9840782880783081
+        ],
+        "hybrid": [
+          0.26635727286338806,
+          0.9791157841682434,
+          0.9773059487342834
+        ],
+        "hybrid_ontology_rerank": [
+          0.26635727286338806,
+          0.9791157841682434,
+          0.9773059487342834
+        ],
+        "hybrid_selective_ontology": [
+          0.26635727286338806,
+          0.9791157841682434,
+          0.9773059487342834
+        ],
+        "gold_reference": [
+          0.8954312801361084,
+          0.5597112774848938,
+          0.9364595413208008
+        ]
+      },
+      "seconds": 9.702659399947152
+    },
+    {
+      "index": 57,
+      "question_id": "e9b1e8e575809f7b80b1125305cfa76ae4f5bdfb",
+      "paper": "1910.01363",
+      "claims": [
+        "The neural classifier used is a convolutional neural network."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9808759689331055
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9808759689331055
+        ],
+        "hybrid": [
+          0.9808759689331055
+        ],
+        "hybrid_ontology_rerank": [
+          0.9808759689331055
+        ],
+        "hybrid_selective_ontology": [
+          0.9808759689331055
+        ],
+        "gold_reference": [
+          0.9835969805717468
+        ]
+      },
+      "seconds": 2.8989086999790743
+    },
+    {
+      "index": 58,
+      "question_id": "02ce4c288df14a90a210cb39973c6ac0fb4cec59",
+      "paper": "1910.01363",
+      "claims": [
+        "The dataset includes English."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9689150452613831
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9689150452613831
+        ],
+        "hybrid": [
+          0.9751071333885193
+        ],
+        "hybrid_ontology_rerank": [
+          0.9751071333885193
+        ],
+        "hybrid_selective_ontology": [
+          0.9751071333885193
+        ],
+        "gold_reference": [
+          0.9850141406059265
+        ]
+      },
+      "seconds": 8.22707210003864
+    },
+    {
+      "index": 59,
+      "question_id": "317a6f211ecf48c58f008c12fbd5d41901db3e36",
+      "paper": "1911.03154",
+      "claims": [
+        "There has been previous work on simultaneous neural machine translation (SNMT)."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.739234209060669
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.6242362856864929
+        ],
+        "hybrid": [
+          0.6608293056488037
+        ],
+        "hybrid_ontology_rerank": [
+          0.6608293056488037
+        ],
+        "hybrid_selective_ontology": [
+          0.6608293056488037
+        ],
+        "gold_reference": [
+          0.07276838272809982
+        ]
+      },
+      "seconds": 9.14292390004266
+    },
+    {
+      "index": 60,
+      "question_id": "a726046eec1e2efa5fe3926963863bf755e64682",
+      "paper": "1911.03154",
+      "claims": [
+        "The authors experiment on German.",
+        "The authors experiment on English.",
+        "The authors experiment on Chinese."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9446382522583008,
+          0.5109750032424927,
+          0.9197146892547607
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9446382522583008,
+          0.5109750032424927,
+          0.9197146892547607
+        ],
+        "hybrid": [
+          0.8614217042922974,
+          0.8089743256568909,
+          0.8776341676712036
+        ],
+        "hybrid_ontology_rerank": [
+          0.8614217042922974,
+          0.8089743256568909,
+          0.8776341676712036
+        ],
+        "hybrid_selective_ontology": [
+          0.8614217042922974,
+          0.8089743256568909,
+          0.8776341676712036
+        ],
+        "gold_reference": [
+          0.9753900170326233,
+          0.9722043871879578,
+          0.9484894871711731
+        ]
+      },
+      "seconds": 21.231322999927215
+    },
+    {
+      "index": 61,
+      "question_id": "6d9fbd42b54313cfdc2665809886330f209e9286",
+      "paper": "1911.03154",
+      "claims": [
+        "The corpora include IWSLT16.",
+        "The corpora include WMT15.",
+        "The corpora include NIST."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.6919138431549072,
+          0.9140608906745911,
+          0.909826934337616
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.8775817155838013,
+          0.897784948348999,
+          0.8654516339302063
+        ],
+        "hybrid": [
+          0.027195056900382042,
+          0.9633687138557434,
+          0.024191485717892647
+        ],
+        "hybrid_ontology_rerank": [
+          0.027195056900382042,
+          0.9633687138557434,
+          0.024191485717892647
+        ],
+        "hybrid_selective_ontology": [
+          0.027195056900382042,
+          0.9633687138557434,
+          0.024191485717892647
+        ],
+        "gold_reference": [
+          0.9009662866592407,
+          0.8081429600715637,
+          0.9237300753593445
+        ]
+      },
+      "seconds": 23.714932500035502
+    },
+    {
+      "index": 62,
+      "question_id": "aaec98481defc4c230f84a64cdcf793d89081a76",
+      "paper": "1810.05334",
+      "claims": [
+        "Lead-3 is the best performing baseline."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9147487282752991
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9147487282752991
+        ],
+        "hybrid": [
+          0.9648882150650024
+        ],
+        "hybrid_ontology_rerank": [
+          0.9648882150650024
+        ],
+        "hybrid_selective_ontology": [
+          0.9648882150650024
+        ],
+        "gold_reference": [
+          0.9854124188423157
+        ]
+      },
+      "seconds": 8.170329899992794
+    },
+    {
+      "index": 63,
+      "question_id": "69b41524dc5820143e45f2f3545cd5c0a70e2922",
+      "paper": "1810.05334",
+      "claims": [
+        "The approaches used include SumBasic.",
+        "The approaches include LSA.",
+        "The approaches include LexRank.",
+        "The approaches include TextRank.",
+        "The approaches include Bayes.",
+        "The approaches include HMM.",
+        "The approaches include MaxEnt.",
+        "The approaches include NeuralSum.",
+        "The approaches include Lead-N."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.06014182046055794,
+          0.9856905341148376,
+          0.027350498363375664,
+          0.06064055114984512,
+          0.09138210862874985,
+          0.9845160245895386,
+          0.9819273352622986,
+          0.9792947173118591,
+          0.06717856973409653
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.06014182046055794,
+          0.9856905341148376,
+          0.027350498363375664,
+          0.06064055114984512,
+          0.09138210862874985,
+          0.9845160245895386,
+          0.9819273352622986,
+          0.9792947173118591,
+          0.06717856973409653
+        ],
+        "hybrid": [
+          0.027637720108032227,
+          0.9844114184379578,
+          0.02701479196548462,
+          0.18227992951869965,
+          0.979393482208252,
+          0.19102567434310913,
+          0.01973801478743553,
+          0.9707432389259338,
+          0.02917362004518509
+        ],
+        "hybrid_ontology_rerank": [
+          0.027637720108032227,
+          0.9844114184379578,
+          0.02701479196548462,
+          0.18227992951869965,
+          0.979393482208252,
+          0.19102567434310913,
+          0.01973801478743553,
+          0.9707432389259338,
+          0.02917362004518509
+        ],
+        "hybrid_selective_ontology": [
+          0.027637720108032227,
+          0.9844114184379578,
+          0.02701479196548462,
+          0.18227992951869965,
+          0.979393482208252,
+          0.19102567434310913,
+          0.01973801478743553,
+          0.9707432389259338,
+          0.02917362004518509
+        ],
+        "gold_reference": [
+          0.9732661247253418,
+          0.9804874062538147,
+          0.9764680862426758,
+          0.9763104915618896,
+          0.974628746509552,
+          0.9739189147949219,
+          0.9704086184501648,
+          0.9727790951728821,
+          0.9722570776939392
+        ]
+      },
+      "seconds": 33.74662910006009
+    },
+    {
+      "index": 64,
+      "question_id": "72122e0bc5da1d07c0dadb3401aab2acd748424d",
+      "paper": "1810.05334",
+      "claims": [
+        "The dataset has approximately 20,000 documents."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.95735764503479
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.95735764503479
+        ],
+        "hybrid": [
+          0.9625324606895447
+        ],
+        "hybrid_ontology_rerank": [
+          0.9625324606895447
+        ],
+        "hybrid_selective_ontology": [
+          0.9625324606895447
+        ],
+        "gold_reference": [
+          0.9854684472084045
+        ]
+      },
+      "seconds": 5.014956500031985
+    },
+    {
+      "index": 65,
+      "question_id": "1af4d56eeaf74460ca2c621a2ad8a5d8dbac491c",
+      "paper": "1810.05334",
+      "claims": [
+        "The authors did not use a crowdsourcing platform for the summaries."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.06512755155563354
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.06512755155563354
+        ],
+        "hybrid": [
+          0.0637732744216919
+        ],
+        "hybrid_ontology_rerank": [
+          0.0637732744216919
+        ],
+        "hybrid_selective_ontology": [
+          0.0637732744216919
+        ],
+        "gold_reference": [
+          0.05042407289147377
+        ]
+      },
+      "seconds": 4.146358800004236
+    },
+    {
+      "index": 66,
+      "question_id": "6ead576ee5813164684a8cdda36e6a8c180455d9",
+      "paper": "1901.02262",
+      "claims": [
+        "Summary quality is measured by Rouge-L.",
+        "Summary quality is measured by BLEU-1."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9738940596580505,
+          0.9358173608779907
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9738940596580505,
+          0.9358173608779907
+        ],
+        "hybrid": [
+          0.9761518836021423,
+          0.9597243666648865
+        ],
+        "hybrid_ontology_rerank": [
+          0.9761518836021423,
+          0.9597243666648865
+        ],
+        "hybrid_selective_ontology": [
+          0.9761518836021423,
+          0.9597243666648865
+        ],
+        "gold_reference": [
+          0.8415654301643372,
+          0.6765130758285522
+        ]
+      },
+      "seconds": 9.480016799992882
+    },
+    {
+      "index": 67,
+      "question_id": "0117aa1266a37b0d2ef429f1b0653b9dde3677fe",
+      "paper": "1901.02262",
+      "claims": [
+        "The model takes the expected answer style as input."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9538372755050659
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9538372755050659
+        ],
+        "hybrid": [
+          0.9681711792945862
+        ],
+        "hybrid_ontology_rerank": [
+          0.9681711792945862
+        ],
+        "hybrid_selective_ontology": [
+          0.9681711792945862
+        ],
+        "gold_reference": [
+          0.06941547244787216
+        ]
+      },
+      "seconds": 2.804397700005211
+    },
+    {
+      "index": 68,
+      "question_id": "5455b3cdcf426f4d5fc40bc11644a432fa7a5c8f",
+      "paper": "1901.02262",
+      "claims": [
+        "Answer styles include well-formed sentences.",
+        "Answer styles include concise answers."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9820826053619385,
+          0.7757747173309326
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9820826053619385,
+          0.7757747173309326
+        ],
+        "hybrid": [
+          0.9405717849731445,
+          0.9718325734138489
+        ],
+        "hybrid_ontology_rerank": [
+          0.9405717849731445,
+          0.9718325734138489
+        ],
+        "hybrid_selective_ontology": [
+          0.9405717849731445,
+          0.9718325734138489
+        ],
+        "gold_reference": [
+          0.9808392524719238,
+          0.9760379791259766
+        ]
+      },
+      "seconds": 6.434564399998635
+    },
+    {
+      "index": 69,
+      "question_id": "6c80bc3ed6df228c8ca6e02c0a8a1c2889498688",
+      "paper": "1901.02262",
+      "claims": [
+        "There is exactly one answer style per dataset."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.058507006615400314
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.058507006615400314
+        ],
+        "hybrid": [
+          0.05823862925171852
+        ],
+        "hybrid_ontology_rerank": [
+          0.05823862925171852
+        ],
+        "hybrid_selective_ontology": [
+          0.05823862925171852
+        ],
+        "gold_reference": [
+          0.05389915406703949
+        ]
+      },
+      "seconds": 3.5570671999594197
+    },
+    {
+      "index": 70,
+      "question_id": "cb8a6f5c29715619a137e21b54b29e9dd48dad7d",
+      "paper": "1901.02262",
+      "claims": [
+        "An answer style distinguishes well-formed sentences from concise answers."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.7999897599220276
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.7999897599220276
+        ],
+        "hybrid": [
+          0.578671395778656
+        ],
+        "hybrid_ontology_rerank": [
+          0.578671395778656
+        ],
+        "hybrid_selective_ontology": [
+          0.578671395778656
+        ],
+        "gold_reference": [
+          0.6608840823173523
+        ]
+      },
+      "seconds": 4.0442994000623
+    },
+    {
+      "index": 71,
+      "question_id": "ba56afe426906c4cfc414bca4c66ceb4a0a68121",
+      "paper": "1909.13362",
+      "claims": [
+        "The datasets include English and Dutch CELEX.",
+        "The datasets include Italian Festival.",
+        "The datasets include French OpenLexique.",
+        "The datasets include Manipuri IIT-Guwahati.",
+        "The datasets include Basque E-Hitz."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9592307209968567,
+          0.22627031803131104,
+          0.042642395943403244,
+          0.5224848389625549,
+          0.04603390023112297
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9592307209968567,
+          0.22627031803131104,
+          0.042642395943403244,
+          0.5224848389625549,
+          0.04603390023112297
+        ],
+        "hybrid": [
+          0.9645559191703796,
+          0.07483763247728348,
+          0.04385456442832947,
+          0.8004580736160278,
+          0.04742587357759476
+        ],
+        "hybrid_ontology_rerank": [
+          0.9645559191703796,
+          0.07483763247728348,
+          0.04385456442832947,
+          0.8004580736160278,
+          0.04742587357759476
+        ],
+        "hybrid_selective_ontology": [
+          0.9645559191703796,
+          0.07483763247728348,
+          0.04385456442832947,
+          0.8004580736160278,
+          0.04742587357759476
+        ],
+        "gold_reference": [
+          0.9806548357009888,
+          0.9677472114562988,
+          0.0227808840572834,
+          0.9722307324409485,
+          0.02382536605000496
+        ]
+      },
+      "seconds": 26.43862069991883
+    },
+    {
+      "index": 72,
+      "question_id": "14634943d96ea036725898ab2e652c2948bd33eb",
+      "paper": "1909.13362",
+      "claims": [
+        "The model accuracy on English CELEX is 98.5%.",
+        "The model accuracy on Dutch CELEX is 99.47%.",
+        "The model accuracy on Festival is 99.990%.",
+        "The model accuracy on OpenLexique is 100%.",
+        "The model accuracy on IIT-Guwahat is 95.4%.",
+        "The model accuracy on E-Hitz is 99.83%."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.5230834484100342,
+          0.9565531015396118,
+          0.06459445506334305,
+          0.03591449558734894,
+          0.04560694471001625,
+          0.04356881603598595
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.5230834484100342,
+          0.9565531015396118,
+          0.06459445506334305,
+          0.03591449558734894,
+          0.04560694471001625,
+          0.04356881603598595
+        ],
+        "hybrid": [
+          0.04795810580253601,
+          0.0487670972943306,
+          0.03551093861460686,
+          0.0326513797044754,
+          0.035377390682697296,
+          0.032620545476675034
+        ],
+        "hybrid_ontology_rerank": [
+          0.22244668006896973,
+          0.39896246790885925,
+          0.03504563868045807,
+          0.027611490339040756,
+          0.032497502863407135,
+          0.028007520362734795
+        ],
+        "hybrid_selective_ontology": [
+          0.04795810580253601,
+          0.0487670972943306,
+          0.03551093861460686,
+          0.0326513797044754,
+          0.035377390682697296,
+          0.032620545476675034
+        ],
+        "gold_reference": [
+          0.011938040144741535,
+          0.011800596490502357,
+          0.013955710455775261,
+          0.011375601403415203,
+          0.011892050504684448,
+          0.011777843348681927
+        ]
+      },
+      "seconds": 42.45627309998963
+    },
+    {
+      "index": 73,
+      "question_id": "d71cb7f3aa585e256ca14eebdc358edfc3a9539c",
+      "paper": "1909.13362",
+      "claims": [
+        "SVM-HMM is the state-of-the-art model for English and Dutch CELEX.",
+        "Liang hyphenation achieves state-of-the-art performance on Festival, E-Hitz and OpenLexique.",
+        "Entropy CRF achieves state-of-the-art performance on IIT-Guwahat."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.818156361579895,
+          0.02917362004518509,
+          0.024703869596123695
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.818156361579895,
+          0.02917362004518509,
+          0.024703869596123695
+        ],
+        "hybrid": [
+          0.801159143447876,
+          0.034293945878744125,
+          0.03305475041270256
+        ],
+        "hybrid_ontology_rerank": [
+          0.801159143447876,
+          0.034293945878744125,
+          0.03305475041270256
+        ],
+        "hybrid_selective_ontology": [
+          0.801159143447876,
+          0.034293945878744125,
+          0.03305475041270256
+        ],
+        "gold_reference": [
+          0.011179601773619652,
+          0.01139758713543415,
+          0.01182339433580637
+        ]
+      },
+      "seconds": 19.12907649995759
+    },
+    {
+      "index": 74,
+      "question_id": "f6556d2a8b42b133eaa361f562745edbe56c0b51",
+      "paper": "1909.13362",
+      "claims": [
+        "The LSTM is bidirectional."
+      ],
+      "scores": {
+        "hybrid25_cross_encoder": [
+          0.9731642603874207
+        ],
+        "hybrid_result_fact_cross_encoder": [
+          0.9731642603874207
+        ],
+        "hybrid": [
+          0.9696707129478455
+        ],
+        "hybrid_ontology_rerank": [
+          0.9696707129478455
+        ],
+        "hybrid_selective_ontology": [
+          0.9696707129478455
+        ],
+        "gold_reference": [
+          0.9709919095039368
+        ]
+      },
+      "seconds": 5.945265399990603
+    }
+  ]
+}

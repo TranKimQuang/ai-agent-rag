@@ -2,6 +2,16 @@
 
 Ngày khóa phạm vi: 20/10/2026
 
+Cập nhật mốc khóa kỹ thuật 27/12/2026.
+
+- Phương pháp chính, Answer Agent, ontology, human evaluation và đối chứng claim-level đã triển khai và đánh giá.
+- Giữ nguyên cấu hình final và artifact đã khóa. Các thực nghiệm mở rộng sau báo cáo đã hoàn thành, kết quả tổng hợp tại `FINAL_EXPERIMENT_SUMMARY.md` mục 8–14.
+- Các đối chứng mới chưa chứng minh lợi ích ontology ổn định trên tập độc lập; giữ các kết quả để giải thích giới hạn và bảo vệ đồ án.
+- 332 test tự động đã đạt. Đóng các hướng tuning trên tập đã mở.
+- Công việc bàn giao còn lại: cập nhật kết luận mới vào báo cáo, video demo và chuẩn bị bảo vệ.
+
+Các checklist và số liệu phía dưới được giữ để đối chiếu lịch sử.
+
 ## 1. Kết luận về phạm vi
 
 Dự án vẫn đúng hướng giảng viên yêu cầu: Ontology phục vụ retrieval và giải thích,

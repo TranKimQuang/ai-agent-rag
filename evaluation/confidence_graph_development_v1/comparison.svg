@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="430" viewBox="0 0 970 430">
+<rect width="970" height="430" fill="white"/>
+<text x="30" y="34" font-size="20" font-family="Arial" font-weight="bold">Retrieval comparison — development v10 (74 questions)</text>
+<rect x="365" y="51" width="14" height="14" fill="#2563eb"/>
+<text x="385" y="63" font-family="Arial" font-size="13">recall@5</text>
+<rect x="525" y="51" width="14" height="14" fill="#0d9488"/>
+<text x="545" y="63" font-family="Arial" font-size="13">mrr@5</text>
+<rect x="685" y="51" width="14" height="14" fill="#d97706"/>
+<text x="705" y="63" font-family="Arial" font-size="13">ndcg@5</text>
+<text x="30" y="105" font-family="Arial" font-size="14">Hybrid</text>
+<rect x="200" y="87" width="388.35810810810807" height="9" fill="#2563eb"/>
+<text x="593.3581081081081" y="95" font-family="Arial" font-size="10">0.616</text>
+<rect x="200" y="98" width="240.50675675675674" height="9" fill="#0d9488"/>
+<text x="445.5067567567568" y="106" font-family="Arial" font-size="10">0.382</text>
+<rect x="200" y="109" width="260.8514533996357" height="9" fill="#d97706"/>
+<text x="465.8514533996357" y="117" font-family="Arial" font-size="10">0.414</text>
+<text x="30" y="150" font-family="Arial" font-size="14">Ontology Graph</text>
+<rect x="200" y="132" width="388.35810810810807" height="9" fill="#2563eb"/>
+<text x="593.3581081081081" y="140" font-family="Arial" font-size="10">0.616</text>
+<rect x="200" y="143" width="234.4054054054054" height="9" fill="#0d9488"/>
+<text x="439.4054054054054" y="151" font-family="Arial" font-size="10">0.372</text>
+<rect x="200" y="154" width="255.63097002524464" height="9" fill="#d97706"/>
+<text x="460.63097002524466" y="162" font-family="Arial" font-size="10">0.406</text>
+<text x="30" y="195" font-family="Arial" font-size="14">Result Graph</text>
+<rect x="200" y="177" width="385.80405405405406" height="9" fill="#2563eb"/>
+<text x="590.8040540540541" y="185" font-family="Arial" font-size="10">0.612</text>
+<rect x="200" y="188" width="222.3445945945946" height="9" fill="#0d9488"/>
+<text x="427.3445945945946" y="196" font-family="Arial" font-size="10">0.353</text>
+<rect x="200" y="199" width="249.51005487460074" height="9" fill="#d97706"/>
+<text x="454.51005487460077" y="207" font-family="Arial" font-size="10">0.396</text>
+<text x="30" y="240" font-family="Arial" font-size="14">Confidence Ontology</text>
+<rect x="200" y="222" width="388.35810810810807" height="9" fill="#2563eb"/>
+<text x="593.3581081081081" y="230" font-family="Arial" font-size="10">0.616</text>
+<rect x="200" y="233" width="240.50675675675674" height="9" fill="#0d9488"/>
+<text x="445.5067567567568" y="241" font-family="Arial" font-size="10">0.382</text>
+<rect x="200" y="244" width="260.8514533996357" height="9" fill="#d97706"/>
+<text x="465.8514533996357" y="252" font-family="Arial" font-size="10">0.414</text>
+<text x="30" y="285" font-family="Arial" font-size="14">Confidence Result</text>
+<rect x="200" y="267" width="388.35810810810807" height="9" fill="#2563eb"/>
+<text x="593.3581081081081" y="275" font-family="Arial" font-size="10">0.616</text>
+<rect x="200" y="278" width="239.08783783783784" height="9" fill="#0d9488"/>
+<text x="444.0878378378378" y="286" font-family="Arial" font-size="10">0.380</text>
+<rect x="200" y="289" width="260.1679952531946" height="9" fill="#d97706"/>
+<text x="465.1679952531946" y="297" font-family="Arial" font-size="10">0.413</text>
+</svg>

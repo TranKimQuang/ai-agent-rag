@@ -1,6 +1,80 @@
 # THEO DÕI TIẾN ĐỘ ĐỒ ÁN AI AGENT + RAG
 
-Cập nhật gần nhất: mốc đóng gói 24/12/2026
+Cập nhật gần nhất: mốc khóa kỹ thuật 27/12/2026
+
+### Chốt triển khai và kết quả thực nghiệm
+
+- [x] Giữ cấu hình Selective Ontology và Answer Agent đã khóa; final test 28 câu giữ nguyên.
+- [x] Tổng hợp đầy đủ các đối chứng hậu final, bao gồm cross-encoder, dataset-role, PPR, query-to-fact, ReLiK, Discourse/BGE, oracle, audit evidence và MiniCheck Claim Recall trong `FINAL_EXPERIMENT_SUMMARY.md` mục 11–14.
+- [x] Kiểm tra 332 test tự động và các checksum của artifact đã khóa.
+- [x] Kết luận: ranking là nút thắt chủ yếu trong mẫu development; ontology chưa chứng minh lợi ích khái quát ổn định. Các biến thể hậu final giữ ở phạm vi nghiên cứu.
+- [ ] Đồng bộ các kết luận mới vào bản báo cáo bàn giao, hoàn thành video demo và chuẩn bị bảo vệ.
+
+Các checklist cũ phía dưới ghi lại lịch sử nghiên cứu; mục nghiên cứu còn mở được đóng theo quyết định khóa kỹ thuật này.
+
+### Đồng bộ tài liệu và rà soát hướng nghiên cứu
+
+- [x] Đối chiếu lịch sử graph candidate retrieval v10/v11: đã có cả exact-only
+  và one-hop, kết quả validation không khái quát. Không triển khai trùng lặp.
+- [x] Đồng bộ `FINAL_EXPERIMENT_SUMMARY.md`, `PROJECT_FINISH_PLAN.md`,
+  `SELECTIVE_ONTOLOGY_METHOD.md` và README với kết quả cuối và trạng thái hiện hành.
+- [x] Chẩn đoán oracle trên artifact development v10 (74 câu): 22 câu Hybrid
+  không có gold trong Top-5, graph exact cứu 0; 4/22 có query concept, 6/22 có
+  gold concept và 0/22 có quan hệ query–gold. Oracle gold concept đạt Recall@5
+  0,7365 so với Hybrid 0,6164. Đây là giới hạn lạc quan dùng nhãn gold,
+  không phải kết quả retriever. Xem `evaluation/qasper_document_scoped_development_v10/ONTOLOGY_ORACLE_DIAGNOSTIC.md`.
+- [x] Audit định tính 16 ca thiếu gold concept: 10 câu hỏi về vai trò thực nghiệm
+  hoặc thực thể riêng của paper, 2 định nghĩa/ngữ cảnh miền, 4 ethics/workflow/error
+  analysis. Đây là phân loại sơ bộ của assistant, không xác nhận lỗi linker lịch sử.
+  So với audit v16/v17 đã có, điểm mới là giới hạn vào ca Hybrid zero-hit.
+  Xem `evaluation/qasper_document_scoped_development_v10/GOLD_CONCEPT_MISS_AUDIT.md`.
+- [x] Đo candidate pool hiện tại trên development v10 với threshold lịch sử:
+  Hybrid Top-20 có gold ở 68/74 câu; 16/22 câu Top-5 miss đã có gold trong
+  pool, 6 câu không có. Exact/one-hop graph và Result Graph không bổ sung gold
+  ngoài pool. Trong 22 ca miss, 6 có gold nối Result nhưng chỉ 1 được truy hồi
+  qua Result. Xem `evaluation/qasper_document_scoped_development_v10/CANDIDATE_PATH_DIAGNOSTIC.md`.
+- [ ] Phân tích sáu ca ngoài candidate pool và năm ca có Result edge nhưng
+  không được truy hồi, tách lỗi extraction, matching và truncation.
+- [x] Chạy baseline hiện tại trên development v10, 7 phương pháp và cùng index:
+  Hybrid / Selective đều đạt Recall/MRR/nDCG@5 0,6164/0,3818/0,4140;
+  gate bật 4/74 không đổi gold rank. Fixed chỉ tăng nDCG lên 0,4147;
+  Ontology Graph và Result Graph giảm MRR. Hit@20 của 5 biến thể Hybrid
+  cùng 69/74 với limit=20 (candidate pool mở rộng). Lưu JSON, CSV, biểu đồ
+  và cấu hình tại `evaluation/current_retrieval_development_v1/`.
+- [x] Thử fusion graph có bonus giới hạn 15% điểm Hybrid tối đa, nhân điểm
+  graph và độ liên quan văn bản, hợp nhất đường dẫn trùng theo điểm cao nhất.
+  Hai phương pháp thực nghiệm riêng đều qua kiểm thử retrieval (19 passed).
+  Development v10: confidence Ontology Graph hòa Hybrid; confidence Result
+  Graph đạt 0,6164/0,3795/0,4130 (Recall/MRR/nDCG@5), giảm số ca tụt hạng
+  12 xuống 3 so với Result Graph cũ, nhưng chưa vượt Hybrid. Giữ mặc định.
+  Artifact: `evaluation/confidence_graph_development_v1/`.
+- [x] Đối chứng ranking evidence cùng pool 20 trên 74 câu v10: cross-encoder
+  text-only tăng Recall/MRR/nDCG@5 từ 0,6164/0,3818/0,4140 lên
+  0,6455/0,3995/0,4537. Bổ sung tín hiệu ontology/Result path có cap 0,10
+  đạt 0,6428/0,3901/0,4469; so với cross-encoder riêng, 0 ca tăng gold rank,
+  2 ca giảm, 72 ca giữ nguyên. Hai biến thể dùng cùng điểm cross-encoder,
+  20 kiểm thử retrieval đạt. Giữ kết quả development, không chọn làm mặc định
+  và không thay final test. Artifact: `evaluation/evidence_ranking_development_v1/`.
+- [x] Audit hai regression dataset: model bị thưởng thay Dataset; phần Experimental
+  Setup bị loại khỏi Result indexing. Thử role-aware Dataset evidence độc lập,
+  chỉ dùng tên dataset từ section hoặc câu xác nhận sử dụng trong paper, tạo path
+  riêng không thay Result Graph. Replay 8/74 câu target trên pool đã khóa, khớp
+  cross-encoder Top-5 cũ cả 8; 66 câu còn lại giữ text-only. Recall/MRR/nDCG@5
+  toàn tập 0,6455/0,4025/0,4548 so với 0,6455/0,3995/0,4537; 2 ca tăng hạng,
+  0 ca xấu, không thêm gold hit Top-5. Cả 24 kiểm thử retrieval/dataset đạt.
+  Hạn chế: tên dataset có thể trùng alias hoặc nhầm descriptor ngôn ngữ.
+  Chưa chọn làm mặc định; cần validation paper-disjoint và audit path.
+  Artifact: `evaluation/dataset_role_evidence_replay_v1/`.
+- [x] Kiểm tra Dataset-role trên 20 paper mới, 20 câu, 1.027 chunk, loại
+  592 paper nguồn từng xuất hiện trong artifact cũ; khóa hash trước khi chạy.
+  Hybrid đạt 0,5075/0,4142/0,3680, cross-encoder 0,7092/0,6208/0,5481,
+  Dataset-role 0,7092/0,6458/0,5666 (Recall/MRR/nDCG@5). So với cross-encoder,
+  1 câu tăng hạng 2→1, 0 xấu, 19 giữ nguyên. Câu cải thiện hỏi domain của dataset,
+  cho thấy selector còn nhầm target dataset name với thuộc tính dataset.
+  Chưa đủ bằng chứng để chuyển mặc định; không tuning trên validation mới.
+  Artifact: `evaluation/dataset_role_evidence_validation_v1/`.
+- [ ] Đánh giá riêng độ đúng của role selector và tên/path trích xuất trên
+  development hoặc tập nhãn độc lập trước khi mở rộng sang Model/Method/Metric.
 
 ### Mốc 13–24/12/2026: Hoàn thiện báo cáo trước bảo vệ
 
@@ -1268,3 +1342,51 @@ Mỗi khi hoàn thành một phần:
   polling; bản ghi JSONL chỉ được chốt sau khi yêu cầu kết thúc.
 - [x] Chỉ triển khai nhóm thay đổi giao diện này sau khi hoàn tất lượt test PDF
   hiện tại và đã tổng hợp đủ lỗi, tránh sửa nhỏ lẻ theo từng câu.
+
+# Mốc 26/12/2026: passage-seeded Ontology candidate retrieval
+
+- [x] Tham khảo HippoRAG 2 (ICML 2025), Knowledge Guided Text Retrieval, LightRAG (EMNLP 2025) và G-Retriever (NeurIPS 2024). Chọn giả thuyết truyền điểm từ chunk Hybrid đã truy hồi qua RDF paper-scoped, có đối chứng adjacency và Hybrid mở rộng cùng ngân sách ứng viên.
+- [x] Development v10, 74 câu: Hybrid 20 + Ontology PPR + cùng cross-encoder đạt Recall@5 `0.6590`, MRR@5 `0.4041`, so với Hybrid 25 + cross-encoder `0.6441`, `0.3995`. Ontology trực tiếp thêm hai gold ID ngoài Hybrid 25 ở hai câu; một được đưa vào Top-5 (corpora, paper 1911.03154, qua Metric BLEU, hạng 3).
+- [x] Khóa phương pháp/hash dữ liệu và chạy một lần validation riêng 20 paper chưa dùng, 847 chunk/26 câu. Hybrid 25 và Ontology có Recall@5 cùng `0.6923`; Ontology MRR@5 `0.5699`, thấp hơn Hybrid `0.5718`. Ontology bổ sung một gold ID ngoài Hybrid 25 nhưng không vào Top-5; adjacency cũng tìm được ID đó. Kết quả chưa chứng minh lợi ích khái quát.
+- [x] Lưu protocol, kết quả từng câu và đường dẫn graph tại `evaluation/passage_seeded_ontology_development_v1/` và `evaluation/passage_seeded_ontology_validation_v1/`. Giữ cấu hình runtime và các kết quả final/held-out đã khóa.
+- [x] Pilot ReLiK reader-only trên 40 câu concept development v22: F1 0.0 (22 taxonomy candidates); positive control entity linking hoạt động, hai control NLP không liên kết được. Không tích hợp ReLiK; kết quả local tại workspace `evaluation/relik_concept_linking_pilot_v1/`.
+- [ ] Nếu tiếp tục mở rộng, ưu tiên index quan hệ/fact được chứng minh bằng đoạn văn trong từng paper và truy hồi trực tiếp theo predicate (query-to-fact), đo candidate recall trước fusion; không tiếp tục chỉnh PPR cap/hệ số trên validation đã mở.
+
+## Truy hồi trực tiếp query-to-fact (26/12/2026)
+
+- [x] Tạo index từ RDF hiện tại cho toàn bộ các câu hỏi, gồm Method, Model, Dataset, Metric, Result và concept mention; mỗi record có cạnh về chunk nguồn, không suy diễn metric-value pairing.
+- [x] Development 74 câu: Result-fact channel + cùng cross-encoder đạt candidate Recall `0.9624`, Recall@5 `0.6712`, MRR@5 `0.4176`; Hybrid 25 + cùng cross-encoder đạt `0.9387`, `0.6441`, `0.3995`. Tìm hai gold ngoài Hybrid 25 và đưa lên hạng 1/3; các fact khớp gián tiếp, chưa chứng minh hiểu predicate.
+- [x] Validation độc lập 20 paper mới, 28 câu, 1.077 chunk: Result-fact Recall@5 `0.5502`, Hybrid 25 `0.5859`. Không có gold mới do fact channel trực tiếp truy hồi; một gold đến từ text fallback. Chỉ 321/1.077 chunk có record RDF được lập chỉ mục. Negative result, không tích hợp mặc định.
+- [x] Lưu `evaluation/query_to_fact_development_v1/`, `evaluation/query_to_fact_validation_v1/`; hash protocol được khóa. Không mở final hoặc held-out để tuning.
+- [ ] Nếu tiếp tục, đánh giá độ bao phủ và độ đúng fact có trích dẫn từ đoạn nguồn trên development trước khi tăng ứng viên theo graph. Tập trung vào chất lượng tri thức theo paper, vẫn duy trì Hybrid cho toàn bộ dạng câu hỏi.
+
+## Chẩn đoán nguyên nhân Ontology (26/12/2026)
+
+- [x] Dùng Graphify tra code index/ranker/fact; đối chiếu concept-linking v19 (recall 40%, F1 51,61%), pilot Result v2.3 (recall 33,33%, F1 50%, human-reviewed có gợi ý AI) và fact index validation (321/1.077 chunk, không có gold mới do fact channel trực tiếp tìm).
+- [x] Chạy oracle development 74 câu: Hybrid 25 + cross-encoder Recall@5 `0.6441` (54/74 hit); thêm mọi gold ngoài candidate pool nhưng giữ ranker đạt `0.6847` (57/74); oracle xếp hạng trong pool hiện có đạt `0.9297` (70/74); oracle đầy đủ `0.9910` (74/74). Đây là chẩn đoán giả lập dùng gold ID, không phải kết quả phương pháp triển khai.
+- [x] 16/20 câu Top-5 zero-hit đã có gold trong pool; chỉ 4 không có gold nào trong pool. Xếp hạng/chọn evidence là nút thắt lớn hơn candidate recall trên development này. Lưu `evaluation/ontology_root_cause_development_v1/`.
+- [x] Dừng vòng lặp thử các biến thể Ontology retrieval/fusion theo cấu hình hiện tại. Giữ phương pháp khóa, kết quả âm và báo cáo trung thực; không sửa theo final/held-out.
+
+## Mốc 27/12/2026: Discourse Ontology + BGE reranker
+
+- [x] Dùng Graphify xác định điểm scoring, tạo schema thử nghiệm 10 vai trò discourse gắn với heading, paper/section/chunk và chỉ bổ sung label vào input reranker. Không thay đổi citation, text gốc hoặc runtime mặc định.
+- [x] Cài BAAI/bge-reranker-base và PyTorch CUDA riêng; GTX 1650 hoạt động FP32, không thay đổi PyTorch CPU của app. Smoke BGE 25 pair: CPU 5,58s, GPU 1,10s.
+- [x] So sánh 4 phương pháp trên cùng Hybrid pool 25; development 74 câu và paper-disjoint replay 28 câu (đã mở trước đó). GPU MiniLM tái lập đúng toàn bộ 102 ranking CPU cũ.
+- [x] Recall@5 development: MiniLM `0.6441`, MiniLM+discourse `0.6144`, BGE `0.5525`, BGE+discourse `0.5331`. Replay: `0.5859`, `0.5085`, `0.5986`, `0.5629`. BGE riêng tăng MRR replay, giảm development; thêm discourse giảm Recall@5 ở cả hai model và hai tập. Không có bằng chứng cải thiện ổn định.
+- [x] Lưu đầy đủ `evaluation/discourse_reranking_pilot_v1/`. Giữ cấu hình production và final/held-out đã khóa. Không tiếp tục tuning role prefix theo các kết quả đã xem.
+
+## Chẩn đoán nhãn evidence QASPER (27/12/2026)
+
+- [x] Rà soát 16 câu development có gold trong Hybrid-25 nhưng không xuất hiện Top-5. Đối chiếu answer annotation gốc và 80 đoạn truy hồi. AI-assisted review: 6 có evidence thay thế hỗ trợ trực tiếp, 1 có khả năng tương đương khi ghép đoạn, 4 hỗ trợ một phần, 1 cách hiểu khác, 1 reference chưa rõ, 2 không hỗ trợ, 1 thiếu evidence bảng do converter bỏ `FLOAT SELECTED` (case 10 cũng có table bị bỏ nhưng paragraph thay thế đủ cho yes/no).
+- [x] Ghi nhận strict ID-match có thể đánh giá thấp hệ thống; chỉ minh họa Hit@5 `54/74` → `60/74` nếu xác nhận sáu alternative. Không đổi gold, không gọi đây là Recall@5 hoặc human gold. Artifact `evaluation/qasper_evidence_label_audit_v1/`.
+
+## Đánh giá evidence theo mức hỗ trợ câu trả lời (27/12/2026)
+
+- [x] Chọn mẫu phân tầng 40/74 câu development v10: toàn bộ 20 strict-ID misses, và 20/54 strict hits chọn random seed 20261227. Đối chiếu annotation QASPER gốc và Top-5, kế thừa 16 case audit trước, bổ sung 24 case. Dùng Graphify tra luồng ranking.
+- [x] AI-assisted review: trong nhóm strict misses 7/20 đủ hỗ trợ đáp án, 1 probable, 5 partial, 1 alternative interpretation, 1 unclear, 5 none. Nhóm strict hits 11/20 đủ hỗ trợ, 2 probable, 5 partial, 2 unclear. Ước lượng phân tầng cho 74 câu: sufficient `49.6%`, sufficient/probable `58.2%`, sufficient/probable/partial `83.2%`; official ID Hit@5 `73.0%`. Đây là các phép đo khác nhau, không sửa gold/không thay thế kết quả chính thức.
+- [x] Case corpora trước đây Ontology cứu đúng gold ID nhưng Hybrid/MiniLM rank 1 đã có đoạn khác liệt kê đủ tên corpora; không tuyên bố Ontology mới làm câu này answerable. Lưu `evaluation/qasper_support_aware_audit_v1/` và giữ kết quả final/held-out đã khóa.
+
+## MiniCheck Claim Recall (hoàn thành)
+
+- [x] Chấm local MiniCheck-DeBERTa-v3-Large trên 74 development và 28 paper-disjoint replay, 231 claim được chuyển từ reference QASPER; cùng tập Top-5 đã lưu. Hybrid và Selective Ontology macro recall giống nhau `0.6145`; Hybrid 25+cross-encoder `0.6185` vs Result fact `0.6275` (1 win, 73 ties, 2 claim AS Reader/GA Reader, complete support đều 40/74). Replay `0.7369` và 19/28 complete ở cả hai, không có cải thiện lặp lại.
+- [x] Lưu `evaluation/minicheck_claim_recall_v1/`; không thay đổi metric chính thức, code runtime hay final/held-out. Gold control và so sánh AI audit cho thấy bộ chấm tự động còn giới hạn, chưa có hiệu chỉnh người chấm độc lập.

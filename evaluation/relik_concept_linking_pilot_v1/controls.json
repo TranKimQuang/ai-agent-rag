@@ -1,0 +1,44 @@
+[
+  {
+    "text": "Michael Jordan was one of the best players in the NBA.",
+    "candidates": [
+      "Michael Jordan",
+      "National Basketball Association",
+      "Walter Jordan",
+      "Jordan",
+      "50 Greatest Players in NBA History"
+    ],
+    "spans": [
+      {
+        "start": 0,
+        "end": 14,
+        "label": "Michael Jordan",
+        "text": "Michael Jordan"
+      },
+      {
+        "start": 50,
+        "end": 53,
+        "label": "National Basketball Association",
+        "text": "NBA"
+      }
+    ]
+  },
+  {
+    "text": "We use sentiment analysis and natural language processing.",
+    "candidates": [
+      "Sentiment analysis",
+      "Natural language processing",
+      "Question answering"
+    ],
+    "spans": []
+  },
+  {
+    "text": "The model uses open information extraction and question answering.",
+    "candidates": [
+      "Open information extraction",
+      "Question answering",
+      "Entity linking"
+    ],
+    "spans": []
+  }
+]

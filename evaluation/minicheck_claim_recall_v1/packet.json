@@ -1,0 +1,5214 @@
+{
+  "development": {
+    "dataset_path": "qasper_document_scoped_development_v10/qasper_development.json",
+    "dataset_sha256": "64708249727afe4264dacafd34d315a4d645573b67ff1bb9559fa1c9b9f5815a",
+    "rows": [
+      {
+        "index": 1,
+        "question_id": "bdc6664cec2b94b0b3769bc70a60914795f39574",
+        "paper": "1907.08501",
+        "question": "How do they measure performance?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "average INLINEFORM0 , INLINEFORM1 , and INLINEFORM2 values"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1907.08501:s4:p5"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1907.08501:s4:p4",
+            "qasper:1907.08501:s0:p3",
+            "qasper:1907.08501:s4:p3",
+            "qasper:1907.08501:s5:p0",
+            "qasper:1907.08501:s6:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1907.08501:s4:p4",
+            "qasper:1907.08501:s0:p3",
+            "qasper:1907.08501:s4:p3",
+            "qasper:1907.08501:s5:p0",
+            "qasper:1907.08501:s6:p0"
+          ],
+          "hybrid": [
+            "qasper:1907.08501:s0:p2",
+            "qasper:1907.08501:s4:p0",
+            "qasper:1907.08501:s1:p1",
+            "qasper:1907.08501:s4:p4",
+            "qasper:1907.08501:s1:p2"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1907.08501:s0:p2",
+            "qasper:1907.08501:s4:p0",
+            "qasper:1907.08501:s5:p0",
+            "qasper:1907.08501:s1:p1",
+            "qasper:1907.08501:s4:p4"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1907.08501:s0:p2",
+            "qasper:1907.08501:s4:p0",
+            "qasper:1907.08501:s1:p1",
+            "qasper:1907.08501:s4:p4",
+            "qasper:1907.08501:s1:p2"
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "question_id": "9653c89a93ac5c717a0a26cf80e9aa98a5ccf910",
+        "paper": "1907.08501",
+        "question": "Which four QA systems do they use?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "WDAqua BIBREF0 , QAKiS BIBREF7 , gAnswer BIBREF6 and Platypus BIBREF8"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1907.08501:s4:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1907.08501:s3:p0",
+            "qasper:1907.08501:s1:p3",
+            "qasper:1907.08501:s4:p2",
+            "qasper:1907.08501:s6:p0",
+            "qasper:1907.08501:s1:p4"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1907.08501:s3:p0",
+            "qasper:1907.08501:s1:p3",
+            "qasper:1907.08501:s4:p2",
+            "qasper:1907.08501:s6:p0",
+            "qasper:1907.08501:s1:p4"
+          ],
+          "hybrid": [
+            "qasper:1907.08501:s1:p3",
+            "qasper:1907.08501:s3:p0",
+            "qasper:1907.08501:s0:p2",
+            "qasper:1907.08501:s1:p4",
+            "qasper:1907.08501:s1:p2"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1907.08501:s1:p3",
+            "qasper:1907.08501:s3:p0",
+            "qasper:1907.08501:s1:p4",
+            "qasper:1907.08501:s1:p2",
+            "qasper:1907.08501:s4:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1907.08501:s1:p3",
+            "qasper:1907.08501:s3:p0",
+            "qasper:1907.08501:s0:p2",
+            "qasper:1907.08501:s1:p4",
+            "qasper:1907.08501:s1:p2"
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "question_id": "412aff0b2113b7d61c914edf90b90f2994390088",
+        "paper": "1907.08501",
+        "question": "Do they test performance of their approaches using human judgements?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1907.08501:s4:p4",
+          "qasper:1907.08501:s4:p5"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1907.08501:s4:p3",
+            "qasper:1907.08501:s5:p5",
+            "qasper:1907.08501:s5:p1",
+            "qasper:1907.08501:s5:p3",
+            "qasper:1907.08501:s0:p3"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1907.08501:s4:p3",
+            "qasper:1907.08501:s5:p5",
+            "qasper:1907.08501:s5:p1",
+            "qasper:1907.08501:s5:p3",
+            "qasper:1907.08501:s0:p3"
+          ],
+          "hybrid": [
+            "qasper:1907.08501:s5:p5",
+            "qasper:1907.08501:s5:p1",
+            "qasper:1907.08501:s6:p0",
+            "qasper:1907.08501:s4:p3",
+            "qasper:1907.08501:s0:p2"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1907.08501:s5:p5",
+            "qasper:1907.08501:s5:p1",
+            "qasper:1907.08501:s6:p0",
+            "qasper:1907.08501:s4:p3",
+            "qasper:1907.08501:s0:p2"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1907.08501:s5:p5",
+            "qasper:1907.08501:s5:p1",
+            "qasper:1907.08501:s6:p0",
+            "qasper:1907.08501:s4:p3",
+            "qasper:1907.08501:s0:p2"
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "question_id": "a779d452d11f368c66f7b51f7190d0fe9402f505",
+        "paper": "1812.02802",
+        "question": "How many parameters does the presented model have?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "(infixes 700K, 318K, and 40K) each representing the number of approximate parameters"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1812.02802:s7:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1812.02802:s7:p0",
+            "qasper:1812.02802:s6:p0",
+            "qasper:1812.02802:s9:p0",
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s2:p3"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1812.02802:s7:p0",
+            "qasper:1812.02802:s6:p0",
+            "qasper:1812.02802:s9:p0",
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s2:p3"
+          ],
+          "hybrid": [
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s7:p0",
+            "qasper:1812.02802:s2:p2",
+            "qasper:1812.02802:s6:p0",
+            "qasper:1812.02802:s9:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s7:p0",
+            "qasper:1812.02802:s2:p2",
+            "qasper:1812.02802:s6:p0",
+            "qasper:1812.02802:s9:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s7:p0",
+            "qasper:1812.02802:s2:p2",
+            "qasper:1812.02802:s6:p0",
+            "qasper:1812.02802:s9:p0"
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "question_id": "cdc5a998cb73262594cdae1dda49576044da3d3d",
+        "paper": "1812.02802",
+        "question": "How do they measure the quality of detection?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "We evaluate the false-reject (FR) and false-accept (FA) tradeoff across several end-to-end models of distinct sizes and computational complexities."
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1812.02802:s9:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1812.02802:s0:p0",
+            "qasper:1812.02802:s0:p2",
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s9:p0",
+            "qasper:1812.02802:s4:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1812.02802:s0:p0",
+            "qasper:1812.02802:s0:p2",
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s9:p0",
+            "qasper:1812.02802:s4:p0"
+          ],
+          "hybrid": [
+            "qasper:1812.02802:s0:p0",
+            "qasper:1812.02802:s0:p1",
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s0:p2",
+            "qasper:1812.02802:s9:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1812.02802:s0:p0",
+            "qasper:1812.02802:s0:p1",
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s0:p2",
+            "qasper:1812.02802:s9:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1812.02802:s0:p0",
+            "qasper:1812.02802:s0:p1",
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s0:p2",
+            "qasper:1812.02802:s9:p0"
+          ]
+        }
+      },
+      {
+        "index": 6,
+        "question_id": "1383ddd4619cf81227c72f3d9f30c10c47a0cdad",
+        "paper": "1812.02802",
+        "question": "What previous approaches are considered?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "Our baseline system (Baseline_1850K) is taken from BIBREF13 . "
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1812.02802:s6:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s0:p1",
+            "qasper:1812.02802:s2:p2",
+            "qasper:1812.02802:s9:p0",
+            "qasper:1812.02802:s2:p3"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s0:p1",
+            "qasper:1812.02802:s2:p2",
+            "qasper:1812.02802:s9:p0",
+            "qasper:1812.02802:s2:p3"
+          ],
+          "hybrid": [
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s0:p1",
+            "qasper:1812.02802:s2:p3",
+            "qasper:1812.02802:s3:p2",
+            "qasper:1812.02802:s6:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s0:p1",
+            "qasper:1812.02802:s2:p3",
+            "qasper:1812.02802:s3:p2",
+            "qasper:1812.02802:s6:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1812.02802:s10:p0",
+            "qasper:1812.02802:s0:p1",
+            "qasper:1812.02802:s2:p3",
+            "qasper:1812.02802:s3:p2",
+            "qasper:1812.02802:s6:p0"
+          ]
+        }
+      },
+      {
+        "index": 7,
+        "question_id": "dbf606cb6fc1d070418cc25e38ae57bbbb7087a0",
+        "paper": "1911.06171",
+        "question": "Which future direction in NLG are discussed?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "1) How to introduce unsupervised pre-training into NLG tasks with cross-modal context?",
+              "2) How to design a generic pre-training algorithm to fit a wide range of NLG tasks?",
+              "3) How to reduce the computing resources required for large-scale pre-training?",
+              "4) What aspect of knowledge do the pre-trained models provide for better language generation?"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1911.06171:s13:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1911.06171:s13:p2",
+            "qasper:1911.06171:s13:p1",
+            "qasper:1911.06171:s13:p3",
+            "qasper:1911.06171:s13:p0",
+            "qasper:1911.06171:s13:p4"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1911.06171:s13:p2",
+            "qasper:1911.06171:s13:p1",
+            "qasper:1911.06171:s13:p3",
+            "qasper:1911.06171:s13:p0",
+            "qasper:1911.06171:s13:p4"
+          ],
+          "hybrid": [
+            "qasper:1911.06171:s13:p0",
+            "qasper:1911.06171:s13:p2",
+            "qasper:1911.06171:s13:p1",
+            "qasper:1911.06171:s2:p0",
+            "qasper:1911.06171:s14:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1911.06171:s13:p0",
+            "qasper:1911.06171:s13:p2",
+            "qasper:1911.06171:s13:p1",
+            "qasper:1911.06171:s2:p0",
+            "qasper:1911.06171:s14:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1911.06171:s13:p0",
+            "qasper:1911.06171:s13:p2",
+            "qasper:1911.06171:s13:p1",
+            "qasper:1911.06171:s2:p0",
+            "qasper:1911.06171:s14:p0"
+          ]
+        }
+      },
+      {
+        "index": 8,
+        "question_id": "9651fbd887439bf12590244c75e714f15f50f73d",
+        "paper": "1911.06171",
+        "question": "What experimental phenomena are presented?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "The advantage of pre-training gradually diminishes with the increase of labeled data",
+              "Fixed representations yield better results than fine-tuning in some cases",
+              "pre-training the Seq2Seq encoder outperforms pre-training the decoder"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p1",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p3"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1911.06171:s12:p0",
+            "qasper:1911.06171:s12:p4",
+            "qasper:1911.06171:s12:p2",
+            "qasper:1911.06171:s12:p5",
+            "qasper:1911.06171:s12:p3"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1911.06171:s12:p0",
+            "qasper:1911.06171:s12:p4",
+            "qasper:1911.06171:s12:p2",
+            "qasper:1911.06171:s12:p5",
+            "qasper:1911.06171:s12:p3"
+          ],
+          "hybrid": [
+            "qasper:1911.06171:s12:p0",
+            "qasper:1911.06171:s12:p2",
+            "qasper:1911.06171:s0:p3",
+            "qasper:1911.06171:s12:p5",
+            "qasper:1911.06171:s12:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1911.06171:s12:p0",
+            "qasper:1911.06171:s12:p2",
+            "qasper:1911.06171:s0:p3",
+            "qasper:1911.06171:s12:p5",
+            "qasper:1911.06171:s12:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1911.06171:s12:p0",
+            "qasper:1911.06171:s12:p2",
+            "qasper:1911.06171:s0:p3",
+            "qasper:1911.06171:s12:p5",
+            "qasper:1911.06171:s12:p1"
+          ]
+        }
+      },
+      {
+        "index": 9,
+        "question_id": "1fd969f53bc714d9b5e6604a7780cbd6b12fd616",
+        "paper": "1911.06171",
+        "question": "How strategy-based methods handle obstacles in NLG?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "fine-tuning schedules that elaborately design the control of learning rates for optimization",
+              "proxy tasks that leverage labeled data to help the pre-trained model better fit the target data distribution",
+              "knowledge distillation approaches that ditch the paradigm of initialization with pre-trained parameters by adopting the pre-trained model as a teacher network"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1911.06171:s0:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1911.06171:s9:p1",
+            "qasper:1911.06171:s11:p0",
+            "qasper:1911.06171:s0:p3",
+            "qasper:1911.06171:s14:p0",
+            "qasper:1911.06171:s3:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1911.06171:s9:p1",
+            "qasper:1911.06171:s11:p0",
+            "qasper:1911.06171:s0:p3",
+            "qasper:1911.06171:s14:p0",
+            "qasper:1911.06171:s3:p0"
+          ],
+          "hybrid": [
+            "qasper:1911.06171:s11:p0",
+            "qasper:1911.06171:s0:p2",
+            "qasper:1911.06171:s13:p0",
+            "qasper:1911.06171:s10:p6",
+            "qasper:1911.06171:s9:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1911.06171:s11:p0",
+            "qasper:1911.06171:s0:p2",
+            "qasper:1911.06171:s13:p0",
+            "qasper:1911.06171:s10:p6",
+            "qasper:1911.06171:s9:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1911.06171:s11:p0",
+            "qasper:1911.06171:s0:p2",
+            "qasper:1911.06171:s13:p0",
+            "qasper:1911.06171:s10:p6",
+            "qasper:1911.06171:s9:p1"
+          ]
+        }
+      },
+      {
+        "index": 10,
+        "question_id": "cd37ad149d500e1c7d2de9de1f4bae8dcc443a72",
+        "paper": "1911.06171",
+        "question": "How architecture-based method handle obstacles in NLG?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "task-specific architecture during pre-training (task-specific methods)",
+              "aim at building a general pre-training architecture to fit all downstream tasks (task-agnostic methods)"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1911.06171:s0:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1911.06171:s3:p0",
+            "qasper:1911.06171:s11:p0",
+            "qasper:1911.06171:s0:p3",
+            "qasper:1911.06171:s14:p0",
+            "qasper:1911.06171:s0:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1911.06171:s3:p0",
+            "qasper:1911.06171:s11:p0",
+            "qasper:1911.06171:s0:p3",
+            "qasper:1911.06171:s14:p0",
+            "qasper:1911.06171:s0:p2"
+          ],
+          "hybrid": [
+            "qasper:1911.06171:s11:p0",
+            "qasper:1911.06171:s13:p0",
+            "qasper:1911.06171:s3:p0",
+            "qasper:1911.06171:s0:p2",
+            "qasper:1911.06171:s0:p3"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1911.06171:s11:p0",
+            "qasper:1911.06171:s13:p0",
+            "qasper:1911.06171:s3:p0",
+            "qasper:1911.06171:s0:p2",
+            "qasper:1911.06171:s0:p3"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1911.06171:s11:p0",
+            "qasper:1911.06171:s13:p0",
+            "qasper:1911.06171:s3:p0",
+            "qasper:1911.06171:s0:p2",
+            "qasper:1911.06171:s0:p3"
+          ]
+        }
+      },
+      {
+        "index": 11,
+        "question_id": "df8cc1f395486a12db98df805248eb37c087458b",
+        "paper": "1812.06705",
+        "question": "On what datasets is the new model evaluated on?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "SST (Stanford Sentiment Treebank)",
+              "Subj (Subjectivity dataset)",
+              "MPQA Opinion Corpus",
+              "RT is another movie review sentiment dataset",
+              "TREC is a dataset for classification of the six question types"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1812.06705:s7:p1",
+          "qasper:1812.06705:s7:p2",
+          "qasper:1812.06705:s7:p3",
+          "qasper:1812.06705:s7:p4",
+          "qasper:1812.06705:s7:p5"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1812.06705:s5:p1",
+            "qasper:1812.06705:s6:p0",
+            "qasper:1812.06705:s7:p0",
+            "qasper:1812.06705:s8:p6",
+            "qasper:1812.06705:s7:p5"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1812.06705:s5:p1",
+            "qasper:1812.06705:s6:p0",
+            "qasper:1812.06705:s7:p0",
+            "qasper:1812.06705:s8:p6",
+            "qasper:1812.06705:s7:p5"
+          ],
+          "hybrid": [
+            "qasper:1812.06705:s7:p5",
+            "qasper:1812.06705:s7:p0",
+            "qasper:1812.06705:s7:p2",
+            "qasper:1812.06705:s0:p1",
+            "qasper:1812.06705:s8:p6"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1812.06705:s7:p5",
+            "qasper:1812.06705:s7:p0",
+            "qasper:1812.06705:s7:p2",
+            "qasper:1812.06705:s0:p1",
+            "qasper:1812.06705:s8:p6"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1812.06705:s7:p5",
+            "qasper:1812.06705:s7:p0",
+            "qasper:1812.06705:s7:p2",
+            "qasper:1812.06705:s0:p1",
+            "qasper:1812.06705:s8:p6"
+          ]
+        }
+      },
+      {
+        "index": 12,
+        "question_id": "de2d33760dc05f9d28e9dabc13bab2b3264cadb7",
+        "paper": "1812.06705",
+        "question": "Does the new objective perform better than the original objective bert is trained on?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1812.06705:s8:p6"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1812.06705:s0:p3",
+            "qasper:1812.06705:s0:p2",
+            "qasper:1812.06705:s4:p2",
+            "qasper:1812.06705:s6:p0",
+            "qasper:1812.06705:s5:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1812.06705:s0:p3",
+            "qasper:1812.06705:s0:p2",
+            "qasper:1812.06705:s4:p2",
+            "qasper:1812.06705:s6:p0",
+            "qasper:1812.06705:s5:p0"
+          ],
+          "hybrid": [
+            "qasper:1812.06705:s6:p0",
+            "qasper:1812.06705:s4:p3",
+            "qasper:1812.06705:s5:p0",
+            "qasper:1812.06705:s8:p7",
+            "qasper:1812.06705:s4:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1812.06705:s6:p0",
+            "qasper:1812.06705:s4:p3",
+            "qasper:1812.06705:s5:p0",
+            "qasper:1812.06705:s8:p7",
+            "qasper:1812.06705:s4:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1812.06705:s6:p0",
+            "qasper:1812.06705:s4:p3",
+            "qasper:1812.06705:s5:p0",
+            "qasper:1812.06705:s8:p7",
+            "qasper:1812.06705:s4:p0"
+          ]
+        }
+      },
+      {
+        "index": 13,
+        "question_id": "6333845facb22f862ffc684293eccc03002a4830",
+        "paper": "1812.06705",
+        "question": "Do the authors report performance of conditional bert on tasks without data augmentation?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1812.06705:s8:p6"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1812.06705:s8:p7",
+            "qasper:1812.06705:s8:p6",
+            "qasper:1812.06705:s10:p0",
+            "qasper:1812.06705:s0:p3",
+            "qasper:1812.06705:s8:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1812.06705:s8:p7",
+            "qasper:1812.06705:s8:p6",
+            "qasper:1812.06705:s10:p0",
+            "qasper:1812.06705:s0:p3",
+            "qasper:1812.06705:s8:p0"
+          ],
+          "hybrid": [
+            "qasper:1812.06705:s8:p7",
+            "qasper:1812.06705:s10:p0",
+            "qasper:1812.06705:s8:p6",
+            "qasper:1812.06705:s0:p3",
+            "qasper:1812.06705:s8:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1812.06705:s8:p7",
+            "qasper:1812.06705:s10:p0",
+            "qasper:1812.06705:s8:p6",
+            "qasper:1812.06705:s0:p3",
+            "qasper:1812.06705:s8:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1812.06705:s8:p7",
+            "qasper:1812.06705:s10:p0",
+            "qasper:1812.06705:s8:p6",
+            "qasper:1812.06705:s0:p3",
+            "qasper:1812.06705:s8:p0"
+          ]
+        }
+      },
+      {
+        "index": 14,
+        "question_id": "c4a6b727769328333bb48d59d3fc4036a084875d",
+        "paper": "1808.09920",
+        "question": "What baseline did they compare Entity-GCN to?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "Human, FastQA, BiDAF, Coref-GRU, MHPGM, Weaver / Jenga, MHQA-GRN",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1808.09920:s7:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1808.09920:s7:p1",
+            "qasper:1808.09920:s0:p6",
+            "qasper:1808.09920:s7:p0",
+            "qasper:1808.09920:s8:p2",
+            "qasper:1808.09920:s9:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1808.09920:s7:p1",
+            "qasper:1808.09920:s0:p6",
+            "qasper:1808.09920:s7:p0",
+            "qasper:1808.09920:s8:p2",
+            "qasper:1808.09920:s9:p2"
+          ],
+          "hybrid": [
+            "qasper:1808.09920:s7:p1",
+            "qasper:1808.09920:s13:p0",
+            "qasper:1808.09920:s7:p0",
+            "qasper:1808.09920:s1:p0",
+            "qasper:1808.09920:s8:p4"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1808.09920:s7:p1",
+            "qasper:1808.09920:s13:p0",
+            "qasper:1808.09920:s7:p0",
+            "qasper:1808.09920:s1:p0",
+            "qasper:1808.09920:s8:p4"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1808.09920:s7:p1",
+            "qasper:1808.09920:s13:p0",
+            "qasper:1808.09920:s7:p0",
+            "qasper:1808.09920:s1:p0",
+            "qasper:1808.09920:s8:p4"
+          ]
+        }
+      },
+      {
+        "index": 15,
+        "question_id": "93e8ce62361b9f687d5200d2e26015723721a90f",
+        "paper": "1808.09920",
+        "question": "Did they use a relation extraction method to construct the edges in the graph?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": false,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1808.09920:s3:p4"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1808.09920:s8:p4",
+            "qasper:1808.09920:s0:p3",
+            "qasper:1808.09920:s8:p3",
+            "qasper:1808.09920:s11:p0",
+            "qasper:1808.09920:s3:p4"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1808.09920:s8:p4",
+            "qasper:1808.09920:s0:p3",
+            "qasper:1808.09920:s8:p3",
+            "qasper:1808.09920:s11:p0",
+            "qasper:1808.09920:s3:p4"
+          ],
+          "hybrid": [
+            "qasper:1808.09920:s8:p4",
+            "qasper:1808.09920:s0:p3",
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s11:p0",
+            "qasper:1808.09920:s3:p5"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1808.09920:s8:p4",
+            "qasper:1808.09920:s0:p3",
+            "qasper:1808.09920:s11:p0",
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s3:p5"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1808.09920:s8:p4",
+            "qasper:1808.09920:s0:p3",
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s11:p0",
+            "qasper:1808.09920:s3:p5"
+          ]
+        }
+      },
+      {
+        "index": 16,
+        "question_id": "d05d667822cb49cefd03c24a97721f1fe9dc0f4c",
+        "paper": "1808.09920",
+        "question": "How did they get relations between mentions?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "Assign a value to the relation based on whether mentions occur in the same document, if mentions are identical, or if mentions are in the same coreference chain.",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1808.09920:s3:p4"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1808.09920:s8:p5",
+            "qasper:1808.09920:s10:p0",
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s8:p3",
+            "qasper:1808.09920:s3:p6"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1808.09920:s8:p5",
+            "qasper:1808.09920:s10:p0",
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s8:p3",
+            "qasper:1808.09920:s3:p6"
+          ],
+          "hybrid": [
+            "qasper:1808.09920:s8:p5",
+            "qasper:1808.09920:s10:p0",
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s0:p3",
+            "qasper:1808.09920:s3:p3"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1808.09920:s8:p5",
+            "qasper:1808.09920:s10:p0",
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s0:p3",
+            "qasper:1808.09920:s3:p3"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1808.09920:s8:p5",
+            "qasper:1808.09920:s10:p0",
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s0:p3",
+            "qasper:1808.09920:s3:p3"
+          ]
+        }
+      },
+      {
+        "index": 17,
+        "question_id": "2a1e6a69e06da2328fc73016ee057378821e0754",
+        "paper": "1808.09920",
+        "question": "How did they detect entity mentions?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "Exact matches to the entity string and predictions from a coreference resolution system",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s3:p1",
+          "qasper:1808.09920:s3:p2",
+          "qasper:1808.09920:s3:p3"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s3:p0",
+            "qasper:1808.09920:s8:p7",
+            "qasper:1808.09920:s1:p0",
+            "qasper:1808.09920:s3:p6"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s3:p0",
+            "qasper:1808.09920:s8:p7",
+            "qasper:1808.09920:s1:p0",
+            "qasper:1808.09920:s3:p6"
+          ],
+          "hybrid": [
+            "qasper:1808.09920:s3:p3",
+            "qasper:1808.09920:s1:p0",
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s3:p1",
+            "qasper:1808.09920:s8:p7"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1808.09920:s3:p3",
+            "qasper:1808.09920:s1:p0",
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s3:p1",
+            "qasper:1808.09920:s8:p7"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1808.09920:s3:p3",
+            "qasper:1808.09920:s1:p0",
+            "qasper:1808.09920:s3:p4",
+            "qasper:1808.09920:s3:p1",
+            "qasper:1808.09920:s8:p7"
+          ]
+        }
+      },
+      {
+        "index": 18,
+        "question_id": "22c36082b00f677e054f0f0395ed685808965a02",
+        "paper": "1910.10408",
+        "question": "Do they conduct any human evaluation?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1910.10408:s0:p4"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.10408:s15:p0",
+            "qasper:1910.10408:s15:p1",
+            "qasper:1910.10408:s9:p2",
+            "qasper:1910.10408:s11:p1",
+            "qasper:1910.10408:s11:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.10408:s15:p0",
+            "qasper:1910.10408:s15:p1",
+            "qasper:1910.10408:s9:p2",
+            "qasper:1910.10408:s11:p1",
+            "qasper:1910.10408:s11:p0"
+          ],
+          "hybrid": [
+            "qasper:1910.10408:s15:p0",
+            "qasper:1910.10408:s15:p1",
+            "qasper:1910.10408:s11:p1",
+            "qasper:1910.10408:s0:p1",
+            "qasper:1910.10408:s11:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.10408:s15:p0",
+            "qasper:1910.10408:s15:p1",
+            "qasper:1910.10408:s11:p1",
+            "qasper:1910.10408:s0:p1",
+            "qasper:1910.10408:s11:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.10408:s15:p0",
+            "qasper:1910.10408:s15:p1",
+            "qasper:1910.10408:s11:p1",
+            "qasper:1910.10408:s0:p1",
+            "qasper:1910.10408:s11:p0"
+          ]
+        }
+      },
+      {
+        "index": 19,
+        "question_id": "85a7dbf6c2e21bfb7a3a938381890ac0ec2a19e0",
+        "paper": "1910.10408",
+        "question": "What dataset do they use for experiments?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "English$\\rightarrow $Italian/German portions of the MuST-C corpus",
+              "As additional data, we use a mix of public and proprietary data for about 16 million sentence pairs for English-Italian (En-It) and $4.4$ million WMT14 sentence pairs for the English-German (En-De)"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1910.10408:s9:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.10408:s9:p0",
+            "qasper:1910.10408:s12:p0",
+            "qasper:1910.10408:s9:p2",
+            "qasper:1910.10408:s9:p1",
+            "qasper:1910.10408:s10:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.10408:s9:p0",
+            "qasper:1910.10408:s12:p0",
+            "qasper:1910.10408:s9:p2",
+            "qasper:1910.10408:s9:p1",
+            "qasper:1910.10408:s10:p1"
+          ],
+          "hybrid": [
+            "qasper:1910.10408:s12:p0",
+            "qasper:1910.10408:s11:p0",
+            "qasper:1910.10408:s9:p2",
+            "qasper:1910.10408:s9:p0",
+            "qasper:1910.10408:s9:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.10408:s12:p0",
+            "qasper:1910.10408:s11:p0",
+            "qasper:1910.10408:s9:p2",
+            "qasper:1910.10408:s9:p0",
+            "qasper:1910.10408:s9:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.10408:s12:p0",
+            "qasper:1910.10408:s11:p0",
+            "qasper:1910.10408:s9:p2",
+            "qasper:1910.10408:s9:p0",
+            "qasper:1910.10408:s9:p1"
+          ]
+        }
+      },
+      {
+        "index": 20,
+        "question_id": "90bc60320584ebba11af980ed92a309f0c1b5507",
+        "paper": "1910.10408",
+        "question": "How do they enrich the positional embedding with length information",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "They introduce new trigonometric encoding which besides information about position uses additional length information (abs or relative).",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1910.10408:s6:p0",
+          "qasper:1910.10408:s6:p1",
+          "qasper:1910.10408:s6:p2",
+          "qasper:1910.10408:s6:p3"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.10408:s0:p3",
+            "qasper:1910.10408:s3:p0",
+            "qasper:1910.10408:s2:p0",
+            "qasper:1910.10408:s4:p0",
+            "qasper:1910.10408:s6:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.10408:s0:p3",
+            "qasper:1910.10408:s3:p0",
+            "qasper:1910.10408:s2:p0",
+            "qasper:1910.10408:s4:p0",
+            "qasper:1910.10408:s6:p0"
+          ],
+          "hybrid": [
+            "qasper:1910.10408:s3:p0",
+            "qasper:1910.10408:s16:p1",
+            "qasper:1910.10408:s1:p0",
+            "qasper:1910.10408:s4:p0",
+            "qasper:1910.10408:s6:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.10408:s3:p0",
+            "qasper:1910.10408:s16:p1",
+            "qasper:1910.10408:s1:p0",
+            "qasper:1910.10408:s4:p0",
+            "qasper:1910.10408:s6:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.10408:s3:p0",
+            "qasper:1910.10408:s16:p1",
+            "qasper:1910.10408:s1:p0",
+            "qasper:1910.10408:s4:p0",
+            "qasper:1910.10408:s6:p0"
+          ]
+        }
+      },
+      {
+        "index": 21,
+        "question_id": "f52b2ca49d98a37a6949288ec5f281a3217e5ae8",
+        "paper": "1910.10408",
+        "question": "How do they condition the output to a given target-source class?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "They use three groups short/normal/long translation classes to learn length token, which is in inference used to bias network to generate desired length group.",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1910.10408:s5:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.10408:s14:p4",
+            "qasper:1910.10408:s0:p3",
+            "qasper:1910.10408:s15:p0",
+            "qasper:1910.10408:s0:p2",
+            "qasper:1910.10408:s9:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.10408:s14:p4",
+            "qasper:1910.10408:s0:p3",
+            "qasper:1910.10408:s15:p0",
+            "qasper:1910.10408:s0:p2",
+            "qasper:1910.10408:s9:p2"
+          ],
+          "hybrid": [
+            "qasper:1910.10408:s14:p4",
+            "qasper:1910.10408:s0:p3",
+            "qasper:1910.10408:s5:p0",
+            "qasper:1910.10408:s10:p1",
+            "qasper:1910.10408:s6:p3"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.10408:s14:p4",
+            "qasper:1910.10408:s0:p3",
+            "qasper:1910.10408:s5:p0",
+            "qasper:1910.10408:s10:p1",
+            "qasper:1910.10408:s6:p3"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.10408:s14:p4",
+            "qasper:1910.10408:s0:p3",
+            "qasper:1910.10408:s5:p0",
+            "qasper:1910.10408:s10:p1",
+            "qasper:1910.10408:s6:p3"
+          ]
+        }
+      },
+      {
+        "index": 22,
+        "question_id": "228425783a4830e576fb98696f76f4c7c0a1b906",
+        "paper": "1910.10408",
+        "question": "Which languages do they focus on?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "two translation directions (En-It and En-De)"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1910.10408:s0:p4"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.10408:s9:p0",
+            "qasper:1910.10408:s0:p4",
+            "qasper:1910.10408:s16:p2",
+            "qasper:1910.10408:s0:p2",
+            "qasper:1910.10408:s13:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.10408:s9:p0",
+            "qasper:1910.10408:s0:p4",
+            "qasper:1910.10408:s16:p2",
+            "qasper:1910.10408:s0:p2",
+            "qasper:1910.10408:s13:p0"
+          ],
+          "hybrid": [
+            "qasper:1910.10408:s9:p0",
+            "qasper:1910.10408:s0:p4",
+            "qasper:1910.10408:s13:p0",
+            "qasper:1910.10408:s0:p2",
+            "qasper:1910.10408:s0:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.10408:s9:p0",
+            "qasper:1910.10408:s0:p4",
+            "qasper:1910.10408:s13:p0",
+            "qasper:1910.10408:s0:p2",
+            "qasper:1910.10408:s0:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.10408:s9:p0",
+            "qasper:1910.10408:s0:p4",
+            "qasper:1910.10408:s13:p0",
+            "qasper:1910.10408:s0:p2",
+            "qasper:1910.10408:s0:p0"
+          ]
+        }
+      },
+      {
+        "index": 23,
+        "question_id": "ba6422e22297c7eb0baa381225a2f146b9621791",
+        "paper": "1909.02480",
+        "question": "What is the performance difference between proposed method and state-of-the-arts on these datasets?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "Difference is around 1 BLEU score lower on average than state of the art methods.",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1909.02480:s25:p3"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.02480:s0:p6",
+            "qasper:1909.02480:s0:p8",
+            "qasper:1909.02480:s18:p0",
+            "qasper:1909.02480:s25:p3",
+            "qasper:1909.02480:s21:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.02480:s0:p6",
+            "qasper:1909.02480:s0:p8",
+            "qasper:1909.02480:s18:p0",
+            "qasper:1909.02480:s25:p3",
+            "qasper:1909.02480:s21:p0"
+          ],
+          "hybrid": [
+            "qasper:1909.02480:s0:p4",
+            "qasper:1909.02480:s23:p1",
+            "qasper:1909.02480:s29:p0",
+            "qasper:1909.02480:s21:p0",
+            "qasper:1909.02480:s3:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1909.02480:s0:p4",
+            "qasper:1909.02480:s29:p0",
+            "qasper:1909.02480:s23:p1",
+            "qasper:1909.02480:s21:p0",
+            "qasper:1909.02480:s3:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1909.02480:s0:p4",
+            "qasper:1909.02480:s23:p1",
+            "qasper:1909.02480:s29:p0",
+            "qasper:1909.02480:s21:p0",
+            "qasper:1909.02480:s3:p1"
+          ]
+        }
+      },
+      {
+        "index": 24,
+        "question_id": "65e72ad72a9cbfc379f126b10b0ce80cfe44579b",
+        "paper": "1909.02480",
+        "question": "What non autoregressive NMT models are used for comparison?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "NAT w/ Fertility",
+              "NAT-IR",
+              "NAT-REG",
+              "LV NAR",
+              "CTC Loss",
+              "CMLM"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1909.02480:s25:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.02480:s24:p0",
+            "qasper:1909.02480:s0:p3",
+            "qasper:1909.02480:s0:p8",
+            "qasper:1909.02480:s20:p0",
+            "qasper:1909.02480:s31:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.02480:s24:p0",
+            "qasper:1909.02480:s0:p3",
+            "qasper:1909.02480:s0:p8",
+            "qasper:1909.02480:s20:p0",
+            "qasper:1909.02480:s31:p0"
+          ],
+          "hybrid": [
+            "qasper:1909.02480:s0:p3",
+            "qasper:1909.02480:s24:p0",
+            "qasper:1909.02480:s1:p0",
+            "qasper:1909.02480:s18:p0",
+            "qasper:1909.02480:s0:p5"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1909.02480:s0:p3",
+            "qasper:1909.02480:s24:p0",
+            "qasper:1909.02480:s1:p0",
+            "qasper:1909.02480:s18:p0",
+            "qasper:1909.02480:s0:p5"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1909.02480:s0:p3",
+            "qasper:1909.02480:s24:p0",
+            "qasper:1909.02480:s1:p0",
+            "qasper:1909.02480:s18:p0",
+            "qasper:1909.02480:s0:p5"
+          ]
+        }
+      },
+      {
+        "index": 25,
+        "question_id": "cf8edc6e8c4d578e2bd9965579f0ee81f4bf35a9",
+        "paper": "1909.02480",
+        "question": "What are three neural machine translation (NMT) benchmark datasets used for evaluation?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "WMT2014, WMT2016 and IWSLT-2014"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1909.02480:s0:p8"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.02480:s21:p0",
+            "qasper:1909.02480:s0:p8",
+            "qasper:1909.02480:s0:p3",
+            "qasper:1909.02480:s24:p0",
+            "qasper:1909.02480:s22:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.02480:s21:p0",
+            "qasper:1909.02480:s0:p8",
+            "qasper:1909.02480:s0:p3",
+            "qasper:1909.02480:s24:p0",
+            "qasper:1909.02480:s22:p0"
+          ],
+          "hybrid": [
+            "qasper:1909.02480:s21:p0",
+            "qasper:1909.02480:s0:p3",
+            "qasper:1909.02480:s37:p0",
+            "qasper:1909.02480:s22:p0",
+            "qasper:1909.02480:s24:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1909.02480:s0:p3",
+            "qasper:1909.02480:s21:p0",
+            "qasper:1909.02480:s37:p0",
+            "qasper:1909.02480:s24:p0",
+            "qasper:1909.02480:s22:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1909.02480:s0:p3",
+            "qasper:1909.02480:s21:p0",
+            "qasper:1909.02480:s37:p0",
+            "qasper:1909.02480:s24:p0",
+            "qasper:1909.02480:s22:p0"
+          ]
+        }
+      },
+      {
+        "index": 26,
+        "question_id": "dfbab3cd991f86d998223726617d61113caa6193",
+        "paper": "1905.06906",
+        "question": "For the purposes of this paper, how is something determined to be domain specific knowledge?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "reviews under distinct product categories are considered specific domain knowledge",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1905.06906:s6:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1905.06906:s11:p0",
+            "qasper:1905.06906:s0:p1",
+            "qasper:1905.06906:s10:p1",
+            "qasper:1905.06906:s0:p2",
+            "qasper:1905.06906:s10:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1905.06906:s11:p0",
+            "qasper:1905.06906:s0:p1",
+            "qasper:1905.06906:s10:p1",
+            "qasper:1905.06906:s0:p2",
+            "qasper:1905.06906:s10:p0"
+          ],
+          "hybrid": [
+            "qasper:1905.06906:s0:p2",
+            "qasper:1905.06906:s0:p1",
+            "qasper:1905.06906:s11:p0",
+            "qasper:1905.06906:s3:p0",
+            "qasper:1905.06906:s10:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1905.06906:s0:p2",
+            "qasper:1905.06906:s0:p1",
+            "qasper:1905.06906:s11:p0",
+            "qasper:1905.06906:s3:p0",
+            "qasper:1905.06906:s10:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1905.06906:s0:p2",
+            "qasper:1905.06906:s0:p1",
+            "qasper:1905.06906:s11:p0",
+            "qasper:1905.06906:s3:p0",
+            "qasper:1905.06906:s10:p1"
+          ]
+        }
+      },
+      {
+        "index": 27,
+        "question_id": "df510c85c277afc67799abcb503caa248c448ad2",
+        "paper": "1905.06906",
+        "question": "Does the fact that GCNs can perform well on this tell us that the task is simpler than previously thought?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": false,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1905.06906:s10:p0",
+          "qasper:1905.06906:s10:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1905.06906:s11:p0",
+            "qasper:1905.06906:s0:p2",
+            "qasper:1905.06906:s5:p0",
+            "qasper:1905.06906:s10:p3",
+            "qasper:1905.06906:s10:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1905.06906:s11:p0",
+            "qasper:1905.06906:s0:p2",
+            "qasper:1905.06906:s5:p0",
+            "qasper:1905.06906:s10:p3",
+            "qasper:1905.06906:s10:p0"
+          ],
+          "hybrid": [
+            "qasper:1905.06906:s10:p0",
+            "qasper:1905.06906:s10:p3",
+            "qasper:1905.06906:s4:p0",
+            "qasper:1905.06906:s10:p1",
+            "qasper:1905.06906:s5:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1905.06906:s10:p0",
+            "qasper:1905.06906:s10:p3",
+            "qasper:1905.06906:s4:p0",
+            "qasper:1905.06906:s10:p1",
+            "qasper:1905.06906:s5:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1905.06906:s10:p0",
+            "qasper:1905.06906:s10:p3",
+            "qasper:1905.06906:s4:p0",
+            "qasper:1905.06906:s10:p1",
+            "qasper:1905.06906:s5:p0"
+          ]
+        }
+      },
+      {
+        "index": 28,
+        "question_id": "d95180d72d329a27ddf2fd5cc6919f469632a895",
+        "paper": "1905.06906",
+        "question": "Are there conceptual benefits to using GCNs over more complex architectures like attention?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1905.06906:s10:p0",
+          "qasper:1905.06906:s10:p2",
+          "qasper:1905.06906:s4:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1905.06906:s11:p0",
+            "qasper:1905.06906:s0:p2",
+            "qasper:1905.06906:s10:p2",
+            "qasper:1905.06906:s4:p0",
+            "qasper:1905.06906:s5:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1905.06906:s11:p0",
+            "qasper:1905.06906:s0:p2",
+            "qasper:1905.06906:s10:p2",
+            "qasper:1905.06906:s4:p0",
+            "qasper:1905.06906:s5:p0"
+          ],
+          "hybrid": [
+            "qasper:1905.06906:s10:p2",
+            "qasper:1905.06906:s4:p0",
+            "qasper:1905.06906:s10:p0",
+            "qasper:1905.06906:s0:p2",
+            "qasper:1905.06906:s0:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1905.06906:s10:p2",
+            "qasper:1905.06906:s4:p0",
+            "qasper:1905.06906:s10:p0",
+            "qasper:1905.06906:s0:p2",
+            "qasper:1905.06906:s0:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1905.06906:s10:p2",
+            "qasper:1905.06906:s4:p0",
+            "qasper:1905.06906:s10:p0",
+            "qasper:1905.06906:s0:p2",
+            "qasper:1905.06906:s0:p0"
+          ]
+        }
+      },
+      {
+        "index": 29,
+        "question_id": "ee31c8a94e07b3207ca28caef3fbaf9a38d94964",
+        "paper": "1909.06762",
+        "question": "What were the evaluation metrics?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "BLEU",
+              "Micro Entity F1",
+              "quality of the responses according to correctness, fluency, and humanlikeness on a scale from 1 to 5"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1909.06762:s20:p0",
+          "qasper:1909.06762:s25:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.06762:s25:p1",
+            "qasper:1909.06762:s25:p0",
+            "qasper:1909.06762:s18:p2",
+            "qasper:1909.06762:s20:p2",
+            "qasper:1909.06762:s20:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.06762:s25:p1",
+            "qasper:1909.06762:s25:p0",
+            "qasper:1909.06762:s18:p2",
+            "qasper:1909.06762:s20:p2",
+            "qasper:1909.06762:s20:p1"
+          ],
+          "hybrid": [
+            "qasper:1909.06762:s25:p1",
+            "qasper:1909.06762:s25:p0",
+            "qasper:1909.06762:s20:p1",
+            "qasper:1909.06762:s16:p1",
+            "qasper:1909.06762:s20:p2"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1909.06762:s25:p1",
+            "qasper:1909.06762:s20:p1",
+            "qasper:1909.06762:s25:p0",
+            "qasper:1909.06762:s20:p2",
+            "qasper:1909.06762:s16:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1909.06762:s25:p1",
+            "qasper:1909.06762:s25:p0",
+            "qasper:1909.06762:s20:p1",
+            "qasper:1909.06762:s16:p1",
+            "qasper:1909.06762:s20:p2"
+          ]
+        }
+      },
+      {
+        "index": 30,
+        "question_id": "66d743b735ba75589486e6af073e955b6bb9d2a4",
+        "paper": "1909.06762",
+        "question": "What were the baseline systems?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "Attn seq2seq",
+              "Ptr-UNK",
+              "KV Net",
+              "Mem2Seq",
+              "DSR"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1909.06762:s19:p0",
+          "qasper:1909.06762:s19:p1",
+          "qasper:1909.06762:s19:p2",
+          "qasper:1909.06762:s19:p3",
+          "qasper:1909.06762:s19:p4",
+          "qasper:1909.06762:s19:p5"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.06762:s19:p2",
+            "qasper:1909.06762:s19:p4",
+            "qasper:1909.06762:s19:p3",
+            "qasper:1909.06762:s19:p1",
+            "qasper:1909.06762:s19:p5"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.06762:s19:p2",
+            "qasper:1909.06762:s19:p4",
+            "qasper:1909.06762:s19:p3",
+            "qasper:1909.06762:s19:p1",
+            "qasper:1909.06762:s19:p5"
+          ],
+          "hybrid": [
+            "qasper:1909.06762:s19:p0",
+            "qasper:1909.06762:s19:p6",
+            "qasper:1909.06762:s19:p3",
+            "qasper:1909.06762:s20:p2",
+            "qasper:1909.06762:s19:p4"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1909.06762:s19:p0",
+            "qasper:1909.06762:s19:p6",
+            "qasper:1909.06762:s19:p3",
+            "qasper:1909.06762:s20:p2",
+            "qasper:1909.06762:s19:p4"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1909.06762:s19:p0",
+            "qasper:1909.06762:s19:p6",
+            "qasper:1909.06762:s19:p3",
+            "qasper:1909.06762:s20:p2",
+            "qasper:1909.06762:s19:p4"
+          ]
+        }
+      },
+      {
+        "index": 31,
+        "question_id": "b9f852256113ef468d60e95912800fab604966f6",
+        "paper": "1909.06762",
+        "question": "Which dialog datasets did they experiment with?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "Camrest",
+              "InCar Assistant"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1909.06762:s0:p3"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.06762:s18:p0",
+            "qasper:1909.06762:s0:p3",
+            "qasper:1909.06762:s26:p0",
+            "qasper:1909.06762:s19:p6",
+            "qasper:1909.06762:s20:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.06762:s18:p0",
+            "qasper:1909.06762:s0:p3",
+            "qasper:1909.06762:s26:p0",
+            "qasper:1909.06762:s19:p6",
+            "qasper:1909.06762:s20:p2"
+          ],
+          "hybrid": [
+            "qasper:1909.06762:s0:p1",
+            "qasper:1909.06762:s26:p0",
+            "qasper:1909.06762:s20:p2",
+            "qasper:1909.06762:s0:p3",
+            "qasper:1909.06762:s0:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1909.06762:s0:p1",
+            "qasper:1909.06762:s26:p0",
+            "qasper:1909.06762:s20:p2",
+            "qasper:1909.06762:s0:p3",
+            "qasper:1909.06762:s0:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1909.06762:s0:p1",
+            "qasper:1909.06762:s26:p0",
+            "qasper:1909.06762:s20:p2",
+            "qasper:1909.06762:s0:p3",
+            "qasper:1909.06762:s0:p0"
+          ]
+        }
+      },
+      {
+        "index": 32,
+        "question_id": "859e0bed084f47796417656d7a68849eb9cb324f",
+        "paper": "1806.09103",
+        "question": "how are rare words defined?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "low-frequency words"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1806.09103:s3:p4"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1806.09103:s3:p4",
+            "qasper:1806.09103:s0:p3",
+            "qasper:1806.09103:s5:p1",
+            "qasper:1806.09103:s0:p2",
+            "qasper:1806.09103:s8:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1806.09103:s3:p4",
+            "qasper:1806.09103:s0:p3",
+            "qasper:1806.09103:s5:p1",
+            "qasper:1806.09103:s0:p2",
+            "qasper:1806.09103:s8:p0"
+          ],
+          "hybrid": [
+            "qasper:1806.09103:s3:p4",
+            "qasper:1806.09103:s0:p3",
+            "qasper:1806.09103:s3:p2",
+            "qasper:1806.09103:s12:p0",
+            "qasper:1806.09103:s0:p2"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1806.09103:s3:p4",
+            "qasper:1806.09103:s0:p3",
+            "qasper:1806.09103:s3:p2",
+            "qasper:1806.09103:s12:p0",
+            "qasper:1806.09103:s3:p3"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1806.09103:s3:p4",
+            "qasper:1806.09103:s0:p3",
+            "qasper:1806.09103:s3:p2",
+            "qasper:1806.09103:s12:p0",
+            "qasper:1806.09103:s0:p2"
+          ]
+        }
+      },
+      {
+        "index": 33,
+        "question_id": "04e90c93d046cd89acef5a7c58952f54de689103",
+        "paper": "1806.09103",
+        "question": "which public datasets were used?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "CMRC-2017",
+              "People's Daily (PD)",
+              "Children Fairy Tales (CFT) ",
+              "Children's Book Test (CBT)"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1806.09103:s5:p0",
+          "qasper:1806.09103:s5:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1806.09103:s6:p4",
+            "qasper:1806.09103:s5:p0",
+            "qasper:1806.09103:s5:p1",
+            "qasper:1806.09103:s0:p5",
+            "qasper:1806.09103:s0:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1806.09103:s6:p4",
+            "qasper:1806.09103:s5:p0",
+            "qasper:1806.09103:s5:p1",
+            "qasper:1806.09103:s0:p5",
+            "qasper:1806.09103:s0:p1"
+          ],
+          "hybrid": [
+            "qasper:1806.09103:s0:p5",
+            "qasper:1806.09103:s5:p0",
+            "qasper:1806.09103:s5:p2",
+            "qasper:1806.09103:s6:p4",
+            "qasper:1806.09103:s6:p3"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1806.09103:s0:p5",
+            "qasper:1806.09103:s5:p0",
+            "qasper:1806.09103:s5:p2",
+            "qasper:1806.09103:s6:p4",
+            "qasper:1806.09103:s6:p3"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1806.09103:s0:p5",
+            "qasper:1806.09103:s5:p0",
+            "qasper:1806.09103:s5:p2",
+            "qasper:1806.09103:s6:p4",
+            "qasper:1806.09103:s6:p3"
+          ]
+        }
+      },
+      {
+        "index": 34,
+        "question_id": "f513e27db363c28d19a29e01f758437d7477eb24",
+        "paper": "1806.09103",
+        "question": "what are the baselines?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "AS Reader, GA Reader, CAS Reader",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1806.09103:s6:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1806.09103:s5:p1",
+            "qasper:1806.09103:s5:p0",
+            "qasper:1806.09103:s5:p2",
+            "qasper:1806.09103:s3:p4",
+            "qasper:1806.09103:s4:p4"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1806.09103:s6:p1",
+            "qasper:1806.09103:s5:p0",
+            "qasper:1806.09103:s5:p2",
+            "qasper:1806.09103:s3:p4",
+            "qasper:1806.09103:s6:p4"
+          ],
+          "hybrid": [
+            "qasper:1806.09103:s8:p0",
+            "qasper:1806.09103:s2:p2",
+            "qasper:1806.09103:s4:p4",
+            "qasper:1806.09103:s1:p0",
+            "qasper:1806.09103:s6:p3"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1806.09103:s8:p0",
+            "qasper:1806.09103:s2:p2",
+            "qasper:1806.09103:s4:p4",
+            "qasper:1806.09103:s1:p0",
+            "qasper:1806.09103:s6:p3"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1806.09103:s8:p0",
+            "qasper:1806.09103:s2:p2",
+            "qasper:1806.09103:s4:p4",
+            "qasper:1806.09103:s1:p0",
+            "qasper:1806.09103:s6:p3"
+          ]
+        }
+      },
+      {
+        "index": 35,
+        "question_id": "a93196fb0fb5f8202912971e14552fd7828976db",
+        "paper": "1911.05343",
+        "question": "Which dataset do they use for text modelling?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "Penn Treebank (PTB)",
+              "end-to-end (E2E) text generation corpus"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1911.05343:s3:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s0:p0",
+            "qasper:1911.05343:s5:p0",
+            "qasper:1911.05343:s0:p3"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s0:p0",
+            "qasper:1911.05343:s5:p0",
+            "qasper:1911.05343:s0:p3"
+          ],
+          "hybrid": [
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s5:p0",
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p0",
+            "qasper:1911.05343:s6:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s5:p0",
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p0",
+            "qasper:1911.05343:s6:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s5:p0",
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p0",
+            "qasper:1911.05343:s6:p1"
+          ]
+        }
+      },
+      {
+        "index": 36,
+        "question_id": "983c2fe7bdbf471bb8b15db858fd2cbec86b96a5",
+        "paper": "1911.05343",
+        "question": "Do they compare against state of the art text generation?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1911.05343:s5:p0",
+          "qasper:1911.05343:s5:p1",
+          "qasper:1911.05343:s5:p2",
+          "qasper:1911.05343:s5:p3"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p0",
+            "qasper:1911.05343:s0:p3",
+            "qasper:1911.05343:s5:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p0",
+            "qasper:1911.05343:s0:p3",
+            "qasper:1911.05343:s5:p0"
+          ],
+          "hybrid": [
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s5:p0",
+            "qasper:1911.05343:s0:p3",
+            "qasper:1911.05343:s0:p2"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s5:p0",
+            "qasper:1911.05343:s0:p3",
+            "qasper:1911.05343:s0:p2"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s5:p0",
+            "qasper:1911.05343:s0:p3",
+            "qasper:1911.05343:s0:p2"
+          ]
+        }
+      },
+      {
+        "index": 37,
+        "question_id": "a5418e4af99a2cbd6b7a2b8041388a2d01b8efb2",
+        "paper": "1911.05343",
+        "question": "How do they evaluate generated text quality?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "Loss analysis. To conduct a more thorough evaluation, we further investigate model behaviours in terms of both reconstruction loss and KL loss, as shown in Figure FIGREF14. These plots were obtained based on the E2E training set using the inputless setting."
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1911.05343:s6:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s6:p0",
+            "qasper:1911.05343:s0:p0",
+            "qasper:1911.05343:s6:p4"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s6:p0",
+            "qasper:1911.05343:s0:p0",
+            "qasper:1911.05343:s6:p4"
+          ],
+          "hybrid": [
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s6:p4",
+            "qasper:1911.05343:s5:p0",
+            "qasper:1911.05343:s6:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s6:p4",
+            "qasper:1911.05343:s5:p0",
+            "qasper:1911.05343:s6:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1911.05343:s3:p0",
+            "qasper:1911.05343:s0:p4",
+            "qasper:1911.05343:s6:p4",
+            "qasper:1911.05343:s5:p0",
+            "qasper:1911.05343:s6:p0"
+          ]
+        }
+      },
+      {
+        "index": 38,
+        "question_id": "c6e63e3b807474e29bfe32542321d015009e7148",
+        "paper": "1901.04899",
+        "question": "What are the supported natural commands?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "Set/Change Destination",
+              "Set/Change Route",
+              "Go Faster",
+              "Go Slower",
+              "Stop",
+              "Park",
+              "Pull Over",
+              "Drop Off",
+              "Open Door",
+              "Other "
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1901.04899:s1:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s1:p1",
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s1:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s1:p1",
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s1:p2"
+          ],
+          "hybrid": [
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s1:p2",
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s2:p0",
+            "qasper:1901.04899:s3:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s1:p2",
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s2:p0",
+            "qasper:1901.04899:s3:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s1:p2",
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s2:p0",
+            "qasper:1901.04899:s3:p0"
+          ]
+        }
+      },
+      {
+        "index": 39,
+        "question_id": "4ef2fd79d598accc54c084f0cca8ad7c1b3f892a",
+        "paper": "1901.04899",
+        "question": "What is the size of their collected dataset?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "3347 unique utterances ",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1901.04899:s1:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s1:p1",
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s1:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s1:p1",
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s1:p2"
+          ],
+          "hybrid": [
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s1:p1",
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s1:p2"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s1:p1",
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s1:p2"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s1:p1",
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s1:p2"
+          ]
+        }
+      },
+      {
+        "index": 40,
+        "question_id": "40e3639b79e2051bf6bce300d06548e7793daee0",
+        "paper": "1901.04899",
+        "question": "Did they compare against other systems?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1901.04899:s2:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s1:p2",
+            "qasper:1901.04899:s1:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s1:p2",
+            "qasper:1901.04899:s1:p1"
+          ],
+          "hybrid": [
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s1:p2",
+            "qasper:1901.04899:s2:p0",
+            "qasper:1901.04899:s0:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s1:p2",
+            "qasper:1901.04899:s2:p0",
+            "qasper:1901.04899:s0:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s1:p2",
+            "qasper:1901.04899:s2:p0",
+            "qasper:1901.04899:s0:p0"
+          ]
+        }
+      },
+      {
+        "index": 41,
+        "question_id": "8383e52b2adbbfb533fbe8179bc8dae11b3ed6da",
+        "paper": "1901.04899",
+        "question": "What intents does the paper explore?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "Set/Change Destination",
+              "Set/Change Route",
+              "Go Faster",
+              "Go Slower",
+              "Stop",
+              "Park",
+              "Pull Over",
+              "Drop Off",
+              "Open Door",
+              "Other "
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1901.04899:s1:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s2:p0",
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s1:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1901.04899:s3:p0",
+            "qasper:1901.04899:s2:p0",
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s1:p2"
+          ],
+          "hybrid": [
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s1:p2",
+            "qasper:1901.04899:s2:p0",
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s3:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s1:p2",
+            "qasper:1901.04899:s2:p0",
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s3:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1901.04899:s0:p0",
+            "qasper:1901.04899:s1:p2",
+            "qasper:1901.04899:s2:p0",
+            "qasper:1901.04899:s1:p0",
+            "qasper:1901.04899:s3:p0"
+          ]
+        }
+      },
+      {
+        "index": 42,
+        "question_id": "16fa6896cf4597154363a6c9a98deb49fffef15f",
+        "paper": "1904.07342",
+        "question": "Do they report results only on English data?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1904.07342:s1:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1904.07342:s3:p1",
+            "qasper:1904.07342:s1:p2",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s3:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1904.07342:s3:p1",
+            "qasper:1904.07342:s1:p2",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s3:p2"
+          ],
+          "hybrid": [
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p0",
+            "qasper:1904.07342:s3:p2",
+            "qasper:1904.07342:s0:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p0",
+            "qasper:1904.07342:s3:p2",
+            "qasper:1904.07342:s0:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p0",
+            "qasper:1904.07342:s3:p2",
+            "qasper:1904.07342:s0:p0"
+          ]
+        }
+      },
+      {
+        "index": 43,
+        "question_id": "0f60864503ecfd5b048258e21d548ab5e5e81772",
+        "paper": "1904.07342",
+        "question": "Do the authors mention any confounds to their study?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": false,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1904.07342:s4:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1904.07342:s0:p0",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s3:p2",
+            "qasper:1904.07342:s3:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1904.07342:s0:p0",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s3:p2",
+            "qasper:1904.07342:s3:p1"
+          ],
+          "hybrid": [
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s0:p0",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s3:p2",
+            "qasper:1904.07342:s4:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s0:p0",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s3:p2",
+            "qasper:1904.07342:s4:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s0:p0",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s3:p2",
+            "qasper:1904.07342:s4:p1"
+          ]
+        }
+      },
+      {
+        "index": 44,
+        "question_id": "fe578842021ccfc295209a28cf2275ca18f8d155",
+        "paper": "1904.07342",
+        "question": "Which machine learning models are used?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "RNNs",
+              "CNNs",
+              "Naive Bayes with Laplace Smoothing",
+              "k-clustering",
+              "SVM with linear kernel"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1904.07342:s2:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1904.07342:s2:p0",
+            "qasper:1904.07342:s0:p1",
+            "qasper:1904.07342:s2:p1",
+            "qasper:1904.07342:s1:p3",
+            "qasper:1904.07342:s4:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1904.07342:s2:p0",
+            "qasper:1904.07342:s0:p1",
+            "qasper:1904.07342:s2:p1",
+            "qasper:1904.07342:s1:p3",
+            "qasper:1904.07342:s4:p2"
+          ],
+          "hybrid": [
+            "qasper:1904.07342:s2:p0",
+            "qasper:1904.07342:s0:p1",
+            "qasper:1904.07342:s2:p1",
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s1:p3"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1904.07342:s2:p0",
+            "qasper:1904.07342:s0:p1",
+            "qasper:1904.07342:s2:p1",
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s1:p3"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1904.07342:s2:p0",
+            "qasper:1904.07342:s0:p1",
+            "qasper:1904.07342:s2:p1",
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s1:p3"
+          ]
+        }
+      },
+      {
+        "index": 45,
+        "question_id": "00ef9cc1d1d60f875969094bb246be529373cb1d",
+        "paper": "1904.07342",
+        "question": "What methodology is used to compensate for limited labelled data?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "Influential tweeters ( who they define as individuals certain to have a classifiable sentiment regarding the topic at hand) is used to label tweets in bulk in the absence of manually-labeled tweets.",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1904.07342:s1:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1904.07342:s2:p0",
+            "qasper:1904.07342:s2:p1",
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s0:p1",
+            "qasper:1904.07342:s3:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1904.07342:s2:p0",
+            "qasper:1904.07342:s2:p1",
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s0:p1",
+            "qasper:1904.07342:s3:p2"
+          ],
+          "hybrid": [
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s2:p0",
+            "qasper:1904.07342:s2:p1",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s2:p0",
+            "qasper:1904.07342:s2:p1",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1904.07342:s1:p1",
+            "qasper:1904.07342:s2:p0",
+            "qasper:1904.07342:s2:p1",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p0"
+          ]
+        }
+      },
+      {
+        "index": 46,
+        "question_id": "279b633b90fa2fd69e84726090fadb42ebdf4c02",
+        "paper": "1904.07342",
+        "question": "Which five natural disasters were examined?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "the East Coast Bomb Cyclone",
+              " the Mendocino, California wildfires",
+              "Hurricane Florence",
+              "Hurricane Michael",
+              "the California Camp Fires"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1904.07342:s1:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1904.07342:s1:p2",
+            "qasper:1904.07342:s3:p0",
+            "qasper:1904.07342:s1:p3",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1904.07342:s1:p2",
+            "qasper:1904.07342:s3:p0",
+            "qasper:1904.07342:s1:p3",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p0"
+          ],
+          "hybrid": [
+            "qasper:1904.07342:s1:p2",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p3",
+            "qasper:1904.07342:s3:p0",
+            "qasper:1904.07342:s1:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1904.07342:s1:p2",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p3",
+            "qasper:1904.07342:s3:p0",
+            "qasper:1904.07342:s1:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1904.07342:s1:p2",
+            "qasper:1904.07342:s4:p2",
+            "qasper:1904.07342:s1:p3",
+            "qasper:1904.07342:s3:p0",
+            "qasper:1904.07342:s1:p0"
+          ]
+        }
+      },
+      {
+        "index": 47,
+        "question_id": "5e997d4499b18f1ee1ef6fa145cadbc018b8dd87",
+        "paper": "1910.02334",
+        "question": "What is the source of memes?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "Google Images",
+              "Reddit Memes Dataset"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1910.02334:s3:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.02334:s0:p2",
+            "qasper:1910.02334:s3:p0",
+            "qasper:1910.02334:s5:p3",
+            "qasper:1910.02334:s5:p0",
+            "qasper:1910.02334:s0:p3"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.02334:s0:p2",
+            "qasper:1910.02334:s3:p0",
+            "qasper:1910.02334:s5:p3",
+            "qasper:1910.02334:s5:p0",
+            "qasper:1910.02334:s0:p3"
+          ],
+          "hybrid": [
+            "qasper:1910.02334:s0:p2",
+            "qasper:1910.02334:s0:p3",
+            "qasper:1910.02334:s3:p0",
+            "qasper:1910.02334:s5:p0",
+            "qasper:1910.02334:s5:p3"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.02334:s0:p2",
+            "qasper:1910.02334:s0:p3",
+            "qasper:1910.02334:s3:p0",
+            "qasper:1910.02334:s5:p0",
+            "qasper:1910.02334:s5:p3"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.02334:s0:p2",
+            "qasper:1910.02334:s0:p3",
+            "qasper:1910.02334:s3:p0",
+            "qasper:1910.02334:s5:p0",
+            "qasper:1910.02334:s5:p3"
+          ]
+        }
+      },
+      {
+        "index": 48,
+        "question_id": "12c7d79d2a26af2d445229d0c8ba3ba1aab3f5b5",
+        "paper": "1910.02334",
+        "question": "Is the dataset multimodal?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1910.02334:s2:p3"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.02334:s4:p2",
+            "qasper:1910.02334:s2:p3",
+            "qasper:1910.02334:s5:p2",
+            "qasper:1910.02334:s4:p0",
+            "qasper:1910.02334:s4:p3"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.02334:s4:p2",
+            "qasper:1910.02334:s2:p3",
+            "qasper:1910.02334:s5:p2",
+            "qasper:1910.02334:s4:p0",
+            "qasper:1910.02334:s4:p3"
+          ],
+          "hybrid": [
+            "qasper:1910.02334:s4:p2",
+            "qasper:1910.02334:s4:p0",
+            "qasper:1910.02334:s2:p3",
+            "qasper:1910.02334:s4:p4",
+            "qasper:1910.02334:s5:p2"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.02334:s4:p2",
+            "qasper:1910.02334:s4:p0",
+            "qasper:1910.02334:s2:p3",
+            "qasper:1910.02334:s4:p4",
+            "qasper:1910.02334:s5:p2"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.02334:s4:p2",
+            "qasper:1910.02334:s4:p0",
+            "qasper:1910.02334:s2:p3",
+            "qasper:1910.02334:s4:p4",
+            "qasper:1910.02334:s5:p2"
+          ]
+        }
+      },
+      {
+        "index": 49,
+        "question_id": "98daaa9eaa1e1e574be336b8933b861bfd242e5e",
+        "paper": "1910.02334",
+        "question": "How is each instance of the dataset annotated?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "weakly labeled into hate or non-hate memes, depending on their source"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1910.02334:s3:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.02334:s3:p0",
+            "qasper:1910.02334:s4:p4",
+            "qasper:1910.02334:s4:p2",
+            "qasper:1910.02334:s2:p1",
+            "qasper:1910.02334:s2:p3"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.02334:s3:p0",
+            "qasper:1910.02334:s4:p4",
+            "qasper:1910.02334:s4:p2",
+            "qasper:1910.02334:s2:p1",
+            "qasper:1910.02334:s2:p3"
+          ],
+          "hybrid": [
+            "qasper:1910.02334:s4:p2",
+            "qasper:1910.02334:s3:p0",
+            "qasper:1910.02334:s2:p1",
+            "qasper:1910.02334:s4:p4",
+            "qasper:1910.02334:s5:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.02334:s4:p2",
+            "qasper:1910.02334:s3:p0",
+            "qasper:1910.02334:s2:p1",
+            "qasper:1910.02334:s4:p4",
+            "qasper:1910.02334:s5:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.02334:s4:p2",
+            "qasper:1910.02334:s3:p0",
+            "qasper:1910.02334:s2:p1",
+            "qasper:1910.02334:s4:p4",
+            "qasper:1910.02334:s5:p0"
+          ]
+        }
+      },
+      {
+        "index": 50,
+        "question_id": "4c026715ee365c709381c5da770bdc8297eed19f",
+        "paper": "1907.11062",
+        "question": "How is \"hirability\" defined?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "candidates who have been liked or shortlisted are considered part of the hirable class"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1907.11062:s6:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1907.11062:s4:p0",
+            "qasper:1907.11062:s7:p0",
+            "qasper:1907.11062:s1:p0",
+            "qasper:1907.11062:s9:p1",
+            "qasper:1907.11062:s2:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1907.11062:s4:p0",
+            "qasper:1907.11062:s7:p0",
+            "qasper:1907.11062:s1:p0",
+            "qasper:1907.11062:s9:p1",
+            "qasper:1907.11062:s2:p1"
+          ],
+          "hybrid": [
+            "qasper:1907.11062:s5:p6",
+            "qasper:1907.11062:s5:p1",
+            "qasper:1907.11062:s5:p7",
+            "qasper:1907.11062:s5:p17",
+            "qasper:1907.11062:s4:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1907.11062:s5:p6",
+            "qasper:1907.11062:s5:p1",
+            "qasper:1907.11062:s5:p7",
+            "qasper:1907.11062:s5:p17",
+            "qasper:1907.11062:s4:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1907.11062:s5:p6",
+            "qasper:1907.11062:s5:p1",
+            "qasper:1907.11062:s5:p7",
+            "qasper:1907.11062:s5:p17",
+            "qasper:1907.11062:s4:p0"
+          ]
+        }
+      },
+      {
+        "index": 51,
+        "question_id": "4ef3bfebabda83a6d5ca55d30de0e05893f241e3",
+        "paper": "1907.11062",
+        "question": "Have the candidates given their consent to have their videos used for the research?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1907.11062:s6:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1907.11062:s0:p0",
+            "qasper:1907.11062:s6:p0",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s2:p0",
+            "qasper:1907.11062:s5:p9"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1907.11062:s0:p0",
+            "qasper:1907.11062:s6:p0",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s2:p0",
+            "qasper:1907.11062:s5:p9"
+          ],
+          "hybrid": [
+            "qasper:1907.11062:s14:p0",
+            "qasper:1907.11062:s0:p0",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s2:p2",
+            "qasper:1907.11062:s6:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1907.11062:s14:p0",
+            "qasper:1907.11062:s0:p0",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s2:p2",
+            "qasper:1907.11062:s6:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1907.11062:s14:p0",
+            "qasper:1907.11062:s0:p0",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s2:p2",
+            "qasper:1907.11062:s6:p0"
+          ]
+        }
+      },
+      {
+        "index": 52,
+        "question_id": "db264e363f3b3aa83526952bef02f826dff70042",
+        "paper": "1907.11062",
+        "question": "Do they analyze if their system has any bias?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": false,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1907.11062:s13:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1907.11062:s13:p1",
+            "qasper:1907.11062:s11:p1",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s2:p3",
+            "qasper:1907.11062:s0:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1907.11062:s13:p1",
+            "qasper:1907.11062:s11:p1",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s2:p3",
+            "qasper:1907.11062:s0:p0"
+          ],
+          "hybrid": [
+            "qasper:1907.11062:s13:p1",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s0:p0",
+            "qasper:1907.11062:s5:p7",
+            "qasper:1907.11062:s7:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1907.11062:s13:p1",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s0:p0",
+            "qasper:1907.11062:s5:p7",
+            "qasper:1907.11062:s2:p3"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1907.11062:s13:p1",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s0:p0",
+            "qasper:1907.11062:s5:p7",
+            "qasper:1907.11062:s7:p0"
+          ]
+        }
+      },
+      {
+        "index": 53,
+        "question_id": "e8e6986365f899dead0768ecf7b1eca8a2699f2f",
+        "paper": "1907.11062",
+        "question": "Is there any ethical consideration in the research?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": false,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1907.11062:s13:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1907.11062:s13:p1",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s0:p0",
+            "qasper:1907.11062:s4:p1",
+            "qasper:1907.11062:s6:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1907.11062:s13:p1",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s0:p0",
+            "qasper:1907.11062:s4:p1",
+            "qasper:1907.11062:s6:p0"
+          ],
+          "hybrid": [
+            "qasper:1907.11062:s1:p0",
+            "qasper:1907.11062:s4:p1",
+            "qasper:1907.11062:s5:p7",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s12:p3"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1907.11062:s1:p0",
+            "qasper:1907.11062:s4:p1",
+            "qasper:1907.11062:s5:p7",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s12:p3"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1907.11062:s1:p0",
+            "qasper:1907.11062:s4:p1",
+            "qasper:1907.11062:s5:p7",
+            "qasper:1907.11062:s13:p0",
+            "qasper:1907.11062:s12:p3"
+          ]
+        }
+      },
+      {
+        "index": 54,
+        "question_id": "0ee20a3a343e1e251b74a804e9aa1393d17b46d6",
+        "paper": "1910.01363",
+        "question": "How can the classifier facilitate the annotation task for human annotators?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "quality of the classifier predictions is too low to be integrated into the network analysis right away, the classifier drastically facilitates the annotation process for human annotators compared to annotating unfiltered tweets"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1910.01363:s21:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.01363:s22:p0",
+            "qasper:1910.01363:s0:p3",
+            "qasper:1910.01363:s21:p0",
+            "qasper:1910.01363:s17:p0",
+            "qasper:1910.01363:s4:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.01363:s22:p0",
+            "qasper:1910.01363:s0:p3",
+            "qasper:1910.01363:s21:p0",
+            "qasper:1910.01363:s17:p0",
+            "qasper:1910.01363:s4:p1"
+          ],
+          "hybrid": [
+            "qasper:1910.01363:s17:p0",
+            "qasper:1910.01363:s0:p3",
+            "qasper:1910.01363:s22:p0",
+            "qasper:1910.01363:s7:p0",
+            "qasper:1910.01363:s8:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.01363:s17:p0",
+            "qasper:1910.01363:s0:p3",
+            "qasper:1910.01363:s22:p0",
+            "qasper:1910.01363:s7:p0",
+            "qasper:1910.01363:s8:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.01363:s17:p0",
+            "qasper:1910.01363:s0:p3",
+            "qasper:1910.01363:s22:p0",
+            "qasper:1910.01363:s7:p0",
+            "qasper:1910.01363:s8:p0"
+          ]
+        }
+      },
+      {
+        "index": 55,
+        "question_id": "f0e8f045e2e33a2129e67fb32f356242db1dc280",
+        "paper": "1910.01363",
+        "question": "What recommendations are made to improve the performance in future?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "applying reasoning BIBREF36 or irony detection methods BIBREF37"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1910.01363:s19:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.01363:s14:p1",
+            "qasper:1910.01363:s14:p0",
+            "qasper:1910.01363:s2:p0",
+            "qasper:1910.01363:s14:p2",
+            "qasper:1910.01363:s13:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.01363:s14:p1",
+            "qasper:1910.01363:s14:p0",
+            "qasper:1910.01363:s2:p0",
+            "qasper:1910.01363:s14:p2",
+            "qasper:1910.01363:s13:p0"
+          ],
+          "hybrid": [
+            "qasper:1910.01363:s14:p1",
+            "qasper:1910.01363:s14:p0",
+            "qasper:1910.01363:s14:p2",
+            "qasper:1910.01363:s11:p0",
+            "qasper:1910.01363:s2:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.01363:s14:p1",
+            "qasper:1910.01363:s14:p0",
+            "qasper:1910.01363:s14:p2",
+            "qasper:1910.01363:s11:p0",
+            "qasper:1910.01363:s2:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.01363:s14:p1",
+            "qasper:1910.01363:s14:p0",
+            "qasper:1910.01363:s14:p2",
+            "qasper:1910.01363:s11:p0",
+            "qasper:1910.01363:s2:p0"
+          ]
+        }
+      },
+      {
+        "index": 56,
+        "question_id": "b6c235d5986914b380c084d9535a7b01310c0278",
+        "paper": "1910.01363",
+        "question": "What type of errors do the classifiers use?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "correct class can be directly inferred from the text content easily, even without background knowledge",
+              "correct class can be inferred from the text content, given that event-specific knowledge is provided",
+              "orrect class can be inferred from the text content if the text is interpreted correctly"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1910.01363:s16:p0",
+          "qasper:1910.01363:s16:p1",
+          "qasper:1910.01363:s16:p2",
+          "qasper:1910.01363:s16:p3"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.01363:s19:p2",
+            "qasper:1910.01363:s19:p0",
+            "qasper:1910.01363:s17:p0",
+            "qasper:1910.01363:s16:p1",
+            "qasper:1910.01363:s16:p3"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.01363:s19:p2",
+            "qasper:1910.01363:s19:p0",
+            "qasper:1910.01363:s17:p0",
+            "qasper:1910.01363:s16:p1",
+            "qasper:1910.01363:s16:p3"
+          ],
+          "hybrid": [
+            "qasper:1910.01363:s17:p0",
+            "qasper:1910.01363:s16:p4",
+            "qasper:1910.01363:s19:p0",
+            "qasper:1910.01363:s19:p2",
+            "qasper:1910.01363:s18:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.01363:s17:p0",
+            "qasper:1910.01363:s16:p4",
+            "qasper:1910.01363:s19:p0",
+            "qasper:1910.01363:s19:p2",
+            "qasper:1910.01363:s18:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.01363:s17:p0",
+            "qasper:1910.01363:s16:p4",
+            "qasper:1910.01363:s19:p0",
+            "qasper:1910.01363:s19:p2",
+            "qasper:1910.01363:s18:p0"
+          ]
+        }
+      },
+      {
+        "index": 57,
+        "question_id": "e9b1e8e575809f7b80b1125305cfa76ae4f5bdfb",
+        "paper": "1910.01363",
+        "question": "What neural classifiers are used?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              " convolutional neural network (CNN) BIBREF29"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1910.01363:s8:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.01363:s5:p0",
+            "qasper:1910.01363:s8:p0",
+            "qasper:1910.01363:s7:p0",
+            "qasper:1910.01363:s2:p0",
+            "qasper:1910.01363:s22:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.01363:s5:p0",
+            "qasper:1910.01363:s8:p0",
+            "qasper:1910.01363:s7:p0",
+            "qasper:1910.01363:s2:p0",
+            "qasper:1910.01363:s22:p0"
+          ],
+          "hybrid": [
+            "qasper:1910.01363:s5:p0",
+            "qasper:1910.01363:s8:p0",
+            "qasper:1910.01363:s7:p0",
+            "qasper:1910.01363:s22:p0",
+            "qasper:1910.01363:s2:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.01363:s5:p0",
+            "qasper:1910.01363:s8:p0",
+            "qasper:1910.01363:s7:p0",
+            "qasper:1910.01363:s22:p0",
+            "qasper:1910.01363:s2:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.01363:s5:p0",
+            "qasper:1910.01363:s8:p0",
+            "qasper:1910.01363:s7:p0",
+            "qasper:1910.01363:s22:p0",
+            "qasper:1910.01363:s2:p0"
+          ]
+        }
+      },
+      {
+        "index": 58,
+        "question_id": "02ce4c288df14a90a210cb39973c6ac0fb4cec59",
+        "paper": "1910.01363",
+        "question": "What languages are included in the dataset?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "English"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1910.01363:s4:p0",
+          "qasper:1910.01363:s4:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.01363:s15:p0",
+            "qasper:1910.01363:s0:p3",
+            "qasper:1910.01363:s4:p1",
+            "qasper:1910.01363:s15:p1",
+            "qasper:1910.01363:s4:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.01363:s15:p0",
+            "qasper:1910.01363:s0:p3",
+            "qasper:1910.01363:s4:p1",
+            "qasper:1910.01363:s15:p1",
+            "qasper:1910.01363:s4:p0"
+          ],
+          "hybrid": [
+            "qasper:1910.01363:s15:p0",
+            "qasper:1910.01363:s4:p1",
+            "qasper:1910.01363:s4:p0",
+            "qasper:1910.01363:s1:p0",
+            "qasper:1910.01363:s6:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1910.01363:s15:p0",
+            "qasper:1910.01363:s4:p1",
+            "qasper:1910.01363:s4:p0",
+            "qasper:1910.01363:s1:p0",
+            "qasper:1910.01363:s6:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1910.01363:s15:p0",
+            "qasper:1910.01363:s4:p1",
+            "qasper:1910.01363:s4:p0",
+            "qasper:1910.01363:s1:p0",
+            "qasper:1910.01363:s6:p0"
+          ]
+        }
+      },
+      {
+        "index": 59,
+        "question_id": "317a6f211ecf48c58f008c12fbd5d41901db3e36",
+        "paper": "1911.03154",
+        "question": "Has there been previous work on SNMT?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1911.03154:s0:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1911.03154:s3:p2",
+            "qasper:1911.03154:s2:p0",
+            "qasper:1911.03154:s9:p0",
+            "qasper:1911.03154:s2:p5",
+            "qasper:1911.03154:s14:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1911.03154:s3:p2",
+            "qasper:1911.03154:s2:p0",
+            "qasper:1911.03154:s9:p0",
+            "qasper:1911.03154:s2:p5",
+            "qasper:1911.03154:s0:p2"
+          ],
+          "hybrid": [
+            "qasper:1911.03154:s2:p0",
+            "qasper:1911.03154:s9:p0",
+            "qasper:1911.03154:s3:p2",
+            "qasper:1911.03154:s14:p2",
+            "qasper:1911.03154:s13:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1911.03154:s2:p0",
+            "qasper:1911.03154:s9:p0",
+            "qasper:1911.03154:s3:p2",
+            "qasper:1911.03154:s14:p2",
+            "qasper:1911.03154:s13:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1911.03154:s2:p0",
+            "qasper:1911.03154:s9:p0",
+            "qasper:1911.03154:s3:p2",
+            "qasper:1911.03154:s14:p2",
+            "qasper:1911.03154:s13:p0"
+          ]
+        }
+      },
+      {
+        "index": 60,
+        "question_id": "a726046eec1e2efa5fe3926963863bf755e64682",
+        "paper": "1911.03154",
+        "question": "Which languages do they experiment on?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "German",
+              "English",
+              "Chinese"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1911.03154:s0:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1911.03154:s9:p0",
+            "qasper:1911.03154:s13:p1",
+            "qasper:1911.03154:s14:p3",
+            "qasper:1911.03154:s15:p0",
+            "qasper:1911.03154:s14:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1911.03154:s9:p0",
+            "qasper:1911.03154:s13:p1",
+            "qasper:1911.03154:s14:p3",
+            "qasper:1911.03154:s15:p0",
+            "qasper:1911.03154:s14:p0"
+          ],
+          "hybrid": [
+            "qasper:1911.03154:s14:p3",
+            "qasper:1911.03154:s0:p1",
+            "qasper:1911.03154:s9:p0",
+            "qasper:1911.03154:s13:p1",
+            "qasper:1911.03154:s6:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1911.03154:s0:p1",
+            "qasper:1911.03154:s14:p3",
+            "qasper:1911.03154:s9:p0",
+            "qasper:1911.03154:s13:p1",
+            "qasper:1911.03154:s6:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1911.03154:s14:p3",
+            "qasper:1911.03154:s0:p1",
+            "qasper:1911.03154:s9:p0",
+            "qasper:1911.03154:s13:p1",
+            "qasper:1911.03154:s6:p0"
+          ]
+        }
+      },
+      {
+        "index": 61,
+        "question_id": "6d9fbd42b54313cfdc2665809886330f209e9286",
+        "paper": "1911.03154",
+        "question": "What corpora is used?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "IWSLT16",
+              "WMT15",
+              "NIST"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1911.03154:s0:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1911.03154:s9:p0",
+            "qasper:1911.03154:s14:p2",
+            "qasper:1911.03154:s4:p1",
+            "qasper:1911.03154:s12:p3",
+            "qasper:1911.03154:s7:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1911.03154:s9:p0",
+            "qasper:1911.03154:s14:p2",
+            "qasper:1911.03154:s0:p2",
+            "qasper:1911.03154:s4:p1",
+            "qasper:1911.03154:s12:p3"
+          ],
+          "hybrid": [
+            "qasper:1911.03154:s14:p2",
+            "qasper:1911.03154:s7:p3",
+            "qasper:1911.03154:s1:p2",
+            "qasper:1911.03154:s7:p6",
+            "qasper:1911.03154:s2:p5"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1911.03154:s14:p2",
+            "qasper:1911.03154:s7:p3",
+            "qasper:1911.03154:s1:p2",
+            "qasper:1911.03154:s7:p6",
+            "qasper:1911.03154:s2:p5"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1911.03154:s14:p2",
+            "qasper:1911.03154:s7:p3",
+            "qasper:1911.03154:s1:p2",
+            "qasper:1911.03154:s7:p6",
+            "qasper:1911.03154:s2:p5"
+          ]
+        }
+      },
+      {
+        "index": 62,
+        "question_id": "aaec98481defc4c230f84a64cdcf793d89081a76",
+        "paper": "1810.05334",
+        "question": "What was the best performing baseline?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "Lead-3"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1810.05334:s4:p0",
+          "qasper:1810.05334:s4:p10",
+          "qasper:1810.05334:s6:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1810.05334:s7:p1",
+            "qasper:1810.05334:s6:p0",
+            "qasper:1810.05334:s8:p0",
+            "qasper:1810.05334:s4:p10",
+            "qasper:1810.05334:s7:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1810.05334:s7:p1",
+            "qasper:1810.05334:s6:p0",
+            "qasper:1810.05334:s8:p0",
+            "qasper:1810.05334:s4:p10",
+            "qasper:1810.05334:s7:p0"
+          ],
+          "hybrid": [
+            "qasper:1810.05334:s7:p1",
+            "qasper:1810.05334:s6:p0",
+            "qasper:1810.05334:s4:p10",
+            "qasper:1810.05334:s8:p0",
+            "qasper:1810.05334:s0:p3"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1810.05334:s7:p1",
+            "qasper:1810.05334:s6:p0",
+            "qasper:1810.05334:s4:p10",
+            "qasper:1810.05334:s8:p0",
+            "qasper:1810.05334:s0:p3"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1810.05334:s7:p1",
+            "qasper:1810.05334:s6:p0",
+            "qasper:1810.05334:s4:p10",
+            "qasper:1810.05334:s8:p0",
+            "qasper:1810.05334:s0:p3"
+          ]
+        }
+      },
+      {
+        "index": 63,
+        "question_id": "69b41524dc5820143e45f2f3545cd5c0a70e2922",
+        "paper": "1810.05334",
+        "question": "Which approaches did they use?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "SumBasic",
+              "Lsa",
+              "LexRank",
+              "TextRank",
+              "Bayes",
+              "Hmm",
+              "MaxEnt",
+              "NeuralSum",
+              "Lead-N"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1810.05334:s4:p0",
+          "qasper:1810.05334:s4:p1",
+          "qasper:1810.05334:s4:p10",
+          "qasper:1810.05334:s4:p2",
+          "qasper:1810.05334:s4:p3",
+          "qasper:1810.05334:s4:p4",
+          "qasper:1810.05334:s4:p6",
+          "qasper:1810.05334:s4:p7",
+          "qasper:1810.05334:s4:p8",
+          "qasper:1810.05334:s4:p9"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1810.05334:s4:p2",
+            "qasper:1810.05334:s5:p0",
+            "qasper:1810.05334:s4:p8",
+            "qasper:1810.05334:s8:p1",
+            "qasper:1810.05334:s4:p7"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1810.05334:s4:p2",
+            "qasper:1810.05334:s5:p0",
+            "qasper:1810.05334:s4:p8",
+            "qasper:1810.05334:s8:p1",
+            "qasper:1810.05334:s4:p7"
+          ],
+          "hybrid": [
+            "qasper:1810.05334:s4:p2",
+            "qasper:1810.05334:s5:p0",
+            "qasper:1810.05334:s4:p6",
+            "qasper:1810.05334:s4:p0",
+            "qasper:1810.05334:s1:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1810.05334:s4:p2",
+            "qasper:1810.05334:s5:p0",
+            "qasper:1810.05334:s4:p6",
+            "qasper:1810.05334:s4:p0",
+            "qasper:1810.05334:s1:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1810.05334:s4:p2",
+            "qasper:1810.05334:s5:p0",
+            "qasper:1810.05334:s4:p6",
+            "qasper:1810.05334:s4:p0",
+            "qasper:1810.05334:s1:p0"
+          ]
+        }
+      },
+      {
+        "index": 64,
+        "question_id": "72122e0bc5da1d07c0dadb3401aab2acd748424d",
+        "paper": "1810.05334",
+        "question": "What is the size of the dataset?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "20K"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1810.05334:s0:p2",
+          "qasper:1810.05334:s2:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1810.05334:s2:p1",
+            "qasper:1810.05334:s1:p1",
+            "qasper:1810.05334:s7:p0",
+            "qasper:1810.05334:s0:p2",
+            "qasper:1810.05334:s2:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1810.05334:s2:p1",
+            "qasper:1810.05334:s1:p1",
+            "qasper:1810.05334:s7:p0",
+            "qasper:1810.05334:s0:p2",
+            "qasper:1810.05334:s2:p0"
+          ],
+          "hybrid": [
+            "qasper:1810.05334:s0:p3",
+            "qasper:1810.05334:s1:p1",
+            "qasper:1810.05334:s6:p0",
+            "qasper:1810.05334:s2:p0",
+            "qasper:1810.05334:s0:p2"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1810.05334:s0:p3",
+            "qasper:1810.05334:s1:p1",
+            "qasper:1810.05334:s6:p0",
+            "qasper:1810.05334:s2:p0",
+            "qasper:1810.05334:s0:p2"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1810.05334:s0:p3",
+            "qasper:1810.05334:s1:p1",
+            "qasper:1810.05334:s6:p0",
+            "qasper:1810.05334:s2:p0",
+            "qasper:1810.05334:s0:p2"
+          ]
+        }
+      },
+      {
+        "index": 65,
+        "question_id": "1af4d56eeaf74460ca2c621a2ad8a5d8dbac491c",
+        "paper": "1810.05334",
+        "question": "Did they use a crowdsourcing platform for the summaries?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": false,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1810.05334:s2:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1810.05334:s1:p0",
+            "qasper:1810.05334:s1:p2",
+            "qasper:1810.05334:s1:p1",
+            "qasper:1810.05334:s8:p1",
+            "qasper:1810.05334:s2:p4"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1810.05334:s1:p0",
+            "qasper:1810.05334:s1:p2",
+            "qasper:1810.05334:s1:p1",
+            "qasper:1810.05334:s8:p1",
+            "qasper:1810.05334:s2:p4"
+          ],
+          "hybrid": [
+            "qasper:1810.05334:s2:p4",
+            "qasper:1810.05334:s1:p2",
+            "qasper:1810.05334:s2:p3",
+            "qasper:1810.05334:s1:p0",
+            "qasper:1810.05334:s1:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1810.05334:s2:p4",
+            "qasper:1810.05334:s1:p2",
+            "qasper:1810.05334:s2:p3",
+            "qasper:1810.05334:s1:p0",
+            "qasper:1810.05334:s1:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1810.05334:s2:p4",
+            "qasper:1810.05334:s1:p2",
+            "qasper:1810.05334:s2:p3",
+            "qasper:1810.05334:s1:p0",
+            "qasper:1810.05334:s1:p1"
+          ]
+        }
+      },
+      {
+        "index": 66,
+        "question_id": "6ead576ee5813164684a8cdda36e6a8c180455d9",
+        "paper": "1901.02262",
+        "question": "How do they measure the quality of summaries?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "Rouge-L",
+              "Bleu-1"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1901.02262:s9:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1901.02262:s10:p0",
+            "qasper:1901.02262:s9:p0",
+            "qasper:1901.02262:s6:p16",
+            "qasper:1901.02262:s8:p0",
+            "qasper:1901.02262:s4:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1901.02262:s10:p0",
+            "qasper:1901.02262:s9:p0",
+            "qasper:1901.02262:s6:p16",
+            "qasper:1901.02262:s8:p0",
+            "qasper:1901.02262:s4:p0"
+          ],
+          "hybrid": [
+            "qasper:1901.02262:s10:p0",
+            "qasper:1901.02262:s8:p0",
+            "qasper:1901.02262:s4:p0",
+            "qasper:1901.02262:s9:p0",
+            "qasper:1901.02262:s9:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1901.02262:s10:p0",
+            "qasper:1901.02262:s9:p0",
+            "qasper:1901.02262:s8:p0",
+            "qasper:1901.02262:s4:p0",
+            "qasper:1901.02262:s9:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1901.02262:s10:p0",
+            "qasper:1901.02262:s8:p0",
+            "qasper:1901.02262:s4:p0",
+            "qasper:1901.02262:s9:p0",
+            "qasper:1901.02262:s9:p1"
+          ]
+        }
+      },
+      {
+        "index": 67,
+        "question_id": "0117aa1266a37b0d2ef429f1b0653b9dde3677fe",
+        "paper": "1901.02262",
+        "question": "Does their model also take the expected answer style as input?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1901.02262:s6:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s9:p7",
+            "qasper:1901.02262:s2:p0",
+            "qasper:1901.02262:s9:p8",
+            "qasper:1901.02262:s2:p5"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s9:p7",
+            "qasper:1901.02262:s2:p0",
+            "qasper:1901.02262:s9:p8",
+            "qasper:1901.02262:s2:p5"
+          ],
+          "hybrid": [
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s9:p7",
+            "qasper:1901.02262:s9:p8",
+            "qasper:1901.02262:s9:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s9:p7",
+            "qasper:1901.02262:s9:p8",
+            "qasper:1901.02262:s9:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s9:p7",
+            "qasper:1901.02262:s9:p8",
+            "qasper:1901.02262:s9:p1"
+          ]
+        }
+      },
+      {
+        "index": 68,
+        "question_id": "5455b3cdcf426f4d5fc40bc11644a432fa7a5c8f",
+        "paper": "1901.02262",
+        "question": "What do they mean by answer styles?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "well-formed sentences vs concise answers",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1901.02262:s8:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s10:p1",
+            "qasper:1901.02262:s9:p8",
+            "qasper:1901.02262:s8:p0",
+            "qasper:1901.02262:s9:p7"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s10:p1",
+            "qasper:1901.02262:s9:p8",
+            "qasper:1901.02262:s8:p0",
+            "qasper:1901.02262:s9:p7"
+          ],
+          "hybrid": [
+            "qasper:1901.02262:s0:p2",
+            "qasper:1901.02262:s10:p1",
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s9:p8"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1901.02262:s0:p2",
+            "qasper:1901.02262:s10:p1",
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s9:p8"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1901.02262:s0:p2",
+            "qasper:1901.02262:s10:p1",
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s9:p8"
+          ]
+        }
+      },
+      {
+        "index": 69,
+        "question_id": "6c80bc3ed6df228c8ca6e02c0a8a1c2889498688",
+        "paper": "1901.02262",
+        "question": "Is there exactly one \"answer style\" per dataset?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1901.02262:s8:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1901.02262:s8:p0",
+            "qasper:1901.02262:s9:p7",
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s9:p8",
+            "qasper:1901.02262:s2:p5"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1901.02262:s8:p0",
+            "qasper:1901.02262:s9:p7",
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s9:p8",
+            "qasper:1901.02262:s2:p5"
+          ],
+          "hybrid": [
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s9:p7",
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s8:p0",
+            "qasper:1901.02262:s6:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s9:p7",
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s8:p0",
+            "qasper:1901.02262:s6:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s9:p7",
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s8:p0",
+            "qasper:1901.02262:s6:p1"
+          ]
+        }
+      },
+      {
+        "index": 70,
+        "question_id": "cb8a6f5c29715619a137e21b54b29e9dd48dad7d",
+        "paper": "1901.02262",
+        "question": "What is an \"answer style\"?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "well-formed sentences vs concise answers",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1901.02262:s8:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s10:p1",
+            "qasper:1901.02262:s9:p7",
+            "qasper:1901.02262:s8:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s10:p1",
+            "qasper:1901.02262:s9:p7",
+            "qasper:1901.02262:s8:p0"
+          ],
+          "hybrid": [
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s0:p0",
+            "qasper:1901.02262:s6:p8",
+            "qasper:1901.02262:s8:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s0:p0",
+            "qasper:1901.02262:s6:p8",
+            "qasper:1901.02262:s8:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1901.02262:s2:p5",
+            "qasper:1901.02262:s6:p2",
+            "qasper:1901.02262:s0:p0",
+            "qasper:1901.02262:s6:p8",
+            "qasper:1901.02262:s8:p0"
+          ]
+        }
+      },
+      {
+        "index": 71,
+        "question_id": "ba56afe426906c4cfc414bca4c66ceb4a0a68121",
+        "paper": "1909.13362",
+        "question": "What are the datasets used for the task?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "Datasets used are Celex (English, Dutch), Festival (Italian), OpenLexuque (French), IIT-Guwahati (Manipuri), E-Hitz (Basque)",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1909.13362:s8:p0",
+          "qasper:1909.13362:s8:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.13362:s8:p2",
+            "qasper:1909.13362:s9:p0",
+            "qasper:1909.13362:s10:p0",
+            "qasper:1909.13362:s8:p0",
+            "qasper:1909.13362:s8:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.13362:s8:p2",
+            "qasper:1909.13362:s9:p0",
+            "qasper:1909.13362:s10:p0",
+            "qasper:1909.13362:s8:p0",
+            "qasper:1909.13362:s8:p1"
+          ],
+          "hybrid": [
+            "qasper:1909.13362:s8:p2",
+            "qasper:1909.13362:s6:p0",
+            "qasper:1909.13362:s9:p0",
+            "qasper:1909.13362:s8:p1",
+            "qasper:1909.13362:s0:p5"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1909.13362:s8:p2",
+            "qasper:1909.13362:s6:p0",
+            "qasper:1909.13362:s9:p0",
+            "qasper:1909.13362:s8:p1",
+            "qasper:1909.13362:s0:p5"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1909.13362:s8:p2",
+            "qasper:1909.13362:s6:p0",
+            "qasper:1909.13362:s9:p0",
+            "qasper:1909.13362:s8:p1",
+            "qasper:1909.13362:s0:p5"
+          ]
+        }
+      },
+      {
+        "index": 72,
+        "question_id": "14634943d96ea036725898ab2e652c2948bd33eb",
+        "paper": "1909.13362",
+        "question": "What is the accuracy of the model for the six languages tested?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "Authors report their best models have following accuracy: English CELEX (98.5%), Dutch CELEX (99.47%), Festival (99.990%), OpenLexique (100%), IIT-Guwahat (95.4%), E-Hitz (99.83%)",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1909.13362:s12:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.13362:s8:p0",
+            "qasper:1909.13362:s0:p5",
+            "qasper:1909.13362:s14:p0",
+            "qasper:1909.13362:s12:p1",
+            "qasper:1909.13362:s9:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.13362:s8:p0",
+            "qasper:1909.13362:s0:p5",
+            "qasper:1909.13362:s14:p0",
+            "qasper:1909.13362:s12:p1",
+            "qasper:1909.13362:s9:p0"
+          ],
+          "hybrid": [
+            "qasper:1909.13362:s8:p0",
+            "qasper:1909.13362:s14:p0",
+            "qasper:1909.13362:s0:p5",
+            "qasper:1909.13362:s13:p0",
+            "qasper:1909.13362:s9:p0"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1909.13362:s14:p0",
+            "qasper:1909.13362:s8:p0",
+            "qasper:1909.13362:s0:p5",
+            "qasper:1909.13362:s12:p1",
+            "qasper:1909.13362:s13:p0"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1909.13362:s8:p0",
+            "qasper:1909.13362:s14:p0",
+            "qasper:1909.13362:s0:p5",
+            "qasper:1909.13362:s13:p0",
+            "qasper:1909.13362:s9:p0"
+          ]
+        }
+      },
+      {
+        "index": 73,
+        "question_id": "d71cb7f3aa585e256ca14eebdc358edfc3a9539c",
+        "paper": "1909.13362",
+        "question": "Which models achieve state-of-the-art performances?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "CELEX (Dutch and English) - SVM-HMM\nFestival, E-Hitz and OpenLexique - Liang hyphenation\nIIT-Guwahat - Entropy CRF",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1909.13362:s8:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.13362:s14:p0",
+            "qasper:1909.13362:s12:p1",
+            "qasper:1909.13362:s8:p2",
+            "qasper:1909.13362:s13:p1",
+            "qasper:1909.13362:s3:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.13362:s14:p0",
+            "qasper:1909.13362:s12:p1",
+            "qasper:1909.13362:s8:p2",
+            "qasper:1909.13362:s13:p1",
+            "qasper:1909.13362:s3:p0"
+          ],
+          "hybrid": [
+            "qasper:1909.13362:s12:p1",
+            "qasper:1909.13362:s8:p2",
+            "qasper:1909.13362:s14:p0",
+            "qasper:1909.13362:s12:p0",
+            "qasper:1909.13362:s9:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1909.13362:s12:p1",
+            "qasper:1909.13362:s8:p2",
+            "qasper:1909.13362:s14:p0",
+            "qasper:1909.13362:s12:p0",
+            "qasper:1909.13362:s9:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1909.13362:s12:p1",
+            "qasper:1909.13362:s8:p2",
+            "qasper:1909.13362:s14:p0",
+            "qasper:1909.13362:s12:p0",
+            "qasper:1909.13362:s9:p1"
+          ]
+        }
+      },
+      {
+        "index": 74,
+        "question_id": "f6556d2a8b42b133eaa361f562745edbe56c0b51",
+        "paper": "1909.13362",
+        "question": "Is the LSTM bidirectional?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1909.13362:s2:p1",
+          "qasper:1909.13362:s2:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.13362:s2:p2",
+            "qasper:1909.13362:s2:p1",
+            "qasper:1909.13362:s2:p0",
+            "qasper:1909.13362:s11:p0",
+            "qasper:1909.13362:s9:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.13362:s2:p2",
+            "qasper:1909.13362:s2:p1",
+            "qasper:1909.13362:s2:p0",
+            "qasper:1909.13362:s11:p0",
+            "qasper:1909.13362:s9:p1"
+          ],
+          "hybrid": [
+            "qasper:1909.13362:s2:p1",
+            "qasper:1909.13362:s2:p0",
+            "qasper:1909.13362:s2:p2",
+            "qasper:1909.13362:s12:p0",
+            "qasper:1909.13362:s9:p1"
+          ],
+          "hybrid_ontology_rerank": [
+            "qasper:1909.13362:s2:p1",
+            "qasper:1909.13362:s2:p0",
+            "qasper:1909.13362:s2:p2",
+            "qasper:1909.13362:s12:p0",
+            "qasper:1909.13362:s9:p1"
+          ],
+          "hybrid_selective_ontology": [
+            "qasper:1909.13362:s2:p1",
+            "qasper:1909.13362:s2:p0",
+            "qasper:1909.13362:s2:p2",
+            "qasper:1909.13362:s12:p0",
+            "qasper:1909.13362:s9:p1"
+          ]
+        }
+      }
+    ]
+  },
+  "paper_disjoint_replay": {
+    "dataset_path": "query_to_fact_validation_v1/validation.json",
+    "dataset_sha256": "39de98ca9d00582df643ce0a8228d0f493f74eb73476495282924e2201d4f005",
+    "rows": [
+      {
+        "index": 1,
+        "question_id": "0cf5132ac7904b7b81e17938d5815f70926a5180",
+        "paper": "1808.06834",
+        "question": "What classification models were used?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "fastText and SVM BIBREF16"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1808.06834:s8:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1808.06834:s8:p3",
+            "qasper:1808.06834:s8:p2",
+            "qasper:1808.06834:s8:p1",
+            "qasper:1808.06834:s1:p1",
+            "qasper:1808.06834:s8:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1808.06834:s8:p3",
+            "qasper:1808.06834:s8:p2",
+            "qasper:1808.06834:s8:p1",
+            "qasper:1808.06834:s1:p1",
+            "qasper:1808.06834:s8:p0"
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "question_id": "e4024db40f4b8c1ce593f53b28718e52d5007cd2",
+        "paper": "1910.10288",
+        "question": "How they compare varioius mechanisms in terms of naturalness?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "using mean opinion score (MOS) naturalness judgments produced by a crowd-sourced pool of raters"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1910.10288:s7:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.10288:s0:p4",
+            "qasper:1910.10288:s7:p0",
+            "qasper:1910.10288:s0:p2",
+            "qasper:1910.10288:s9:p0",
+            "qasper:1910.10288:s0:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.10288:s0:p4",
+            "qasper:1910.10288:s7:p0",
+            "qasper:1910.10288:s0:p2",
+            "qasper:1910.10288:s9:p0",
+            "qasper:1910.10288:s0:p0"
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "question_id": "e91692136033bbc3f19743d0ee5784365746a820",
+        "paper": "1708.06022",
+        "question": "It looks like learning to paraphrase questions, a neural scoring model and a answer selection model cannot be trained end-to-end. How are they trained?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "using multiple pivot sentences",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1708.06022:s2:p3"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1708.06022:s0:p3",
+            "qasper:1708.06022:s12:p0",
+            "qasper:1708.06022:s10:p2",
+            "qasper:1708.06022:s1:p3",
+            "qasper:1708.06022:s0:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1708.06022:s0:p3",
+            "qasper:1708.06022:s12:p0",
+            "qasper:1708.06022:s10:p2",
+            "qasper:1708.06022:s1:p3",
+            "qasper:1708.06022:s0:p1"
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "question_id": "931a2a13a1f6a8d9107d26811089bdccc39b0800",
+        "paper": "2001.10179",
+        "question": "How is Super Character method modified to handle tabular data also?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "simply split the image into two parts. One for the text input, and the other for the tabular data"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:2001.10179:s1:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:2001.10179:s9:p0",
+            "qasper:2001.10179:s0:p0",
+            "qasper:2001.10179:s1:p0",
+            "qasper:2001.10179:s7:p0",
+            "qasper:2001.10179:s5:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:2001.10179:s9:p0",
+            "qasper:2001.10179:s0:p0",
+            "qasper:2001.10179:s1:p0",
+            "qasper:2001.10179:s7:p0",
+            "qasper:2001.10179:s5:p0"
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "question_id": "10f560fe8e1c0c7dea5e308ee4cec16d07874f1d",
+        "paper": "1901.03859",
+        "question": "How does nextsum work?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "selects the next summary sentence based not only on properties of the source text, but also on the previously selected sentences in the summary"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1901.03859:s0:p3"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1901.03859:s2:p1",
+            "qasper:1901.03859:s3:p2",
+            "qasper:1901.03859:s0:p3",
+            "qasper:1901.03859:s13:p0",
+            "qasper:1901.03859:s5:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1901.03859:s2:p1",
+            "qasper:1901.03859:s3:p2",
+            "qasper:1901.03859:s13:p0",
+            "qasper:1901.03859:s5:p0",
+            "qasper:1901.03859:s3:p8"
+          ]
+        }
+      },
+      {
+        "index": 6,
+        "question_id": "98ba7a7aae388b1a77dd6cab890977251d906359",
+        "paper": "1909.00088",
+        "question": "Has STES been previously used in the literature to evaluate similar tasks?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": false,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1909.00088:s0:p5"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.00088:s27:p0",
+            "qasper:1909.00088:s18:p0",
+            "qasper:1909.00088:s0:p3",
+            "qasper:1909.00088:s0:p5",
+            "qasper:1909.00088:s0:p8"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.00088:s27:p0",
+            "qasper:1909.00088:s18:p0",
+            "qasper:1909.00088:s0:p3",
+            "qasper:1909.00088:s0:p5",
+            "qasper:1909.00088:s0:p8"
+          ]
+        }
+      },
+      {
+        "index": 7,
+        "question_id": "3da9a861dfa25ed486cff0ef657d398fdebf8a93",
+        "paper": "1909.00088",
+        "question": "What are the baseline models mentioned in the paper?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "Noun WordNet Semantic Text Exchange Model (NWN-STEM)",
+              "General WordNet Semantic Text Exchange Model (GWN-STEM)",
+              "Word2Vec Semantic Text Exchange Model (W2V-STEM)"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1909.00088:s0:p6"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.00088:s15:p0",
+            "qasper:1909.00088:s0:p6",
+            "qasper:1909.00088:s15:p1",
+            "qasper:1909.00088:s23:p0",
+            "qasper:1909.00088:s15:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.00088:s15:p0",
+            "qasper:1909.00088:s0:p6",
+            "qasper:1909.00088:s15:p1",
+            "qasper:1909.00088:s23:p0",
+            "qasper:1909.00088:s15:p2"
+          ]
+        }
+      },
+      {
+        "index": 8,
+        "question_id": "4c1847f0f3e6f9cc6ac3dfbac9e135d34641a854",
+        "paper": "1708.00481",
+        "question": "What programming language is the tool written in?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "JavaScript"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1708.00481:s2:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1708.00481:s2:p0",
+            "qasper:1708.00481:s7:p0",
+            "qasper:1708.00481:s0:p0",
+            "qasper:1708.00481:s4:p2",
+            "qasper:1708.00481:s1:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1708.00481:s2:p0",
+            "qasper:1708.00481:s7:p0",
+            "qasper:1708.00481:s0:p0",
+            "qasper:1708.00481:s4:p2",
+            "qasper:1708.00481:s1:p0"
+          ]
+        }
+      },
+      {
+        "index": 9,
+        "question_id": "6147846520a3dc05b230241f2ad6d411d614e24c",
+        "paper": "1909.03464",
+        "question": "What are three challenging tasks authors evaluated their sequentially aligned representations?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "paper acceptance prediction",
+              "Named Entity Recognition (NER)",
+              "author stance prediction"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1909.03464:s7:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.03464:s21:p0",
+            "qasper:1909.03464:s0:p2",
+            "qasper:1909.03464:s17:p0",
+            "qasper:1909.03464:s20:p1",
+            "qasper:1909.03464:s6:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.03464:s21:p0",
+            "qasper:1909.03464:s0:p2",
+            "qasper:1909.03464:s17:p0",
+            "qasper:1909.03464:s20:p1",
+            "qasper:1909.03464:s6:p0"
+          ]
+        }
+      },
+      {
+        "index": 10,
+        "question_id": "b622f57c4e429b458978cb8863978d7facab7cfe",
+        "paper": "1912.01220",
+        "question": "How they indentify conceptual neighbours?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "Once this classifier has been trained, we can then use it to predict conceptual neighborhood for categories for which only few instances are known."
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1912.01220:s5:p0",
+          "qasper:1912.01220:s5:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1912.01220:s2:p3",
+            "qasper:1912.01220:s0:p4",
+            "qasper:1912.01220:s3:p0",
+            "qasper:1912.01220:s11:p0",
+            "qasper:1912.01220:s10:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1912.01220:s2:p3",
+            "qasper:1912.01220:s0:p4",
+            "qasper:1912.01220:s3:p0",
+            "qasper:1912.01220:s11:p0",
+            "qasper:1912.01220:s10:p1"
+          ]
+        }
+      },
+      {
+        "index": 11,
+        "question_id": "ecb680d79e847beb7c1aa590d288a7313908d64a",
+        "paper": "1912.01220",
+        "question": "What experiments they perform to demonstrate that their approach leads more accurate region based representations?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              " To test our proposed category induction model, we consider all BabelNet categories with fewer than 50 known instances. This is motivated by the view that conceptual neighborhood is mostly useful in cases where the number of known instances is small. For each of these categories, we split the set of known instances into 90% for training and 10% for testing."
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1912.01220:s7:p0",
+          "qasper:1912.01220:s8:p0",
+          "qasper:1912.01220:s8:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1912.01220:s0:p3",
+            "qasper:1912.01220:s1:p1",
+            "qasper:1912.01220:s0:p1",
+            "qasper:1912.01220:s2:p0",
+            "qasper:1912.01220:s3:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1912.01220:s0:p3",
+            "qasper:1912.01220:s1:p1",
+            "qasper:1912.01220:s0:p1",
+            "qasper:1912.01220:s2:p0",
+            "qasper:1912.01220:s3:p1"
+          ]
+        }
+      },
+      {
+        "index": 12,
+        "question_id": "43f86cd8aafe930ebb35ca919ada33b74b36c7dd",
+        "paper": "1909.02635",
+        "question": "In what way is the input restructured?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "In four entity-centric ways - entity-first, entity-last, document-level and sentence-level",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1909.02635:s6:p1",
+          "qasper:1909.02635:s7:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.02635:s29:p0",
+            "qasper:1909.02635:s6:p1",
+            "qasper:1909.02635:s28:p0",
+            "qasper:1909.02635:s0:p1",
+            "qasper:1909.02635:s14:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.02635:s29:p0",
+            "qasper:1909.02635:s6:p1",
+            "qasper:1909.02635:s28:p0",
+            "qasper:1909.02635:s0:p1",
+            "qasper:1909.02635:s14:p2"
+          ]
+        }
+      },
+      {
+        "index": 13,
+        "question_id": "c515269b37cc186f6f82ab9ada5d9ca176335ded",
+        "paper": "1909.02635",
+        "question": "What evidence do they present that the model attends to shallow context clues?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "Using model gradients with respect to input features they presented that the most important model inputs are verbs associated with entities which shows that the model attends to shallow context clues",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1909.02635:s28:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1909.02635:s28:p0",
+            "qasper:1909.02635:s17:p0",
+            "qasper:1909.02635:s27:p0",
+            "qasper:1909.02635:s17:p1",
+            "qasper:1909.02635:s6:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1909.02635:s28:p0",
+            "qasper:1909.02635:s17:p0",
+            "qasper:1909.02635:s27:p0",
+            "qasper:1909.02635:s17:p1",
+            "qasper:1909.02635:s6:p0"
+          ]
+        }
+      },
+      {
+        "index": 14,
+        "question_id": "c58e60b99a6590e6b9a34de96c7606b004a4f169",
+        "paper": "1906.02715",
+        "question": "What linguistic features were probed for?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "dependency relation between two words",
+              "word sense"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1906.02715:s4:p1",
+          "qasper:1906.02715:s7:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1906.02715:s4:p1",
+            "qasper:1906.02715:s0:p2",
+            "qasper:1906.02715:s8:p7",
+            "qasper:1906.02715:s2:p3",
+            "qasper:1906.02715:s2:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1906.02715:s4:p1",
+            "qasper:1906.02715:s4:p4",
+            "qasper:1906.02715:s0:p2",
+            "qasper:1906.02715:s8:p7",
+            "qasper:1906.02715:s2:p3"
+          ]
+        }
+      },
+      {
+        "index": 15,
+        "question_id": "2ba0c7576eb5b84463a59ff190d4793b67f40ccc",
+        "paper": "1906.02715",
+        "question": "How were the feature representations evaluated?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "attention probes",
+              "using visualizations of the activations created by different pieces of text"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1906.02715:s0:p3",
+          "qasper:1906.02715:s4:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1906.02715:s4:p4",
+            "qasper:1906.02715:s6:p0",
+            "qasper:1906.02715:s2:p0",
+            "qasper:1906.02715:s4:p0",
+            "qasper:1906.02715:s2:p4"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1906.02715:s4:p4",
+            "qasper:1906.02715:s6:p0",
+            "qasper:1906.02715:s2:p0",
+            "qasper:1906.02715:s4:p0",
+            "qasper:1906.02715:s2:p4"
+          ]
+        }
+      },
+      {
+        "index": 16,
+        "question_id": "3bf429633ecbbfec3d7ffbcfa61fa90440cc918b",
+        "paper": "1710.06536",
+        "question": "How are aspects identified in aspect extraction?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "apply an ensemble of deep learning and linguistics t"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1710.06536:s6:p4"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1710.06536:s14:p35",
+            "qasper:1710.06536:s14:p8",
+            "qasper:1710.06536:s8:p1",
+            "qasper:1710.06536:s14:p34",
+            "qasper:1710.06536:s14:p43"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1710.06536:s14:p35",
+            "qasper:1710.06536:s14:p8",
+            "qasper:1710.06536:s8:p1",
+            "qasper:1710.06536:s14:p34",
+            "qasper:1710.06536:s14:p43"
+          ]
+        }
+      },
+      {
+        "index": 17,
+        "question_id": "14eb2b89ba39e56c52954058b6b799a49d1b74bf",
+        "paper": "1907.05403",
+        "question": "How are their changes evaluated?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "The changes are evaluated based on accuracy of intent and entity recognition on SNIPS dataset",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1907.05403:s6:p0",
+          "qasper:1907.05403:s6:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1907.05403:s7:p0",
+            "qasper:1907.05403:s4:p0",
+            "qasper:1907.05403:s5:p0",
+            "qasper:1907.05403:s0:p2",
+            "qasper:1907.05403:s6:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1907.05403:s7:p0",
+            "qasper:1907.05403:s4:p0",
+            "qasper:1907.05403:s5:p0",
+            "qasper:1907.05403:s0:p2",
+            "qasper:1907.05403:s6:p0"
+          ]
+        }
+      },
+      {
+        "index": 18,
+        "question_id": "90f80a94fabaab72833256572db1d449c2779beb",
+        "paper": "2003.01472",
+        "question": "Did they experiment with the tool?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:2003.01472:s12:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:2003.01472:s1:p3",
+            "qasper:2003.01472:s15:p0",
+            "qasper:2003.01472:s0:p2",
+            "qasper:2003.01472:s2:p9",
+            "qasper:2003.01472:s4:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:2003.01472:s1:p3",
+            "qasper:2003.01472:s15:p0",
+            "qasper:2003.01472:s0:p2",
+            "qasper:2003.01472:s2:p9",
+            "qasper:2003.01472:s4:p0"
+          ]
+        }
+      },
+      {
+        "index": 19,
+        "question_id": "da55878d048e4dca3ca3cec192015317b0d630b1",
+        "paper": "2003.01472",
+        "question": "Is this software available to the public?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": true,
+            "free_form_answer": "",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:2003.01472:s7:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:2003.01472:s14:p0",
+            "qasper:2003.01472:s0:p1",
+            "qasper:2003.01472:s2:p0",
+            "qasper:2003.01472:s1:p1",
+            "qasper:2003.01472:s4:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:2003.01472:s14:p0",
+            "qasper:2003.01472:s0:p1",
+            "qasper:2003.01472:s2:p0",
+            "qasper:2003.01472:s1:p1",
+            "qasper:2003.01472:s4:p0"
+          ]
+        }
+      },
+      {
+        "index": 20,
+        "question_id": "4319a13a6c4a9494ccb465509c9d4265f63dc9b5",
+        "paper": "1812.08879",
+        "question": "How is some information lost in the RNN-based generation models?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "the generated sentences often did not include all desired attributes."
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:1812.08879:s0:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1812.08879:s0:p3",
+            "qasper:1812.08879:s0:p1",
+            "qasper:1812.08879:s4:p1",
+            "qasper:1812.08879:s2:p0",
+            "qasper:1812.08879:s0:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1812.08879:s0:p3",
+            "qasper:1812.08879:s0:p1",
+            "qasper:1812.08879:s4:p1",
+            "qasper:1812.08879:s2:p0",
+            "qasper:1812.08879:s0:p2"
+          ]
+        }
+      },
+      {
+        "index": 21,
+        "question_id": "4d4550533edb19c38cb876b1640e62e34e2b88e0",
+        "paper": "2004.01670",
+        "question": "What is open website for cataloguing abusive language data?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "hatespeechdata.com"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:2004.01670:s0:p1"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:2004.01670:s21:p0",
+            "qasper:2004.01670:s2:p4",
+            "qasper:2004.01670:s28:p0",
+            "qasper:2004.01670:s3:p0",
+            "qasper:2004.01670:s0:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:2004.01670:s21:p0",
+            "qasper:2004.01670:s2:p4",
+            "qasper:2004.01670:s28:p0",
+            "qasper:2004.01670:s3:p0",
+            "qasper:2004.01670:s0:p1"
+          ]
+        }
+      },
+      {
+        "index": 22,
+        "question_id": "334972ba967444f98865dea4c2bc0eb9416f2ff7",
+        "paper": "2004.01670",
+        "question": "How big are this dataset and catalogue?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              " from 469 posts to 17 million"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:2004.01670:s10:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:2004.01670:s10:p0",
+            "qasper:2004.01670:s1:p8",
+            "qasper:2004.01670:s2:p5",
+            "qasper:2004.01670:s28:p0",
+            "qasper:2004.01670:s6:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:2004.01670:s10:p0",
+            "qasper:2004.01670:s1:p8",
+            "qasper:2004.01670:s2:p5",
+            "qasper:2004.01670:s28:p0",
+            "qasper:2004.01670:s6:p0"
+          ]
+        }
+      },
+      {
+        "index": 23,
+        "question_id": "fd0ef5a7b6f62d07776bf672579a99c67e61a568",
+        "paper": "2003.08553",
+        "question": "What experiments do the authors present to validate their system?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              " we measure our system's performance for datasets across various domains",
+              "evaluations are done by managed judges who understands the knowledge base and then judge user queries relevance to the QA pairs"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:2003.08553:s11:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:2003.08553:s13:p0",
+            "qasper:2003.08553:s11:p0",
+            "qasper:2003.08553:s10:p0",
+            "qasper:2003.08553:s6:p7",
+            "qasper:2003.08553:s1:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:2003.08553:s13:p0",
+            "qasper:2003.08553:s11:p0",
+            "qasper:2003.08553:s10:p0",
+            "qasper:2003.08553:s6:p7",
+            "qasper:2003.08553:s1:p0"
+          ]
+        }
+      },
+      {
+        "index": 24,
+        "question_id": "f399d5a8dbeec777a858f81dc4dd33a83ba341a2",
+        "paper": "2003.08553",
+        "question": "What components is the QnAMaker composed of?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "QnAMaker Portal",
+              "QnaMaker Management APIs",
+              "Azure Search Index",
+              "QnaMaker WebApp",
+              "Bot"
+            ]
+          },
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "QnAMaker Portal",
+              "QnaMaker Management APIs",
+              "Azure Search Index",
+              "QnaMaker WebApp",
+              "Bot"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:2003.08553:s1:p0",
+          "qasper:2003.08553:s1:p1",
+          "qasper:2003.08553:s1:p2",
+          "qasper:2003.08553:s1:p3",
+          "qasper:2003.08553:s1:p4",
+          "qasper:2003.08553:s1:p5"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:2003.08553:s3:p0",
+            "qasper:2003.08553:s0:p0",
+            "qasper:2003.08553:s4:p0",
+            "qasper:2003.08553:s1:p4",
+            "qasper:2003.08553:s1:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:2003.08553:s3:p0",
+            "qasper:2003.08553:s0:p0",
+            "qasper:2003.08553:s4:p0",
+            "qasper:2003.08553:s1:p4",
+            "qasper:2003.08553:s1:p2"
+          ]
+        }
+      },
+      {
+        "index": 25,
+        "question_id": "010e3793eb1342225857d3f95e147d8f8467192a",
+        "paper": "2001.02943",
+        "question": "What are the sizes of both datasets?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "The Dutch section consists of 2,333,816 sentences and 53,487,257 words.",
+              "The SONAR500 corpus consists of more than 500 million words obtained from different domains."
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:2001.02943:s2:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:2001.02943:s2:p0",
+            "qasper:2001.02943:s10:p1",
+            "qasper:2001.02943:s8:p0",
+            "qasper:2001.02943:s6:p0",
+            "qasper:2001.02943:s5:p0"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:2001.02943:s2:p0",
+            "qasper:2001.02943:s10:p1",
+            "qasper:2001.02943:s8:p0",
+            "qasper:2001.02943:s6:p0",
+            "qasper:2001.02943:s5:p0"
+          ]
+        }
+      },
+      {
+        "index": 26,
+        "question_id": "76d62e414a345fe955dc2d99562ef5772130bc7e",
+        "paper": "2001.10161",
+        "question": "How is the information extracted?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "neural question-answering technique to extract relations from a story text",
+              "OpenIE5, a commonly used rule-based information extraction technique"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:2001.10161:s3:p0",
+          "qasper:2001.10161:s4:p0",
+          "qasper:2001.10161:s4:p1",
+          "qasper:2001.10161:s4:p2",
+          "qasper:2001.10161:s5:p0",
+          "qasper:2001.10161:s5:p1",
+          "qasper:2001.10161:s5:p2"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:2001.10161:s3:p0",
+            "qasper:2001.10161:s4:p1",
+            "qasper:2001.10161:s5:p0",
+            "qasper:2001.10161:s0:p3",
+            "qasper:2001.10161:s5:p1"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:2001.10161:s3:p0",
+            "qasper:2001.10161:s4:p1",
+            "qasper:2001.10161:s5:p0",
+            "qasper:2001.10161:s0:p3",
+            "qasper:2001.10161:s5:p1"
+          ]
+        }
+      },
+      {
+        "index": 27,
+        "question_id": "c180f44667505ec03214d44f4970c0db487a8bae",
+        "paper": "2001.10161",
+        "question": "How well did the system do?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "",
+            "extractive_spans": [
+              "the neural approach is generally preferred by a greater percentage of participants than the rules or random",
+              "human-made game outperforms them all"
+            ]
+          }
+        ],
+        "gold": [
+          "qasper:2001.10161:s11:p2",
+          "qasper:2001.10161:s11:p4",
+          "qasper:2001.10161:s9:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:2001.10161:s1:p1",
+            "qasper:2001.10161:s12:p0",
+            "qasper:2001.10161:s11:p1",
+            "qasper:2001.10161:s10:p0",
+            "qasper:2001.10161:s1:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:2001.10161:s1:p1",
+            "qasper:2001.10161:s12:p0",
+            "qasper:2001.10161:s11:p1",
+            "qasper:2001.10161:s10:p0",
+            "qasper:2001.10161:s1:p2"
+          ]
+        }
+      },
+      {
+        "index": 28,
+        "question_id": "aaed6e30cf16727df0075b364873df2a4ec7605b",
+        "paper": "1910.07134",
+        "question": "What is WNGT 2019 shared task?",
+        "reference_answers": [
+          {
+            "unanswerable": false,
+            "yes_no": null,
+            "free_form_answer": "efficiency task aimed  at reducing the number of parameters while minimizing drop in performance",
+            "extractive_spans": []
+          }
+        ],
+        "gold": [
+          "qasper:1910.07134:s0:p0"
+        ],
+        "rankings": {
+          "hybrid25_cross_encoder": [
+            "qasper:1910.07134:s0:p2",
+            "qasper:1910.07134:s0:p0",
+            "qasper:1910.07134:s7:p0",
+            "qasper:1910.07134:s2:p1",
+            "qasper:1910.07134:s7:p2"
+          ],
+          "hybrid_result_fact_cross_encoder": [
+            "qasper:1910.07134:s0:p2",
+            "qasper:1910.07134:s0:p0",
+            "qasper:1910.07134:s7:p0",
+            "qasper:1910.07134:s2:p1",
+            "qasper:1910.07134:s7:p2"
+          ]
+        }
+      }
+    ]
+  }
+}

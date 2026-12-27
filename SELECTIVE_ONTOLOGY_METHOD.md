@@ -58,10 +58,10 @@ lambda(q) = 0,            nếu G(q,D) < tau
 score(d|q) = normalized_RRF(d|q) * (1 + lambda(q) * ontology_score(d|q))
 ```
 
-Giá trị `tau=0.70` trong source hiện chỉ là cấu hình khởi tạo để kiểm thử phần
-mềm. Nó chưa được coi là cấu hình nghiên cứu đã khóa. Threshold cuối phải được
-chọn trên validation chưa dùng để tuning phương pháp, sau đó ghi vào manifest
-và không được đổi khi chạy final test.
+Giá trị thử ban đầu là `tau=0.70`. Cấu hình cuối đã khóa trên validation là
+`tau=0.85`, `lambda_fixed=0.05`, giữ nguyên trên final test ngày 04/11/2026.
+Đây cũng là cấu hình mặc định của runtime. Xem kết quả final và phân tích
+hậu nghiệm trong `evaluation/qasper_selective_protocol_v1/`.
 
 ## 4. Pseudo-code
 
@@ -127,3 +127,8 @@ Ngoài Recall@5, MRR@5 và nDCG@5, báo cáo thêm:
 4. Không mở hoặc chạy final test trong các bước trên.
 5. Chạy final test đúng một lần sau khi cả Selective Ontology và structured
    graph retrieval đã được khóa.
+
+
+## 8. Trạng thái khóa kỹ thuật
+
+Mốc 27/12/2026 giữ threshold gate 0,85 và trọng số 0,05 theo cấu hình final đã khóa. Các thử nghiệm candidate retrieval, discourse, cross-encoder và query-to-fact sau final được lưu với kết quả riêng. Chưa có bằng chứng đủ mạnh trên tập độc lập để thay thế phương pháp chính. Xem `FINAL_EXPERIMENT_SUMMARY.md` mục 11–14.

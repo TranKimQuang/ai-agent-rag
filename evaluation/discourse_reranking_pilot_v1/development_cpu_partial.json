@@ -1,0 +1,3124 @@
+{
+  "split": "development",
+  "dataset_sha256": "64708249727afe4264dacafd34d315a4d645573b67ff1bb9559fa1c9b9f5815a",
+  "pool_artifact_sha256": "4a3abe4747c31bf4472a8fbbe7f5abb7156f733307740b60876c85c80d3d34a4",
+  "schema_sha256": "86324f65268b5a97401e82ff6f10aa1d1749941afe8ebcd3814618aac60959e3",
+  "covered_chunks": 563,
+  "chunks": 824,
+  "expected_questions": 74,
+  "model": "BAAI/bge-reranker-base",
+  "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+  "minilm": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "precision": "FP32 CPU",
+  "threads": 6,
+  "completed_questions": 25,
+  "summary": {
+    "minilm": {
+      "recall@5": 0.578,
+      "mrr@5": 0.302,
+      "ndcg@5": 0.3489456530840188,
+      "hit5": 17,
+      "rank_wins": 0,
+      "rank_losses": 0
+    },
+    "minilm_discourse": {
+      "recall@5": 0.5,
+      "mrr@5": 0.268,
+      "ndcg@5": 0.3097112490021299,
+      "hit5": 14,
+      "rank_wins": 2,
+      "rank_losses": 5
+    },
+    "bge": {
+      "recall@5": 0.504,
+      "mrr@5": 0.30133333333333334,
+      "ndcg@5": 0.3276809857095756,
+      "hit5": 15,
+      "rank_wins": 10,
+      "rank_losses": 7
+    },
+    "bge_discourse": {
+      "recall@5": 0.466,
+      "mrr@5": 0.2633333333333333,
+      "ndcg@5": 0.2965738175858274,
+      "hit5": 13,
+      "rank_wins": 9,
+      "rank_losses": 9
+    }
+  },
+  "rows": [
+    {
+      "question_id": "bdc6664cec2b94b0b3769bc70a60914795f39574",
+      "paper": "1907.08501",
+      "query": "How do they measure performance?",
+      "gold": [
+        "qasper:1907.08501:s4:p5"
+      ],
+      "candidate_ids": [
+        "qasper:1907.08501:s0:p2",
+        "qasper:1907.08501:s4:p0",
+        "qasper:1907.08501:s1:p1",
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s1:p2",
+        "qasper:1907.08501:s5:p0",
+        "qasper:1907.08501:s0:p3",
+        "qasper:1907.08501:s4:p5",
+        "qasper:1907.08501:s4:p1",
+        "qasper:1907.08501:s3:p0",
+        "qasper:1907.08501:s5:p5",
+        "qasper:1907.08501:s5:p1",
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s5:p4",
+        "qasper:1907.08501:s1:p4",
+        "qasper:1907.08501:s6:p1",
+        "qasper:1907.08501:s5:p7",
+        "qasper:1907.08501:s5:p6",
+        "qasper:1907.08501:s5:p2",
+        "qasper:1907.08501:s2:p2",
+        "qasper:1907.08501:s0:p4",
+        "qasper:1907.08501:s2:p1",
+        "qasper:1907.08501:s6:p0",
+        "qasper:1907.08501:s0:p5",
+        "qasper:1907.08501:s2:p0"
+      ],
+      "roles": {
+        "qasper:1907.08501:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s4:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s1:p1": [
+          "previous research and related work"
+        ],
+        "qasper:1907.08501:s4:p4": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s1:p2": [
+          "previous research and related work"
+        ],
+        "qasper:1907.08501:s5:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s4:p5": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s4:p1": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s3:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s5:p5": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s5:p1": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s4:p3": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s5:p4": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s1:p4": [
+          "previous research and related work"
+        ],
+        "qasper:1907.08501:s6:p1": [
+          "conclusion and summary"
+        ],
+        "qasper:1907.08501:s5:p7": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s5:p6": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s5:p2": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s0:p4": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s6:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1907.08501:s0:p5": [
+          "background and motivation"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1907.08501:s4:p4",
+          "qasper:1907.08501:s0:p3",
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s5:p0",
+          "qasper:1907.08501:s6:p0"
+        ],
+        "minilm_discourse": [
+          "qasper:1907.08501:s4:p4",
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s0:p3",
+          "qasper:1907.08501:s5:p0",
+          "qasper:1907.08501:s5:p2"
+        ],
+        "bge": [
+          "qasper:1907.08501:s6:p0",
+          "qasper:1907.08501:s4:p4",
+          "qasper:1907.08501:s5:p5",
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s5:p7"
+        ],
+        "bge_discourse": [
+          "qasper:1907.08501:s4:p4",
+          "qasper:1907.08501:s6:p0",
+          "qasper:1907.08501:s5:p6",
+          "qasper:1907.08501:s5:p7",
+          "qasper:1907.08501:s5:p5"
+        ]
+      },
+      "seconds": 28.201846500043757
+    },
+    {
+      "question_id": "9653c89a93ac5c717a0a26cf80e9aa98a5ccf910",
+      "paper": "1907.08501",
+      "query": "Which four QA systems do they use?",
+      "gold": [
+        "qasper:1907.08501:s4:p2"
+      ],
+      "candidate_ids": [
+        "qasper:1907.08501:s1:p3",
+        "qasper:1907.08501:s3:p0",
+        "qasper:1907.08501:s0:p2",
+        "qasper:1907.08501:s1:p4",
+        "qasper:1907.08501:s1:p2",
+        "qasper:1907.08501:s4:p0",
+        "qasper:1907.08501:s6:p0",
+        "qasper:1907.08501:s0:p4",
+        "qasper:1907.08501:s4:p2",
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s1:p0",
+        "qasper:1907.08501:s5:p0",
+        "qasper:1907.08501:s5:p5",
+        "qasper:1907.08501:s0:p1",
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s6:p1",
+        "qasper:1907.08501:s4:p5",
+        "qasper:1907.08501:s1:p1",
+        "qasper:1907.08501:s0:p0",
+        "qasper:1907.08501:s0:p5",
+        "qasper:1907.08501:s5:p6",
+        "qasper:1907.08501:s5:p7",
+        "qasper:1907.08501:s5:p2",
+        "qasper:1907.08501:s5:p3",
+        "qasper:1907.08501:s2:p0"
+      ],
+      "roles": {
+        "qasper:1907.08501:s1:p3": [
+          "previous research and related work"
+        ],
+        "qasper:1907.08501:s3:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s1:p4": [
+          "previous research and related work"
+        ],
+        "qasper:1907.08501:s1:p2": [
+          "previous research and related work"
+        ],
+        "qasper:1907.08501:s4:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s6:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1907.08501:s0:p4": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s4:p2": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s4:p3": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s1:p0": [
+          "previous research and related work"
+        ],
+        "qasper:1907.08501:s5:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s5:p5": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s4:p4": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s6:p1": [
+          "conclusion and summary"
+        ],
+        "qasper:1907.08501:s4:p5": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s1:p1": [
+          "previous research and related work"
+        ],
+        "qasper:1907.08501:s0:p0": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s0:p5": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s5:p6": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s5:p7": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s5:p2": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s5:p3": [
+          "error analysis, ablation or discussion"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1907.08501:s3:p0",
+          "qasper:1907.08501:s1:p3",
+          "qasper:1907.08501:s4:p2",
+          "qasper:1907.08501:s6:p0",
+          "qasper:1907.08501:s1:p4"
+        ],
+        "minilm_discourse": [
+          "qasper:1907.08501:s1:p3",
+          "qasper:1907.08501:s3:p0",
+          "qasper:1907.08501:s4:p2",
+          "qasper:1907.08501:s6:p0",
+          "qasper:1907.08501:s1:p4"
+        ],
+        "bge": [
+          "qasper:1907.08501:s0:p2",
+          "qasper:1907.08501:s0:p1",
+          "qasper:1907.08501:s0:p4",
+          "qasper:1907.08501:s3:p0",
+          "qasper:1907.08501:s1:p3"
+        ],
+        "bge_discourse": [
+          "qasper:1907.08501:s0:p4",
+          "qasper:1907.08501:s3:p0",
+          "qasper:1907.08501:s0:p2",
+          "qasper:1907.08501:s0:p1",
+          "qasper:1907.08501:s6:p1"
+        ]
+      },
+      "seconds": 19.51637239998672
+    },
+    {
+      "question_id": "412aff0b2113b7d61c914edf90b90f2994390088",
+      "paper": "1907.08501",
+      "query": "Do they test performance of their approaches using human judgements?",
+      "gold": [
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s4:p5"
+      ],
+      "candidate_ids": [
+        "qasper:1907.08501:s5:p5",
+        "qasper:1907.08501:s5:p1",
+        "qasper:1907.08501:s6:p0",
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s0:p2",
+        "qasper:1907.08501:s5:p3",
+        "qasper:1907.08501:s0:p1",
+        "qasper:1907.08501:s5:p2",
+        "qasper:1907.08501:s4:p0",
+        "qasper:1907.08501:s5:p4",
+        "qasper:1907.08501:s5:p7",
+        "qasper:1907.08501:s4:p1",
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s1:p3",
+        "qasper:1907.08501:s1:p2",
+        "qasper:1907.08501:s4:p5",
+        "qasper:1907.08501:s1:p1",
+        "qasper:1907.08501:s1:p0",
+        "qasper:1907.08501:s3:p0",
+        "qasper:1907.08501:s0:p4",
+        "qasper:1907.08501:s0:p3",
+        "qasper:1907.08501:s4:p2",
+        "qasper:1907.08501:s2:p3",
+        "qasper:1907.08501:s0:p0",
+        "qasper:1907.08501:s5:p0"
+      ],
+      "roles": {
+        "qasper:1907.08501:s5:p5": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s5:p1": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s6:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1907.08501:s4:p3": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s5:p3": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s5:p2": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s4:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s5:p4": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s5:p7": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1907.08501:s4:p1": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s4:p4": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s1:p3": [
+          "previous research and related work"
+        ],
+        "qasper:1907.08501:s1:p2": [
+          "previous research and related work"
+        ],
+        "qasper:1907.08501:s4:p5": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s1:p1": [
+          "previous research and related work"
+        ],
+        "qasper:1907.08501:s1:p0": [
+          "previous research and related work"
+        ],
+        "qasper:1907.08501:s3:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s0:p4": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s4:p2": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1907.08501:s0:p0": [
+          "background and motivation"
+        ],
+        "qasper:1907.08501:s5:p0": [
+          "error analysis, ablation or discussion"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s5:p5",
+          "qasper:1907.08501:s5:p1",
+          "qasper:1907.08501:s5:p3",
+          "qasper:1907.08501:s0:p3"
+        ],
+        "minilm_discourse": [
+          "qasper:1907.08501:s5:p3",
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s5:p5",
+          "qasper:1907.08501:s5:p1",
+          "qasper:1907.08501:s0:p3"
+        ],
+        "bge": [
+          "qasper:1907.08501:s4:p4",
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s4:p2",
+          "qasper:1907.08501:s5:p5",
+          "qasper:1907.08501:s0:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1907.08501:s4:p4",
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s5:p7",
+          "qasper:1907.08501:s4:p5",
+          "qasper:1907.08501:s5:p1"
+        ]
+      },
+      "seconds": 19.395365500007756
+    },
+    {
+      "question_id": "a779d452d11f368c66f7b51f7190d0fe9402f505",
+      "paper": "1812.02802",
+      "query": "How many parameters does the presented model have?",
+      "gold": [
+        "qasper:1812.02802:s7:p0"
+      ],
+      "candidate_ids": [
+        "qasper:1812.02802:s10:p0",
+        "qasper:1812.02802:s7:p0",
+        "qasper:1812.02802:s2:p2",
+        "qasper:1812.02802:s6:p0",
+        "qasper:1812.02802:s9:p0",
+        "qasper:1812.02802:s2:p3",
+        "qasper:1812.02802:s0:p3",
+        "qasper:1812.02802:s3:p4",
+        "qasper:1812.02802:s3:p2",
+        "qasper:1812.02802:s3:p3",
+        "qasper:1812.02802:s3:p1",
+        "qasper:1812.02802:s8:p0",
+        "qasper:1812.02802:s2:p1",
+        "qasper:1812.02802:s3:p0",
+        "qasper:1812.02802:s4:p0",
+        "qasper:1812.02802:s0:p1",
+        "qasper:1812.02802:s1:p0",
+        "qasper:1812.02802:s0:p2",
+        "qasper:1812.02802:s5:p0",
+        "qasper:1812.02802:s0:p0",
+        "qasper:1812.02802:s2:p0"
+      ],
+      "roles": {
+        "qasper:1812.02802:s10:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1812.02802:s7:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s6:p0": [
+          "baseline and comparison methods"
+        ],
+        "qasper:1812.02802:s9:p0": [
+          "experimental results and performance"
+        ],
+        "qasper:1812.02802:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1812.02802:s3:p4": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s3:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s3:p3": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s3:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s8:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.02802:s3:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s4:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1812.02802:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1812.02802:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1812.02802:s0:p0": [
+          "background and motivation"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1812.02802:s7:p0",
+          "qasper:1812.02802:s6:p0",
+          "qasper:1812.02802:s9:p0",
+          "qasper:1812.02802:s10:p0",
+          "qasper:1812.02802:s2:p3"
+        ],
+        "minilm_discourse": [
+          "qasper:1812.02802:s7:p0",
+          "qasper:1812.02802:s6:p0",
+          "qasper:1812.02802:s9:p0",
+          "qasper:1812.02802:s10:p0",
+          "qasper:1812.02802:s2:p3"
+        ],
+        "bge": [
+          "qasper:1812.02802:s0:p2",
+          "qasper:1812.02802:s2:p0",
+          "qasper:1812.02802:s6:p0",
+          "qasper:1812.02802:s5:p0",
+          "qasper:1812.02802:s8:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1812.02802:s2:p0",
+          "qasper:1812.02802:s6:p0",
+          "qasper:1812.02802:s5:p0",
+          "qasper:1812.02802:s8:p0",
+          "qasper:1812.02802:s0:p2"
+        ]
+      },
+      "seconds": 18.86754980008118
+    },
+    {
+      "question_id": "cdc5a998cb73262594cdae1dda49576044da3d3d",
+      "paper": "1812.02802",
+      "query": "How do they measure the quality of detection?",
+      "gold": [
+        "qasper:1812.02802:s9:p0"
+      ],
+      "candidate_ids": [
+        "qasper:1812.02802:s0:p0",
+        "qasper:1812.02802:s0:p1",
+        "qasper:1812.02802:s10:p0",
+        "qasper:1812.02802:s0:p2",
+        "qasper:1812.02802:s9:p0",
+        "qasper:1812.02802:s2:p3",
+        "qasper:1812.02802:s1:p0",
+        "qasper:1812.02802:s8:p0",
+        "qasper:1812.02802:s3:p2",
+        "qasper:1812.02802:s2:p2",
+        "qasper:1812.02802:s0:p3",
+        "qasper:1812.02802:s3:p0",
+        "qasper:1812.02802:s3:p4",
+        "qasper:1812.02802:s3:p3",
+        "qasper:1812.02802:s2:p1",
+        "qasper:1812.02802:s3:p1",
+        "qasper:1812.02802:s6:p0",
+        "qasper:1812.02802:s2:p0",
+        "qasper:1812.02802:s7:p0",
+        "qasper:1812.02802:s4:p0",
+        "qasper:1812.02802:s5:p0"
+      ],
+      "roles": {
+        "qasper:1812.02802:s0:p0": [
+          "background and motivation"
+        ],
+        "qasper:1812.02802:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1812.02802:s10:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1812.02802:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1812.02802:s9:p0": [
+          "experimental results and performance"
+        ],
+        "qasper:1812.02802:s8:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.02802:s3:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1812.02802:s3:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s3:p4": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s3:p3": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s3:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s6:p0": [
+          "baseline and comparison methods"
+        ],
+        "qasper:1812.02802:s7:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s4:p0": [
+          "experimental setup and evaluation methodology"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1812.02802:s0:p0",
+          "qasper:1812.02802:s0:p2",
+          "qasper:1812.02802:s10:p0",
+          "qasper:1812.02802:s9:p0",
+          "qasper:1812.02802:s4:p0"
+        ],
+        "minilm_discourse": [
+          "qasper:1812.02802:s0:p0",
+          "qasper:1812.02802:s0:p2",
+          "qasper:1812.02802:s10:p0",
+          "qasper:1812.02802:s9:p0",
+          "qasper:1812.02802:s0:p1"
+        ],
+        "bge": [
+          "qasper:1812.02802:s1:p0",
+          "qasper:1812.02802:s2:p0",
+          "qasper:1812.02802:s3:p0",
+          "qasper:1812.02802:s8:p0",
+          "qasper:1812.02802:s0:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1812.02802:s1:p0",
+          "qasper:1812.02802:s7:p0",
+          "qasper:1812.02802:s2:p0",
+          "qasper:1812.02802:s8:p0",
+          "qasper:1812.02802:s0:p1"
+        ]
+      },
+      "seconds": 19.553775900043547
+    },
+    {
+      "question_id": "1383ddd4619cf81227c72f3d9f30c10c47a0cdad",
+      "paper": "1812.02802",
+      "query": "What previous approaches are considered?",
+      "gold": [
+        "qasper:1812.02802:s6:p0"
+      ],
+      "candidate_ids": [
+        "qasper:1812.02802:s10:p0",
+        "qasper:1812.02802:s0:p1",
+        "qasper:1812.02802:s2:p3",
+        "qasper:1812.02802:s3:p2",
+        "qasper:1812.02802:s6:p0",
+        "qasper:1812.02802:s2:p2",
+        "qasper:1812.02802:s7:p0",
+        "qasper:1812.02802:s3:p4",
+        "qasper:1812.02802:s5:p0",
+        "qasper:1812.02802:s3:p1",
+        "qasper:1812.02802:s3:p3",
+        "qasper:1812.02802:s8:p0",
+        "qasper:1812.02802:s4:p0",
+        "qasper:1812.02802:s9:p0",
+        "qasper:1812.02802:s3:p0",
+        "qasper:1812.02802:s0:p3",
+        "qasper:1812.02802:s0:p2",
+        "qasper:1812.02802:s1:p0",
+        "qasper:1812.02802:s2:p1",
+        "qasper:1812.02802:s2:p0",
+        "qasper:1812.02802:s0:p0"
+      ],
+      "roles": {
+        "qasper:1812.02802:s10:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1812.02802:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1812.02802:s3:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s6:p0": [
+          "baseline and comparison methods"
+        ],
+        "qasper:1812.02802:s7:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s3:p4": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s3:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s3:p3": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s8:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.02802:s4:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1812.02802:s9:p0": [
+          "experimental results and performance"
+        ],
+        "qasper:1812.02802:s3:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.02802:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1812.02802:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1812.02802:s0:p0": [
+          "background and motivation"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1812.02802:s10:p0",
+          "qasper:1812.02802:s0:p1",
+          "qasper:1812.02802:s2:p2",
+          "qasper:1812.02802:s9:p0",
+          "qasper:1812.02802:s2:p3"
+        ],
+        "minilm_discourse": [
+          "qasper:1812.02802:s10:p0",
+          "qasper:1812.02802:s0:p1",
+          "qasper:1812.02802:s2:p2",
+          "qasper:1812.02802:s9:p0",
+          "qasper:1812.02802:s2:p3"
+        ],
+        "bge": [
+          "qasper:1812.02802:s0:p1",
+          "qasper:1812.02802:s10:p0",
+          "qasper:1812.02802:s0:p3",
+          "qasper:1812.02802:s0:p0",
+          "qasper:1812.02802:s4:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1812.02802:s10:p0",
+          "qasper:1812.02802:s0:p1",
+          "qasper:1812.02802:s0:p3",
+          "qasper:1812.02802:s4:p0",
+          "qasper:1812.02802:s0:p0"
+        ]
+      },
+      "seconds": 19.225983999902382
+    },
+    {
+      "question_id": "dbf606cb6fc1d070418cc25e38ae57bbbb7087a0",
+      "paper": "1911.06171",
+      "query": "Which future direction in NLG are discussed?",
+      "gold": [
+        "qasper:1911.06171:s13:p0"
+      ],
+      "candidate_ids": [
+        "qasper:1911.06171:s13:p0",
+        "qasper:1911.06171:s13:p2",
+        "qasper:1911.06171:s13:p1",
+        "qasper:1911.06171:s2:p0",
+        "qasper:1911.06171:s14:p0",
+        "qasper:1911.06171:s0:p3",
+        "qasper:1911.06171:s10:p1",
+        "qasper:1911.06171:s11:p0",
+        "qasper:1911.06171:s13:p4",
+        "qasper:1911.06171:s13:p3",
+        "qasper:1911.06171:s0:p0",
+        "qasper:1911.06171:s12:p0",
+        "qasper:1911.06171:s0:p1",
+        "qasper:1911.06171:s9:p1",
+        "qasper:1911.06171:s2:p1",
+        "qasper:1911.06171:s3:p0",
+        "qasper:1911.06171:s1:p0",
+        "qasper:1911.06171:s1:p3",
+        "qasper:1911.06171:s2:p2",
+        "qasper:1911.06171:s10:p5",
+        "qasper:1911.06171:s0:p2",
+        "qasper:1911.06171:s5:p0",
+        "qasper:1911.06171:s8:p0",
+        "qasper:1911.06171:s10:p2",
+        "qasper:1911.06171:s10:p0"
+      ],
+      "roles": {
+        "qasper:1911.06171:s14:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1911.06171:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s10:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s11:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s0:p0": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s9:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s3:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s1:p0": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s1:p3": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s10:p5": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s5:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s8:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p0": [
+          "proposed method or model architecture"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1911.06171:s13:p2",
+          "qasper:1911.06171:s13:p1",
+          "qasper:1911.06171:s13:p3",
+          "qasper:1911.06171:s13:p0",
+          "qasper:1911.06171:s13:p4"
+        ],
+        "minilm_discourse": [
+          "qasper:1911.06171:s13:p2",
+          "qasper:1911.06171:s13:p1",
+          "qasper:1911.06171:s13:p3",
+          "qasper:1911.06171:s13:p0",
+          "qasper:1911.06171:s13:p4"
+        ],
+        "bge": [
+          "qasper:1911.06171:s13:p2",
+          "qasper:1911.06171:s13:p1",
+          "qasper:1911.06171:s13:p0",
+          "qasper:1911.06171:s13:p3",
+          "qasper:1911.06171:s12:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1911.06171:s13:p2",
+          "qasper:1911.06171:s13:p1",
+          "qasper:1911.06171:s13:p0",
+          "qasper:1911.06171:s13:p3",
+          "qasper:1911.06171:s12:p0"
+        ]
+      },
+      "seconds": 16.01591700001154
+    },
+    {
+      "question_id": "9651fbd887439bf12590244c75e714f15f50f73d",
+      "paper": "1911.06171",
+      "query": "What experimental phenomena are presented?",
+      "gold": [
+        "qasper:1911.06171:s12:p0",
+        "qasper:1911.06171:s12:p1",
+        "qasper:1911.06171:s12:p2",
+        "qasper:1911.06171:s12:p3"
+      ],
+      "candidate_ids": [
+        "qasper:1911.06171:s12:p0",
+        "qasper:1911.06171:s12:p2",
+        "qasper:1911.06171:s0:p3",
+        "qasper:1911.06171:s12:p5",
+        "qasper:1911.06171:s12:p1",
+        "qasper:1911.06171:s12:p4",
+        "qasper:1911.06171:s12:p3",
+        "qasper:1911.06171:s10:p2",
+        "qasper:1911.06171:s13:p0",
+        "qasper:1911.06171:s10:p4",
+        "qasper:1911.06171:s11:p0",
+        "qasper:1911.06171:s10:p0",
+        "qasper:1911.06171:s0:p0",
+        "qasper:1911.06171:s7:p1",
+        "qasper:1911.06171:s2:p2",
+        "qasper:1911.06171:s7:p0",
+        "qasper:1911.06171:s13:p4",
+        "qasper:1911.06171:s10:p1",
+        "qasper:1911.06171:s0:p2",
+        "qasper:1911.06171:s14:p0",
+        "qasper:1911.06171:s5:p0",
+        "qasper:1911.06171:s10:p3",
+        "qasper:1911.06171:s10:p6",
+        "qasper:1911.06171:s9:p0",
+        "qasper:1911.06171:s4:p0"
+      ],
+      "roles": {
+        "qasper:1911.06171:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s10:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p4": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s11:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s0:p0": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s7:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s7:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s14:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1911.06171:s5:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p3": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p6": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s9:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s4:p0": [
+          "proposed method or model architecture"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p3"
+        ],
+        "minilm_discourse": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p3"
+        ],
+        "bge": [
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p1",
+          "qasper:1911.06171:s12:p3",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p1",
+          "qasper:1911.06171:s12:p3",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p0"
+        ]
+      },
+      "seconds": 33.959910300094634
+    },
+    {
+      "question_id": "1fd969f53bc714d9b5e6604a7780cbd6b12fd616",
+      "paper": "1911.06171",
+      "query": "How strategy-based methods handle obstacles in NLG?",
+      "gold": [
+        "qasper:1911.06171:s0:p2"
+      ],
+      "candidate_ids": [
+        "qasper:1911.06171:s11:p0",
+        "qasper:1911.06171:s0:p2",
+        "qasper:1911.06171:s13:p0",
+        "qasper:1911.06171:s10:p6",
+        "qasper:1911.06171:s9:p1",
+        "qasper:1911.06171:s0:p3",
+        "qasper:1911.06171:s10:p0",
+        "qasper:1911.06171:s14:p0",
+        "qasper:1911.06171:s8:p1",
+        "qasper:1911.06171:s10:p5",
+        "qasper:1911.06171:s10:p1",
+        "qasper:1911.06171:s10:p2",
+        "qasper:1911.06171:s10:p3",
+        "qasper:1911.06171:s9:p0",
+        "qasper:1911.06171:s10:p4",
+        "qasper:1911.06171:s3:p0",
+        "qasper:1911.06171:s13:p1",
+        "qasper:1911.06171:s8:p0",
+        "qasper:1911.06171:s12:p0",
+        "qasper:1911.06171:s2:p1",
+        "qasper:1911.06171:s7:p2",
+        "qasper:1911.06171:s0:p1",
+        "qasper:1911.06171:s7:p0",
+        "qasper:1911.06171:s13:p3",
+        "qasper:1911.06171:s2:p0"
+      ],
+      "roles": {
+        "qasper:1911.06171:s11:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s10:p6": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s9:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s10:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s14:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1911.06171:s8:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p5": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p3": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s9:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p4": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s3:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s8:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s7:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s7:p0": [
+          "proposed method or model architecture"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1911.06171:s9:p1",
+          "qasper:1911.06171:s11:p0",
+          "qasper:1911.06171:s0:p3",
+          "qasper:1911.06171:s14:p0",
+          "qasper:1911.06171:s3:p0"
+        ],
+        "minilm_discourse": [
+          "qasper:1911.06171:s9:p1",
+          "qasper:1911.06171:s11:p0",
+          "qasper:1911.06171:s0:p3",
+          "qasper:1911.06171:s14:p0",
+          "qasper:1911.06171:s3:p0"
+        ],
+        "bge": [
+          "qasper:1911.06171:s11:p0",
+          "qasper:1911.06171:s0:p2",
+          "qasper:1911.06171:s9:p1",
+          "qasper:1911.06171:s14:p0",
+          "qasper:1911.06171:s9:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1911.06171:s11:p0",
+          "qasper:1911.06171:s9:p1",
+          "qasper:1911.06171:s14:p0",
+          "qasper:1911.06171:s0:p2",
+          "qasper:1911.06171:s10:p0"
+        ]
+      },
+      "seconds": 18.243955700076185
+    },
+    {
+      "question_id": "cd37ad149d500e1c7d2de9de1f4bae8dcc443a72",
+      "paper": "1911.06171",
+      "query": "How architecture-based method handle obstacles in NLG?",
+      "gold": [
+        "qasper:1911.06171:s0:p2"
+      ],
+      "candidate_ids": [
+        "qasper:1911.06171:s11:p0",
+        "qasper:1911.06171:s13:p0",
+        "qasper:1911.06171:s3:p0",
+        "qasper:1911.06171:s0:p2",
+        "qasper:1911.06171:s0:p3",
+        "qasper:1911.06171:s14:p0",
+        "qasper:1911.06171:s13:p1",
+        "qasper:1911.06171:s4:p0",
+        "qasper:1911.06171:s7:p2",
+        "qasper:1911.06171:s6:p0",
+        "qasper:1911.06171:s9:p1",
+        "qasper:1911.06171:s2:p0",
+        "qasper:1911.06171:s7:p0",
+        "qasper:1911.06171:s5:p0",
+        "qasper:1911.06171:s2:p1",
+        "qasper:1911.06171:s13:p2",
+        "qasper:1911.06171:s13:p3",
+        "qasper:1911.06171:s10:p6",
+        "qasper:1911.06171:s7:p1",
+        "qasper:1911.06171:s9:p0",
+        "qasper:1911.06171:s12:p0",
+        "qasper:1911.06171:s10:p4",
+        "qasper:1911.06171:s8:p0",
+        "qasper:1911.06171:s0:p1",
+        "qasper:1911.06171:s8:p1"
+      ],
+      "roles": {
+        "qasper:1911.06171:s11:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s3:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s14:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1911.06171:s4:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s7:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s6:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s9:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s7:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s5:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p6": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s7:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s9:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s10:p4": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s8:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1911.06171:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1911.06171:s8:p1": [
+          "proposed method or model architecture"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1911.06171:s3:p0",
+          "qasper:1911.06171:s11:p0",
+          "qasper:1911.06171:s0:p3",
+          "qasper:1911.06171:s14:p0",
+          "qasper:1911.06171:s0:p2"
+        ],
+        "minilm_discourse": [
+          "qasper:1911.06171:s3:p0",
+          "qasper:1911.06171:s11:p0",
+          "qasper:1911.06171:s0:p3",
+          "qasper:1911.06171:s14:p0",
+          "qasper:1911.06171:s9:p1"
+        ],
+        "bge": [
+          "qasper:1911.06171:s11:p0",
+          "qasper:1911.06171:s3:p0",
+          "qasper:1911.06171:s0:p2",
+          "qasper:1911.06171:s14:p0",
+          "qasper:1911.06171:s0:p3"
+        ],
+        "bge_discourse": [
+          "qasper:1911.06171:s11:p0",
+          "qasper:1911.06171:s3:p0",
+          "qasper:1911.06171:s0:p2",
+          "qasper:1911.06171:s14:p0",
+          "qasper:1911.06171:s0:p3"
+        ]
+      },
+      "seconds": 19.620412899996154
+    },
+    {
+      "question_id": "df8cc1f395486a12db98df805248eb37c087458b",
+      "paper": "1812.06705",
+      "query": "On what datasets is the new model evaluated on?",
+      "gold": [
+        "qasper:1812.06705:s7:p1",
+        "qasper:1812.06705:s7:p2",
+        "qasper:1812.06705:s7:p3",
+        "qasper:1812.06705:s7:p4",
+        "qasper:1812.06705:s7:p5"
+      ],
+      "candidate_ids": [
+        "qasper:1812.06705:s7:p5",
+        "qasper:1812.06705:s7:p0",
+        "qasper:1812.06705:s7:p2",
+        "qasper:1812.06705:s0:p1",
+        "qasper:1812.06705:s8:p6",
+        "qasper:1812.06705:s10:p0",
+        "qasper:1812.06705:s6:p0",
+        "qasper:1812.06705:s0:p3",
+        "qasper:1812.06705:s2:p0",
+        "qasper:1812.06705:s1:p0",
+        "qasper:1812.06705:s5:p1",
+        "qasper:1812.06705:s0:p0",
+        "qasper:1812.06705:s5:p0",
+        "qasper:1812.06705:s3:p0",
+        "qasper:1812.06705:s4:p3",
+        "qasper:1812.06705:s4:p1",
+        "qasper:1812.06705:s3:p1",
+        "qasper:1812.06705:s9:p0",
+        "qasper:1812.06705:s3:p3",
+        "qasper:1812.06705:s3:p2",
+        "qasper:1812.06705:s7:p1",
+        "qasper:1812.06705:s7:p3",
+        "qasper:1812.06705:s8:p7",
+        "qasper:1812.06705:s8:p0",
+        "qasper:1812.06705:s4:p2"
+      ],
+      "roles": {
+        "qasper:1812.06705:s7:p5": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.06705:s7:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.06705:s7:p2": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.06705:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1812.06705:s10:p0": [
+          "limitations and future work"
+        ],
+        "qasper:1812.06705:s6:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1812.06705:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1812.06705:s2:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.06705:s1:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.06705:s0:p0": [
+          "background and motivation"
+        ],
+        "qasper:1812.06705:s3:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.06705:s3:p1": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.06705:s3:p3": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.06705:s3:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.06705:s7:p1": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.06705:s7:p3": [
+          "dataset and data collection"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s6:p0",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s8:p6",
+          "qasper:1812.06705:s7:p5"
+        ],
+        "minilm_discourse": [
+          "qasper:1812.06705:s6:p0",
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s2:p0",
+          "qasper:1812.06705:s8:p6",
+          "qasper:1812.06705:s0:p3"
+        ],
+        "bge": [
+          "qasper:1812.06705:s9:p0",
+          "qasper:1812.06705:s7:p1",
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s7:p3",
+          "qasper:1812.06705:s7:p5"
+        ],
+        "bge_discourse": [
+          "qasper:1812.06705:s9:p0",
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s7:p1",
+          "qasper:1812.06705:s10:p0",
+          "qasper:1812.06705:s7:p5"
+        ]
+      },
+      "seconds": 28.944442000007257
+    },
+    {
+      "question_id": "de2d33760dc05f9d28e9dabc13bab2b3264cadb7",
+      "paper": "1812.06705",
+      "query": "Does the new objective perform better than the original objective bert is trained on?",
+      "gold": [
+        "qasper:1812.06705:s8:p6"
+      ],
+      "candidate_ids": [
+        "qasper:1812.06705:s6:p0",
+        "qasper:1812.06705:s4:p3",
+        "qasper:1812.06705:s5:p0",
+        "qasper:1812.06705:s8:p7",
+        "qasper:1812.06705:s4:p0",
+        "qasper:1812.06705:s5:p1",
+        "qasper:1812.06705:s1:p0",
+        "qasper:1812.06705:s8:p6",
+        "qasper:1812.06705:s10:p0",
+        "qasper:1812.06705:s7:p2",
+        "qasper:1812.06705:s3:p5",
+        "qasper:1812.06705:s8:p1",
+        "qasper:1812.06705:s0:p3",
+        "qasper:1812.06705:s8:p2",
+        "qasper:1812.06705:s0:p0",
+        "qasper:1812.06705:s4:p2",
+        "qasper:1812.06705:s7:p0",
+        "qasper:1812.06705:s0:p2",
+        "qasper:1812.06705:s8:p0",
+        "qasper:1812.06705:s3:p4",
+        "qasper:1812.06705:s9:p0",
+        "qasper:1812.06705:s3:p2",
+        "qasper:1812.06705:s2:p0",
+        "qasper:1812.06705:s0:p1",
+        "qasper:1812.06705:s4:p1"
+      ],
+      "roles": {
+        "qasper:1812.06705:s6:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1812.06705:s1:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.06705:s10:p0": [
+          "limitations and future work"
+        ],
+        "qasper:1812.06705:s7:p2": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.06705:s3:p5": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.06705:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1812.06705:s0:p0": [
+          "background and motivation"
+        ],
+        "qasper:1812.06705:s7:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.06705:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1812.06705:s3:p4": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.06705:s3:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.06705:s2:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.06705:s0:p1": [
+          "background and motivation"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1812.06705:s0:p3",
+          "qasper:1812.06705:s0:p2",
+          "qasper:1812.06705:s4:p2",
+          "qasper:1812.06705:s6:p0",
+          "qasper:1812.06705:s5:p0"
+        ],
+        "minilm_discourse": [
+          "qasper:1812.06705:s0:p3",
+          "qasper:1812.06705:s4:p2",
+          "qasper:1812.06705:s0:p2",
+          "qasper:1812.06705:s6:p0",
+          "qasper:1812.06705:s5:p0"
+        ],
+        "bge": [
+          "qasper:1812.06705:s10:p0",
+          "qasper:1812.06705:s0:p2",
+          "qasper:1812.06705:s4:p0",
+          "qasper:1812.06705:s5:p0",
+          "qasper:1812.06705:s4:p3"
+        ],
+        "bge_discourse": [
+          "qasper:1812.06705:s0:p2",
+          "qasper:1812.06705:s10:p0",
+          "qasper:1812.06705:s4:p0",
+          "qasper:1812.06705:s5:p0",
+          "qasper:1812.06705:s3:p5"
+        ]
+      },
+      "seconds": 24.63780330005102
+    },
+    {
+      "question_id": "6333845facb22f862ffc684293eccc03002a4830",
+      "paper": "1812.06705",
+      "query": "Do the authors report performance of conditional bert on tasks without data augmentation?",
+      "gold": [
+        "qasper:1812.06705:s8:p6"
+      ],
+      "candidate_ids": [
+        "qasper:1812.06705:s8:p7",
+        "qasper:1812.06705:s10:p0",
+        "qasper:1812.06705:s8:p6",
+        "qasper:1812.06705:s0:p3",
+        "qasper:1812.06705:s8:p0",
+        "qasper:1812.06705:s4:p3",
+        "qasper:1812.06705:s6:p0",
+        "qasper:1812.06705:s5:p1",
+        "qasper:1812.06705:s5:p0",
+        "qasper:1812.06705:s0:p1",
+        "qasper:1812.06705:s2:p0",
+        "qasper:1812.06705:s8:p1",
+        "qasper:1812.06705:s4:p0",
+        "qasper:1812.06705:s8:p2",
+        "qasper:1812.06705:s7:p0",
+        "qasper:1812.06705:s7:p2",
+        "qasper:1812.06705:s9:p0",
+        "qasper:1812.06705:s3:p2",
+        "qasper:1812.06705:s1:p0",
+        "qasper:1812.06705:s0:p5",
+        "qasper:1812.06705:s4:p1",
+        "qasper:1812.06705:s0:p0",
+        "qasper:1812.06705:s8:p4",
+        "qasper:1812.06705:s0:p4",
+        "qasper:1812.06705:s4:p2"
+      ],
+      "roles": {
+        "qasper:1812.06705:s10:p0": [
+          "limitations and future work"
+        ],
+        "qasper:1812.06705:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1812.06705:s6:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1812.06705:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1812.06705:s2:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.06705:s7:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.06705:s7:p2": [
+          "dataset and data collection"
+        ],
+        "qasper:1812.06705:s3:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.06705:s1:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1812.06705:s0:p5": [
+          "background and motivation"
+        ],
+        "qasper:1812.06705:s0:p0": [
+          "background and motivation"
+        ],
+        "qasper:1812.06705:s0:p4": [
+          "background and motivation"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1812.06705:s8:p7",
+          "qasper:1812.06705:s8:p6",
+          "qasper:1812.06705:s10:p0",
+          "qasper:1812.06705:s0:p3",
+          "qasper:1812.06705:s8:p0"
+        ],
+        "minilm_discourse": [
+          "qasper:1812.06705:s8:p7",
+          "qasper:1812.06705:s8:p6",
+          "qasper:1812.06705:s10:p0",
+          "qasper:1812.06705:s0:p3",
+          "qasper:1812.06705:s8:p0"
+        ],
+        "bge": [
+          "qasper:1812.06705:s10:p0",
+          "qasper:1812.06705:s8:p6",
+          "qasper:1812.06705:s8:p7",
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s0:p3"
+        ],
+        "bge_discourse": [
+          "qasper:1812.06705:s10:p0",
+          "qasper:1812.06705:s8:p6",
+          "qasper:1812.06705:s8:p7",
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s0:p3"
+        ]
+      },
+      "seconds": 24.518787499982864
+    },
+    {
+      "question_id": "c4a6b727769328333bb48d59d3fc4036a084875d",
+      "paper": "1808.09920",
+      "query": "What baseline did they compare Entity-GCN to?",
+      "gold": [
+        "qasper:1808.09920:s7:p0"
+      ],
+      "candidate_ids": [
+        "qasper:1808.09920:s7:p1",
+        "qasper:1808.09920:s13:p0",
+        "qasper:1808.09920:s7:p0",
+        "qasper:1808.09920:s1:p0",
+        "qasper:1808.09920:s8:p4",
+        "qasper:1808.09920:s0:p6",
+        "qasper:1808.09920:s13:p4",
+        "qasper:1808.09920:s9:p2",
+        "qasper:1808.09920:s8:p2",
+        "qasper:1808.09920:s8:p8",
+        "qasper:1808.09920:s5:p0",
+        "qasper:1808.09920:s9:p0",
+        "qasper:1808.09920:s3:p5",
+        "qasper:1808.09920:s8:p7",
+        "qasper:1808.09920:s13:p6",
+        "qasper:1808.09920:s8:p3",
+        "qasper:1808.09920:s8:p5",
+        "qasper:1808.09920:s0:p5",
+        "qasper:1808.09920:s5:p7",
+        "qasper:1808.09920:s3:p6",
+        "qasper:1808.09920:s8:p1",
+        "qasper:1808.09920:s10:p1",
+        "qasper:1808.09920:s9:p1",
+        "qasper:1808.09920:s3:p4",
+        "qasper:1808.09920:s5:p3"
+      ],
+      "roles": {
+        "qasper:1808.09920:s13:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1808.09920:s1:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1808.09920:s8:p4": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s0:p6": [
+          "background and motivation"
+        ],
+        "qasper:1808.09920:s13:p4": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1808.09920:s9:p2": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s8:p2": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s8:p8": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s9:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s8:p7": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s13:p6": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1808.09920:s8:p3": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s8:p5": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s0:p5": [
+          "background and motivation"
+        ],
+        "qasper:1808.09920:s8:p1": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s10:p1": [
+          "previous research and related work"
+        ],
+        "qasper:1808.09920:s9:p1": [
+          "error analysis, ablation or discussion"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1808.09920:s7:p1",
+          "qasper:1808.09920:s0:p6",
+          "qasper:1808.09920:s7:p0",
+          "qasper:1808.09920:s8:p2",
+          "qasper:1808.09920:s9:p2"
+        ],
+        "minilm_discourse": [
+          "qasper:1808.09920:s7:p1",
+          "qasper:1808.09920:s7:p0",
+          "qasper:1808.09920:s0:p6",
+          "qasper:1808.09920:s8:p2",
+          "qasper:1808.09920:s9:p2"
+        ],
+        "bge": [
+          "qasper:1808.09920:s7:p1",
+          "qasper:1808.09920:s7:p0",
+          "qasper:1808.09920:s0:p6",
+          "qasper:1808.09920:s13:p0",
+          "qasper:1808.09920:s8:p8"
+        ],
+        "bge_discourse": [
+          "qasper:1808.09920:s7:p1",
+          "qasper:1808.09920:s7:p0",
+          "qasper:1808.09920:s0:p5",
+          "qasper:1808.09920:s0:p6",
+          "qasper:1808.09920:s1:p0"
+        ]
+      },
+      "seconds": 17.805956700001843
+    },
+    {
+      "question_id": "93e8ce62361b9f687d5200d2e26015723721a90f",
+      "paper": "1808.09920",
+      "query": "Did they use a relation extraction method to construct the edges in the graph?",
+      "gold": [
+        "qasper:1808.09920:s3:p4"
+      ],
+      "candidate_ids": [
+        "qasper:1808.09920:s8:p4",
+        "qasper:1808.09920:s0:p3",
+        "qasper:1808.09920:s3:p4",
+        "qasper:1808.09920:s11:p0",
+        "qasper:1808.09920:s3:p5",
+        "qasper:1808.09920:s1:p0",
+        "qasper:1808.09920:s10:p1",
+        "qasper:1808.09920:s3:p6",
+        "qasper:1808.09920:s3:p2",
+        "qasper:1808.09920:s3:p9",
+        "qasper:1808.09920:s8:p3",
+        "qasper:1808.09920:s5:p2",
+        "qasper:1808.09920:s3:p1",
+        "qasper:1808.09920:s0:p2",
+        "qasper:1808.09920:s3:p7",
+        "qasper:1808.09920:s3:p8",
+        "qasper:1808.09920:s10:p0",
+        "qasper:1808.09920:s5:p0",
+        "qasper:1808.09920:s8:p7",
+        "qasper:1808.09920:s5:p4",
+        "qasper:1808.09920:s3:p0",
+        "qasper:1808.09920:s8:p6",
+        "qasper:1808.09920:s5:p3",
+        "qasper:1808.09920:s8:p5",
+        "qasper:1808.09920:s2:p0"
+      ],
+      "roles": {
+        "qasper:1808.09920:s8:p4": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1808.09920:s11:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1808.09920:s1:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1808.09920:s10:p1": [
+          "previous research and related work"
+        ],
+        "qasper:1808.09920:s8:p3": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1808.09920:s10:p0": [
+          "previous research and related work"
+        ],
+        "qasper:1808.09920:s8:p7": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s8:p6": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s8:p5": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s2:p0": [
+          "dataset and data collection"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1808.09920:s8:p4",
+          "qasper:1808.09920:s0:p3",
+          "qasper:1808.09920:s8:p3",
+          "qasper:1808.09920:s11:p0",
+          "qasper:1808.09920:s3:p4"
+        ],
+        "minilm_discourse": [
+          "qasper:1808.09920:s8:p4",
+          "qasper:1808.09920:s0:p3",
+          "qasper:1808.09920:s8:p3",
+          "qasper:1808.09920:s11:p0",
+          "qasper:1808.09920:s3:p4"
+        ],
+        "bge": [
+          "qasper:1808.09920:s0:p3",
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s11:p0",
+          "qasper:1808.09920:s3:p7",
+          "qasper:1808.09920:s5:p2"
+        ],
+        "bge_discourse": [
+          "qasper:1808.09920:s0:p3",
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s11:p0",
+          "qasper:1808.09920:s8:p4",
+          "qasper:1808.09920:s3:p7"
+        ]
+      },
+      "seconds": 20.280500299995765
+    },
+    {
+      "question_id": "d05d667822cb49cefd03c24a97721f1fe9dc0f4c",
+      "paper": "1808.09920",
+      "query": "How did they get relations between mentions?",
+      "gold": [
+        "qasper:1808.09920:s3:p4"
+      ],
+      "candidate_ids": [
+        "qasper:1808.09920:s8:p5",
+        "qasper:1808.09920:s10:p0",
+        "qasper:1808.09920:s3:p4",
+        "qasper:1808.09920:s0:p3",
+        "qasper:1808.09920:s3:p3",
+        "qasper:1808.09920:s1:p0",
+        "qasper:1808.09920:s8:p7",
+        "qasper:1808.09920:s3:p1",
+        "qasper:1808.09920:s8:p3",
+        "qasper:1808.09920:s3:p2",
+        "qasper:1808.09920:s8:p1",
+        "qasper:1808.09920:s3:p0",
+        "qasper:1808.09920:s3:p6",
+        "qasper:1808.09920:s8:p0",
+        "qasper:1808.09920:s11:p0",
+        "qasper:1808.09920:s5:p3",
+        "qasper:1808.09920:s5:p2",
+        "qasper:1808.09920:s0:p1",
+        "qasper:1808.09920:s0:p2",
+        "qasper:1808.09920:s3:p5",
+        "qasper:1808.09920:s8:p8",
+        "qasper:1808.09920:s7:p0",
+        "qasper:1808.09920:s9:p1",
+        "qasper:1808.09920:s0:p6",
+        "qasper:1808.09920:s13:p4"
+      ],
+      "roles": {
+        "qasper:1808.09920:s8:p5": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s10:p0": [
+          "previous research and related work"
+        ],
+        "qasper:1808.09920:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1808.09920:s1:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1808.09920:s8:p7": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s8:p3": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s8:p1": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s8:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s11:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1808.09920:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1808.09920:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1808.09920:s8:p8": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s9:p1": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s0:p6": [
+          "background and motivation"
+        ],
+        "qasper:1808.09920:s13:p4": [
+          "proposed method or model architecture"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1808.09920:s8:p5",
+          "qasper:1808.09920:s10:p0",
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s8:p3",
+          "qasper:1808.09920:s3:p6"
+        ],
+        "minilm_discourse": [
+          "qasper:1808.09920:s8:p5",
+          "qasper:1808.09920:s10:p0",
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p6",
+          "qasper:1808.09920:s8:p3"
+        ],
+        "bge": [
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s10:p0",
+          "qasper:1808.09920:s3:p6",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s0:p3"
+        ],
+        "bge_discourse": [
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s10:p0",
+          "qasper:1808.09920:s3:p6",
+          "qasper:1808.09920:s11:p0",
+          "qasper:1808.09920:s8:p5"
+        ]
+      },
+      "seconds": 17.141440599923953
+    },
+    {
+      "question_id": "2a1e6a69e06da2328fc73016ee057378821e0754",
+      "paper": "1808.09920",
+      "query": "How did they detect entity mentions?",
+      "gold": [
+        "qasper:1808.09920:s3:p0",
+        "qasper:1808.09920:s3:p1",
+        "qasper:1808.09920:s3:p2",
+        "qasper:1808.09920:s3:p3"
+      ],
+      "candidate_ids": [
+        "qasper:1808.09920:s3:p3",
+        "qasper:1808.09920:s1:p0",
+        "qasper:1808.09920:s3:p4",
+        "qasper:1808.09920:s3:p1",
+        "qasper:1808.09920:s8:p7",
+        "qasper:1808.09920:s3:p2",
+        "qasper:1808.09920:s3:p0",
+        "qasper:1808.09920:s5:p3",
+        "qasper:1808.09920:s8:p5",
+        "qasper:1808.09920:s3:p6",
+        "qasper:1808.09920:s2:p0",
+        "qasper:1808.09920:s13:p0",
+        "qasper:1808.09920:s3:p5",
+        "qasper:1808.09920:s8:p3",
+        "qasper:1808.09920:s10:p0",
+        "qasper:1808.09920:s0:p3",
+        "qasper:1808.09920:s8:p8",
+        "qasper:1808.09920:s5:p7",
+        "qasper:1808.09920:s8:p1",
+        "qasper:1808.09920:s9:p2",
+        "qasper:1808.09920:s11:p0",
+        "qasper:1808.09920:s3:p8",
+        "qasper:1808.09920:s5:p0",
+        "qasper:1808.09920:s0:p1",
+        "qasper:1808.09920:s13:p4"
+      ],
+      "roles": {
+        "qasper:1808.09920:s1:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1808.09920:s8:p7": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s8:p5": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s2:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1808.09920:s13:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1808.09920:s8:p3": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s10:p0": [
+          "previous research and related work"
+        ],
+        "qasper:1808.09920:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1808.09920:s8:p8": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s8:p1": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s9:p2": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1808.09920:s11:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1808.09920:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1808.09920:s13:p4": [
+          "proposed method or model architecture"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s8:p7",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p6"
+        ],
+        "minilm_discourse": [
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s8:p7",
+          "qasper:1808.09920:s3:p6",
+          "qasper:1808.09920:s3:p3"
+        ],
+        "bge": [
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p6",
+          "qasper:1808.09920:s3:p1",
+          "qasper:1808.09920:s0:p3"
+        ],
+        "bge_discourse": [
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s3:p6",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p1",
+          "qasper:1808.09920:s5:p0"
+        ]
+      },
+      "seconds": 20.15418019995559
+    },
+    {
+      "question_id": "22c36082b00f677e054f0f0395ed685808965a02",
+      "paper": "1910.10408",
+      "query": "Do they conduct any human evaluation?",
+      "gold": [
+        "qasper:1910.10408:s0:p4"
+      ],
+      "candidate_ids": [
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s15:p1",
+        "qasper:1910.10408:s11:p1",
+        "qasper:1910.10408:s0:p1",
+        "qasper:1910.10408:s11:p0",
+        "qasper:1910.10408:s12:p0",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s17:p0",
+        "qasper:1910.10408:s8:p0",
+        "qasper:1910.10408:s9:p1",
+        "qasper:1910.10408:s14:p1",
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s13:p0",
+        "qasper:1910.10408:s10:p1",
+        "qasper:1910.10408:s13:p1",
+        "qasper:1910.10408:s16:p1",
+        "qasper:1910.10408:s2:p0",
+        "qasper:1910.10408:s16:p0",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s5:p0",
+        "qasper:1910.10408:s14:p5",
+        "qasper:1910.10408:s16:p2",
+        "qasper:1910.10408:s4:p0",
+        "qasper:1910.10408:s0:p0"
+      ],
+      "roles": {
+        "qasper:1910.10408:s15:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1910.10408:s15:p1": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1910.10408:s11:p1": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s11:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s12:p0": [
+          "experimental results and performance"
+        ],
+        "qasper:1910.10408:s9:p2": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s17:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1910.10408:s8:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s9:p1": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s14:p1": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s9:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s13:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s10:p1": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s13:p1": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s2:p0": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s0:p4": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s5:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s14:p5": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s4:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s0:p0": [
+          "background and motivation"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1910.10408:s15:p0",
+          "qasper:1910.10408:s15:p1",
+          "qasper:1910.10408:s9:p2",
+          "qasper:1910.10408:s11:p1",
+          "qasper:1910.10408:s11:p0"
+        ],
+        "minilm_discourse": [
+          "qasper:1910.10408:s15:p0",
+          "qasper:1910.10408:s15:p1",
+          "qasper:1910.10408:s11:p1",
+          "qasper:1910.10408:s11:p0",
+          "qasper:1910.10408:s9:p2"
+        ],
+        "bge": [
+          "qasper:1910.10408:s15:p0",
+          "qasper:1910.10408:s15:p1",
+          "qasper:1910.10408:s0:p4",
+          "qasper:1910.10408:s9:p2",
+          "qasper:1910.10408:s0:p3"
+        ],
+        "bge_discourse": [
+          "qasper:1910.10408:s15:p0",
+          "qasper:1910.10408:s15:p1",
+          "qasper:1910.10408:s0:p4",
+          "qasper:1910.10408:s9:p2",
+          "qasper:1910.10408:s11:p1"
+        ]
+      },
+      "seconds": 17.041729099932127
+    },
+    {
+      "question_id": "85a7dbf6c2e21bfb7a3a938381890ac0ec2a19e0",
+      "paper": "1910.10408",
+      "query": "What dataset do they use for experiments?",
+      "gold": [
+        "qasper:1910.10408:s9:p0"
+      ],
+      "candidate_ids": [
+        "qasper:1910.10408:s12:p0",
+        "qasper:1910.10408:s11:p0",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s9:p1",
+        "qasper:1910.10408:s11:p1",
+        "qasper:1910.10408:s8:p0",
+        "qasper:1910.10408:s16:p0",
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s10:p0",
+        "qasper:1910.10408:s0:p1",
+        "qasper:1910.10408:s10:p1",
+        "qasper:1910.10408:s13:p0",
+        "qasper:1910.10408:s13:p1",
+        "qasper:1910.10408:s16:p2",
+        "qasper:1910.10408:s17:p0",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s16:p1",
+        "qasper:1910.10408:s4:p0",
+        "qasper:1910.10408:s15:p1",
+        "qasper:1910.10408:s7:p0",
+        "qasper:1910.10408:s14:p5",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s14:p0",
+        "qasper:1910.10408:s0:p3"
+      ],
+      "roles": {
+        "qasper:1910.10408:s12:p0": [
+          "experimental results and performance"
+        ],
+        "qasper:1910.10408:s11:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s9:p2": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s9:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s9:p1": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s11:p1": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s8:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s15:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1910.10408:s10:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s10:p1": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s13:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s13:p1": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s17:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1910.10408:s0:p4": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s4:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s15:p1": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1910.10408:s7:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s14:p5": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s14:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s0:p3": [
+          "background and motivation"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1910.10408:s9:p0",
+          "qasper:1910.10408:s12:p0",
+          "qasper:1910.10408:s9:p2",
+          "qasper:1910.10408:s9:p1",
+          "qasper:1910.10408:s10:p1"
+        ],
+        "minilm_discourse": [
+          "qasper:1910.10408:s9:p0",
+          "qasper:1910.10408:s9:p2",
+          "qasper:1910.10408:s9:p1",
+          "qasper:1910.10408:s12:p0",
+          "qasper:1910.10408:s10:p1"
+        ],
+        "bge": [
+          "qasper:1910.10408:s9:p2",
+          "qasper:1910.10408:s9:p0",
+          "qasper:1910.10408:s12:p0",
+          "qasper:1910.10408:s9:p1",
+          "qasper:1910.10408:s11:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1910.10408:s9:p2",
+          "qasper:1910.10408:s9:p0",
+          "qasper:1910.10408:s9:p1",
+          "qasper:1910.10408:s12:p0",
+          "qasper:1910.10408:s11:p0"
+        ]
+      },
+      "seconds": 20.822444699937478
+    },
+    {
+      "question_id": "90bc60320584ebba11af980ed92a309f0c1b5507",
+      "paper": "1910.10408",
+      "query": "How do they enrich the positional embedding with length information",
+      "gold": [
+        "qasper:1910.10408:s6:p0",
+        "qasper:1910.10408:s6:p1",
+        "qasper:1910.10408:s6:p2",
+        "qasper:1910.10408:s6:p3"
+      ],
+      "candidate_ids": [
+        "qasper:1910.10408:s3:p0",
+        "qasper:1910.10408:s16:p1",
+        "qasper:1910.10408:s1:p0",
+        "qasper:1910.10408:s4:p0",
+        "qasper:1910.10408:s6:p0",
+        "qasper:1910.10408:s7:p0",
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s5:p0",
+        "qasper:1910.10408:s14:p5",
+        "qasper:1910.10408:s0:p1",
+        "qasper:1910.10408:s14:p4",
+        "qasper:1910.10408:s14:p3",
+        "qasper:1910.10408:s2:p0",
+        "qasper:1910.10408:s6:p2",
+        "qasper:1910.10408:s17:p0",
+        "qasper:1910.10408:s13:p3",
+        "qasper:1910.10408:s13:p0",
+        "qasper:1910.10408:s10:p1",
+        "qasper:1910.10408:s6:p3",
+        "qasper:1910.10408:s8:p0",
+        "qasper:1910.10408:s14:p0",
+        "qasper:1910.10408:s13:p2",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s6:p1"
+      ],
+      "roles": {
+        "qasper:1910.10408:s3:p0": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s1:p0": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s4:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s6:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s7:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s5:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s14:p5": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s14:p4": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s14:p3": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s2:p0": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s6:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s17:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1910.10408:s13:p3": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s13:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s10:p1": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s6:p3": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s8:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s14:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s13:p2": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s0:p4": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s6:p1": [
+          "proposed method or model architecture"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ],
+        "minilm_discourse": [
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s6:p0",
+          "qasper:1910.10408:s4:p0"
+        ],
+        "bge": [
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s17:p0"
+        ]
+      },
+      "seconds": 18.189078900031745
+    },
+    {
+      "question_id": "f52b2ca49d98a37a6949288ec5f281a3217e5ae8",
+      "paper": "1910.10408",
+      "query": "How do they condition the output to a given target-source class?",
+      "gold": [
+        "qasper:1910.10408:s5:p0"
+      ],
+      "candidate_ids": [
+        "qasper:1910.10408:s14:p4",
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s5:p0",
+        "qasper:1910.10408:s10:p1",
+        "qasper:1910.10408:s6:p3",
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s16:p1",
+        "qasper:1910.10408:s0:p1",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s12:p0",
+        "qasper:1910.10408:s14:p5",
+        "qasper:1910.10408:s13:p2",
+        "qasper:1910.10408:s14:p0",
+        "qasper:1910.10408:s7:p0",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s4:p0",
+        "qasper:1910.10408:s13:p0",
+        "qasper:1910.10408:s11:p0",
+        "qasper:1910.10408:s2:p0",
+        "qasper:1910.10408:s14:p3",
+        "qasper:1910.10408:s6:p2",
+        "qasper:1910.10408:s13:p1",
+        "qasper:1910.10408:s11:p1",
+        "qasper:1910.10408:s6:p1"
+      ],
+      "roles": {
+        "qasper:1910.10408:s14:p4": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s5:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s10:p1": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s6:p3": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s15:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1910.10408:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s0:p4": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s9:p2": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s12:p0": [
+          "experimental results and performance"
+        ],
+        "qasper:1910.10408:s14:p5": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s13:p2": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s14:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s7:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s4:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s13:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s11:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s2:p0": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s14:p3": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s6:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s13:p1": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s11:p1": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s6:p1": [
+          "proposed method or model architecture"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1910.10408:s14:p4",
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s15:p0",
+          "qasper:1910.10408:s0:p2",
+          "qasper:1910.10408:s9:p2"
+        ],
+        "minilm_discourse": [
+          "qasper:1910.10408:s14:p4",
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s15:p0",
+          "qasper:1910.10408:s0:p2",
+          "qasper:1910.10408:s10:p1"
+        ],
+        "bge": [
+          "qasper:1910.10408:s14:p4",
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s9:p2",
+          "qasper:1910.10408:s14:p5",
+          "qasper:1910.10408:s15:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1910.10408:s9:p2",
+          "qasper:1910.10408:s15:p0",
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s14:p5",
+          "qasper:1910.10408:s13:p0"
+        ]
+      },
+      "seconds": 17.60428209998645
+    },
+    {
+      "question_id": "228425783a4830e576fb98696f76f4c7c0a1b906",
+      "paper": "1910.10408",
+      "query": "Which languages do they focus on?",
+      "gold": [
+        "qasper:1910.10408:s0:p4"
+      ],
+      "candidate_ids": [
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s13:p0",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s0:p0",
+        "qasper:1910.10408:s0:p1",
+        "qasper:1910.10408:s15:p1",
+        "qasper:1910.10408:s17:p0",
+        "qasper:1910.10408:s14:p5",
+        "qasper:1910.10408:s1:p0",
+        "qasper:1910.10408:s11:p1",
+        "qasper:1910.10408:s12:p0",
+        "qasper:1910.10408:s6:p0",
+        "qasper:1910.10408:s16:p1",
+        "qasper:1910.10408:s16:p2",
+        "qasper:1910.10408:s2:p0",
+        "qasper:1910.10408:s14:p1",
+        "qasper:1910.10408:s5:p0",
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s13:p3",
+        "qasper:1910.10408:s14:p0",
+        "qasper:1910.10408:s7:p0",
+        "qasper:1910.10408:s11:p0",
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s16:p0"
+      ],
+      "roles": {
+        "qasper:1910.10408:s9:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s0:p4": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s13:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s0:p2": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s0:p0": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s15:p1": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1910.10408:s17:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1910.10408:s14:p5": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s1:p0": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s11:p1": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s12:p0": [
+          "experimental results and performance"
+        ],
+        "qasper:1910.10408:s6:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s2:p0": [
+          "background and motivation"
+        ],
+        "qasper:1910.10408:s14:p1": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s5:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s15:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1910.10408:s13:p3": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s14:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1910.10408:s7:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1910.10408:s11:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1910.10408:s0:p3": [
+          "background and motivation"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1910.10408:s9:p0",
+          "qasper:1910.10408:s0:p4",
+          "qasper:1910.10408:s16:p2",
+          "qasper:1910.10408:s0:p2",
+          "qasper:1910.10408:s13:p0"
+        ],
+        "minilm_discourse": [
+          "qasper:1910.10408:s9:p0",
+          "qasper:1910.10408:s16:p2",
+          "qasper:1910.10408:s0:p2",
+          "qasper:1910.10408:s0:p4",
+          "qasper:1910.10408:s13:p0"
+        ],
+        "bge": [
+          "qasper:1910.10408:s13:p0",
+          "qasper:1910.10408:s14:p0",
+          "qasper:1910.10408:s0:p2",
+          "qasper:1910.10408:s9:p0",
+          "qasper:1910.10408:s5:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1910.10408:s13:p0",
+          "qasper:1910.10408:s0:p2",
+          "qasper:1910.10408:s14:p0",
+          "qasper:1910.10408:s15:p1",
+          "qasper:1910.10408:s0:p0"
+        ]
+      },
+      "seconds": 17.248379299999215
+    },
+    {
+      "question_id": "ba6422e22297c7eb0baa381225a2f146b9621791",
+      "paper": "1909.02480",
+      "query": "What is the performance difference between proposed method and state-of-the-arts on these datasets?",
+      "gold": [
+        "qasper:1909.02480:s25:p3"
+      ],
+      "candidate_ids": [
+        "qasper:1909.02480:s0:p4",
+        "qasper:1909.02480:s23:p1",
+        "qasper:1909.02480:s29:p0",
+        "qasper:1909.02480:s21:p0",
+        "qasper:1909.02480:s3:p1",
+        "qasper:1909.02480:s15:p0",
+        "qasper:1909.02480:s23:p0",
+        "qasper:1909.02480:s18:p0",
+        "qasper:1909.02480:s22:p0",
+        "qasper:1909.02480:s1:p0",
+        "qasper:1909.02480:s19:p1",
+        "qasper:1909.02480:s0:p6",
+        "qasper:1909.02480:s3:p2",
+        "qasper:1909.02480:s0:p8",
+        "qasper:1909.02480:s25:p3",
+        "qasper:1909.02480:s19:p0",
+        "qasper:1909.02480:s14:p0",
+        "qasper:1909.02480:s26:p0",
+        "qasper:1909.02480:s24:p0",
+        "qasper:1909.02480:s12:p5",
+        "qasper:1909.02480:s31:p0",
+        "qasper:1909.02480:s13:p2",
+        "qasper:1909.02480:s25:p1",
+        "qasper:1909.02480:s20:p0",
+        "qasper:1909.02480:s30:p0"
+      ],
+      "roles": {
+        "qasper:1909.02480:s0:p4": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s23:p1": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1909.02480:s29:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1909.02480:s21:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1909.02480:s3:p1": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s23:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1909.02480:s22:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1909.02480:s1:p0": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s0:p6": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s3:p2": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s0:p8": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s25:p3": [
+          "experimental results and performance"
+        ],
+        "qasper:1909.02480:s14:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1909.02480:s26:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1909.02480:s24:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1909.02480:s12:p5": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1909.02480:s31:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1909.02480:s13:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1909.02480:s25:p1": [
+          "experimental results and performance"
+        ],
+        "qasper:1909.02480:s20:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1909.02480:s30:p0": [
+          "error analysis, ablation or discussion"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1909.02480:s0:p6",
+          "qasper:1909.02480:s0:p8",
+          "qasper:1909.02480:s18:p0",
+          "qasper:1909.02480:s25:p3",
+          "qasper:1909.02480:s21:p0"
+        ],
+        "minilm_discourse": [
+          "qasper:1909.02480:s0:p6",
+          "qasper:1909.02480:s0:p8",
+          "qasper:1909.02480:s14:p0",
+          "qasper:1909.02480:s12:p5",
+          "qasper:1909.02480:s13:p2"
+        ],
+        "bge": [
+          "qasper:1909.02480:s0:p6",
+          "qasper:1909.02480:s0:p8",
+          "qasper:1909.02480:s25:p3",
+          "qasper:1909.02480:s0:p4",
+          "qasper:1909.02480:s21:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1909.02480:s0:p6",
+          "qasper:1909.02480:s0:p8",
+          "qasper:1909.02480:s12:p5",
+          "qasper:1909.02480:s13:p2",
+          "qasper:1909.02480:s14:p0"
+        ]
+      },
+      "seconds": 17.489912200020626
+    },
+    {
+      "question_id": "65e72ad72a9cbfc379f126b10b0ce80cfe44579b",
+      "paper": "1909.02480",
+      "query": "What non autoregressive NMT models are used for comparison?",
+      "gold": [
+        "qasper:1909.02480:s25:p0"
+      ],
+      "candidate_ids": [
+        "qasper:1909.02480:s0:p3",
+        "qasper:1909.02480:s24:p0",
+        "qasper:1909.02480:s1:p0",
+        "qasper:1909.02480:s18:p0",
+        "qasper:1909.02480:s0:p5",
+        "qasper:1909.02480:s25:p1",
+        "qasper:1909.02480:s26:p0",
+        "qasper:1909.02480:s0:p1",
+        "qasper:1909.02480:s9:p0",
+        "qasper:1909.02480:s20:p0",
+        "qasper:1909.02480:s3:p2",
+        "qasper:1909.02480:s0:p8",
+        "qasper:1909.02480:s31:p0",
+        "qasper:1909.02480:s6:p1",
+        "qasper:1909.02480:s3:p0",
+        "qasper:1909.02480:s2:p0",
+        "qasper:1909.02480:s0:p7",
+        "qasper:1909.02480:s25:p3",
+        "qasper:1909.02480:s3:p1",
+        "qasper:1909.02480:s0:p4",
+        "qasper:1909.02480:s2:p5",
+        "qasper:1909.02480:s2:p4",
+        "qasper:1909.02480:s0:p6",
+        "qasper:1909.02480:s2:p3",
+        "qasper:1909.02480:s15:p0"
+      ],
+      "roles": {
+        "qasper:1909.02480:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s24:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1909.02480:s1:p0": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s0:p5": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s25:p1": [
+          "experimental results and performance"
+        ],
+        "qasper:1909.02480:s26:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1909.02480:s0:p1": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s20:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1909.02480:s3:p2": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s0:p8": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s31:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1909.02480:s3:p0": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s2:p0": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s0:p7": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s25:p3": [
+          "experimental results and performance"
+        ],
+        "qasper:1909.02480:s3:p1": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s0:p4": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s2:p5": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s2:p4": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s0:p6": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s2:p3": [
+          "background and motivation"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1909.02480:s24:p0",
+          "qasper:1909.02480:s0:p3",
+          "qasper:1909.02480:s0:p8",
+          "qasper:1909.02480:s20:p0",
+          "qasper:1909.02480:s31:p0"
+        ],
+        "minilm_discourse": [
+          "qasper:1909.02480:s0:p3",
+          "qasper:1909.02480:s24:p0",
+          "qasper:1909.02480:s0:p8",
+          "qasper:1909.02480:s20:p0",
+          "qasper:1909.02480:s31:p0"
+        ],
+        "bge": [
+          "qasper:1909.02480:s0:p3",
+          "qasper:1909.02480:s24:p0",
+          "qasper:1909.02480:s9:p0",
+          "qasper:1909.02480:s0:p8",
+          "qasper:1909.02480:s31:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1909.02480:s0:p3",
+          "qasper:1909.02480:s24:p0",
+          "qasper:1909.02480:s9:p0",
+          "qasper:1909.02480:s0:p8",
+          "qasper:1909.02480:s31:p0"
+        ]
+      },
+      "seconds": 17.59664239990525
+    },
+    {
+      "question_id": "cf8edc6e8c4d578e2bd9965579f0ee81f4bf35a9",
+      "paper": "1909.02480",
+      "query": "What are three neural machine translation (NMT) benchmark datasets used for evaluation?",
+      "gold": [
+        "qasper:1909.02480:s0:p8"
+      ],
+      "candidate_ids": [
+        "qasper:1909.02480:s21:p0",
+        "qasper:1909.02480:s0:p3",
+        "qasper:1909.02480:s37:p0",
+        "qasper:1909.02480:s22:p0",
+        "qasper:1909.02480:s24:p0",
+        "qasper:1909.02480:s38:p0",
+        "qasper:1909.02480:s6:p1",
+        "qasper:1909.02480:s26:p0",
+        "qasper:1909.02480:s16:p0",
+        "qasper:1909.02480:s19:p1",
+        "qasper:1909.02480:s0:p0",
+        "qasper:1909.02480:s25:p3",
+        "qasper:1909.02480:s0:p8",
+        "qasper:1909.02480:s13:p2",
+        "qasper:1909.02480:s3:p2",
+        "qasper:1909.02480:s19:p0",
+        "qasper:1909.02480:s10:p0",
+        "qasper:1909.02480:s18:p0",
+        "qasper:1909.02480:s5:p0",
+        "qasper:1909.02480:s31:p0",
+        "qasper:1909.02480:s29:p0",
+        "qasper:1909.02480:s9:p0",
+        "qasper:1909.02480:s11:p0",
+        "qasper:1909.02480:s30:p0",
+        "qasper:1909.02480:s1:p0"
+      ],
+      "roles": {
+        "qasper:1909.02480:s21:p0": [
+          "dataset and data collection"
+        ],
+        "qasper:1909.02480:s0:p3": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s37:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1909.02480:s22:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1909.02480:s24:p0": [
+          "experimental setup and evaluation methodology"
+        ],
+        "qasper:1909.02480:s38:p0": [
+          "experimental results and performance"
+        ],
+        "qasper:1909.02480:s26:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1909.02480:s0:p0": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s25:p3": [
+          "experimental results and performance"
+        ],
+        "qasper:1909.02480:s0:p8": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s13:p2": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1909.02480:s3:p2": [
+          "background and motivation"
+        ],
+        "qasper:1909.02480:s10:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1909.02480:s31:p0": [
+          "conclusion and summary"
+        ],
+        "qasper:1909.02480:s29:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1909.02480:s11:p0": [
+          "proposed method or model architecture"
+        ],
+        "qasper:1909.02480:s30:p0": [
+          "error analysis, ablation or discussion"
+        ],
+        "qasper:1909.02480:s1:p0": [
+          "background and motivation"
+        ]
+      },
+      "rankings": {
+        "minilm": [
+          "qasper:1909.02480:s21:p0",
+          "qasper:1909.02480:s0:p8",
+          "qasper:1909.02480:s0:p3",
+          "qasper:1909.02480:s24:p0",
+          "qasper:1909.02480:s22:p0"
+        ],
+        "minilm_discourse": [
+          "qasper:1909.02480:s21:p0",
+          "qasper:1909.02480:s24:p0",
+          "qasper:1909.02480:s0:p8",
+          "qasper:1909.02480:s0:p3",
+          "qasper:1909.02480:s22:p0"
+        ],
+        "bge": [
+          "qasper:1909.02480:s21:p0",
+          "qasper:1909.02480:s0:p8",
+          "qasper:1909.02480:s0:p3",
+          "qasper:1909.02480:s26:p0",
+          "qasper:1909.02480:s24:p0"
+        ],
+        "bge_discourse": [
+          "qasper:1909.02480:s21:p0",
+          "qasper:1909.02480:s0:p8",
+          "qasper:1909.02480:s24:p0",
+          "qasper:1909.02480:s0:p3",
+          "qasper:1909.02480:s26:p0"
+        ]
+      },
+      "seconds": 16.47477590001654
+    }
+  ]
+}

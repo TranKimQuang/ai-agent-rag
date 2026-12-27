@@ -7,6 +7,7 @@ import json
 import time
 from datetime import UTC, datetime
 from pathlib import Path
+from statistics import mean
 
 from app.agent.ollama import (
     LocalAnswer,
@@ -46,15 +47,27 @@ def main() -> None:
             )
             continue
         answer = LocalAnswer.model_validate(raw_answer)
+        if not answer.answerable or not answer.claims:
+            cases.append(
+                {
+                    "question_id": row["question_id"],
+                    "question": row["question"],
+                    "status": "generation_refused_before_verification",
+                }
+            )
+            continue
         evidence = [
             SearchResult.model_validate(item) for item in row["generation_evidence"]
         ]
         answer_text, citations = answer.validated_answer(evidence)
         if not answer_text:
             raise ValueError(f"Frozen answer is invalid: {row['question_id']}")
-        started = time.perf_counter()
+        whole_started = time.perf_counter()
         whole_result = whole.verify(row["question"], answer_text, citations)
+        whole_elapsed = time.perf_counter() - whole_started
+        claim_started = time.perf_counter()
         claim_result = claim.verify(row["question"], answer, evidence)
+        claim_elapsed = time.perf_counter() - claim_started
         case = {
             "question_id": row["question_id"],
             "paper_id": row["paper_id"],
@@ -68,7 +81,9 @@ def main() -> None:
             "claim": claim_result.model_dump(mode="json"),
             "whole_accepted": whole_result.supported,
             "claim_accepted": claim_result.all_supported,
-            "elapsed_seconds": round(time.perf_counter() - started, 3),
+            "whole_elapsed_seconds": round(whole_elapsed, 3),
+            "claim_elapsed_seconds": round(claim_elapsed, 3),
+            "elapsed_seconds": round(whole_elapsed + claim_elapsed, 3),
             "automatic_answer_f1_before_verification": row["answer_f1"],
             "automatic_evidence_f1_before_verification": row["evidence_f1"],
         }
@@ -85,10 +100,17 @@ def main() -> None:
             flush=True,
         )
     evaluated = [case for case in cases if "whole_accepted" in case]
+    refused_before_verification = sum(
+        case.get("status") == "generation_refused_before_verification"
+        for case in cases
+    )
     summary = {
         "frozen_questions": len(source["cases"]),
         "generated_and_verified": len(evaluated),
-        "not_generated_before_verification": len(source["cases"]) - len(evaluated),
+        "not_generated_before_verification": sum(
+            case.get("status") == "not_generated_before_verification" for case in cases
+        ),
+        "generation_refused_before_verification": refused_before_verification,
         "whole_accepted": sum(case["whole_accepted"] for case in evaluated),
         "claim_accepted": sum(case["claim_accepted"] for case in evaluated),
         "decisions_agree": sum(
@@ -101,6 +123,16 @@ def main() -> None:
         "whole_more_conservative": sum(
             not case["whole_accepted"] and case["claim_accepted"]
             for case in evaluated
+        ),
+        "mean_whole_elapsed_seconds": (
+            mean(case["whole_elapsed_seconds"] for case in evaluated)
+            if evaluated
+            else 0.0
+        ),
+        "mean_claim_elapsed_seconds": (
+            mean(case["claim_elapsed_seconds"] for case in evaluated)
+            if evaluated
+            else 0.0
         ),
     }
     payload = {

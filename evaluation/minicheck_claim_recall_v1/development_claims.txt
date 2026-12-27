@@ -1,0 +1,74 @@
+1|Performance per question is measured by averaging the precision, recall, and F1 values across the evaluators.
+2|The QA systems include WDAqua.||The QA systems include QAKiS.||The QA systems include gAnswer.||The QA systems include Platypus.
+3|The authors test the performance of their approaches using human judgments or human participants.
+4|The presented models have approximately 700K parameters.||One presented model has approximately 318K parameters.||One presented model has approximately 40K parameters.
+5|The quality of detection is measured by the false-reject versus false-accept tradeoff.
+6|The baseline system Baseline_1850K is taken from BIBREF13.
+7|The authors discuss incorporating unsupervised pre-training into NLG with cross-modal context.||They discuss a generic pre-training algorithm for diverse NLG tasks.||They discuss reducing computing resources for large-scale pre-training.||They discuss what knowledge pretrained models provide for improved language generation.
+8|The advantage of pre-training diminishes as labeled data increases.||Fixed representations can outperform fine-tuning in some cases.||Pre-training the Seq2Seq encoder outperforms pre-training the decoder.
+9|Strategy-based methods use fine-tuning schedules controlling learning rates.||Strategy-based methods use proxy tasks leveraging labeled data to fit the target distribution.||Strategy-based methods use knowledge distillation with the pre-trained model as a teacher.
+10|Architecture-based methods induce task-specific architecture during pre-training.||Architecture-based methods also aim to build a general pre-training architecture for downstream tasks.
+11|The new model is evaluated on SST (Stanford Sentiment Treebank).||The new model is evaluated on Subj (Subjectivity dataset).||The new model is evaluated on the MPQA Opinion Corpus.||The new model is evaluated on RT movie review sentiment data.||The new model is evaluated on TREC question classification.
+12|Conditional BERT's new objective performs better than BERT's original objective in the reported evaluation.
+13|The authors report performance of conditional BERT on tasks without data augmentation.
+14|Entity-GCN is compared with a human baseline.||Entity-GCN is compared with FastQA.||Entity-GCN is compared with BiDAF.||Entity-GCN is compared with Coref-GRU.||Entity-GCN is compared with MHPGM.||Entity-GCN is compared with Weaver and Jenga.||Entity-GCN is compared with MHQA-GRN.
+15|The authors do not use relation extraction to construct the graph edges.
+16|Mention relations depend on whether mentions occur in the same document.||Mention relations depend on whether mentions are identical.||Mention relations depend on whether mentions belong to the same coreference chain.
+17|Entity mentions are detected by exact matches to entity strings.||Entity mentions are detected with predictions from a coreference resolution system.
+18|The authors conduct a human evaluation.
+19|The authors experiment on the English-to-Italian and English-to-German portions of MuST-C.||Additional English-Italian training data consists of about 16 million sentence pairs.||Additional English-German training data consists of 4.4 million WMT14 sentence pairs.
+20|The authors modify trigonometric positional encoding to incorporate absolute or relative length information.
+21|The authors use short, normal, and long translation classes to learn length tokens.||At inference, the length token biases the network toward the desired translation length class.
+22|The authors focus on English-to-Italian translation.||The authors focus on English-to-German translation.
+23|The proposed method performs about one BLEU point lower on average than state-of-the-art methods.
+24|The non-autoregressive comparison baselines include NAT with Fertility.||The baselines include NAT-IR.||The baselines include NAT-REG.||The baselines include LV NAR.||The baselines include CTC Loss.||The baselines include CMLM.
+25|The NMT evaluation uses WMT2014.||The NMT evaluation uses WMT2016.||The NMT evaluation uses IWSLT-2014.
+26|Reviews in distinct product categories are considered to belong to distinct domains of knowledge.
+27|The success of GCNs does not establish that the task is simpler than previously thought.
+28|There are conceptual benefits to using GCNs over more complex architectures such as attention.
+29|The evaluation metrics include BLEU.||The evaluation metrics include Micro Entity F1.||Human judges rate correctness, fluency, and humanlikeness on a scale of 1 to 5.
+30|The baselines include Attn seq2seq.||The baselines include Ptr-UNK.||The baselines include KV Net.||The baselines include Mem2Seq.||The baselines include DSR.
+31|The dialogue experiments use CamRest.||The dialogue experiments use InCar Assistant.
+32|Rare words are defined as low-frequency words.
+33|The public datasets include CMRC-2017.||The public datasets include People's Daily.||The public datasets include Children Fairy Tales.||The public datasets include Children's Book Test.
+34|The baselines include AS Reader.||The baselines include GA Reader.||The baselines include CAS Reader.
+35|The text modelling datasets include Penn Treebank.||The text modelling datasets include the end-to-end (E2E) text generation corpus.
+36|The authors compare against state-of-the-art text generation systems.
+37|The authors evaluate model behavior using reconstruction loss.||The authors evaluate model behavior using KL loss.||The loss plots use the E2E training set with the inputless setting.
+38|Supported commands include setting or changing destination.||Supported commands include setting or changing route.||Supported commands include going faster.||Supported commands include going slower.||Supported commands include stopping.||Supported commands include parking.||Supported commands include pulling over.||Supported commands include dropping off.||Supported commands include opening doors.||Supported commands include an Other category.
+39|The collected dataset contains 3347 unique utterances.
+40|The authors compare against other systems.
+41|The passenger intents include setting or changing destination.||The passenger intents include setting or changing route.||The passenger intents include going faster.||The passenger intents include going slower.||The passenger intents include stopping.||The passenger intents include parking.||The passenger intents include pulling over.||The passenger intents include dropping off.||The passenger intents include opening doors.||The passenger intents include an Other category.
+42|The authors report results only on English-language data.
+43|The authors do not mention any confounds to their study.
+44|The machine learning models include RNNs.||The models include CNNs.||The models include Naive Bayes with Laplace smoothing.||The methods include k-clustering.||The models include a linear-kernel SVM.
+45|Influential tweeters whose sentiment is known are used to label tweets in bulk when manually labeled tweets are unavailable.
+46|The examined disasters include the East Coast Bomb Cyclone.||The disasters include the Mendocino California wildfires.||The disasters include Hurricane Florence.||The disasters include Hurricane Michael.||The disasters include the California Camp Fires.
+47|The memes come from Google Images.||The memes come from the Reddit Memes Dataset.
+48|The dataset is multimodal.
+49|Each meme is weakly labeled as hate or non-hate depending on its source.
+50|Candidates liked or shortlisted by recruiters are considered hirable.
+51|Candidates consented to the use of their videos for research.
+52|The authors do not analyze bias in their system.
+53|The research does not include an ethical consideration.
+54|The classifier facilitates human annotation compared with annotating unfiltered tweets.||The classifier predictions are too unreliable for immediate integration into network analysis.
+55|The authors recommend reasoning methods to improve performance in future.||The authors recommend irony detection methods to improve performance in future.
+56|One error category concerns examples where the correct class is evident from the text alone.||One error category concerns examples requiring event-specific knowledge.||One error category concerns examples where the correct class requires interpreting the text correctly.
+57|The neural classifier used is a convolutional neural network.
+58|The dataset includes English.
+59|There has been previous work on simultaneous neural machine translation (SNMT).
+60|The authors experiment on German.||The authors experiment on English.||The authors experiment on Chinese.
+61|The corpora include IWSLT16.||The corpora include WMT15.||The corpora include NIST.
+62|Lead-3 is the best performing baseline.
+63|The approaches used include SumBasic.||The approaches include LSA.||The approaches include LexRank.||The approaches include TextRank.||The approaches include Bayes.||The approaches include HMM.||The approaches include MaxEnt.||The approaches include NeuralSum.||The approaches include Lead-N.
+64|The dataset has approximately 20,000 documents.
+65|The authors did not use a crowdsourcing platform for the summaries.
+66|Summary quality is measured by Rouge-L.||Summary quality is measured by BLEU-1.
+67|The model takes the expected answer style as input.
+68|Answer styles include well-formed sentences.||Answer styles include concise answers.
+69|There is exactly one answer style per dataset.
+70|An answer style distinguishes well-formed sentences from concise answers.
+71|The datasets include English and Dutch CELEX.||The datasets include Italian Festival.||The datasets include French OpenLexique.||The datasets include Manipuri IIT-Guwahati.||The datasets include Basque E-Hitz.
+72|The model accuracy on English CELEX is 98.5%.||The model accuracy on Dutch CELEX is 99.47%.||The model accuracy on Festival is 99.990%.||The model accuracy on OpenLexique is 100%.||The model accuracy on IIT-Guwahat is 95.4%.||The model accuracy on E-Hitz is 99.83%.
+73|SVM-HMM is the state-of-the-art model for English and Dutch CELEX.||Liang hyphenation achieves state-of-the-art performance on Festival, E-Hitz and OpenLexique.||Entropy CRF achieves state-of-the-art performance on IIT-Guwahat.
+74|The LSTM is bidirectional.

@@ -1,0 +1,21 @@
+@prefix dqa: <https://example.org/document-qa#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dqa:DiscourseRole a owl:Class .
+dqa:hasDiscourseRole a owl:ObjectProperty ; rdfs:domain dqa:Section ; rdfs:range dqa:DiscourseRole .
+dqa:sectionHeading a owl:DatatypeProperty ; rdfs:domain dqa:Section ; rdfs:range xsd:string .
+
+dqa:BackgroundRole a dqa:DiscourseRole ; skos:prefLabel "background and motivation" .
+dqa:PriorWorkRole a dqa:DiscourseRole ; skos:prefLabel "previous research and related work" .
+dqa:MethodRole a dqa:DiscourseRole ; skos:prefLabel "proposed method or model architecture" .
+dqa:DatasetRole a dqa:DiscourseRole ; skos:prefLabel "dataset and data collection" .
+dqa:EvaluationSetupRole a dqa:DiscourseRole ; skos:prefLabel "experimental setup and evaluation methodology" .
+dqa:BaselineRole a dqa:DiscourseRole ; skos:prefLabel "baseline and comparison methods" .
+dqa:ResultRole a dqa:DiscourseRole ; skos:prefLabel "experimental results and performance" .
+dqa:AnalysisRole a dqa:DiscourseRole ; skos:prefLabel "error analysis, ablation or discussion" .
+dqa:LimitationRole a dqa:DiscourseRole ; skos:prefLabel "limitations and future work" .
+dqa:ConclusionRole a dqa:DiscourseRole ; skos:prefLabel "conclusion and summary" .
