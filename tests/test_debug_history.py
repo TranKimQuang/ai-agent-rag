@@ -64,3 +64,22 @@ def test_query_history_filters_document_and_appends_feedback(tmp_path) -> None:
     )
     assert feedback["record_type"] == "feedback"
     assert feedback["rating"] == "incorrect"
+
+
+def test_clear_history_for_document_preserves_other_documents(tmp_path) -> None:
+    store = QueryHistoryStore(tmp_path / "history.jsonl")
+    for document_id in ("doc-1", "doc-2"):
+        store.append_error(
+            AskRequest(question="Test question", document_id=document_id),
+            error_type="test", detail="test", elapsed_ms=1,
+        )
+        store.append_feedback("answer", document_id=document_id, rating="correct")
+    with store.path.open("a", encoding="utf-8") as handle:
+        handle.write("broken line\n")
+
+    assert store.clear_for_document("doc-1") == 2
+    assert store.clear_for_document("doc-1") == 0
+    records = store.recent()
+    assert len(records) == 2
+    assert all((r.get("document_id") or r["request"]["document_id"]) == "doc-2" for r in records)
+    assert "broken line" in store.path.read_text(encoding="utf-8")

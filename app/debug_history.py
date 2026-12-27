@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from threading import Lock
 from time import perf_counter
 from uuid import uuid4
@@ -85,6 +86,40 @@ class QueryHistoryStore:
             if record.get("outcome") == "success"
             and record.get("request", {}).get("document_id") == document_id
         ][:limit]
+
+    def clear_for_document(self, document_id: str) -> int:
+        """Remove records belonging to one document while preserving other history."""
+        with self._lock:
+            if not self.path.exists():
+                return 0
+            removed = 0
+            retained = []
+            for line in self.path.read_text(encoding="utf-8").splitlines(keepends=True):
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError:
+                    retained.append(line)
+                    continue
+                if isinstance(record, dict) and (
+                    record.get("document_id") == document_id
+                    or (record.get("request") or {}).get("document_id") == document_id
+                ):
+                    removed += 1
+                else:
+                    retained.append(line)
+
+            if removed:
+                with NamedTemporaryFile(
+                    mode="w", encoding="utf-8", newline="",
+                    dir=self.path.parent, delete=False,
+                ) as handle:
+                    temporary_path = Path(handle.name)
+                    handle.writelines(retained)
+                try:
+                    temporary_path.replace(self.path)
+                finally:
+                    temporary_path.unlink(missing_ok=True)
+            return removed
 
     def append_feedback(
         self,

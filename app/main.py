@@ -526,6 +526,16 @@ def user_history(
     return {"count": len(records), "records": records}
 
 
+@app.delete("/history")
+def clear_user_history(document_id: str) -> dict[str, object]:
+    with runtime_lock:
+        if active_document is None or document_id != active_document.document_id:
+            raise HTTPException(status_code=409, detail="The selected document is no longer active")
+        removed = query_history.clear_for_document(document_id)
+        answer_cache.clear()
+    return {"count": 0, "removed": removed}
+
+
 @app.post("/history/{history_id}/feedback", status_code=201)
 def save_feedback(history_id: str, feedback: FeedbackRequest) -> dict[str, object]:
     if active_document is None:

@@ -165,6 +165,21 @@ async def test_streamed_answer_is_saved_to_history_and_accepts_feedback(
     assert feedback.status_code == 201
     assert feedback.json()["saved"] is True
 
+    rejected = await client.delete("/history", params={"document_id": "stale"})
+    assert rejected.status_code == 409
+    cleared = await client.delete("/history", params={"document_id": indexed.json()["document_id"]})
+    assert cleared.status_code == 200
+    assert cleared.json()["count"] == 0
+    assert cleared.json()["removed"] >= 2
+    history = await client.get("/history", params={"document_id": indexed.json()["document_id"]})
+    assert history.json() == {"count": 0, "records": []}
+    new_answer = await client.post("/ask", json={
+        "question": "Question answering uses what evidence?",
+        "document_id": indexed.json()["document_id"],
+    })
+    assert new_answer.status_code == 200
+    assert not any(step["name"] == "answer_cache" for step in new_answer.json()["trace"])
+
 
 @pytest.mark.anyio
 async def test_repeated_question_uses_verified_answer_cache(

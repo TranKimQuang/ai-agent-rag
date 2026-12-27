@@ -1504,6 +1504,24 @@ def test_agent_collects_direct_taxonomy_child_evidence_for_list_question():
     assert any(step.name == "taxonomy_evidence" for step in response.trace)
 
 
+def test_taxonomy_prefers_explicit_list_sentence_over_chunk_preview():
+    agent = make_agent()
+    sentence = "Information Retrieval có các nhánh Keyword Search, Semantic Search và Hybrid Search."
+    agent.retriever.add([
+        Chunk(
+            id="paper:p1:c1",
+            document_id="paper",
+            filename="paper.pdf",
+            page=1,
+            text=("A research document describes related topics. " * 10) + sentence,
+            concepts=["InformationRetrieval", "KeywordSearch", "SemanticSearch", "HybridSearch"],
+        )
+    ])
+    response = agent.ask("Information Retrieval gồm những nhánh nào?", document_id="paper")
+    assert response.status == AgentStatus.ANSWERED
+    assert [citation.quote for citation in response.citations] == [sentence]
+
+
 def test_default_evidence_gate_uses_development_selected_thresholds():
     config = EvidenceGate().config
 

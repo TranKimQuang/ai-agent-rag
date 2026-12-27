@@ -5,6 +5,7 @@ from app.models import Chunk
 
 _WHITESPACE = re.compile(r"\s+")
 _TERMINAL_PUNCTUATION = (".", "!", "?", ":", ";")
+_SECTION_HEADING = re.compile(r"^(?:\d+(?:\.\d+)*[.)]\s+|[A-Z]\s+(?=[A-Z]))")
 
 
 def _join_pdf_lines(text: str) -> str:
@@ -17,8 +18,12 @@ def _join_pdf_lines(text: str) -> str:
         if index == len(lines) - 1:
             continue
         next_line = lines[index + 1]
+        # A short wrapped line can end in the first half of a capitalized
+        # term. Only consider an implicit heading at a sentence boundary.
+        starts_at_boundary = index == 0 or lines[index - 1].endswith(_TERMINAL_PUNCTUATION)
         looks_like_heading = (
-            not line.endswith(_TERMINAL_PUNCTUATION)
+            (starts_at_boundary or _SECTION_HEADING.match(line) is not None)
+            and not line.endswith(_TERMINAL_PUNCTUATION)
             and len(line) <= 80
             and 2 <= len(line.split()) <= 12
             and next_line[:1].isupper()

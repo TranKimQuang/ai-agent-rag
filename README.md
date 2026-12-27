@@ -282,6 +282,9 @@ returns newline-delimited progress events emitted by the real retrieval, evidenc
 generation and claim-verification stages; it does not animate a fabricated timer. Recent
 questions are available per active PDF through `GET /history`, and the three-state feedback
 control writes `correct`, `incomplete` or `incorrect` records without modifying the answer.
+The history drawer supports clearing the active document’s questions, feedback and answer cache
+through `DELETE /history?document_id=...`. Result Graph evidence paths are displayed as a
+subject–relation–object table, with the original RDF URIs available in an expandable section.
 
 If evidence is weak, the Agent returns `insufficient_evidence` and does not call the answer
 generator. The extractive fallback and the default Ollama generator share the same evidence

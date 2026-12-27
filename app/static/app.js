@@ -37,6 +37,7 @@ const historyToggle = document.querySelector("#historyToggle");
 const historyCount = document.querySelector("#historyCount");
 const historyDrawer = document.querySelector("#historyDrawer");
 const historyClose = document.querySelector("#historyClose");
+const historyClear = document.querySelector("#historyClear");
 const historyList = document.querySelector("#historyList");
 const drawerBackdrop = document.querySelector("#drawerBackdrop");
 const feedbackBar = document.querySelector("#feedbackBar");
@@ -243,6 +244,7 @@ modeToggle.addEventListener("click", () => {
 
 historyToggle.addEventListener("click", openHistory);
 historyClose.addEventListener("click", closeHistory);
+historyClear.addEventListener("click", clearHistory);
 drawerBackdrop.addEventListener("click", closeHistory);
 
 feedbackBar.addEventListener("click", async (event) => {
@@ -494,13 +496,84 @@ function renderCitations(citations, evidence) {
     if (source?.evidence_path?.length) {
       const path = document.createElement("div");
       path.className = "citation-path";
-      path.innerHTML = `<b>Evidence path</b>${source.evidence_path.map((edge) => (
-        `<span>${escapeHtml(edge.subject)} → ${escapeHtml(edge.predicate)} → ${escapeHtml(edge.object)}</span>`
-      )).join("")}`;
+      path.innerHTML = renderEvidencePath(source.evidence_path);
       card.append(path);
     }
     citationList.append(card);
   });
+}
+
+function rdfLocalName(value) {
+  const text = String(value ?? "");
+  if (!/^https?:\/\//i.test(text)) return text;
+  return text.includes("#") ? text.slice(text.lastIndexOf("#") + 1) : text.slice(text.lastIndexOf("/") + 1);
+}
+
+function rdfEntityLabel(value) {
+  const name = rdfLocalName(value);
+  const chunk = /:p(\d+):c(\d+)$/.exec(name);
+  if (chunk && name.startsWith("result-chunk-")) return `Kết quả · Trang ${chunk[1]}, đoạn ${chunk[2]}`;
+  if (chunk && name.startsWith("chunk-")) return `Bằng chứng · Trang ${chunk[1]}, đoạn ${chunk[2]}`;
+  const entity = /^paper-entity-document-.+?-(Method|Model|Dataset|Metric|Value|Task)-(.+)$/.exec(name);
+  const labels = {
+    MeanReciprocalRank: "MRR (Mean Reciprocal Rank)",
+    NormalizedDiscountedCumulativeGain: "nDCG",
+    RetrievalAugmentedGeneration: "RAG",
+    KeywordSearch: "Keyword Search",
+    SemanticSearch: "Semantic Search",
+    HybridSearch: "Hybrid Search",
+    InformationRetrieval: "Information Retrieval",
+    mrr: "MRR",
+    ndcg: "nDCG",
+    precision: "Precision",
+    recall: "Recall",
+  };
+  if (entity) {
+    const types = { Method: "Phương pháp", Model: "Mô hình", Dataset: "Tập dữ liệu", Metric: "Chỉ số", Value: "Giá trị", Task: "Tác vụ" };
+    return `${types[entity[1]]}: ${labels[entity[2]] || entity[2].replaceAll("-", " ")}`;
+  }
+  return labels[name] || name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replaceAll("_", " ");
+}
+
+function rdfRelationLabel(value) {
+  const name = rdfLocalName(value);
+  return ({
+    resultUsesMethod: "Sử dụng phương pháp",
+    resultUsesModel: "Sử dụng mô hình",
+    resultUsesDataset: "Sử dụng tập dữ liệu",
+    measuredBy: "Được đo bằng",
+    metricValue: "Có giá trị",
+    hasEvidence: "Có bằng chứng",
+    isEvidenceFor: "Là bằng chứng cho",
+    hasResult: "Có kết quả",
+    resultOf: "Kết quả của",
+    mentionsConcept: "Đề cập khái niệm",
+    narrower: "Có khái niệm con",
+    broader: "Có khái niệm cha",
+    related: "Liên quan đến",
+    relatedTo: "Liên quan đến",
+    hasSection: "Có mục",
+    hasChunk: "Có đoạn",
+  })[name] || name;
+}
+
+function renderEvidencePath(edges) {
+  const rows = edges.map((edge) => `
+    <tr>
+      <td>${escapeHtml(rdfEntityLabel(edge.subject))}</td>
+      <td><span class="path-relation">${escapeHtml(rdfRelationLabel(edge.predicate))}</span></td>
+      <td>${escapeHtml(rdfEntityLabel(edge.object))}</td>
+    </tr>`).join("");
+  const raw = edges.map((edge) => `<li><code>${escapeHtml(edge.subject)} → ${escapeHtml(edge.predicate)} → ${escapeHtml(edge.object)}</code></li>`).join("");
+  return `
+    <div class="path-heading"><strong>Evidence path đã xác minh</strong><span>${edges.length} quan hệ</span></div>
+    <div class="path-table-scroll">
+      <table class="path-table">
+        <thead><tr><th>Chủ thể</th><th>Quan hệ</th><th>Đối tượng</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <details class="path-raw"><summary>Xem URI RDF gốc</summary><ol>${raw}</ol></details>`;
 }
 
 function renderAgentTrace(trace) {
@@ -563,8 +636,7 @@ function renderResults(data) {
     const pathBox = card.querySelector(".evidence-path");
     const path = item.evidence_path || [];
     if (path.length) {
-      const items = path.map((edge) => `<li><code>${escapeHtml(edge.subject)}</code> → <b>${escapeHtml(edge.predicate)}</b> → <code>${escapeHtml(edge.object)}</code></li>`).join("");
-      pathBox.innerHTML = `<strong>Evidence path đã xác minh</strong><ol>${items}</ol>`;
+      pathBox.innerHTML = renderEvidencePath(path);
     } else {
       pathBox.textContent = "Kết quả này không có evidence path từ Result Graph.";
     }
@@ -604,6 +676,7 @@ function clearActiveDocument() {
   scopeLabel.textContent = "Hãy tạo chỉ mục cho một tệp PDF trước.";
   agentButton.disabled = true;
   historyCount.textContent = "0";
+  historyClear.disabled = true;
   historyList.innerHTML = "<p>Chưa có tài liệu đang hoạt động.</p>";
 }
 
@@ -621,18 +694,46 @@ function clearAnswerState() {
 }
 
 async function loadHistory() {
-  if (!currentDocumentId) {
+  historyClear.disabled = true;
+  const documentId = currentDocumentId;
+  if (!documentId) {
     historyCount.textContent = "0";
     historyList.innerHTML = "<p>Chưa có tài liệu đang hoạt động.</p>";
     return;
   }
   try {
-    const response = await fetch(`/history?document_id=${encodeURIComponent(currentDocumentId)}&limit=30`);
+    const response = await fetch(`/history?document_id=${encodeURIComponent(documentId)}&limit=30`);
     const data = await parseResponse(response);
+    if (currentDocumentId !== documentId) return;
     historyCount.textContent = data.count;
+    historyClear.disabled = !data.count;
     renderHistory(data.records || []);
   } catch (error) {
     historyList.innerHTML = `<p>${escapeHtml(error.message)}</p>`;
+  }
+}
+
+async function clearHistory() {
+  const documentId = currentDocumentId;
+  if (!documentId || historyClear.disabled) return;
+  if (agentButton.classList.contains("loading")) {
+    showToast("Hãy chờ câu hỏi đang xử lý hoàn tất.", true);
+    return;
+  }
+  if (!window.confirm("Xóa toàn bộ câu hỏi và đánh giá của tài liệu đang sử dụng?")) return;
+  historyClear.disabled = true;
+  try {
+    const response = await fetch(`/history?document_id=${encodeURIComponent(documentId)}`, { method: "DELETE" });
+    await parseResponse(response);
+    if (currentDocumentId === documentId) {
+      clearAnswerState();
+      await loadHistory();
+      closeHistory();
+    }
+    showToast("Đã xóa lịch sử tài liệu.");
+  } catch (error) {
+    showToast(error.message, true);
+    await loadHistory();
   }
 }
 

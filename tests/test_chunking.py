@@ -31,6 +31,19 @@ def test_normalize_text_separates_appendix_heading_from_paragraph() -> None:
     )
 
 
+def test_normalize_text_preserves_wrapped_sentence_and_capitalized_term() -> None:
+    text = (
+        "Trong ontology mẫu, Question Answering là một nhánh\n"
+        "của Natural Language Processing; Information Retrieval có các nhánh Keyword\n"
+        "Search, Semantic Search và Hybrid Search."
+    )
+    assert normalize_text(text) == (
+        "Trong ontology mẫu, Question Answering là một nhánh "
+        "của Natural Language Processing; Information Retrieval có các nhánh Keyword "
+        "Search, Semantic Search và Hybrid Search."
+    )
+
+
 def test_chunks_keep_page_metadata_and_overlap() -> None:
     chunks = chunk_pages(
         [(2, "one two three four five six")],

@@ -221,6 +221,20 @@ summary { cursor: pointer; color: var(--muted); font-size: 9px; font-weight: 700
 .evidence-path strong { color: var(--ink); }
 .evidence-path ol { margin: 5px 0 0; padding-left: 18px; }
 .evidence-path code { overflow-wrap: anywhere; }
+.path-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 8px; font-size: 12px; color: var(--ink); }
+.path-heading > span { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.path-table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.path-table { width: 100%; min-width: 380px; border-collapse: collapse; text-align: left; font-size: 11px; line-height: 1.5; color: var(--ink); }
+.path-table th { background: var(--paper); color: var(--muted); font-size: 10px; font-weight: 700; }
+.path-table th, .path-table td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.path-table tr:last-child td { border-bottom: 0; }
+.path-table th:nth-child(1) { width: 32%; }
+.path-table th:nth-child(2) { width: 32%; }
+.path-relation { color: var(--green-dark); font-weight: 700; }
+.path-raw { margin-top: 10px; color: var(--muted); font-size: 10px; }
+.path-raw summary { cursor: pointer; font-weight: 600; }
+.path-raw code { overflow-wrap: anywhere; white-space: normal; }
+
 
 .toast { position: fixed; right: 24px; bottom: 24px; max-width: 360px; background: var(--ink); color: white; padding: 13px 16px; border-radius: 12px; box-shadow: var(--shadow); font-size: 11px; z-index: 20; }
 .toast.error { background: #8d382d; }
@@ -232,6 +246,9 @@ summary { cursor: pointer; color: var(--muted); font-size: 9px; font-weight: 700
 .history-heading span { color: var(--green); font-size: 8px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .history-heading h2 { font-family: "Source Serif 4", serif; margin: 5px 0 0; font-size: 25px; }
 .history-heading button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 26px; line-height: 1; }
+.history-clear { margin-top: 14px; width: 100%; padding: 9px 12px; border: 1px solid #d9b5ac; border-radius: 10px; color: #8d382d; background: transparent; cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; }
+.history-clear:hover:not(:disabled) { background: #f8e8e4; }
+.history-clear:disabled { opacity: .45; cursor: default; }
 .history-list { display: grid; gap: 8px; margin-top: 16px; }
 .history-list > p { color: var(--muted); font-size: 10px; line-height: 1.6; }
 .history-item { display: grid; grid-template-columns: 25px 1fr; gap: 9px; width: 100%; border: 1px solid var(--line); border-radius: 12px; background: white; padding: 12px; text-align: left; cursor: pointer; }

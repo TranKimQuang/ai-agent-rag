@@ -1799,6 +1799,27 @@ class DocumentQuestionAgent:
             self._citation(result, self._taxonomy_excerpt(result.text, 420))
             for result in results[: len(children)]
         ]
+        # Prefer a complete source sentence that explicitly lists the children.
+        # A preview from the start of a related chunk may omit that sentence.
+        parent = results[0].query_concepts[0]
+        parent_labels = ontology.concept_labels(parent) or [parent]
+        terms = [tuple(ontology.concept_labels(child) or [child]) for child in children]
+        for result in results:
+            for sentence in _SENTENCE_BOUNDARY.split(result.text):
+                normalized = " " + " ".join(tokenize(sentence)) + " "
+                if not re.search(r"\b(?:nhanh|branches|subclasses|subtypes)\b", normalized):
+                    continue
+                if not any(" " + " ".join(tokenize(label)) + " " in normalized for label in parent_labels):
+                    continue
+                if all(
+                    any(" " + " ".join(tokenize(label)) + " " in normalized for label in aliases)
+                    for aliases in terms
+                ):
+                    citations = [self._citation(result, sentence.strip())]
+                    break
+            else:
+                continue
+            break
         trace.extend(
             [
                 AgentStep(

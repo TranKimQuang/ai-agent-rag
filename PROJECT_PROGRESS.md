@@ -1,6 +1,6 @@
 # THEO DÕI TIẾN ĐỘ ĐỒ ÁN AI AGENT + RAG
 
-Cập nhật gần nhất: mốc khóa kỹ thuật 27/12/2026
+Cập nhật gần nhất: mốc bàn giao và sửa lỗi demo 27/12/2026
 
 ### Chốt triển khai và kết quả thực nghiệm
 
@@ -8,7 +8,10 @@ Cập nhật gần nhất: mốc khóa kỹ thuật 27/12/2026
 - [x] Tổng hợp đầy đủ các đối chứng hậu final, bao gồm cross-encoder, dataset-role, PPR, query-to-fact, ReLiK, Discourse/BGE, oracle, audit evidence và MiniCheck Claim Recall trong `FINAL_EXPERIMENT_SUMMARY.md` mục 11–14.
 - [x] Kiểm tra 332 test tự động và các checksum của artifact đã khóa.
 - [x] Kết luận: ranking là nút thắt chủ yếu trong mẫu development; ontology chưa chứng minh lợi ích khái quát ổn định. Các biến thể hậu final giữ ở phạm vi nghiên cứu.
-- [ ] Đồng bộ các kết luận mới vào bản báo cáo bàn giao, hoàn thành video demo và chuẩn bị bảo vệ.
+- [x] Đồng bộ kết luận mới vào bản Word/PDF bàn giao 27/12/2026; sửa lỗi số trang, kiểm tra đủ nội dung và đóng gói checksum.
+- [x] Sửa lỗi nối dòng PDF gây ngắt cụm từ, ưu tiên citation có câu liệt kê trực tiếp; thêm xóa lịch sử theo PDF và bảng evidence path có tên dễ đọc, giữ URI RDF gốc.
+- [x] 335 test tự động đạt sau cập nhật demo; kiểm tra trực tiếp bảng evidence path. Đây là sửa lỗi triển khai sau mốc khóa, không chạy lại hoặc thay đổi kết quả final.
+- [ ] Bàn giao video demo và chuẩn bị bảo vệ.
 
 Các checklist cũ phía dưới ghi lại lịch sử nghiên cứu; mục nghiên cứu còn mở được đóng theo quyết định khóa kỹ thuật này.
 

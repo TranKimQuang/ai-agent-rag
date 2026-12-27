@@ -15,6 +15,7 @@ output/pdf/
 outputs/
 debug/
 server.*.log
+output/*.log
 
 # Local Graphify artifacts
 graphify-out/
