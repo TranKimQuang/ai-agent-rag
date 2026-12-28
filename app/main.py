@@ -12,9 +12,17 @@ from fastapi import Body, FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
+from app.agent.multihop import (
+    MultiHopQuestionAgent,
+    MultiHopRequest,
+    MultiHopResponse,
+    OllamaMultiHopSynthesis,
+)
 from app.agent.ollama import (
     GenerationError,
+    OllamaAnswerGenerator,
     OllamaAnswerSupportVerifier,
+    OllamaClaimSupportVerifier,
     RoutedOllamaAnswerGenerator,
     RoutedOllamaClaimSupportVerifier,
     preload_ollama_model,
@@ -42,7 +50,9 @@ from app.ontology.nli import SentenceTransformerNliScorer
 from app.ontology.service import OntologyService
 from app.question_review import review_question
 from app.rag.chunking import chunk_pages
+from app.rag.multihop_runtime import MultiHopRetriever
 from app.rag.pdf_reader import PdfReadError, extract_pdf_pages
+from app.rag.query_decomposition import OllamaQueryDecomposer
 from app.rag.reranker import (
     CrossEncoderModelError,
     SentenceTransformerCrossEncoderReranker,
@@ -426,6 +436,33 @@ def ask(request: AskRequest) -> AskResponse:
             status_code=503,
             detail="Embedding model is unavailable. Check the model download and try again.",
         ) from exc
+
+
+@app.post("/experiments/multihop/ask", response_model=MultiHopResponse)
+def ask_experimental_multihop(request: MultiHopRequest) -> MultiHopResponse:
+    """Run the experimental method on the active PDF, separate from the locked agent."""
+    _require_complete_question(request.question)
+    with runtime_lock:
+        if active_document is None:
+            raise HTTPException(status_code=409, detail="Index a PDF before asking a question")
+        document_id = active_document.document_id
+        if request.document_id is not None and request.document_id != document_id:
+            raise HTTPException(status_code=409, detail="The selected document is no longer active")
+        scoped_retriever = retriever
+    scorer = scoped_retriever.cross_encoder_reranker
+    if scorer is None:
+        raise HTTPException(status_code=503, detail="Cross-encoder reranker is unavailable")
+    model = ollama_simple_model
+    agent = MultiHopQuestionAgent(MultiHopRetriever(scoped_retriever, scorer, OllamaQueryDecomposer(model)),
+        OllamaAnswerGenerator(model), OllamaClaimSupportVerifier(model, explicit_decision=True), OllamaMultiHopSynthesis(model))
+    try:
+        response = agent.ask(request.question, document_id, request.mode, request.limit)
+    except (GenerationError, SemanticModelError, CrossEncoderModelError) as exc:
+        raise HTTPException(status_code=503, detail="Experimental retrieval or local verification failed") from exc
+    with runtime_lock:
+        if active_document is None or active_document.document_id != document_id:
+            raise HTTPException(status_code=409, detail="The selected document is no longer active")
+    return response
 
 
 @app.post("/ask/stream", response_class=StreamingResponse)

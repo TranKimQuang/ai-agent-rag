@@ -1,0 +1,38 @@
+{
+  "dataset_sha256": "64708249727afe4264dacafd34d315a4d645573b67ff1bb9559fa1c9b9f5815a",
+  "ontology_sha256": "d541e49294581b5ff7898956a9525a8a185019820f35b014dfaf22a7ff540539",
+  "require_role_fields": true,
+  "sentence_evidence": true,
+  "contexts": 3,
+  "contexts_with_validated_observation": 0,
+  "validated_observations": 0,
+  "rejected_observations": 12,
+  "execution_errors": 0,
+  "paper_edge_audit": [
+    {
+      "paper_id": "1907.08501",
+      "original_constrained_edge_count": 43,
+      "grounded_constrained_by_origin": {
+        "exact_mention": 23
+      },
+      "quarantined_heuristic_edges": 14
+    },
+    {
+      "paper_id": "1909.06762",
+      "original_constrained_edge_count": 47,
+      "grounded_constrained_by_origin": {
+        "exact_mention": 32
+      },
+      "quarantined_heuristic_edges": 10
+    },
+    {
+      "paper_id": "1910.10408",
+      "original_constrained_edge_count": 41,
+      "grounded_constrained_by_origin": {
+        "exact_mention": 26
+      },
+      "quarantined_heuristic_edges": 9
+    }
+  ],
+  "note": "Development heuristic selection, quote/SHACL checks are not independent semantic gold."
+}

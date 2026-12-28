@@ -1,0 +1,177 @@
+{
+  "dataset_sha256": "64708249727afe4264dacafd34d315a4d645573b67ff1bb9559fa1c9b9f5815a",
+  "source_sha256": "c165496efaf90de12259dbcd4830ba7f631a246e3b4f33bf66b1cb6842c0cd34",
+  "ontology_sha256": "d541e49294581b5ff7898956a9525a8a185019820f35b014dfaf22a7ff540539",
+  "config": {
+    "pool": 25,
+    "top_k": 5,
+    "seeds": 5,
+    "max_additions": 5,
+    "graph_weight": 0.05,
+    "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "note": "Diagnostic applies graph signals to every question to isolate graph contribution, bypassing the production multi-intent fallback; same candidate budget, no final test."
+  },
+  "groups": {
+    "all_six_papers": {
+      "questions": 22,
+      "with_additions": 3,
+      "added_count": 5,
+      "gold_added": 0,
+      "path_counts": {
+        "false": 15,
+        "true": 7
+      },
+      "metrics": {
+        "hybrid": {
+          "questions": 22,
+          "recall@5": 0.5340909090909091,
+          "mrr@5": 0.3007575757575758,
+          "ndcg@5": 0.3339169300928354,
+          "candidate_recall": 0.9545454545454546
+        },
+        "hybrid_cross_encoder": {
+          "questions": 22,
+          "recall@5": 0.5265151515151515,
+          "mrr@5": 0.33484848484848484,
+          "ndcg@5": 0.3801183672541818,
+          "candidate_recall": 0.9545454545454546
+        },
+        "selective_reference": {
+          "questions": 22,
+          "recall@5": 0.5340909090909091,
+          "mrr@5": 0.3007575757575758,
+          "ndcg@5": 0.3339169300928354,
+          "candidate_recall": 0.9545454545454546
+        },
+        "absolute_same_pool": {
+          "questions": 22,
+          "recall@5": 0.5265151515151515,
+          "mrr@5": 0.33484848484848484,
+          "ndcg@5": 0.3801183672541818,
+          "candidate_recall": 0.9545454545454546
+        },
+        "combined_same_pool": {
+          "questions": 22,
+          "recall@5": 0.5189393939393939,
+          "mrr@5": 0.3234848484848485,
+          "ndcg@5": 0.3678977747766974,
+          "candidate_recall": 0.9545454545454546
+        },
+        "combined_candidate": {
+          "questions": 22,
+          "recall@5": 0.5265151515151515,
+          "mrr@5": 0.33484848484848484,
+          "ndcg@5": 0.3801183672541818,
+          "candidate_recall": 0.9545454545454546
+        }
+      }
+    },
+    "graph_covered_papers": {
+      "questions": 7,
+      "with_additions": 3,
+      "added_count": 5,
+      "gold_added": 0,
+      "path_counts": {
+        "true": 7
+      },
+      "metrics": {
+        "hybrid": {
+          "questions": 7,
+          "recall@5": 0.6428571428571429,
+          "mrr@5": 0.5,
+          "ndcg@5": 0.46745620228899093,
+          "candidate_recall": 1.0
+        },
+        "hybrid_cross_encoder": {
+          "questions": 7,
+          "recall@5": 0.7619047619047619,
+          "mrr@5": 0.5119047619047619,
+          "ndcg@5": 0.5741497708782695,
+          "candidate_recall": 1.0
+        },
+        "selective_reference": {
+          "questions": 7,
+          "recall@5": 0.6428571428571429,
+          "mrr@5": 0.5,
+          "ndcg@5": 0.46745620228899093,
+          "candidate_recall": 1.0
+        },
+        "absolute_same_pool": {
+          "questions": 7,
+          "recall@5": 0.7619047619047619,
+          "mrr@5": 0.5119047619047619,
+          "ndcg@5": 0.5741497708782695,
+          "candidate_recall": 1.0
+        },
+        "combined_same_pool": {
+          "questions": 7,
+          "recall@5": 0.7380952380952381,
+          "mrr@5": 0.47619047619047616,
+          "ndcg@5": 0.5357421945204613,
+          "candidate_recall": 1.0
+        },
+        "combined_candidate": {
+          "questions": 7,
+          "recall@5": 0.7619047619047619,
+          "mrr@5": 0.5119047619047619,
+          "ndcg@5": 0.5741497708782695,
+          "candidate_recall": 1.0
+        }
+      }
+    },
+    "no_new_graph_papers": {
+      "questions": 15,
+      "with_additions": 0,
+      "added_count": 0,
+      "gold_added": 0,
+      "path_counts": {
+        "false": 15
+      },
+      "metrics": {
+        "hybrid": {
+          "questions": 15,
+          "recall@5": 0.48333333333333334,
+          "mrr@5": 0.20777777777777778,
+          "ndcg@5": 0.2715986030679628,
+          "candidate_recall": 0.9333333333333333
+        },
+        "hybrid_cross_encoder": {
+          "questions": 15,
+          "recall@5": 0.4166666666666667,
+          "mrr@5": 0.25222222222222224,
+          "ndcg@5": 0.28957037889627424,
+          "candidate_recall": 0.9333333333333333
+        },
+        "selective_reference": {
+          "questions": 15,
+          "recall@5": 0.48333333333333334,
+          "mrr@5": 0.20777777777777778,
+          "ndcg@5": 0.2715986030679628,
+          "candidate_recall": 0.9333333333333333
+        },
+        "absolute_same_pool": {
+          "questions": 15,
+          "recall@5": 0.4166666666666667,
+          "mrr@5": 0.25222222222222224,
+          "ndcg@5": 0.28957037889627424,
+          "candidate_recall": 0.9333333333333333
+        },
+        "combined_same_pool": {
+          "questions": 15,
+          "recall@5": 0.4166666666666667,
+          "mrr@5": 0.25222222222222224,
+          "ndcg@5": 0.28957037889627424,
+          "candidate_recall": 0.9333333333333333
+        },
+        "combined_candidate": {
+          "questions": 15,
+          "recall@5": 0.4166666666666667,
+          "mrr@5": 0.25222222222222224,
+          "ndcg@5": 0.28957037889627424,
+          "candidate_recall": 0.9333333333333333
+        }
+      }
+    }
+  }
+}

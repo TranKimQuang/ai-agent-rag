@@ -1,0 +1,57 @@
+@prefix ns1: <https://example.org/document-qa#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ns1:relative-1909.06762-6900f89dd3d5609bba90 a ns1:RelativeResult ;
+    ns1:hasEvidence <https://example.org/document-qa#chunk-qasper:1909.06762:s20:p2> ;
+    ns1:measuredBy ns1:relative-entity-1909.06762-97c3a7ef4785a6d90837 ;
+    ns1:relativeValueText "1.8%" ;
+    ns1:resultCondition "weather domain" ;
+    ns1:resultNote "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric." ;
+    ns1:resultUsesDataset ns1:relative-entity-1909.06762-1728950a949dbfb2b5b9 .
+
+ns1:relative-1909.06762-e725509caccc59d06d1b a ns1:RelativeResult ;
+    ns1:hasEvidence <https://example.org/document-qa#chunk-qasper:1909.06762:s20:p2> ;
+    ns1:measuredBy ns1:relative-entity-1909.06762-97c3a7ef4785a6d90837 ;
+    ns1:relativeValueText "3.5%" ;
+    ns1:resultCondition "calendar domain" ;
+    ns1:resultNote "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric." ;
+    ns1:resultUsesDataset ns1:relative-entity-1909.06762-1728950a949dbfb2b5b9 .
+
+ns1:relative-1909.06762-eb04eb079b9aba3b7f7a a ns1:RelativeResult ;
+    ns1:hasEvidence <https://example.org/document-qa#chunk-qasper:1909.06762:s20:p2> ;
+    ns1:measuredBy ns1:relative-entity-1909.06762-97c3a7ef4785a6d90837 ;
+    ns1:relativeValueText "2.5%" ;
+    ns1:resultCondition "navigate domain" ;
+    ns1:resultNote "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric." ;
+    ns1:resultUsesDataset ns1:relative-entity-1909.06762-1728950a949dbfb2b5b9 .
+
+ns1:verified-1909.13362-pilot-result-qasper-1909-13362-s12-p1-3cbede63a2-1 a ns1:Result ;
+    ns1:hasEvidence <https://example.org/document-qa#chunk-qasper:1909.13362:s12:p1> ;
+    ns1:measuredBy ns1:verified-1909.13362-pilot-accuracy-5879092f86 ;
+    ns1:metricValue 99.47 ;
+    ns1:resultNote "When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12." ;
+    ns1:resultOf ns1:document-1909.13362 ;
+    ns1:resultUsesDataset ns1:verified-1909.13362-pilot-dutch-45f16144c1 ;
+    ns1:resultUsesModel ns1:verified-1909.13362-pilot-base-7b47361aad .
+
+<https://example.org/document-qa#chunk-qasper:1909.13362:s12:p1> a ns1:Chunk ;
+    ns1:text "Experiments ::: Results. When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12. Best-known results are also obtained on the Italian, French, and Basque datasets. Our reported accuracy of $94.9 \\pm 0.3\\%$ on the Manipuri dataset is furthest from state of the art. We suspect this to be due to having limited amounts of training data; the $97.5\\%$ accurate system from BIBREF35 supplemented their data-driven approach with rules of syllabification." .
+
+ns1:document-1909.13362 a ns1:Paper .
+
+ns1:verified-1909.13362-pilot-accuracy-5879092f86 a ns1:Metric ;
+    skos:prefLabel "accuracy"@en .
+
+ns1:verified-1909.13362-pilot-base-7b47361aad a ns1:Model ;
+    skos:prefLabel "Base"@en .
+
+ns1:verified-1909.13362-pilot-dutch-45f16144c1 a ns1:Dataset ;
+    skos:prefLabel "Dutch"@en .
+
+ns1:relative-entity-1909.06762-1728950a949dbfb2b5b9 a ns1:Dataset ;
+    skos:prefLabel "InCar"@en .
+
+ns1:relative-entity-1909.06762-97c3a7ef4785a6d90837 a ns1:Metric ;
+    skos:prefLabel "F1"@en .
+

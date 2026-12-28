@@ -1,0 +1,17 @@
+@prefix ns1: <https://example.org/document-qa#> .
+
+<https://example.org/document-qa#chunk-qasper:1907.08501:s0:p3> a ns1:Chunk ;
+    ns1:text "INTRODUCTION. In a nutshell, users that applied DQA found the correct answer with an F1-score of 79.5%, compared to a maximum of 59.2% for the best performing QALD system. Furthermore, for the subset of questions where the QALD system could not provide a correct answer, users found the answer with 70% F1-score with DQA. We further analyze the characteristics of questions where the QALD or DQA, respectively, approach is better suited." .
+
+<https://example.org/document-qa#chunk-qasper:1909.06762:s20:p2> a ns1:Chunk ;
+    ns1:text "Results. In the second block of Table TABREF30, we can see that our framework trained with both the distant supervision and the Gumbel-Softmax beats all existing models on two datasets. Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric. It indicates that the effectiveness of our KB-retriever module and our framework can retrieve more correct entity from KB. In CamRest dataset, the same trend of improvement has been witnessed, which further show the effectiveness of our framework." .
+
+<https://example.org/document-qa#chunk-qasper:1910.10408:s14:p4> a ns1:Chunk ;
+    ns1:text "Results ::: Large data condition. Controlling output length. In order to achieve LR$^\\text{src}$ as close as possible to 1.0, we set the target length during generation equal to the source length when using the length encoding methods. However, one advantage of length encoding is the possibility to set the target length to modify the average output length. We illustrate this option by using the Tok+Enc Rel system for En-It, and translating with the tokens normal or short and different scaling factors for the target length. The results, listed in Table TABREF27, show that we are able to approach an LR$^{src}$ of 1.0 with both tokens and the BLEU score is not affected with token normal (35.45) or improves with token short (35.11)." .
+
+ns1:document-1907.08501 a ns1:Paper .
+
+ns1:document-1909.06762 a ns1:Paper .
+
+ns1:document-1910.10408 a ns1:Paper .
+

@@ -1,0 +1,58 @@
+{
+  "sources": [
+    {
+      "chunk_id": "qasper:1907.08501:s0:p3",
+      "paper_id": "1907.08501",
+      "absolute": 0,
+      "relative": 0,
+      "excluded": []
+    },
+    {
+      "chunk_id": "qasper:1910.10408:s14:p4",
+      "paper_id": "1910.10408",
+      "absolute": 0,
+      "relative": 0,
+      "excluded": []
+    },
+    {
+      "chunk_id": "qasper:1909.06762:s20:p2",
+      "paper_id": "1909.06762",
+      "absolute": 0,
+      "relative": 3,
+      "excluded": []
+    },
+    {
+      "chunk_id": "qasper:1909.13362:s12:p1",
+      "paper_id": "1909.13362",
+      "absolute": 1,
+      "relative": 0,
+      "excluded": [
+        {
+          "observation_id": 2,
+          "reason": "prior work or unsupported"
+        }
+      ]
+    },
+    {
+      "chunk_id": "qasper:1901.04899:s0:p0",
+      "paper_id": "1901.04899",
+      "absolute": 0,
+      "relative": 0,
+      "excluded": []
+    },
+    {
+      "chunk_id": "qasper:1911.03154:s13:p1",
+      "paper_id": "1911.03154",
+      "absolute": 0,
+      "relative": 0,
+      "excluded": []
+    }
+  ],
+  "absolute_results": 1,
+  "relative_results": 3,
+  "covered_papers": [
+    "1909.06762",
+    "1909.13362"
+  ],
+  "note": "Relative observations omit method/model as attribution is ambiguous; source checks are not independent human gold."
+}

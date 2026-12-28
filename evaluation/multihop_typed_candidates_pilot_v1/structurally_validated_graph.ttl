@@ -1,0 +1,32 @@
+@prefix ns1: <https://example.org/document-qa#> .
+
+<https://example.org/document-qa#chunk-qasper:1901.04899:s0:p0> a ns1:Chunk ;
+    ns1:text "Introduction. Understanding passenger intents and extracting relevant slots are important building blocks towards developing a contextual dialogue system responsible for handling certain vehicle-passenger interactions in autonomous vehicles (AV). When the passengers give instructions to AMIE (Automated-vehicle Multimodal In-cabin Experience), the agent should parse such commands properly and trigger the appropriate functionality of the AV system. In our AMIE scenarios, we describe usages and support various natural commands for interacting with the vehicle. We collected a multimodal in-cabin data-set with multi-turn dialogues between the passengers and AMIE using a Wizard-of-Oz scheme. We explored various recent Recurrent Neural Networks (RNN) based techniques and built our own hierarchical models to recognize passenger intents along with relevant slots associated with the action to be performed in AV scenarios. Our experimental results achieved F1-score of 0.91 on utterance-level intent recognition and 0.96 on slot extraction models." .
+
+<https://example.org/document-qa#chunk-qasper:1907.08501:s0:p3> a ns1:Chunk ;
+    ns1:text "INTRODUCTION. In a nutshell, users that applied DQA found the correct answer with an F1-score of 79.5%, compared to a maximum of 59.2% for the best performing QALD system. Furthermore, for the subset of questions where the QALD system could not provide a correct answer, users found the answer with 70% F1-score with DQA. We further analyze the characteristics of questions where the QALD or DQA, respectively, approach is better suited." .
+
+<https://example.org/document-qa#chunk-qasper:1909.06762:s20:p2> a ns1:Chunk ;
+    ns1:text "Results. In the second block of Table TABREF30, we can see that our framework trained with both the distant supervision and the Gumbel-Softmax beats all existing models on two datasets. Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric. It indicates that the effectiveness of our KB-retriever module and our framework can retrieve more correct entity from KB. In CamRest dataset, the same trend of improvement has been witnessed, which further show the effectiveness of our framework." .
+
+<https://example.org/document-qa#chunk-qasper:1909.13362:s12:p1> a ns1:Chunk ;
+    ns1:text "Experiments ::: Results. When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12. Best-known results are also obtained on the Italian, French, and Basque datasets. Our reported accuracy of $94.9 \\pm 0.3\\%$ on the Manipuri dataset is furthest from state of the art. We suspect this to be due to having limited amounts of training data; the $97.5\\%$ accurate system from BIBREF35 supplemented their data-driven approach with rules of syllabification." .
+
+<https://example.org/document-qa#chunk-qasper:1910.10408:s14:p4> a ns1:Chunk ;
+    ns1:text "Results ::: Large data condition. Controlling output length. In order to achieve LR$^\\text{src}$ as close as possible to 1.0, we set the target length during generation equal to the source length when using the length encoding methods. However, one advantage of length encoding is the possibility to set the target length to modify the average output length. We illustrate this option by using the Tok+Enc Rel system for En-It, and translating with the tokens normal or short and different scaling factors for the target length. The results, listed in Table TABREF27, show that we are able to approach an LR$^{src}$ of 1.0 with both tokens and the BLEU score is not affected with token normal (35.45) or improves with token short (35.11)." .
+
+<https://example.org/document-qa#chunk-qasper:1911.03154:s13:p1> a ns1:Chunk ;
+    ns1:text "Experiments ::: Results. We show the model's efficacy in trading off quality and latency on other language pair and spoken language in Fig. FIGREF41. The TN controller obtains better performance on all translation tasks, especially at the low latency region. For example, on IWSLT16 EN$\\rightarrow $ DE translation, it is +$2.5$ to +$3.3$ BLEU ahead of the LE method. TN also obtains promising translation quality with acceptable latency: with a lag of $<7$ tokens, TN obtains 96.95%, 97.20% and 94.03% BLEU with respect to consecutive greedy decoding for IWSLT16 EN$\\rightarrow $DE, IWSLT16 DE$\\rightarrow $EN and NIST ZH$\\rightarrow $EN translation, respectively." .
+
+ns1:document-1901.04899 a ns1:Paper .
+
+ns1:document-1907.08501 a ns1:Paper .
+
+ns1:document-1909.06762 a ns1:Paper .
+
+ns1:document-1909.13362 a ns1:Paper .
+
+ns1:document-1910.10408 a ns1:Paper .
+
+ns1:document-1911.03154 a ns1:Paper .
+

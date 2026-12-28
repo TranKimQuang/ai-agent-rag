@@ -1,0 +1,1469 @@
+[
+  {
+    "split": "internal",
+    "paper_id": "1703.09684",
+    "question_id": "cf93a209c8001ffb4ef505d306b6ced5936c6b63",
+    "query": "From when are many VQA datasets collected?",
+    "positive_ids": [
+      "qasper:1703.09684:s0:p1"
+    ],
+    "negative_ids": [
+      "qasper:1703.09684:s1:p0",
+      "qasper:1703.09684:s1:p4",
+      "qasper:1703.09684:s1:p1"
+    ],
+    "candidate_pool": [
+      "qasper:1703.09684:s0:p1",
+      "qasper:1703.09684:s1:p0",
+      "qasper:1703.09684:s1:p4",
+      "qasper:1703.09684:s1:p1",
+      "qasper:1703.09684:s3:p0",
+      "qasper:1703.09684:s1:p2",
+      "qasper:1703.09684:s18:p0",
+      "qasper:1703.09684:s8:p0",
+      "qasper:1703.09684:s0:p0",
+      "qasper:1703.09684:s9:p5",
+      "qasper:1703.09684:s9:p1",
+      "qasper:1703.09684:s4:p0",
+      "qasper:1703.09684:s3:p2",
+      "qasper:1703.09684:s0:p2",
+      "qasper:1703.09684:s1:p3",
+      "qasper:1703.09684:s10:p0",
+      "qasper:1703.09684:s9:p3",
+      "qasper:1703.09684:s17:p0",
+      "qasper:1703.09684:s3:p1",
+      "qasper:1703.09684:s15:p0",
+      "qasper:1703.09684:s10:p2",
+      "qasper:1703.09684:s2:p0",
+      "qasper:1703.09684:s14:p0",
+      "qasper:1703.09684:s22:p2",
+      "qasper:1703.09684:s9:p2"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1606.07298",
+    "question_id": "0b8d64d6cdcfc2ba66efa41a52e09241729a697c",
+    "query": "Do the experiments explore how various architectures and layers contribute towards certain decisions?",
+    "positive_ids": [
+      "qasper:1606.07298:s10:p1",
+      "qasper:1606.07298:s5:p0"
+    ],
+    "negative_ids": [
+      "qasper:1606.07298:s0:p1",
+      "qasper:1606.07298:s6:p8",
+      "qasper:1606.07298:s2:p3"
+    ],
+    "candidate_pool": [
+      "qasper:1606.07298:s10:p1",
+      "qasper:1606.07298:s0:p1",
+      "qasper:1606.07298:s6:p8",
+      "qasper:1606.07298:s2:p3",
+      "qasper:1606.07298:s4:p0",
+      "qasper:1606.07298:s7:p0",
+      "qasper:1606.07298:s2:p6",
+      "qasper:1606.07298:s2:p0",
+      "qasper:1606.07298:s6:p3",
+      "qasper:1606.07298:s3:p0",
+      "qasper:1606.07298:s7:p2",
+      "qasper:1606.07298:s0:p0",
+      "qasper:1606.07298:s1:p0",
+      "qasper:1606.07298:s3:p3",
+      "qasper:1606.07298:s10:p0",
+      "qasper:1606.07298:s6:p1",
+      "qasper:1606.07298:s2:p5",
+      "qasper:1606.07298:s9:p0",
+      "qasper:1606.07298:s6:p4",
+      "qasper:1606.07298:s6:p6",
+      "qasper:1606.07298:s5:p0",
+      "qasper:1606.07298:s5:p1",
+      "qasper:1606.07298:s2:p2",
+      "qasper:1606.07298:s11:p0",
+      "qasper:1606.07298:s3:p2"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1606.05286",
+    "question_id": "73abb173a3cc973ab229511cf53b426865a2738b",
+    "query": "What state-of-the-art models are compared against?",
+    "positive_ids": [
+      "qasper:1606.05286:s9:p0"
+    ],
+    "negative_ids": [
+      "qasper:1606.05286:s7:p0",
+      "qasper:1606.05286:s0:p2",
+      "qasper:1606.05286:s2:p2"
+    ],
+    "candidate_pool": [
+      "qasper:1606.05286:s9:p0",
+      "qasper:1606.05286:s7:p0",
+      "qasper:1606.05286:s0:p2",
+      "qasper:1606.05286:s2:p2",
+      "qasper:1606.05286:s1:p1",
+      "qasper:1606.05286:s0:p1",
+      "qasper:1606.05286:s10:p0",
+      "qasper:1606.05286:s11:p0",
+      "qasper:1606.05286:s4:p0",
+      "qasper:1606.05286:s3:p0",
+      "qasper:1606.05286:s6:p0",
+      "qasper:1606.05286:s3:p2",
+      "qasper:1606.05286:s6:p6",
+      "qasper:1606.05286:s2:p0",
+      "qasper:1606.05286:s1:p0",
+      "qasper:1606.05286:s6:p8",
+      "qasper:1606.05286:s6:p2",
+      "qasper:1606.05286:s3:p1",
+      "qasper:1606.05286:s5:p2",
+      "qasper:1606.05286:s2:p1",
+      "qasper:1606.05286:s0:p0",
+      "qasper:1606.05286:s8:p0",
+      "qasper:1606.05286:s6:p3",
+      "qasper:1606.05286:s6:p1",
+      "qasper:1606.05286:s5:p9"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "2003.09586",
+    "question_id": "e75f5bd7cc7107f10412d61e3202a74b082b0934",
+    "query": "How much is decoding speed increased by increasing encoder and decreasing decoder depth?",
+    "positive_ids": [
+      "qasper:2003.09586:s9:p1"
+    ],
+    "negative_ids": [
+      "qasper:2003.09586:s14:p2",
+      "qasper:2003.09586:s7:p1",
+      "qasper:2003.09586:s7:p2"
+    ],
+    "candidate_pool": [
+      "qasper:2003.09586:s9:p0",
+      "qasper:2003.09586:s9:p2",
+      "qasper:2003.09586:s9:p1",
+      "qasper:2003.09586:s14:p2",
+      "qasper:2003.09586:s7:p1",
+      "qasper:2003.09586:s7:p2",
+      "qasper:2003.09586:s0:p4",
+      "qasper:2003.09586:s7:p0",
+      "qasper:2003.09586:s9:p3",
+      "qasper:2003.09586:s9:p4",
+      "qasper:2003.09586:s13:p0",
+      "qasper:2003.09586:s5:p2",
+      "qasper:2003.09586:s5:p3",
+      "qasper:2003.09586:s14:p1",
+      "qasper:2003.09586:s3:p0",
+      "qasper:2003.09586:s6:p1",
+      "qasper:2003.09586:s6:p0",
+      "qasper:2003.09586:s5:p1",
+      "qasper:2003.09586:s0:p3",
+      "qasper:2003.09586:s14:p0",
+      "qasper:2003.09586:s6:p2",
+      "qasper:2003.09586:s3:p1",
+      "qasper:2003.09586:s0:p2",
+      "qasper:2003.09586:s1:p0",
+      "qasper:2003.09586:s2:p5"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "2002.10361",
+    "question_id": "ff307b10e56f75de6a32e68e25a69899478a13e4",
+    "query": "Which document classifiers do they experiment with?",
+    "positive_ids": [
+      "qasper:2002.10361:s10:p0"
+    ],
+    "negative_ids": [
+      "qasper:2002.10361:s0:p0",
+      "qasper:2002.10361:s12:p0",
+      "qasper:2002.10361:s0:p1"
+    ],
+    "candidate_pool": [
+      "qasper:2002.10361:s0:p0",
+      "qasper:2002.10361:s10:p0",
+      "qasper:2002.10361:s12:p0",
+      "qasper:2002.10361:s0:p1",
+      "qasper:2002.10361:s22:p0",
+      "qasper:2002.10361:s20:p0",
+      "qasper:2002.10361:s9:p4",
+      "qasper:2002.10361:s18:p0",
+      "qasper:2002.10361:s8:p0",
+      "qasper:2002.10361:s9:p5",
+      "qasper:2002.10361:s9:p3",
+      "qasper:2002.10361:s16:p0",
+      "qasper:2002.10361:s9:p2",
+      "qasper:2002.10361:s21:p0",
+      "qasper:2002.10361:s14:p0",
+      "qasper:2002.10361:s5:p0",
+      "qasper:2002.10361:s7:p0",
+      "qasper:2002.10361:s15:p0",
+      "qasper:2002.10361:s23:p3",
+      "qasper:2002.10361:s0:p2",
+      "qasper:2002.10361:s11:p0",
+      "qasper:2002.10361:s9:p0",
+      "qasper:2002.10361:s2:p0",
+      "qasper:2002.10361:s9:p1",
+      "qasper:2002.10361:s13:p0"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1808.02022",
+    "question_id": "5dc2f79cd8078d5976f2df9ab128d4517e894257",
+    "query": "Which news organisations are the headlines sourced from?",
+    "positive_ids": [
+      "qasper:1808.02022:s2:p0"
+    ],
+    "negative_ids": [
+      "qasper:1808.02022:s3:p1",
+      "qasper:1808.02022:s11:p0",
+      "qasper:1808.02022:s10:p0"
+    ],
+    "candidate_pool": [
+      "qasper:1808.02022:s1:p0",
+      "qasper:1808.02022:s3:p1",
+      "qasper:1808.02022:s11:p0",
+      "qasper:1808.02022:s0:p0",
+      "qasper:1808.02022:s2:p0",
+      "qasper:1808.02022:s10:p0",
+      "qasper:1808.02022:s9:p0",
+      "qasper:1808.02022:s4:p6",
+      "qasper:1808.02022:s3:p3",
+      "qasper:1808.02022:s8:p3",
+      "qasper:1808.02022:s8:p1",
+      "qasper:1808.02022:s3:p0",
+      "qasper:1808.02022:s4:p5",
+      "qasper:1808.02022:s10:p2",
+      "qasper:1808.02022:s8:p5",
+      "qasper:1808.02022:s9:p3",
+      "qasper:1808.02022:s6:p0",
+      "qasper:1808.02022:s9:p1",
+      "qasper:1808.02022:s6:p1",
+      "qasper:1808.02022:s7:p1",
+      "qasper:1808.02022:s4:p8",
+      "qasper:1808.02022:s7:p2",
+      "qasper:1808.02022:s8:p0",
+      "qasper:1808.02022:s5:p1",
+      "qasper:1808.02022:s4:p0"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1811.07684",
+    "question_id": "954c4756e293fd5c26dc50dc74f505cc94b3f8cc",
+    "query": "What are dilated convolutions?",
+    "positive_ids": [
+      "qasper:1811.07684:s0:p2",
+      "qasper:1811.07684:s2:p1"
+    ],
+    "negative_ids": [
+      "qasper:1811.07684:s3:p0",
+      "qasper:1811.07684:s6:p0",
+      "qasper:1811.07684:s2:p3"
+    ],
+    "candidate_pool": [
+      "qasper:1811.07684:s3:p0",
+      "qasper:1811.07684:s2:p1",
+      "qasper:1811.07684:s6:p0",
+      "qasper:1811.07684:s2:p2",
+      "qasper:1811.07684:s0:p2",
+      "qasper:1811.07684:s2:p3",
+      "qasper:1811.07684:s7:p1",
+      "qasper:1811.07684:s8:p0",
+      "qasper:1811.07684:s1:p0",
+      "qasper:1811.07684:s7:p0",
+      "qasper:1811.07684:s5:p1",
+      "qasper:1811.07684:s6:p1",
+      "qasper:1811.07684:s5:p2",
+      "qasper:1811.07684:s9:p0",
+      "qasper:1811.07684:s4:p0",
+      "qasper:1811.07684:s2:p0",
+      "qasper:1811.07684:s6:p2",
+      "qasper:1811.07684:s0:p3",
+      "qasper:1811.07684:s5:p0",
+      "qasper:1811.07684:s0:p1",
+      "qasper:1811.07684:s0:p0"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1911.06747",
+    "question_id": "65e2f97f2fe8eb5c2fa41cb95c02b577e8d6e5ee",
+    "query": "How did they measure effectiveness?",
+    "positive_ids": [
+      "qasper:1911.06747:s7:p0"
+    ],
+    "negative_ids": [
+      "qasper:1911.06747:s2:p1",
+      "qasper:1911.06747:s1:p0",
+      "qasper:1911.06747:s0:p1"
+    ],
+    "candidate_pool": [
+      "qasper:1911.06747:s2:p1",
+      "qasper:1911.06747:s1:p0",
+      "qasper:1911.06747:s0:p1",
+      "qasper:1911.06747:s8:p0",
+      "qasper:1911.06747:s8:p1",
+      "qasper:1911.06747:s7:p0",
+      "qasper:1911.06747:s5:p2",
+      "qasper:1911.06747:s3:p0",
+      "qasper:1911.06747:s10:p0",
+      "qasper:1911.06747:s5:p6",
+      "qasper:1911.06747:s0:p2",
+      "qasper:1911.06747:s4:p1",
+      "qasper:1911.06747:s1:p1",
+      "qasper:1911.06747:s6:p0",
+      "qasper:1911.06747:s2:p0",
+      "qasper:1911.06747:s5:p0",
+      "qasper:1911.06747:s4:p0",
+      "qasper:1911.06747:s5:p4",
+      "qasper:1911.06747:s5:p8",
+      "qasper:1911.06747:s11:p0",
+      "qasper:1911.06747:s12:p0",
+      "qasper:1911.06747:s2:p2",
+      "qasper:1911.06747:s9:p0",
+      "qasper:1911.06747:s12:p1",
+      "qasper:1911.06747:s0:p0"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "2002.08899",
+    "question_id": "8ec94313ea908b6462e1f5ee809a977a7b6bdf01",
+    "query": "Does having constrained neural units imply word meanings are fixed across different context?",
+    "positive_ids": [
+      "qasper:2002.08899:s3:p0"
+    ],
+    "negative_ids": [
+      "qasper:2002.08899:s1:p2",
+      "qasper:2002.08899:s10:p0",
+      "qasper:2002.08899:s9:p0"
+    ],
+    "candidate_pool": [
+      "qasper:2002.08899:s1:p2",
+      "qasper:2002.08899:s10:p0",
+      "qasper:2002.08899:s9:p0",
+      "qasper:2002.08899:s1:p1",
+      "qasper:2002.08899:s3:p0",
+      "qasper:2002.08899:s9:p1",
+      "qasper:2002.08899:s2:p0",
+      "qasper:2002.08899:s4:p3",
+      "qasper:2002.08899:s0:p0",
+      "qasper:2002.08899:s5:p1",
+      "qasper:2002.08899:s1:p0",
+      "qasper:2002.08899:s3:p17",
+      "qasper:2002.08899:s9:p2",
+      "qasper:2002.08899:s7:p1",
+      "qasper:2002.08899:s8:p1",
+      "qasper:2002.08899:s3:p15",
+      "qasper:2002.08899:s6:p1",
+      "qasper:2002.08899:s5:p0",
+      "qasper:2002.08899:s4:p2",
+      "qasper:2002.08899:s3:p14",
+      "qasper:2002.08899:s3:p9",
+      "qasper:2002.08899:s7:p0",
+      "qasper:2002.08899:s3:p11",
+      "qasper:2002.08899:s8:p2",
+      "qasper:2002.08899:s3:p1"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "2002.08899",
+    "question_id": "f052444f3b3bf61a3f226645278b780ebd7774db",
+    "query": "Do they perform a quantitative analysis of their model displaying knowledge distortions?",
+    "positive_ids": [
+      "qasper:2002.08899:s4:p3"
+    ],
+    "negative_ids": [
+      "qasper:2002.08899:s9:p1",
+      "qasper:2002.08899:s10:p0",
+      "qasper:2002.08899:s9:p0"
+    ],
+    "candidate_pool": [
+      "qasper:2002.08899:s9:p1",
+      "qasper:2002.08899:s10:p0",
+      "qasper:2002.08899:s4:p3",
+      "qasper:2002.08899:s9:p0",
+      "qasper:2002.08899:s8:p2",
+      "qasper:2002.08899:s4:p1",
+      "qasper:2002.08899:s3:p0",
+      "qasper:2002.08899:s5:p1",
+      "qasper:2002.08899:s7:p1",
+      "qasper:2002.08899:s3:p15",
+      "qasper:2002.08899:s0:p0",
+      "qasper:2002.08899:s7:p0",
+      "qasper:2002.08899:s3:p16",
+      "qasper:2002.08899:s3:p1",
+      "qasper:2002.08899:s3:p14",
+      "qasper:2002.08899:s4:p2",
+      "qasper:2002.08899:s3:p17",
+      "qasper:2002.08899:s3:p8",
+      "qasper:2002.08899:s3:p13",
+      "qasper:2002.08899:s5:p0",
+      "qasper:2002.08899:s1:p2",
+      "qasper:2002.08899:s1:p1",
+      "qasper:2002.08899:s3:p2",
+      "qasper:2002.08899:s2:p0",
+      "qasper:2002.08899:s6:p1"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1804.02233",
+    "question_id": "dc28ac845602904c2522f5349374153f378c42d3",
+    "query": "How many tweets were manually labelled? ",
+    "positive_ids": [
+      "qasper:1804.02233:s2:p0"
+    ],
+    "negative_ids": [
+      "qasper:1804.02233:s7:p1",
+      "qasper:1804.02233:s7:p7",
+      "qasper:1804.02233:s7:p8"
+    ],
+    "candidate_pool": [
+      "qasper:1804.02233:s7:p1",
+      "qasper:1804.02233:s7:p7",
+      "qasper:1804.02233:s1:p4",
+      "qasper:1804.02233:s7:p8",
+      "qasper:1804.02233:s5:p1",
+      "qasper:1804.02233:s2:p0",
+      "qasper:1804.02233:s7:p9",
+      "qasper:1804.02233:s7:p0",
+      "qasper:1804.02233:s7:p2",
+      "qasper:1804.02233:s3:p3",
+      "qasper:1804.02233:s7:p4",
+      "qasper:1804.02233:s2:p1",
+      "qasper:1804.02233:s5:p2",
+      "qasper:1804.02233:s7:p10",
+      "qasper:1804.02233:s6:p1",
+      "qasper:1804.02233:s5:p0",
+      "qasper:1804.02233:s3:p4",
+      "qasper:1804.02233:s2:p2",
+      "qasper:1804.02233:s3:p5",
+      "qasper:1804.02233:s3:p2",
+      "qasper:1804.02233:s4:p4",
+      "qasper:1804.02233:s0:p0",
+      "qasper:1804.02233:s7:p14",
+      "qasper:1804.02233:s7:p15",
+      "qasper:1804.02233:s6:p0"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "2004.03061",
+    "question_id": "cbbcafffda7107358fa5bf02409a01e17ee56bfd",
+    "query": "Was any variation in results observed based on language typology?",
+    "positive_ids": [
+      "qasper:2004.03061:s21:p0",
+      "qasper:2004.03061:s21:p2",
+      "qasper:2004.03061:s22:p1"
+    ],
+    "negative_ids": [
+      "qasper:2004.03061:s24:p0",
+      "qasper:2004.03061:s3:p4",
+      "qasper:2004.03061:s13:p0"
+    ],
+    "candidate_pool": [
+      "qasper:2004.03061:s24:p0",
+      "qasper:2004.03061:s21:p0",
+      "qasper:2004.03061:s21:p2",
+      "qasper:2004.03061:s3:p4",
+      "qasper:2004.03061:s21:p1",
+      "qasper:2004.03061:s13:p0",
+      "qasper:2004.03061:s2:p1",
+      "qasper:2004.03061:s22:p0",
+      "qasper:2004.03061:s15:p0",
+      "qasper:2004.03061:s10:p0",
+      "qasper:2004.03061:s13:p1",
+      "qasper:2004.03061:s0:p3",
+      "qasper:2004.03061:s15:p1",
+      "qasper:2004.03061:s7:p1",
+      "qasper:2004.03061:s0:p4",
+      "qasper:2004.03061:s11:p3",
+      "qasper:2004.03061:s22:p1",
+      "qasper:2004.03061:s7:p2",
+      "qasper:2004.03061:s16:p0",
+      "qasper:2004.03061:s6:p0",
+      "qasper:2004.03061:s2:p5",
+      "qasper:2004.03061:s8:p2",
+      "qasper:2004.03061:s18:p0",
+      "qasper:2004.03061:s1:p0",
+      "qasper:2004.03061:s7:p4"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1811.11365",
+    "question_id": "cf15c4652e23829d8fb4cf2a25e64408c18734c1",
+    "query": "Why is this work different from text-only UNMT?",
+    "positive_ids": [
+      "qasper:1811.11365:s0:p4"
+    ],
+    "negative_ids": [
+      "qasper:1811.11365:s10:p4",
+      "qasper:1811.11365:s1:p3",
+      "qasper:1811.11365:s1:p1"
+    ],
+    "candidate_pool": [
+      "qasper:1811.11365:s10:p4",
+      "qasper:1811.11365:s1:p3",
+      "qasper:1811.11365:s1:p1",
+      "qasper:1811.11365:s12:p5",
+      "qasper:1811.11365:s13:p0",
+      "qasper:1811.11365:s9:p2",
+      "qasper:1811.11365:s10:p0",
+      "qasper:1811.11365:s5:p0",
+      "qasper:1811.11365:s0:p4",
+      "qasper:1811.11365:s9:p3",
+      "qasper:1811.11365:s4:p3",
+      "qasper:1811.11365:s12:p0",
+      "qasper:1811.11365:s7:p3",
+      "qasper:1811.11365:s12:p1",
+      "qasper:1811.11365:s6:p2",
+      "qasper:1811.11365:s6:p0",
+      "qasper:1811.11365:s0:p6",
+      "qasper:1811.11365:s12:p4",
+      "qasper:1811.11365:s0:p3",
+      "qasper:1811.11365:s1:p2",
+      "qasper:1811.11365:s9:p1",
+      "qasper:1811.11365:s3:p3",
+      "qasper:1811.11365:s0:p10",
+      "qasper:1811.11365:s8:p5",
+      "qasper:1811.11365:s10:p2"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1910.05752",
+    "question_id": "af8d3ee6a282aaa885e9126aa4bcb08ac68837e0",
+    "query": "How big is the dataset used?",
+    "positive_ids": [
+      "qasper:1910.05752:s3:p0"
+    ],
+    "negative_ids": [
+      "qasper:1910.05752:s1:p1",
+      "qasper:1910.05752:s0:p1",
+      "qasper:1910.05752:s2:p1"
+    ],
+    "candidate_pool": [
+      "qasper:1910.05752:s3:p0",
+      "qasper:1910.05752:s1:p1",
+      "qasper:1910.05752:s0:p1",
+      "qasper:1910.05752:s2:p1",
+      "qasper:1910.05752:s2:p2",
+      "qasper:1910.05752:s4:p0",
+      "qasper:1910.05752:s2:p0",
+      "qasper:1910.05752:s0:p0",
+      "qasper:1910.05752:s6:p0",
+      "qasper:1910.05752:s0:p2",
+      "qasper:1910.05752:s1:p2",
+      "qasper:1910.05752:s1:p0",
+      "qasper:1910.05752:s5:p0"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "2003.08808",
+    "question_id": "5cd5864077e4074bed01e3a611b747a2180088a0",
+    "query": "How big are datasets used in experiments?",
+    "positive_ids": [
+      "qasper:2003.08808:s2:p0"
+    ],
+    "negative_ids": [
+      "qasper:2003.08808:s3:p1",
+      "qasper:2003.08808:s2:p3",
+      "qasper:2003.08808:s3:p0"
+    ],
+    "candidate_pool": [
+      "qasper:2003.08808:s2:p0",
+      "qasper:2003.08808:s2:p1",
+      "qasper:2003.08808:s3:p1",
+      "qasper:2003.08808:s2:p3",
+      "qasper:2003.08808:s1:p1",
+      "qasper:2003.08808:s3:p0",
+      "qasper:2003.08808:s2:p4",
+      "qasper:2003.08808:s0:p3",
+      "qasper:2003.08808:s0:p2",
+      "qasper:2003.08808:s2:p2",
+      "qasper:2003.08808:s0:p1",
+      "qasper:2003.08808:s0:p0",
+      "qasper:2003.08808:s1:p0"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "2003.08808",
+    "question_id": "d664054c8d1f8e84169d4ab790f2754274353685",
+    "query": "What previously annotated databases are available?",
+    "positive_ids": [
+      "qasper:2003.08808:s2:p0"
+    ],
+    "negative_ids": [
+      "qasper:2003.08808:s0:p3",
+      "qasper:2003.08808:s3:p1",
+      "qasper:2003.08808:s3:p0"
+    ],
+    "candidate_pool": [
+      "qasper:2003.08808:s0:p3",
+      "qasper:2003.08808:s3:p1",
+      "qasper:2003.08808:s3:p0",
+      "qasper:2003.08808:s1:p0",
+      "qasper:2003.08808:s2:p0",
+      "qasper:2003.08808:s0:p1",
+      "qasper:2003.08808:s0:p2",
+      "qasper:2003.08808:s2:p1",
+      "qasper:2003.08808:s1:p1",
+      "qasper:2003.08808:s2:p2",
+      "qasper:2003.08808:s2:p4",
+      "qasper:2003.08808:s2:p3",
+      "qasper:2003.08808:s0:p0"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1801.07537",
+    "question_id": "99cf494714c67723692ad1279132212db29295f3",
+    "query": "What is the difference in findings of Buck et al? It looks like the same conclusion was mentioned in Buck et al..",
+    "positive_ids": [
+      "qasper:1801.07537:s0:p4"
+    ],
+    "negative_ids": [
+      "qasper:1801.07537:s4:p0",
+      "qasper:1801.07537:s4:p1",
+      "qasper:1801.07537:s5:p1"
+    ],
+    "candidate_pool": [
+      "qasper:1801.07537:s4:p0",
+      "qasper:1801.07537:s4:p1",
+      "qasper:1801.07537:s5:p1",
+      "qasper:1801.07537:s0:p4",
+      "qasper:1801.07537:s5:p0",
+      "qasper:1801.07537:s5:p2",
+      "qasper:1801.07537:s0:p1",
+      "qasper:1801.07537:s1:p0",
+      "qasper:1801.07537:s3:p1",
+      "qasper:1801.07537:s2:p0",
+      "qasper:1801.07537:s0:p2",
+      "qasper:1801.07537:s3:p0",
+      "qasper:1801.07537:s0:p0",
+      "qasper:1801.07537:s0:p3"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1909.05016",
+    "question_id": "2a6469f8f6bf16577b590732d30266fd2486a72e",
+    "query": "What is novel in author's approach?",
+    "positive_ids": [
+      "qasper:1909.05016:s7:p1",
+      "qasper:1909.05016:s7:p2",
+      "qasper:1909.05016:s7:p3",
+      "qasper:1909.05016:s7:p4",
+      "qasper:1909.05016:s7:p5",
+      "qasper:1909.05016:s7:p6",
+      "qasper:1909.05016:s7:p7",
+      "qasper:1909.05016:s7:p8",
+      "qasper:1909.05016:s7:p9"
+    ],
+    "negative_ids": [
+      "qasper:1909.05016:s1:p5",
+      "qasper:1909.05016:s2:p0",
+      "qasper:1909.05016:s0:p0"
+    ],
+    "candidate_pool": [
+      "qasper:1909.05016:s1:p5",
+      "qasper:1909.05016:s7:p0",
+      "qasper:1909.05016:s2:p0",
+      "qasper:1909.05016:s0:p0",
+      "qasper:1909.05016:s0:p7",
+      "qasper:1909.05016:s1:p14",
+      "qasper:1909.05016:s0:p4",
+      "qasper:1909.05016:s1:p20",
+      "qasper:1909.05016:s1:p12",
+      "qasper:1909.05016:s0:p11",
+      "qasper:1909.05016:s4:p0",
+      "qasper:1909.05016:s8:p0",
+      "qasper:1909.05016:s6:p0",
+      "qasper:1909.05016:s1:p7",
+      "qasper:1909.05016:s10:p0",
+      "qasper:1909.05016:s2:p1",
+      "qasper:1909.05016:s10:p3",
+      "qasper:1909.05016:s1:p31",
+      "qasper:1909.05016:s8:p1",
+      "qasper:1909.05016:s1:p15",
+      "qasper:1909.05016:s0:p2",
+      "qasper:1909.05016:s0:p12",
+      "qasper:1909.05016:s9:p1",
+      "qasper:1909.05016:s1:p3",
+      "qasper:1909.05016:s0:p1"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1910.10324",
+    "question_id": "fa5357c56ea80a21a7ca88a80f21711c5431042c",
+    "query": "How many layers do they use in their best performing network?",
+    "positive_ids": [
+      "qasper:1910.10324:s8:p1"
+    ],
+    "negative_ids": [
+      "qasper:1910.10324:s10:p0",
+      "qasper:1910.10324:s0:p4",
+      "qasper:1910.10324:s0:p0"
+    ],
+    "candidate_pool": [
+      "qasper:1910.10324:s10:p0",
+      "qasper:1910.10324:s0:p4",
+      "qasper:1910.10324:s0:p0",
+      "qasper:1910.10324:s4:p0",
+      "qasper:1910.10324:s2:p0",
+      "qasper:1910.10324:s0:p2",
+      "qasper:1910.10324:s1:p0",
+      "qasper:1910.10324:s8:p1",
+      "qasper:1910.10324:s9:p2",
+      "qasper:1910.10324:s9:p1",
+      "qasper:1910.10324:s0:p1",
+      "qasper:1910.10324:s7:p0",
+      "qasper:1910.10324:s6:p1",
+      "qasper:1910.10324:s9:p0",
+      "qasper:1910.10324:s6:p0",
+      "qasper:1910.10324:s3:p1",
+      "qasper:1910.10324:s8:p0",
+      "qasper:1910.10324:s8:p2",
+      "qasper:1910.10324:s3:p6",
+      "qasper:1910.10324:s3:p2",
+      "qasper:1910.10324:s0:p5",
+      "qasper:1910.10324:s1:p4",
+      "qasper:1910.10324:s1:p2",
+      "qasper:1910.10324:s4:p1",
+      "qasper:1910.10324:s3:p5"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1910.10324",
+    "question_id": "35915166ab2fd3d39c0297c427d4ac00e8083066",
+    "query": "Do they just sum up all the loses the calculate to end up with one single loss?",
+    "positive_ids": [
+      "qasper:1910.10324:s4:p0",
+      "qasper:1910.10324:s4:p1"
+    ],
+    "negative_ids": [
+      "qasper:1910.10324:s8:p1",
+      "qasper:1910.10324:s2:p1",
+      "qasper:1910.10324:s8:p2"
+    ],
+    "candidate_pool": [
+      "qasper:1910.10324:s4:p0",
+      "qasper:1910.10324:s4:p1",
+      "qasper:1910.10324:s8:p1",
+      "qasper:1910.10324:s2:p1",
+      "qasper:1910.10324:s8:p2",
+      "qasper:1910.10324:s8:p0",
+      "qasper:1910.10324:s10:p0",
+      "qasper:1910.10324:s9:p2",
+      "qasper:1910.10324:s3:p5",
+      "qasper:1910.10324:s7:p0",
+      "qasper:1910.10324:s1:p3",
+      "qasper:1910.10324:s6:p1",
+      "qasper:1910.10324:s3:p6",
+      "qasper:1910.10324:s9:p1",
+      "qasper:1910.10324:s1:p2",
+      "qasper:1910.10324:s0:p1",
+      "qasper:1910.10324:s6:p0",
+      "qasper:1910.10324:s3:p7",
+      "qasper:1910.10324:s3:p3",
+      "qasper:1910.10324:s2:p0",
+      "qasper:1910.10324:s0:p2",
+      "qasper:1910.10324:s1:p1",
+      "qasper:1910.10324:s5:p1",
+      "qasper:1910.10324:s9:p0",
+      "qasper:1910.10324:s1:p5"
+    ]
+  },
+  {
+    "split": "internal",
+    "paper_id": "1808.07625",
+    "question_id": "ad0a7fe75db5553652cd25555c6980f497e08113",
+    "query": "How does the model compute the likelihood of executing to the correction semantic denotation?",
+    "positive_ids": [
+      "qasper:1808.07625:s3:p0",
+      "qasper:1808.07625:s3:p3"
+    ],
+    "negative_ids": [
+      "qasper:1808.07625:s4:p8",
+      "qasper:1808.07625:s0:p3",
+      "qasper:1808.07625:s14:p0"
+    ],
+    "candidate_pool": [
+      "qasper:1808.07625:s4:p8",
+      "qasper:1808.07625:s0:p3",
+      "qasper:1808.07625:s14:p0",
+      "qasper:1808.07625:s4:p2",
+      "qasper:1808.07625:s4:p1",
+      "qasper:1808.07625:s10:p0",
+      "qasper:1808.07625:s0:p2",
+      "qasper:1808.07625:s5:p0",
+      "qasper:1808.07625:s3:p3",
+      "qasper:1808.07625:s0:p1",
+      "qasper:1808.07625:s0:p4",
+      "qasper:1808.07625:s2:p1",
+      "qasper:1808.07625:s2:p23",
+      "qasper:1808.07625:s2:p15",
+      "qasper:1808.07625:s11:p1",
+      "qasper:1808.07625:s9:p2",
+      "qasper:1808.07625:s6:p1",
+      "qasper:1808.07625:s3:p6",
+      "qasper:1808.07625:s4:p4",
+      "qasper:1808.07625:s11:p0",
+      "qasper:1808.07625:s7:p0",
+      "qasper:1808.07625:s12:p0",
+      "qasper:1808.07625:s4:p6",
+      "qasper:1808.07625:s2:p3",
+      "qasper:1808.07625:s9:p0"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "1902.11049",
+    "question_id": "bfce2afe7a4b71f9127d4f9ef479a0bfb16eaf76",
+    "query": "What human evaluation metrics were used in the paper?",
+    "positive_ids": [
+      "qasper:1902.11049:s6:p1"
+    ],
+    "negative_ids": [
+      "qasper:1902.11049:s7:p1",
+      "qasper:1902.11049:s7:p4",
+      "qasper:1902.11049:s2:p0"
+    ],
+    "candidate_pool": [
+      "qasper:1902.11049:s7:p1",
+      "qasper:1902.11049:s6:p1",
+      "qasper:1902.11049:s7:p4",
+      "qasper:1902.11049:s7:p0",
+      "qasper:1902.11049:s2:p0",
+      "qasper:1902.11049:s0:p4",
+      "qasper:1902.11049:s8:p0",
+      "qasper:1902.11049:s0:p3",
+      "qasper:1902.11049:s6:p0",
+      "qasper:1902.11049:s5:p0",
+      "qasper:1902.11049:s1:p2",
+      "qasper:1902.11049:s7:p2",
+      "qasper:1902.11049:s5:p1",
+      "qasper:1902.11049:s7:p3",
+      "qasper:1902.11049:s9:p0",
+      "qasper:1902.11049:s9:p1",
+      "qasper:1902.11049:s1:p1",
+      "qasper:1902.11049:s1:p3",
+      "qasper:1902.11049:s0:p2",
+      "qasper:1902.11049:s4:p0",
+      "qasper:1902.11049:s3:p0",
+      "qasper:1902.11049:s0:p0",
+      "qasper:1902.11049:s1:p0",
+      "qasper:1902.11049:s0:p1"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "1910.13890",
+    "question_id": "def3d623578bf84139d920886aa3bd6cdaaa7c41",
+    "query": "What are the three languages studied in the paper?",
+    "positive_ids": [
+      "qasper:1910.13890:s0:p1"
+    ],
+    "negative_ids": [
+      "qasper:1910.13890:s2:p0",
+      "qasper:1910.13890:s8:p0",
+      "qasper:1910.13890:s5:p0"
+    ],
+    "candidate_pool": [
+      "qasper:1910.13890:s0:p1",
+      "qasper:1910.13890:s2:p0",
+      "qasper:1910.13890:s8:p0",
+      "qasper:1910.13890:s4:p0",
+      "qasper:1910.13890:s1:p0",
+      "qasper:1910.13890:s5:p0",
+      "qasper:1910.13890:s0:p0",
+      "qasper:1910.13890:s6:p0",
+      "qasper:1910.13890:s7:p1",
+      "qasper:1910.13890:s7:p0",
+      "qasper:1910.13890:s10:p0",
+      "qasper:1910.13890:s3:p0",
+      "qasper:1910.13890:s9:p0"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "1908.02402",
+    "question_id": "f1bd66bb354e3dabf5dc4a71e6f08b17d472ecc9",
+    "query": "How do slot binary classifiers improve performance?",
+    "positive_ids": [
+      "qasper:1908.02402:s0:p3"
+    ],
+    "negative_ids": [
+      "qasper:1908.02402:s5:p3",
+      "qasper:1908.02402:s7:p3",
+      "qasper:1908.02402:s5:p0"
+    ],
+    "candidate_pool": [
+      "qasper:1908.02402:s5:p3",
+      "qasper:1908.02402:s7:p3",
+      "qasper:1908.02402:s5:p0",
+      "qasper:1908.02402:s7:p1",
+      "qasper:1908.02402:s7:p0",
+      "qasper:1908.02402:s14:p0",
+      "qasper:1908.02402:s7:p4",
+      "qasper:1908.02402:s5:p4",
+      "qasper:1908.02402:s5:p2",
+      "qasper:1908.02402:s7:p2",
+      "qasper:1908.02402:s5:p1",
+      "qasper:1908.02402:s4:p5",
+      "qasper:1908.02402:s4:p1",
+      "qasper:1908.02402:s12:p0",
+      "qasper:1908.02402:s9:p2",
+      "qasper:1908.02402:s4:p2",
+      "qasper:1908.02402:s4:p7",
+      "qasper:1908.02402:s1:p2",
+      "qasper:1908.02402:s4:p0",
+      "qasper:1908.02402:s1:p3",
+      "qasper:1908.02402:s8:p2",
+      "qasper:1908.02402:s6:p0",
+      "qasper:1908.02402:s13:p2",
+      "qasper:1908.02402:s14:p1",
+      "qasper:1908.02402:s0:p3"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "1908.02402",
+    "question_id": "25fd61bb20f71051fe2bd866d221f87367e81027",
+    "query": "What baselines have been used in this work?",
+    "positive_ids": [
+      "qasper:1908.02402:s13:p0",
+      "qasper:1908.02402:s13:p1",
+      "qasper:1908.02402:s13:p2",
+      "qasper:1908.02402:s13:p3",
+      "qasper:1908.02402:s13:p4"
+    ],
+    "negative_ids": [
+      "qasper:1908.02402:s2:p1",
+      "qasper:1908.02402:s0:p4",
+      "qasper:1908.02402:s1:p0"
+    ],
+    "candidate_pool": [
+      "qasper:1908.02402:s2:p1",
+      "qasper:1908.02402:s0:p4",
+      "qasper:1908.02402:s12:p0",
+      "qasper:1908.02402:s1:p0",
+      "qasper:1908.02402:s10:p0",
+      "qasper:1908.02402:s0:p2",
+      "qasper:1908.02402:s1:p1",
+      "qasper:1908.02402:s14:p0",
+      "qasper:1908.02402:s1:p3",
+      "qasper:1908.02402:s0:p3",
+      "qasper:1908.02402:s8:p5",
+      "qasper:1908.02402:s15:p0",
+      "qasper:1908.02402:s15:p1",
+      "qasper:1908.02402:s13:p0",
+      "qasper:1908.02402:s6:p0",
+      "qasper:1908.02402:s4:p6",
+      "qasper:1908.02402:s4:p1",
+      "qasper:1908.02402:s8:p2",
+      "qasper:1908.02402:s4:p3",
+      "qasper:1908.02402:s7:p4",
+      "qasper:1908.02402:s5:p4",
+      "qasper:1908.02402:s7:p2",
+      "qasper:1908.02402:s1:p2",
+      "qasper:1908.02402:s4:p4",
+      "qasper:1908.02402:s5:p2"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "2004.03762",
+    "question_id": "41bff17f7d7e899c03b051e20ef01f0ebc5c8bb1",
+    "query": "What metrics are used for evaluation?",
+    "positive_ids": [
+      "qasper:2004.03762:s15:p0"
+    ],
+    "negative_ids": [
+      "qasper:2004.03762:s17:p0",
+      "qasper:2004.03762:s13:p0",
+      "qasper:2004.03762:s18:p0"
+    ],
+    "candidate_pool": [
+      "qasper:2004.03762:s16:p0",
+      "qasper:2004.03762:s15:p0",
+      "qasper:2004.03762:s17:p0",
+      "qasper:2004.03762:s13:p0",
+      "qasper:2004.03762:s18:p0",
+      "qasper:2004.03762:s19:p0",
+      "qasper:2004.03762:s14:p0",
+      "qasper:2004.03762:s12:p3",
+      "qasper:2004.03762:s6:p2",
+      "qasper:2004.03762:s6:p8",
+      "qasper:2004.03762:s9:p0",
+      "qasper:2004.03762:s8:p4",
+      "qasper:2004.03762:s6:p4",
+      "qasper:2004.03762:s3:p0",
+      "qasper:2004.03762:s2:p1",
+      "qasper:2004.03762:s1:p0",
+      "qasper:2004.03762:s6:p7",
+      "qasper:2004.03762:s6:p0",
+      "qasper:2004.03762:s2:p0",
+      "qasper:2004.03762:s0:p0",
+      "qasper:2004.03762:s5:p1",
+      "qasper:2004.03762:s6:p1",
+      "qasper:2004.03762:s11:p0",
+      "qasper:2004.03762:s12:p2",
+      "qasper:2004.03762:s12:p1"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "2004.03762",
+    "question_id": "b03e8e9a0cd2a44a215082773c7338f2f3be412a",
+    "query": "What baselines are used?",
+    "positive_ids": [
+      "qasper:2004.03762:s12:p0",
+      "qasper:2004.03762:s12:p1",
+      "qasper:2004.03762:s12:p2",
+      "qasper:2004.03762:s12:p3"
+    ],
+    "negative_ids": [
+      "qasper:2004.03762:s14:p0",
+      "qasper:2004.03762:s15:p0",
+      "qasper:2004.03762:s19:p0"
+    ],
+    "candidate_pool": [
+      "qasper:2004.03762:s12:p3",
+      "qasper:2004.03762:s12:p2",
+      "qasper:2004.03762:s14:p0",
+      "qasper:2004.03762:s12:p1",
+      "qasper:2004.03762:s12:p0",
+      "qasper:2004.03762:s13:p0",
+      "qasper:2004.03762:s15:p0",
+      "qasper:2004.03762:s19:p0",
+      "qasper:2004.03762:s5:p1",
+      "qasper:2004.03762:s6:p2",
+      "qasper:2004.03762:s5:p2",
+      "qasper:2004.03762:s21:p0",
+      "qasper:2004.03762:s6:p8",
+      "qasper:2004.03762:s6:p0",
+      "qasper:2004.03762:s3:p0",
+      "qasper:2004.03762:s2:p1",
+      "qasper:2004.03762:s6:p1",
+      "qasper:2004.03762:s6:p7",
+      "qasper:2004.03762:s1:p0",
+      "qasper:2004.03762:s6:p3",
+      "qasper:2004.03762:s2:p0",
+      "qasper:2004.03762:s0:p0",
+      "qasper:2004.03762:s6:p5",
+      "qasper:2004.03762:s11:p0",
+      "qasper:2004.03762:s10:p0"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "1810.11118",
+    "question_id": "f011d6d5287339a35d00cd9ce1dfeabb1f3c0563",
+    "query": "Did they experiment with the corpus?",
+    "positive_ids": [
+      "qasper:1810.11118:s7:p0"
+    ],
+    "negative_ids": [
+      "qasper:1810.11118:s12:p0",
+      "qasper:1810.11118:s8:p2",
+      "qasper:1810.11118:s0:p2"
+    ],
+    "candidate_pool": [
+      "qasper:1810.11118:s12:p0",
+      "qasper:1810.11118:s8:p2",
+      "qasper:1810.11118:s0:p2",
+      "qasper:1810.11118:s10:p0",
+      "qasper:1810.11118:s2:p1",
+      "qasper:1810.11118:s5:p1",
+      "qasper:1810.11118:s9:p0",
+      "qasper:1810.11118:s10:p6",
+      "qasper:1810.11118:s5:p2",
+      "qasper:1810.11118:s3:p1",
+      "qasper:1810.11118:s7:p9",
+      "qasper:1810.11118:s9:p2",
+      "qasper:1810.11118:s11:p4",
+      "qasper:1810.11118:s4:p3",
+      "qasper:1810.11118:s2:p3",
+      "qasper:1810.11118:s10:p7",
+      "qasper:1810.11118:s10:p1",
+      "qasper:1810.11118:s6:p3",
+      "qasper:1810.11118:s11:p1",
+      "qasper:1810.11118:s7:p7",
+      "qasper:1810.11118:s2:p4",
+      "qasper:1810.11118:s11:p3",
+      "qasper:1810.11118:s10:p4",
+      "qasper:1810.11118:s10:p5",
+      "qasper:1810.11118:s10:p2"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "2002.08126",
+    "question_id": "86083a02cc9a80b31cac912c42c710de2ef4adfd",
+    "query": "How do they obtain language identities?",
+    "positive_ids": [
+      "qasper:2002.08126:s0:p4"
+    ],
+    "negative_ids": [
+      "qasper:2002.08126:s9:p1",
+      "qasper:2002.08126:s9:p0",
+      "qasper:2002.08126:s2:p1"
+    ],
+    "candidate_pool": [
+      "qasper:2002.08126:s9:p1",
+      "qasper:2002.08126:s0:p3",
+      "qasper:2002.08126:s9:p0",
+      "qasper:2002.08126:s0:p4",
+      "qasper:2002.08126:s2:p1",
+      "qasper:2002.08126:s2:p0",
+      "qasper:2002.08126:s10:p0",
+      "qasper:2002.08126:s2:p2",
+      "qasper:2002.08126:s0:p1",
+      "qasper:2002.08126:s11:p0",
+      "qasper:2002.08126:s8:p1",
+      "qasper:2002.08126:s4:p0",
+      "qasper:2002.08126:s6:p0",
+      "qasper:2002.08126:s3:p0",
+      "qasper:2002.08126:s1:p1",
+      "qasper:2002.08126:s0:p0",
+      "qasper:2002.08126:s3:p1",
+      "qasper:2002.08126:s1:p0",
+      "qasper:2002.08126:s5:p1",
+      "qasper:2002.08126:s7:p0",
+      "qasper:2002.08126:s1:p3",
+      "qasper:2002.08126:s5:p0",
+      "qasper:2002.08126:s11:p1",
+      "qasper:2002.08126:s1:p2",
+      "qasper:2002.08126:s0:p2"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "1807.08447",
+    "question_id": "a8e0796c1ac353d428d84f4506a92b51bce51b87",
+    "query": "On what data is the model evaluated?",
+    "positive_ids": [
+      "qasper:1807.08447:s9:p0"
+    ],
+    "negative_ids": [
+      "qasper:1807.08447:s12:p0",
+      "qasper:1807.08447:s12:p1",
+      "qasper:1807.08447:s18:p1"
+    ],
+    "candidate_pool": [
+      "qasper:1807.08447:s12:p0",
+      "qasper:1807.08447:s12:p1",
+      "qasper:1807.08447:s18:p1",
+      "qasper:1807.08447:s8:p0",
+      "qasper:1807.08447:s0:p0",
+      "qasper:1807.08447:s9:p0",
+      "qasper:1807.08447:s16:p2",
+      "qasper:1807.08447:s11:p1",
+      "qasper:1807.08447:s21:p11",
+      "qasper:1807.08447:s11:p0",
+      "qasper:1807.08447:s10:p1",
+      "qasper:1807.08447:s18:p2",
+      "qasper:1807.08447:s0:p2",
+      "qasper:1807.08447:s11:p4",
+      "qasper:1807.08447:s8:p11",
+      "qasper:1807.08447:s18:p4",
+      "qasper:1807.08447:s18:p0",
+      "qasper:1807.08447:s11:p3",
+      "qasper:1807.08447:s5:p0",
+      "qasper:1807.08447:s5:p1",
+      "qasper:1807.08447:s6:p3",
+      "qasper:1807.08447:s21:p8",
+      "qasper:1807.08447:s8:p6",
+      "qasper:1807.08447:s7:p0",
+      "qasper:1807.08447:s11:p2"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "1708.05592",
+    "question_id": "9a9338d0e74fd315af643335e733445031bd7656",
+    "query": "Which dataset do they use?",
+    "positive_ids": [
+      "qasper:1708.05592:s8:p0"
+    ],
+    "negative_ids": [
+      "qasper:1708.05592:s0:p0",
+      "qasper:1708.05592:s9:p0",
+      "qasper:1708.05592:s1:p3"
+    ],
+    "candidate_pool": [
+      "qasper:1708.05592:s0:p0",
+      "qasper:1708.05592:s9:p0",
+      "qasper:1708.05592:s1:p3",
+      "qasper:1708.05592:s0:p3",
+      "qasper:1708.05592:s1:p2",
+      "qasper:1708.05592:s3:p0",
+      "qasper:1708.05592:s0:p4",
+      "qasper:1708.05592:s2:p9",
+      "qasper:1708.05592:s8:p5",
+      "qasper:1708.05592:s6:p1",
+      "qasper:1708.05592:s2:p8",
+      "qasper:1708.05592:s0:p1",
+      "qasper:1708.05592:s2:p0",
+      "qasper:1708.05592:s0:p2",
+      "qasper:1708.05592:s8:p3",
+      "qasper:1708.05592:s3:p3",
+      "qasper:1708.05592:s5:p1",
+      "qasper:1708.05592:s8:p4",
+      "qasper:1708.05592:s7:p4",
+      "qasper:1708.05592:s8:p2",
+      "qasper:1708.05592:s0:p5",
+      "qasper:1708.05592:s7:p1",
+      "qasper:1708.05592:s8:p1",
+      "qasper:1708.05592:s2:p2",
+      "qasper:1708.05592:s7:p0"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "2004.04696",
+    "question_id": "3f5f74c39a560b5d916496e05641783c58af2c5d",
+    "query": "How are the synthetic examples generated?",
+    "positive_ids": [
+      "qasper:2004.04696:s4:p0"
+    ],
+    "negative_ids": [
+      "qasper:2004.04696:s7:p0",
+      "qasper:2004.04696:s13:p1",
+      "qasper:2004.04696:s8:p0"
+    ],
+    "candidate_pool": [
+      "qasper:2004.04696:s7:p0",
+      "qasper:2004.04696:s13:p1",
+      "qasper:2004.04696:s8:p0",
+      "qasper:2004.04696:s5:p0",
+      "qasper:2004.04696:s35:p0",
+      "qasper:2004.04696:s29:p2",
+      "qasper:2004.04696:s11:p0",
+      "qasper:2004.04696:s3:p0",
+      "qasper:2004.04696:s6:p0",
+      "qasper:2004.04696:s12:p0",
+      "qasper:2004.04696:s9:p0",
+      "qasper:2004.04696:s10:p0",
+      "qasper:2004.04696:s13:p0",
+      "qasper:2004.04696:s10:p1",
+      "qasper:2004.04696:s4:p0",
+      "qasper:2004.04696:s15:p0",
+      "qasper:2004.04696:s3:p1",
+      "qasper:2004.04696:s45:p0",
+      "qasper:2004.04696:s2:p2",
+      "qasper:2004.04696:s25:p0",
+      "qasper:2004.04696:s34:p0",
+      "qasper:2004.04696:s20:p0",
+      "qasper:2004.04696:s10:p2",
+      "qasper:2004.04696:s0:p6",
+      "qasper:2004.04696:s1:p0"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "1812.06876",
+    "question_id": "d028dcef22cdf0e86f62455d083581d025db1955",
+    "query": "What are the strong baselines you have?",
+    "positive_ids": [
+      "qasper:1812.06876:s7:p0"
+    ],
+    "negative_ids": [
+      "qasper:1812.06876:s9:p0",
+      "qasper:1812.06876:s1:p0",
+      "qasper:1812.06876:s0:p0"
+    ],
+    "candidate_pool": [
+      "qasper:1812.06876:s7:p0",
+      "qasper:1812.06876:s9:p0",
+      "qasper:1812.06876:s1:p0",
+      "qasper:1812.06876:s0:p0",
+      "qasper:1812.06876:s8:p2",
+      "qasper:1812.06876:s9:p2",
+      "qasper:1812.06876:s4:p2",
+      "qasper:1812.06876:s8:p1",
+      "qasper:1812.06876:s5:p3",
+      "qasper:1812.06876:s8:p0",
+      "qasper:1812.06876:s6:p0",
+      "qasper:1812.06876:s5:p2",
+      "qasper:1812.06876:s4:p0",
+      "qasper:1812.06876:s3:p0",
+      "qasper:1812.06876:s5:p0",
+      "qasper:1812.06876:s7:p2",
+      "qasper:1812.06876:s7:p3",
+      "qasper:1812.06876:s3:p1",
+      "qasper:1812.06876:s5:p1",
+      "qasper:1812.06876:s4:p1",
+      "qasper:1812.06876:s0:p2",
+      "qasper:1812.06876:s7:p4",
+      "qasper:1812.06876:s7:p1",
+      "qasper:1812.06876:s9:p1",
+      "qasper:1812.06876:s2:p0"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "1906.05963",
+    "question_id": "9a5d02062fa7eec7097f1dc1c38b5e6d5c82acdf",
+    "query": "What are the common captioning metrics?",
+    "positive_ids": [
+      "qasper:1906.05963:s7:p0"
+    ],
+    "negative_ids": [
+      "qasper:1906.05963:s0:p0",
+      "qasper:1906.05963:s13:p0",
+      "qasper:1906.05963:s11:p1"
+    ],
+    "candidate_pool": [
+      "qasper:1906.05963:s0:p0",
+      "qasper:1906.05963:s13:p0",
+      "qasper:1906.05963:s11:p1",
+      "qasper:1906.05963:s7:p0",
+      "qasper:1906.05963:s0:p3",
+      "qasper:1906.05963:s0:p1",
+      "qasper:1906.05963:s1:p1",
+      "qasper:1906.05963:s1:p0",
+      "qasper:1906.05963:s4:p0",
+      "qasper:1906.05963:s2:p0",
+      "qasper:1906.05963:s1:p2",
+      "qasper:1906.05963:s0:p2",
+      "qasper:1906.05963:s10:p0",
+      "qasper:1906.05963:s11:p0",
+      "qasper:1906.05963:s12:p0",
+      "qasper:1906.05963:s9:p0",
+      "qasper:1906.05963:s4:p9",
+      "qasper:1906.05963:s8:p0",
+      "qasper:1906.05963:s4:p5",
+      "qasper:1906.05963:s5:p4",
+      "qasper:1906.05963:s5:p7",
+      "qasper:1906.05963:s4:p4",
+      "qasper:1906.05963:s5:p0",
+      "qasper:1906.05963:s6:p0",
+      "qasper:1906.05963:s5:p2"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "1910.14443",
+    "question_id": "ad6415f4351c44ffae237524696a3f76f383bfd5",
+    "query": "Is model compared against state of the art models on these datasets?",
+    "positive_ids": [
+      "qasper:1910.14443:s0:p0",
+      "qasper:1910.14443:s3:p3"
+    ],
+    "negative_ids": [
+      "qasper:1910.14443:s4:p3",
+      "qasper:1910.14443:s0:p2",
+      "qasper:1910.14443:s3:p0"
+    ],
+    "candidate_pool": [
+      "qasper:1910.14443:s4:p3",
+      "qasper:1910.14443:s0:p2",
+      "qasper:1910.14443:s3:p0",
+      "qasper:1910.14443:s4:p4",
+      "qasper:1910.14443:s2:p0",
+      "qasper:1910.14443:s4:p0",
+      "qasper:1910.14443:s5:p1",
+      "qasper:1910.14443:s4:p1",
+      "qasper:1910.14443:s0:p0",
+      "qasper:1910.14443:s3:p1",
+      "qasper:1910.14443:s5:p0",
+      "qasper:1910.14443:s2:p1",
+      "qasper:1910.14443:s3:p3",
+      "qasper:1910.14443:s0:p3",
+      "qasper:1910.14443:s0:p1",
+      "qasper:1910.14443:s4:p2",
+      "qasper:1910.14443:s1:p2",
+      "qasper:1910.14443:s1:p3",
+      "qasper:1910.14443:s1:p1",
+      "qasper:1910.14443:s1:p0",
+      "qasper:1910.14443:s3:p2"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "1910.14443",
+    "question_id": "e097c2ec6021b1c1195b953bf3e930374b74d8eb",
+    "query": "How is octave convolution concept extended to multiple resolutions and octaves?",
+    "positive_ids": [
+      "qasper:1910.14443:s1:p0"
+    ],
+    "negative_ids": [
+      "qasper:1910.14443:s1:p3",
+      "qasper:1910.14443:s0:p1",
+      "qasper:1910.14443:s4:p2"
+    ],
+    "candidate_pool": [
+      "qasper:1910.14443:s1:p0",
+      "qasper:1910.14443:s1:p1",
+      "qasper:1910.14443:s1:p3",
+      "qasper:1910.14443:s0:p1",
+      "qasper:1910.14443:s4:p2",
+      "qasper:1910.14443:s5:p0",
+      "qasper:1910.14443:s2:p0",
+      "qasper:1910.14443:s0:p3",
+      "qasper:1910.14443:s1:p2",
+      "qasper:1910.14443:s2:p1",
+      "qasper:1910.14443:s4:p0",
+      "qasper:1910.14443:s4:p4",
+      "qasper:1910.14443:s4:p3",
+      "qasper:1910.14443:s0:p2",
+      "qasper:1910.14443:s0:p0",
+      "qasper:1910.14443:s4:p1",
+      "qasper:1910.14443:s3:p1",
+      "qasper:1910.14443:s5:p1",
+      "qasper:1910.14443:s3:p3",
+      "qasper:1910.14443:s3:p0",
+      "qasper:1910.14443:s3:p2"
+    ]
+  },
+  {
+    "split": "fresh_ltr",
+    "paper_id": "1812.10860",
+    "question_id": "1d6c42e3f545d55daa86bea6fabf0b1c52a93bbb",
+    "query": "Do some pretraining objectives perform better than others for sentence level understanding tasks?",
+    "positive_ids": [
+      "qasper:1812.10860:s4:p4"
+    ],
+    "negative_ids": [
+      "qasper:1812.10860:s5:p3",
+      "qasper:1812.10860:s5:p0",
+      "qasper:1812.10860:s2:p0"
+    ],
+    "candidate_pool": [
+      "qasper:1812.10860:s5:p3",
+      "qasper:1812.10860:s5:p0",
+      "qasper:1812.10860:s2:p0",
+      "qasper:1812.10860:s5:p2",
+      "qasper:1812.10860:s0:p2",
+      "qasper:1812.10860:s8:p2",
+      "qasper:1812.10860:s5:p1",
+      "qasper:1812.10860:s5:p4",
+      "qasper:1812.10860:s4:p5",
+      "qasper:1812.10860:s0:p0",
+      "qasper:1812.10860:s4:p4",
+      "qasper:1812.10860:s0:p1",
+      "qasper:1812.10860:s1:p0",
+      "qasper:1812.10860:s1:p1",
+      "qasper:1812.10860:s4:p6",
+      "qasper:1812.10860:s4:p0",
+      "qasper:1812.10860:s7:p0",
+      "qasper:1812.10860:s8:p0",
+      "qasper:1812.10860:s1:p2",
+      "qasper:1812.10860:s1:p3",
+      "qasper:1812.10860:s8:p1",
+      "qasper:1812.10860:s4:p1",
+      "qasper:1812.10860:s3:p0",
+      "qasper:1812.10860:s4:p3",
+      "qasper:1812.10860:s7:p1"
+    ]
+  }
+]

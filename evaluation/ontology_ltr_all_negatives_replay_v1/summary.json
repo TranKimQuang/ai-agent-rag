@@ -1,0 +1,92 @@
+{
+  "questions": 74,
+  "metrics": {
+    "base_minilm": {
+      "recall@5": 0.6441441441441441,
+      "mrr@5": 0.3995495495495496,
+      "ndcg@5": 0.4517312609140297,
+      "hit@1": 16
+    },
+    "fine_tuned_minilm": {
+      "recall@5": 0.6268018018018018,
+      "mrr@5": 0.47792792792792793,
+      "ndcg@5": 0.5003302040159651,
+      "hit@1": 26
+    },
+    "ltr_text": {
+      "recall@5": 0.6542792792792793,
+      "mrr@5": 0.45247747747747746,
+      "ndcg@5": 0.487803260599488,
+      "hit@1": 22
+    },
+    "ltr_text_ontology": {
+      "recall@5": 0.6475225225225225,
+      "mrr@5": 0.44617117117117117,
+      "ndcg@5": 0.4846229762514029,
+      "hit@1": 21
+    }
+  },
+  "paired_recall": {
+    "ltr_text_minus_fine_tuned_minilm": {
+      "mean_difference": 0.027477477477477478,
+      "ci95": [
+        -0.04794520547945205,
+        0.0975
+      ],
+      "paper_clusters": 20
+    },
+    "ltr_text_ontology_minus_ltr_text": {
+      "mean_difference": -0.006756756756756757,
+      "ci95": [
+        -0.05405405405405406,
+        0.041666666666666664
+      ],
+      "paper_clusters": 20
+    },
+    "ltr_text_ontology_minus_fine_tuned_minilm": {
+      "mean_difference": 0.02072072072072072,
+      "ci95": [
+        -0.06285714285714286,
+        0.09873417721518987
+      ],
+      "paper_clusters": 20
+    },
+    "ltr_text_ontology_minus_base_minilm": {
+      "mean_difference": 0.0033783783783783777,
+      "ci95": [
+        -0.06924882629107981,
+        0.08333333333333333
+      ],
+      "paper_clusters": 20
+    }
+  },
+  "learned_weights": {
+    "text": {
+      "questions": 34,
+      "pairs": 836,
+      "coefficients": {
+        "base_ce": 2.1178698088496324,
+        "tuned_ce": 2.294623230674019,
+        "hybrid_rank": 0.8228819336683743,
+        "lexical_overlap": 0.4467282190981806
+      }
+    },
+    "text_ontology": {
+      "questions": 34,
+      "pairs": 836,
+      "coefficients": {
+        "base_ce": 1.8639811557882886,
+        "tuned_ce": 2.627839632335717,
+        "hybrid_rank": 0.9478931892251236,
+        "lexical_overlap": 0.14058412095209713,
+        "ontology_score": -1.443053678520822,
+        "relation_score": -0.5151842244020521,
+        "result_context": -0.3918301637890286,
+        "exact_concept_overlap": 0.7740211252178675,
+        "requested_type_match": 1.9038500172827417,
+        "result_path": -0.05025230614739774
+      }
+    }
+  },
+  "note": "Negative-sampling control chosen after noticing negative rank coefficient in calibration; uses all eligible weak negatives, same fixed features, no new model scoring. Development only."
+}

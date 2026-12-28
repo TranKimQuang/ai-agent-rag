@@ -104,8 +104,9 @@ class ResultReranker(Protocol):
 class SentenceTransformerEncoder:
     """Loads the multilingual embedding model only when semantic search is first used."""
 
-    def __init__(self, model_name: str = DEFAULT_EMBEDDING_MODEL) -> None:
+    def __init__(self, model_name: str = DEFAULT_EMBEDDING_MODEL, *, device: str = "cpu") -> None:
         self.model_name = model_name
+        self.device = device
         self._model: object | None = None
 
     def encode(self, texts: list[str]) -> NDArray[np.float32]:
@@ -116,11 +117,11 @@ class SentenceTransformerEncoder:
                 try:
                     self._model = SentenceTransformer(
                         self.model_name,
-                        device="cpu",
+                        device=self.device,
                         local_files_only=True,
                     )
                 except OSError:
-                    self._model = SentenceTransformer(self.model_name, device="cpu")
+                    self._model = SentenceTransformer(self.model_name, device=self.device)
 
             vectors = self._model.encode(  # type: ignore[attr-defined]
                 texts,
@@ -746,13 +747,16 @@ class InMemoryHybridRetriever:
         use_reranking: bool,
         selective: bool = False,
         document_id: str | None,
+        candidate_budget: int | None = None,
     ) -> list[SearchResult]:
         if self.ontology is None:
             return self._search_hybrid(query, limit, document_id)
 
         expansion = self.ontology.expand_query(query, document_id=document_id)
         retrieval_query = expansion.expanded_query if use_expansion else query
-        candidate_limit = max(limit * 4, 20)
+        candidate_limit = max(limit * 4, 20) if candidate_budget is None else candidate_budget
+        if candidate_limit < limit:
+            raise ValueError("Candidate budget must be at least the result limit")
         candidates = self._rank_hybrid_candidates(
             retrieval_query, candidate_limit, document_id
         )

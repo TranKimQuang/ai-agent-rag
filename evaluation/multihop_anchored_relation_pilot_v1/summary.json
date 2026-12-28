@@ -1,0 +1,32 @@
+{
+  "sources_sha256": {
+    "evaluation\\multihop_graph_quality_pilot_v1\\extraction_records.json": "03da479a10c7edee01a64afca8f154fc226644b05786bef4ef98fa215c474a54",
+    "evaluation\\multihop_typed_candidates_pilot_v2\\records.json": "a9767e3eabd1fcd1756865684b4eb1b0b48a236dc19e42cbea585412d9104ed0",
+    "evaluation\\result_extraction_pilot_v1\\pilot_contexts.json": "6371a07bc9d7e3dfba9c36221379e21edec9989781e022372189b1d9117254a8"
+  },
+  "groups": {
+    "source_labelled_control": {
+      "contexts": 3,
+      "cards": 7,
+      "accepted": 6,
+      "held": 0,
+      "rejected": 5,
+      "target_hits": 4,
+      "target_total": 7,
+      "off_target": 2,
+      "errors": 0
+    },
+    "frozen_development_replay": {
+      "contexts": 6,
+      "cards": 6,
+      "accepted": 2,
+      "held": 3,
+      "rejected": 1,
+      "target_hits": 0,
+      "target_total": 0,
+      "off_target": 0,
+      "errors": 0
+    }
+  },
+  "note": "Relation-only pilot; controls provide source-read entity labels, not independent human gold. Structural validity alone is insufficient."
+}

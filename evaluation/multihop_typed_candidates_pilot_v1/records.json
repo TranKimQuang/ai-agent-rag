@@ -1,0 +1,515 @@
+[
+  {
+    "chunk_id": "qasper:1907.08501:s0:p3",
+    "paper_id": "1907.08501",
+    "rubric": {
+      "DQA": [
+        "method",
+        "model"
+      ],
+      "QALD": [
+        "method",
+        "model"
+      ]
+    },
+    "raw_entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "metric",
+        "role": "method",
+        "sentence": 2
+      },
+      {
+        "label": "metric",
+        "role": "method",
+        "sentence": 2
+      },
+      {
+        "label": "metric",
+        "role": "method",
+        "sentence": 3
+      },
+      {
+        "label": "metric",
+        "role": "method",
+        "sentence": 3
+      }
+    ],
+    "entities": [],
+    "rejected_entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 2,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 3,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "metric",
+        "role": "method",
+        "sentence": 2,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "metric",
+        "role": "method",
+        "sentence": 2,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "metric",
+        "role": "method",
+        "sentence": 3,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "metric",
+        "role": "method",
+        "sentence": 3,
+        "reason": "label missing from source sentence"
+      }
+    ],
+    "link_attempted": false,
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true,
+    "raw_entities_target_hits": 0,
+    "raw_entities_target_wrong_role": 0,
+    "entities_target_hits": 0,
+    "entities_target_wrong_role": 0
+  },
+  {
+    "chunk_id": "qasper:1910.10408:s14:p4",
+    "paper_id": "1910.10408",
+    "rubric": {
+      "Tok+Enc Rel": [
+        "model"
+      ],
+      "En-It": [
+        "evaluation_context"
+      ],
+      "length encoding": [
+        "method"
+      ]
+    },
+    "raw_entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "method",
+        "role": "method",
+        "sentence": 5
+      },
+      {
+        "label": "evaluation_context",
+        "role": "evaluation_context",
+        "sentence": 5
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 5
+      }
+    ],
+    "entities": [],
+    "rejected_entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 5,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "method",
+        "role": "method",
+        "sentence": 5,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "evaluation_context",
+        "role": "evaluation_context",
+        "sentence": 5,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 5,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      }
+    ],
+    "link_attempted": false,
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true,
+    "raw_entities_target_hits": 0,
+    "raw_entities_target_wrong_role": 0,
+    "entities_target_hits": 0,
+    "entities_target_wrong_role": 0
+  },
+  {
+    "chunk_id": "qasper:1909.06762:s20:p2",
+    "paper_id": "1909.06762",
+    "rubric": {
+      "InCar": [
+        "dataset"
+      ],
+      "CamRest": [
+        "dataset"
+      ],
+      "Gumbel-Softmax": [
+        "method"
+      ]
+    },
+    "raw_entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "method",
+        "role": "method",
+        "sentence": 2
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 4
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 7
+      }
+    ],
+    "entities": [],
+    "rejected_entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 2,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "method",
+        "role": "method",
+        "sentence": 2,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 4,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 7,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      }
+    ],
+    "link_attempted": false,
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true,
+    "raw_entities_target_hits": 0,
+    "raw_entities_target_wrong_role": 0,
+    "entities_target_hits": 0,
+    "entities_target_wrong_role": 0
+  },
+  {
+    "chunk_id": "qasper:1909.13362:s12:p1",
+    "paper_id": "1909.13362",
+    "rubric": {
+      "Base": [
+        "model"
+      ],
+      "Dutch": [
+        "dataset"
+      ],
+      "Manipuri": [
+        "dataset"
+      ],
+      "HMM-SVM": [
+        "method",
+        "model"
+      ]
+    },
+    "raw_entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 7
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 4
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 5
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 6
+      },
+      {
+        "label": "method",
+        "role": "method",
+        "sentence": 4
+      },
+      {
+        "label": "method",
+        "role": "method",
+        "sentence": 7
+      }
+    ],
+    "entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 3
+      }
+    ],
+    "rejected_entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 7,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 4,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 5,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 6,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      },
+      {
+        "label": "method",
+        "role": "method",
+        "sentence": 4,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "method",
+        "role": "method",
+        "sentence": 7,
+        "reason": "label missing from source sentence"
+      }
+    ],
+    "link_attempted": false,
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true,
+    "raw_entities_target_hits": 0,
+    "raw_entities_target_wrong_role": 0,
+    "entities_target_hits": 0,
+    "entities_target_wrong_role": 0
+  },
+  {
+    "chunk_id": "qasper:1901.04899:s0:p0",
+    "paper_id": "1901.04899",
+    "rubric": {
+      "AMIE": [
+        "model",
+        "method"
+      ],
+      "Wizard-of-Oz": [
+        "method"
+      ],
+      "Recurrent Neural Networks": [
+        "model",
+        "method"
+      ]
+    },
+    "raw_entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 6
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 5
+      },
+      {
+        "label": "evaluation_context",
+        "role": "evaluation_context",
+        "sentence": 7
+      }
+    ],
+    "entities": [],
+    "rejected_entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 3,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 6,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 5,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      },
+      {
+        "label": "evaluation_context",
+        "role": "evaluation_context",
+        "sentence": 7,
+        "reason": "label missing from source sentence"
+      }
+    ],
+    "link_attempted": false,
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true,
+    "raw_entities_target_hits": 0,
+    "raw_entities_target_wrong_role": 0,
+    "entities_target_hits": 0,
+    "entities_target_wrong_role": 0
+  },
+  {
+    "chunk_id": "qasper:1911.03154:s13:p1",
+    "paper_id": "1911.03154",
+    "rubric": {
+      "TN": [
+        "model",
+        "method"
+      ],
+      "LE": [
+        "method",
+        "model"
+      ]
+    },
+    "raw_entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "method",
+        "role": "method",
+        "sentence": 2
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 5
+      },
+      {
+        "label": "evaluation_context",
+        "role": "evaluation_context",
+        "sentence": 5
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 6
+      },
+      {
+        "label": "evaluation_context",
+        "role": "evaluation_context",
+        "sentence": 6
+      }
+    ],
+    "entities": [
+      {
+        "label": "model",
+        "role": "model",
+        "sentence": 2
+      }
+    ],
+    "rejected_entities": [
+      {
+        "label": "method",
+        "role": "method",
+        "sentence": 2,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 5,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      },
+      {
+        "label": "evaluation_context",
+        "role": "evaluation_context",
+        "sentence": 5,
+        "reason": "label missing from source sentence"
+      },
+      {
+        "label": "dataset",
+        "role": "dataset",
+        "sentence": 6,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      },
+      {
+        "label": "evaluation_context",
+        "role": "evaluation_context",
+        "sentence": 6,
+        "reason": "label missing from source sentence"
+      }
+    ],
+    "link_attempted": false,
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true,
+    "raw_entities_target_hits": 0,
+    "raw_entities_target_wrong_role": 0,
+    "entities_target_hits": 0,
+    "entities_target_wrong_role": 0
+  }
+]

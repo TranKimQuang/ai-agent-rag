@@ -1,0 +1,85 @@
+{
+  "questions": 26,
+  "papers": 14,
+  "candidate_recall": 0.9102564102564102,
+  "ce_reproduced_count": 26,
+  "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "model_load_seconds": 32.45317569992039,
+  "warm_timing_excludes_first_question": {
+    "ce_seconds": {
+      "mean_seconds": 2.0659150400059296,
+      "median_seconds": 2.153280399972573
+    },
+    "upr_seconds": {
+      "mean_seconds": 5.15785993997939,
+      "median_seconds": 5.15254569996614
+    }
+  },
+  "metrics": {
+    "hybrid": {
+      "recall@5": 0.6333333333333333,
+      "mrr@5": 0.44358974358974357,
+      "ndcg@5": 0.4550596801497996,
+      "paired_recall": {
+        "mean_difference": -0.028846153846153848,
+        "ci95": [
+          -0.2222222222222222,
+          0.11607142857142858
+        ],
+        "paper_clusters": 14
+      },
+      "win_tie_loss": [
+        3,
+        20,
+        3
+      ]
+    },
+    "cross_encoder": {
+      "recall@5": 0.6621794871794872,
+      "mrr@5": 0.47884615384615387,
+      "ndcg@5": 0.5069313339054461,
+      "win_tie_loss": [
+        0,
+        26,
+        0
+      ]
+    },
+    "upr": {
+      "recall@5": 0.4858974358974359,
+      "mrr@5": 0.3326923076923077,
+      "ndcg@5": 0.35271743219904,
+      "paired_recall": {
+        "mean_difference": -0.1762820512820513,
+        "ci95": [
+          -0.3505747126436782,
+          2.3129646346357427e-18
+        ],
+        "paper_clusters": 14
+      },
+      "win_tie_loss": [
+        2,
+        15,
+        9
+      ]
+    },
+    "cross_encoder_upr_rrf": {
+      "recall@5": 0.6211538461538462,
+      "mrr@5": 0.37564102564102564,
+      "ndcg@5": 0.42648161078132657,
+      "paired_recall": {
+        "mean_difference": -0.041025641025641026,
+        "ci95": [
+          -0.17333333333333334,
+          0.07931034482758621
+        ],
+        "paper_clusters": 14
+      },
+      "win_tie_loss": [
+        3,
+        19,
+        4
+      ]
+    }
+  },
+  "note": "Paired paper-cluster bootstrap on developmental sample; no final test."
+}

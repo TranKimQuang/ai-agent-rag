@@ -333,3 +333,17 @@ token F1 and a UTF-8 CSV manual-review sheet can be exported:
 Semantic similarity is only a review-prioritization proxy. Human answer
 correctness and citation support remain separate labels; see
 `ANSWER_SEMANTIC_REVIEW.md`.
+
+## Experimental Multi-hop GraphRAG
+
+The condition-level prototype is exposed separately from the default Answer Agent at `POST /experiments/multihop/ask`, after indexing an active PDF.
+
+```json
+{"question":"Does model A outperform model B on dataset X?","mode":"constrained","limit":5}
+```
+
+The six modes are `hybrid_ce`, `selective`, `decomposed`, `unconstrained`, `constrained`, and `constrained_no_coverage`. They share a 25-candidate Hybrid budget and at most five evidence chunks. Experimental generation, verification and synthesis use the configured `OLLAMA_SIMPLE_MODEL` (default `qwen3:4b`). The response exposes subquestions, per-condition citations, missing-condition IDs, graph paths and synthesis coverage. A simple question falls back to Hybrid+Cross-encoder. Only source text is passed to claim verification; graph paths are reported separately.
+
+The experimental API uses exact source-grounded mention paths for ordinary uploaded PDFs; validated result graphs can be supplied to the offline experimental retriever. Full automatic validated result extraction and table-cell integration for every PDF remain limited. The method has passed controlled smoke checks; independent multi-paper evaluation is pending. See `MULTIHOP_GRAPHRAG_METHOD.md`.
+
+The 55-paper diagnostic is complete: see [Multi-hop method and results](MULTIHOP_GRAPHRAG_METHOD.md) and `evaluation/multihop_55_comparison_v1/`. With the shared 25-candidate pool and top-5 limit, constrained GraphRAG matches Hybrid+CE Recall@5 (0.4378) and has lower overall Answer F1 (0.2445 vs 0.2647). Selective has F1 0.2868 in this diagnostic. The graph contribution has not demonstrated a reliable gain. The 55 questions use original QASPER labels; independent review, table-cell evidence and human path correctness remain pending. The existing final test and production default remain frozen.

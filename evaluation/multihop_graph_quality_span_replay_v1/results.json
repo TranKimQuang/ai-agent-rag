@@ -1,0 +1,170 @@
+{
+  "source": "evaluation\\multihop_graph_quality_pilot_v3\\extraction_records.json",
+  "summary": {
+    "contexts": 3,
+    "proposals": 12,
+    "accepted": 2,
+    "contexts_with_accepted": 1,
+    "note": "Deterministic replay of saved model output, local span expansion only, no independent semantic labels."
+  },
+  "cases": [
+    {
+      "chunk_id": "qasper:1907.08501:s0:p3",
+      "paper_id": "1907.08501",
+      "accepted": [],
+      "rejected": [
+        {
+          "raw": {
+            "method": "DQA",
+            "model": "null",
+            "dataset": "null",
+            "metric": "F1-score",
+            "value": "79.5%",
+            "first_sentence": 2,
+            "last_sentence": 2
+          },
+          "reason": "fields are not explicit in evidence_quote: ['null', 'null']"
+        },
+        {
+          "raw": {
+            "method": "QALD",
+            "model": "null",
+            "dataset": "null",
+            "metric": "F1-score",
+            "value": "59.2%",
+            "first_sentence": 2,
+            "last_sentence": 2
+          },
+          "reason": "fields are not explicit in evidence_quote: ['null', 'null']"
+        },
+        {
+          "raw": {
+            "method": "DQA",
+            "model": "null",
+            "dataset": "null",
+            "metric": "F1-score",
+            "value": "70%",
+            "first_sentence": 3,
+            "last_sentence": 3
+          },
+          "reason": "fields are not explicit in evidence_quote: ['null', 'null']"
+        },
+        {
+          "raw": {
+            "method": "QALD",
+            "model": "null",
+            "dataset": "null",
+            "metric": "F1-score",
+            "value": "70%",
+            "first_sentence": 3,
+            "last_sentence": 3
+          },
+          "reason": "fields are not explicit in evidence_quote: ['null', 'null']"
+        }
+      ]
+    },
+    {
+      "chunk_id": "qasper:1910.10408:s14:p4",
+      "paper_id": "1910.10408",
+      "accepted": [
+        {
+          "method": "length encoding",
+          "model": "Tok+Enc Rel",
+          "dataset": "En-It",
+          "metric": "BLEU",
+          "value": "35.45",
+          "evidence_quote": "However, one advantage of length encoding is the possibility to set the target length to modify the average output length. We illustrate this option by using the Tok+Enc Rel system for En-It, and translating with the tokens normal or short and different scaling factors for the target length. The results, listed in Table TABREF27, show that we are able to approach an LR$^{src}$ of 1.0 with both tokens and the BLEU score is not affected with token normal (35.45) or improves with token short (35.11)."
+        },
+        {
+          "method": "length encoding",
+          "model": "Tok+Enc Rel",
+          "dataset": "En-It",
+          "metric": "BLEU",
+          "value": "35.11",
+          "evidence_quote": "However, one advantage of length encoding is the possibility to set the target length to modify the average output length. We illustrate this option by using the Tok+Enc Rel system for En-It, and translating with the tokens normal or short and different scaling factors for the target length. The results, listed in Table TABREF27, show that we are able to approach an LR$^{src}$ of 1.0 with both tokens and the BLEU score is not affected with token normal (35.45) or improves with token short (35.11)."
+        }
+      ],
+      "rejected": [
+        {
+          "raw": {
+            "method": "length encoding",
+            "model": "Tok+Enc Rel",
+            "dataset": "En-It",
+            "metric": "LR$^{src}$",
+            "value": "1.0",
+            "first_sentence": 3,
+            "last_sentence": 6
+          },
+          "reason": "invalid source sentence range"
+        }
+      ]
+    },
+    {
+      "chunk_id": "qasper:1909.06762:s20:p2",
+      "paper_id": "1909.06762",
+      "accepted": [],
+      "rejected": [
+        {
+          "raw": {
+            "method": "our framework",
+            "model": "null",
+            "dataset": "InCar",
+            "metric": "BLEU",
+            "value": "highest",
+            "first_sentence": 4,
+            "last_sentence": 4
+          },
+          "reason": "value must be a single numeric literal, optionally percent"
+        },
+        {
+          "raw": {
+            "method": "our framework",
+            "model": "null",
+            "dataset": "CamRest",
+            "metric": "F1",
+            "value": "improvement",
+            "first_sentence": 7,
+            "last_sentence": 7
+          },
+          "reason": "value must be a single numeric literal, optionally percent"
+        },
+        {
+          "raw": {
+            "method": "our framework",
+            "model": "null",
+            "dataset": "navigate domain",
+            "metric": "F1",
+            "value": "2.5%",
+            "first_sentence": 5,
+            "last_sentence": 5
+          },
+          "reason": "fields are not explicit in evidence_quote: ['null']"
+        },
+        {
+          "raw": {
+            "method": "our framework",
+            "model": "null",
+            "dataset": "weather domain",
+            "metric": "F1",
+            "value": "1.8%",
+            "first_sentence": 5,
+            "last_sentence": 5
+          },
+          "reason": "fields are not explicit in evidence_quote: ['null']"
+        },
+        {
+          "raw": {
+            "method": "our framework",
+            "model": "null",
+            "dataset": "calendar domain",
+            "metric": "F1",
+            "value": "3.5%",
+            "first_sentence": 5,
+            "last_sentence": 5
+          },
+          "reason": "fields are not explicit in evidence_quote: ['null']"
+        }
+      ]
+    }
+  ]
+}

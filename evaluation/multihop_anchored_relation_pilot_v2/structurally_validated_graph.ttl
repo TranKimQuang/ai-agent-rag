@@ -1,0 +1,146 @@
+@prefix ns1: <https://example.org/document-qa#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/document-qa#chunk-qasper:1901.04899:s0:p0> a ns1:Chunk ;
+    ns1:text "Introduction. Understanding passenger intents and extracting relevant slots are important building blocks towards developing a contextual dialogue system responsible for handling certain vehicle-passenger interactions in autonomous vehicles (AV). When the passengers give instructions to AMIE (Automated-vehicle Multimodal In-cabin Experience), the agent should parse such commands properly and trigger the appropriate functionality of the AV system. In our AMIE scenarios, we describe usages and support various natural commands for interacting with the vehicle. We collected a multimodal in-cabin data-set with multi-turn dialogues between the passengers and AMIE using a Wizard-of-Oz scheme. We explored various recent Recurrent Neural Networks (RNN) based techniques and built our own hierarchical models to recognize passenger intents along with relevant slots associated with the action to be performed in AV scenarios. Our experimental results achieved F1-score of 0.91 on utterance-level intent recognition and 0.96 on slot extraction models." .
+
+<https://example.org/document-qa#chunk-qasper:1907.08501:s0:p3> a ns1:Chunk ;
+    ns1:text "INTRODUCTION. In a nutshell, users that applied DQA found the correct answer with an F1-score of 79.5%, compared to a maximum of 59.2% for the best performing QALD system. Furthermore, for the subset of questions where the QALD system could not provide a correct answer, users found the answer with 70% F1-score with DQA. We further analyze the characteristics of questions where the QALD or DQA, respectively, approach is better suited." .
+
+<https://example.org/document-qa#chunk-qasper:1909.06762:s20:p2> a ns1:Chunk ;
+    ns1:text "Results. In the second block of Table TABREF30, we can see that our framework trained with both the distant supervision and the Gumbel-Softmax beats all existing models on two datasets. Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric. It indicates that the effectiveness of our KB-retriever module and our framework can retrieve more correct entity from KB. In CamRest dataset, the same trend of improvement has been witnessed, which further show the effectiveness of our framework." .
+
+<https://example.org/document-qa#chunk-qasper:1910.10408:s14:p4> a ns1:Chunk ;
+    ns1:text "Results ::: Large data condition. Controlling output length. In order to achieve LR$^\\text{src}$ as close as possible to 1.0, we set the target length during generation equal to the source length when using the length encoding methods. However, one advantage of length encoding is the possibility to set the target length to modify the average output length. We illustrate this option by using the Tok+Enc Rel system for En-It, and translating with the tokens normal or short and different scaling factors for the target length. The results, listed in Table TABREF27, show that we are able to approach an LR$^{src}$ of 1.0 with both tokens and the BLEU score is not affected with token normal (35.45) or improves with token short (35.11)." .
+
+<https://example.org/document-qa#chunk-qasper:1911.03154:s13:p1> a ns1:Chunk ;
+    ns1:text "Experiments ::: Results. We show the model's efficacy in trading off quality and latency on other language pair and spoken language in Fig. FIGREF41. The TN controller obtains better performance on all translation tasks, especially at the low latency region. For example, on IWSLT16 EN$\\rightarrow $ DE translation, it is +$2.5$ to +$3.3$ BLEU ahead of the LE method. TN also obtains promising translation quality with acceptable latency: with a lag of $<7$ tokens, TN obtains 96.95%, 97.20% and 94.03% BLEU with respect to consecutive greedy decoding for IWSLT16 EN$\\rightarrow $DE, IWSLT16 DE$\\rightarrow $EN and NIST ZH$\\rightarrow $EN translation, respectively." .
+
+ns1:document-1901.04899 a ns1:Paper .
+
+ns1:document-1907.08501 a ns1:Paper .
+
+ns1:document-1909.06762 a ns1:Paper .
+
+ns1:document-1910.10408 a ns1:Paper .
+
+ns1:document-1911.03154 a ns1:Paper .
+
+ns1:verified-1701.02877-pilot-result-1701-02877-s4-p1-131baa5c28-1 a ns1:Result ;
+    ns1:hasEvidence <https://example.org/document-qa#chunk-1701.02877:s4:p1> ;
+    ns1:measuredBy ns1:verified-1701.02877-pilot-f1-deae2d4d75 ;
+    ns1:metricValue 9.35 ;
+    ns1:resultNote "F1 scores over size-normalised corpora vary widely (Table UID9 ). For example, the SENNA scores range from 9.35% F1 (ACE UN) to 71.48% (CoNLL Test A)." ;
+    ns1:resultOf ns1:document-1701.02877 ;
+    ns1:resultUsesDataset ns1:verified-1701.02877-pilot-ace-un-ae48884baa ;
+    ns1:resultUsesModel ns1:verified-1701.02877-pilot-senna-ad0b39b735 .
+
+ns1:verified-1701.02877-pilot-result-1701-02877-s4-p1-131baa5c28-2 a ns1:Result ;
+    ns1:hasEvidence <https://example.org/document-qa#chunk-1701.02877:s4:p1> ;
+    ns1:measuredBy ns1:verified-1701.02877-pilot-f1-deae2d4d75 ;
+    ns1:metricValue 71.48 ;
+    ns1:resultNote "F1 scores over size-normalised corpora vary widely (Table UID9 ). For example, the SENNA scores range from 9.35% F1 (ACE UN) to 71.48% (CoNLL Test A)." ;
+    ns1:resultOf ns1:document-1701.02877 ;
+    ns1:resultUsesDataset ns1:verified-1701.02877-pilot-conll-test-a-5a62e0d953 ;
+    ns1:resultUsesModel ns1:verified-1701.02877-pilot-senna-ad0b39b735 .
+
+ns1:verified-1701.02877-pilot-result-1701-02877-s4-p3-15b2f4db38-1 a ns1:Result ;
+    ns1:hasEvidence <https://example.org/document-qa#chunk-1701.02877:s4:p3> ;
+    ns1:measuredBy ns1:verified-1701.02877-pilot-f1-deae2d4d75 ;
+    ns1:metricValue 78.04 ;
+    ns1:resultNote "The CoNLL results, on the other hand, are the highest across all corpora irrespective of the NERC method. What is very interesting to see is that they are much higher than the results on the biggest training corpus, OntoNotes NW. For instance, SENNA has an F1 of 78.04 on OntoNotes, compared to an F1 of 92.39 and 86.44 for CoNLL Test A and Test B respectively." ;
+    ns1:resultOf ns1:document-1701.02877 ;
+    ns1:resultUsesDataset ns1:verified-1701.02877-pilot-ontonotes-0fde2f16ea ;
+    ns1:resultUsesModel ns1:verified-1701.02877-pilot-senna-ad0b39b735 .
+
+ns1:verified-1701.02877-pilot-result-1701-02877-s4-p3-15b2f4db38-2 a ns1:Result ;
+    ns1:hasEvidence <https://example.org/document-qa#chunk-1701.02877:s4:p3> ;
+    ns1:measuredBy ns1:verified-1701.02877-pilot-f1-deae2d4d75 ;
+    ns1:metricValue 92.39 ;
+    ns1:resultNote "The CoNLL results, on the other hand, are the highest across all corpora irrespective of the NERC method. What is very interesting to see is that they are much higher than the results on the biggest training corpus, OntoNotes NW. For instance, SENNA has an F1 of 78.04 on OntoNotes, compared to an F1 of 92.39 and 86.44 for CoNLL Test A and Test B respectively." ;
+    ns1:resultOf ns1:document-1701.02877 ;
+    ns1:resultUsesDataset ns1:verified-1701.02877-pilot-conll-test-a-5a62e0d953 ;
+    ns1:resultUsesModel ns1:verified-1701.02877-pilot-senna-ad0b39b735 .
+
+ns1:verified-1909.13362-pilot-result-qasper-1909-13362-s12-p1-3cbede63a2-1 a ns1:Result ;
+    ns1:hasEvidence <https://example.org/document-qa#chunk-qasper:1909.13362:s12:p1> ;
+    ns1:measuredBy ns1:verified-1909.13362-pilot-accuracy-5879092f86 ;
+    ns1:metricValue 99.47 ;
+    ns1:resultNote "When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12." ;
+    ns1:resultOf ns1:document-1909.13362 ;
+    ns1:resultUsesDataset ns1:verified-1909.13362-pilot-dutch-45f16144c1 ;
+    ns1:resultUsesModel ns1:verified-1909.13362-pilot-base-7b47361aad .
+
+ns1:verified-1911.02116-pilot-result-1911-02116-s13-p1-c2eb925fe2-1 a ns1:Result ;
+    ns1:hasEvidence <https://example.org/document-qa#chunk-1911.02116:s13:p1> ;
+    ns1:measuredBy ns1:verified-1911.02116-pilot-accuracy-5879092f86 ;
+    ns1:metricValue 71.8 ;
+    ns1:resultNote "Initially, as we go from 7 to 15 languages, the model is able to take advantage of positive transfer and this improves performance, especially on low resource languages. Beyond this point the curse of multilinguality kicks in and degrades performance across all languages. Specifically, the overall XNLI accuracy decreases from 71.8% to 67.7% as we go from XLM-7 to XLM-100." ;
+    ns1:resultOf ns1:document-1911.02116 ;
+    ns1:resultUsesDataset ns1:verified-1911.02116-pilot-xnli-5ed74007f9 ;
+    ns1:resultUsesModel ns1:verified-1911.02116-pilot-xlm-7-7714fd0aec .
+
+ns1:verified-1911.02116-pilot-result-1911-02116-s13-p1-c2eb925fe2-2 a ns1:Result ;
+    ns1:hasEvidence <https://example.org/document-qa#chunk-1911.02116:s13:p1> ;
+    ns1:measuredBy ns1:verified-1911.02116-pilot-accuracy-5879092f86 ;
+    ns1:metricValue 67.7 ;
+    ns1:resultNote "Initially, as we go from 7 to 15 languages, the model is able to take advantage of positive transfer and this improves performance, especially on low resource languages. Beyond this point the curse of multilinguality kicks in and degrades performance across all languages. Specifically, the overall XNLI accuracy decreases from 71.8% to 67.7% as we go from XLM-7 to XLM-100." ;
+    ns1:resultOf ns1:document-1911.02116 ;
+    ns1:resultUsesDataset ns1:verified-1911.02116-pilot-xnli-5ed74007f9 ;
+    ns1:resultUsesModel ns1:verified-1911.02116-pilot-xlm-100-bb1ace761f .
+
+<https://example.org/document-qa#chunk-qasper:1909.13362:s12:p1> a ns1:Chunk ;
+    ns1:text "Experiments ::: Results. When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12. Best-known results are also obtained on the Italian, French, and Basque datasets. Our reported accuracy of $94.9 \\pm 0.3\\%$ on the Manipuri dataset is furthest from state of the art. We suspect this to be due to having limited amounts of training data; the $97.5\\%$ accurate system from BIBREF35 supplemented their data-driven approach with rules of syllabification." .
+
+ns1:document-1909.13362 a ns1:Paper .
+
+ns1:verified-1701.02877-pilot-ace-un-ae48884baa a ns1:Dataset ;
+    skos:prefLabel "ACE UN"@en .
+
+ns1:verified-1701.02877-pilot-ontonotes-0fde2f16ea a ns1:Dataset ;
+    skos:prefLabel "OntoNotes"@en .
+
+ns1:verified-1909.13362-pilot-accuracy-5879092f86 a ns1:Metric ;
+    skos:prefLabel "accuracy"@en .
+
+ns1:verified-1909.13362-pilot-base-7b47361aad a ns1:Model ;
+    skos:prefLabel "Base"@en .
+
+ns1:verified-1909.13362-pilot-dutch-45f16144c1 a ns1:Dataset ;
+    skos:prefLabel "Dutch"@en .
+
+ns1:verified-1911.02116-pilot-xlm-100-bb1ace761f a ns1:Model ;
+    skos:prefLabel "XLM-100"@en .
+
+ns1:verified-1911.02116-pilot-xlm-7-7714fd0aec a ns1:Model ;
+    skos:prefLabel "XLM-7"@en .
+
+<https://example.org/document-qa#chunk-1701.02877:s4:p1> a ns1:Chunk ;
+    ns1:text "F1 scores over size-normalised corpora vary widely (Table UID9 ). For example, the SENNA scores range from 9.35% F1 (ACE UN) to 71.48% (CoNLL Test A). Lowest results are consistently observed for the ACE subcorpora, UMBC, and OntoNotes BC and WB. The ACE corpora are large and so may be more prone to non-uniformities emerging during downsampling; they also have special rules for some kinds of organisation which can skew results (as described in Section UID9 ). The highest results are on the CoNLL Test A corpus, OntoNotes BN and MUC 7 Dev. This moderately supports our hypothesis that NER systems perform better on NW than on other genres, probably due to extra fitting from many researchers using them as benchmarks for tuning their approaches. Looking at the Twitter (TWI) corpora present the most challenge due to increased diversity, the trends are unstable. Although results for UMBC are among the lowest, results for MSM 2013 and Ritter are in the same range or even higher than those on NW datasets. This begs the question whether low results for Twitter corpora reported previously were due to the lack of sufficient in-genre training data." .
+
+<https://example.org/document-qa#chunk-1701.02877:s4:p3> a ns1:Chunk ;
+    ns1:text "The CoNLL results, on the other hand, are the highest across all corpora irrespective of the NERC method. What is very interesting to see is that they are much higher than the results on the biggest training corpus, OntoNotes NW. For instance, SENNA has an F1 of 78.04 on OntoNotes, compared to an F1 of 92.39 and 86.44 for CoNLL Test A and Test B respectively. So even though OntoNotes NW is more than twice the size of CoNLL in terms of NEs (see Table 4 ), NERC performance is much higher on CoNLL. NERC performance with respect to training corpus size is represented in Figure 1 . The latter figure confirms that although there is some correlation between corpus size and F1, the variance between results on comparably sized corpora is big. This strengthens our argument that there is a need for experimental studies, such as those reported below, to find out what, apart from corpus size, impacts NERC performance." .
+
+<https://example.org/document-qa#chunk-1911.02116:s13:p1> a ns1:Chunk ;
+    ns1:text "We illustrate this trade-off in Figure , which shows XNLI performance vs the number of languages the model is pretrained on. Initially, as we go from 7 to 15 languages, the model is able to take advantage of positive transfer and this improves performance, especially on low resource languages. Beyond this point the curse of multilinguality kicks in and degrades performance across all languages. Specifically, the overall XNLI accuracy decreases from 71.8% to 67.7% as we go from XLM-7 to XLM-100. The same trend can be observed for models trained on the larger CommonCrawl Corpus." .
+
+ns1:document-1911.02116 a ns1:Paper .
+
+ns1:verified-1701.02877-pilot-conll-test-a-5a62e0d953 a ns1:Dataset ;
+    skos:prefLabel "CoNLL Test A"@en .
+
+ns1:verified-1911.02116-pilot-accuracy-5879092f86 a ns1:Metric ;
+    skos:prefLabel "accuracy"@en .
+
+ns1:verified-1911.02116-pilot-xnli-5ed74007f9 a ns1:Dataset ;
+    skos:prefLabel "XNLI"@en .
+
+ns1:document-1701.02877 a ns1:Paper .
+
+ns1:verified-1701.02877-pilot-f1-deae2d4d75 a ns1:Metric ;
+    skos:prefLabel "F1"@en .
+
+ns1:verified-1701.02877-pilot-senna-ad0b39b735 a ns1:Model ;
+    skos:prefLabel "SENNA"@en .
+

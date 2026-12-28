@@ -1,0 +1,18 @@
+{
+  "source_sha256": "03da479a10c7edee01a64afca8f154fc226644b05786bef4ef98fa215c474a54",
+  "ontology_sha256": "d541e49294581b5ff7898956a9525a8a185019820f35b014dfaf22a7ff540539",
+  "contexts": 6,
+  "target_entities": 17,
+  "raw_target_hits": 0,
+  "raw_target_wrong_role": 0,
+  "grounded_target_hits": 0,
+  "grounded_target_wrong_role": 0,
+  "entities_by_role": {
+    "model": 2
+  },
+  "link_attempts": 0,
+  "accepted_tuples": 0,
+  "rejected_tuples": 0,
+  "errors": 0,
+  "note": "AI-authored target rubric, not independent labels; structural checks do not establish semantic correctness."
+}

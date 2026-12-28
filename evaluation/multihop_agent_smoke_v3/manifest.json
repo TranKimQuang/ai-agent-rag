@@ -1,0 +1,6 @@
+{
+  "model": "qwen3:4b",
+  "cases": 2,
+  "explicit_decision": true,
+  "note": "Synthetic fixed-decomposition fixtures; optional development comparison. No final or independent packet use."
+}

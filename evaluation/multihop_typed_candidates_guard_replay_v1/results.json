@@ -1,0 +1,83 @@
+{
+  "source": "evaluation\\multihop_typed_candidates_pilot_v2\\records.json",
+  "summary": {
+    "target_hits": 15,
+    "tuples_rejected": 1,
+    "tuples_retained": 0,
+    "note": "Rule replay of saved pilot outputs; no model call. Not a full rerun or independent semantic gold."
+  },
+  "cases": [
+    {
+      "chunk_id": "qasper:1907.08501:s0:p3",
+      "target_hits": 2,
+      "entities_removed": [],
+      "tuple_audit": []
+    },
+    {
+      "chunk_id": "qasper:1910.10408:s14:p4",
+      "target_hits": 2,
+      "entities_removed": [
+        {
+          "label": "BLEU",
+          "role": "method",
+          "sentence": 6,
+          "reason": "metric is not a model, method, dataset or evaluation context"
+        }
+      ],
+      "tuple_audit": []
+    },
+    {
+      "chunk_id": "qasper:1909.06762:s20:p2",
+      "target_hits": 3,
+      "entities_removed": [
+        {
+          "label": "our",
+          "role": "model",
+          "sentence": 2,
+          "reason": "generic entity"
+        }
+      ],
+      "tuple_audit": [
+        {
+          "tuple": {
+            "method": "Gumbel-Softmax",
+            "model": "our",
+            "dataset": "InCar",
+            "metric": "BLEU",
+            "value": "2.5%",
+            "evidence_quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric."
+          },
+          "reasons": [
+            "entity failed revised grounding",
+            "metric differs from explicit value-sentence metric"
+          ]
+        }
+      ]
+    },
+    {
+      "chunk_id": "qasper:1909.13362:s12:p1",
+      "target_hits": 4,
+      "entities_removed": [],
+      "tuple_audit": []
+    },
+    {
+      "chunk_id": "qasper:1901.04899:s0:p0",
+      "target_hits": 2,
+      "entities_removed": [],
+      "tuple_audit": []
+    },
+    {
+      "chunk_id": "qasper:1911.03154:s13:p1",
+      "target_hits": 2,
+      "entities_removed": [
+        {
+          "label": "BLEU",
+          "role": "method",
+          "sentence": 5,
+          "reason": "metric is not a model, method, dataset or evaluation context"
+        }
+      ],
+      "tuple_audit": []
+    }
+  ]
+}

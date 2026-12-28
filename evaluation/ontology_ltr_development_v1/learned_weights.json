@@ -1,0 +1,28 @@
+{
+  "text": {
+    "questions": 34,
+    "pairs": 129,
+    "coefficients": {
+      "base_ce": 0.870482196702959,
+      "tuned_ce": 2.8538526865247094,
+      "hybrid_rank": -3.1414915002537103,
+      "lexical_overlap": -1.5053067263964262
+    }
+  },
+  "text_ontology": {
+    "questions": 34,
+    "pairs": 129,
+    "coefficients": {
+      "base_ce": 0.6055114490858972,
+      "tuned_ce": 2.9809582480496557,
+      "hybrid_rank": -3.0252966741386773,
+      "lexical_overlap": -1.7245982564901097,
+      "ontology_score": -0.31319296531742846,
+      "relation_score": -0.6300069899601061,
+      "result_context": -0.4544873444127093,
+      "exact_concept_overlap": 0.6847330296317595,
+      "requested_type_match": 1.5765630594673747,
+      "result_path": 0.3707252745078641
+    }
+  }
+}

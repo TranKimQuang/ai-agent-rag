@@ -318,3 +318,20 @@ Nguồn: `evaluation/minicheck_claim_recall_v1/`. MiniCheck: https://aclantholog
 Giữ Selective Ontology gate `0,85`, trọng số `0,05` và cấu hình Answer Agent đã khóa theo thực nghiệm final. Các nhánh mở rộng là artifact nghiên cứu, không được chọn làm mặc định. Kết quả chính thức: final Recall@5 giữ 0,4286, MRR/nDCG tăng rất nhỏ; các phép thử mới không chứng minh cải thiện ổn định trên paper chưa gặp. Đóng góp gồm mô hình tri thức, kiểm soát khi sử dụng Ontology, truy hồi/giải thích evidence, Answer Agent có citation/verifier và các ablation xác định giới hạn. Không tiếp tục tuning trên các tập đã mở. Phần còn lại của đồ án là cập nhật báo cáo bàn giao, demo và chuẩn bị bảo vệ.
 
 Kiểm tra trước khi khóa: 332 test tự động đạt; checksum của các artifact validation, claim verification và MiniCheck đã đối chiếu. Ruff đạt khi ngoại trừ script validation dataset-role có import không sử dụng, được giữ nguyên để bảo toàn hash trong manifest.
+
+## 15. Thực nghiệm Ontology-Constrained Multi-hop GraphRAG (55 paper)
+
+Đối chứng bổ sung đã hoàn thành trên tập độc lập 55 paper/55 câu với nhãn QASPER gốc, 45 câu có đáp án và 10 unanswerable. Cùng Hybrid-25, top-5, MiniLM gốc và Qwen3:4b local.
+
+| Cấu hình | Recall@5 | MRR@5 | nDCG@5 | Answer F1 | Từ chối đúng |
+|---|---:|---:|---:|---:|---:|
+| Hybrid + CE | 0,4378 | 0,3970 | 0,3664 | 0,2647 | 7/10 |
+| Selective | 0,3921 | 0,3756 | 0,3152 | 0,2868 | 9/10 |
+| Decomposed | 0,4378 | 0,4026 | 0,3679 | 0,2627 | 7/10 |
+| Unconstrained | 0,4378 | 0,4026 | 0,3679 | 0,2445 | 6/10 |
+| Constrained | 0,4378 | 0,4026 | 0,3679 | 0,2445 | 6/10 |
+| Constrained no coverage | 0,4378 | 0,4026 | 0,3679 | 0,2445 | 6/10 |
+
+Retrieval 45 câu answerable, Answer F1 55 câu với quy ước đúng refusal = 1. Candidate Recall 0,8048, complete gold 11/45 ở Hybrid+CE và constrained, path 3/55 ở constrained; 47/55 fallback. 120 lần xử lý khác nhau, 0 lỗi thực thi. Paired F1 delta constrained minus CE -0,0201, CI95 [-0,0585;0]; không có lợi ích riêng của graph. Mean answer-stage latency 22,37s vs 25,73s. Case 1812.07023 xác nhận lỗi verifier chấp nhận sai số phân đoạn video như interval audio. Nhãn independent adjudication chưa hoàn tất; graph path correctness chưa có human gold và 7 câu bảng thiếu cell. Không tuyên bố hiệu quả mới; giữ cấu hình cũ và final test đóng băng.
+
+Artifact: evaluation/multihop_55_comparison_v1/ và MULTIHOP_GRAPHRAG_METHOD.md. 390 kiểm thử đạt.

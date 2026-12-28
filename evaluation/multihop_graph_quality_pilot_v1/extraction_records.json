@@ -1,0 +1,224 @@
+[
+  {
+    "chunk_id": "qasper:1907.08501:s0:p3",
+    "paper_id": "1907.08501",
+    "text": "INTRODUCTION. In a nutshell, users that applied DQA found the correct answer with an F1-score of 79.5%, compared to a maximum of 59.2% for the best performing QALD system. Furthermore, for the subset of questions where the QALD system could not provide a correct answer, users found the answer with 70% F1-score with DQA. We further analyze the characteristics of questions where the QALD or DQA, respectively, approach is better suited.",
+    "in_previous_development_pool": true,
+    "accepted": [],
+    "rejected": [
+      {
+        "raw": {
+          "dataset": "QALD",
+          "metric": "F1-score",
+          "value": "59.2%",
+          "evidence_quote": "In a nutshell, users that applied DQA found the correct answer with an F1-score of 79.5%, compared to a maximum of 59.2% for the best performing QALD system."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'QALD', 'metr...erforming QALD system.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      {
+        "raw": {
+          "dataset": "QALD",
+          "metric": "F1-score",
+          "value": "70%",
+          "evidence_quote": "Furthermore, for the subset of questions where the QALD system could not provide a correct answer, users found the answer with 70% F1-score with DQA."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'QALD', 'metr...70% F1-score with DQA.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      }
+    ],
+    "shacl_conforms": true
+  },
+  {
+    "chunk_id": "qasper:1910.10408:s14:p4",
+    "paper_id": "1910.10408",
+    "text": "Results ::: Large data condition. Controlling output length. In order to achieve LR$^\\text{src}$ as close as possible to 1.0, we set the target length during generation equal to the source length when using the length encoding methods. However, one advantage of length encoding is the possibility to set the target length to modify the average output length. We illustrate this option by using the Tok+Enc Rel system for En-It, and translating with the tokens normal or short and different scaling factors for the target length. The results, listed in Table TABREF27, show that we are able to approach an LR$^{src}$ of 1.0 with both tokens and the BLEU score is not affected with token normal (35.45) or improves with token short (35.11).",
+    "in_previous_development_pool": true,
+    "accepted": [],
+    "rejected": [
+      {
+        "raw": {
+          "dataset": "En-It",
+          "metric": "BLEU",
+          "value": "35.45",
+          "evidence_quote": "The results, listed in Table TABREF27, show that we are able to approach an LR$^{src}$ of 1.0 with both tokens and the BLEU score is not affected with token normal (35.45) or improves with token short (35.11)."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'En-It', 'met...h token short (35.11).'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      {
+        "raw": {
+          "dataset": "En-It",
+          "metric": "BLEU",
+          "value": "35.11",
+          "evidence_quote": "The results, listed in Table TABREF27, show that we are able to approach an LR$^{src}$ of 1.0 with both tokens and the BLEU score is not affected with token normal (35.45) or improves with token short (35.11)."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'En-It', 'met...h token short (35.11).'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      }
+    ],
+    "shacl_conforms": true
+  },
+  {
+    "chunk_id": "qasper:1909.06762:s20:p2",
+    "paper_id": "1909.06762",
+    "text": "Results. In the second block of Table TABREF30, we can see that our framework trained with both the distant supervision and the Gumbel-Softmax beats all existing models on two datasets. Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric. It indicates that the effectiveness of our KB-retriever module and our framework can retrieve more correct entity from KB. In CamRest dataset, the same trend of improvement has been witnessed, which further show the effectiveness of our framework.",
+    "in_previous_development_pool": false,
+    "accepted": [],
+    "rejected": [
+      {
+        "raw": {
+          "dataset": "InCar",
+          "metric": "BLEU",
+          "value": "2.5",
+          "evidence_quote": "In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'InCar', 'met... more fluent response.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      {
+        "raw": {
+          "dataset": "InCar",
+          "metric": "F1",
+          "value": "2.5",
+          "evidence_quote": "Especially, our framework has achieved 2.5% improvement on navigate domain, 1:8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'InCar', 'met...r domain on F1 metric.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      {
+        "raw": {
+          "dataset": "CamRest",
+          "metric": "F1",
+          "value": "1.8",
+          "evidence_quote": "Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'CamRest', 'm...r domain on F1 metric.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      {
+        "raw": {
+          "dataset": "CamRest",
+          "metric": "F1",
+          "value": "3.5",
+          "evidence_quote": "Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'CamRest', 'm...r domain on F1 metric.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      }
+    ],
+    "shacl_conforms": true
+  },
+  {
+    "chunk_id": "qasper:1909.13362:s12:p1",
+    "paper_id": "1909.13362",
+    "text": "Experiments ::: Results. When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12. Best-known results are also obtained on the Italian, French, and Basque datasets. Our reported accuracy of $94.9 \\pm 0.3\\%$ on the Manipuri dataset is furthest from state of the art. We suspect this to be due to having limited amounts of training data; the $97.5\\%$ accurate system from BIBREF35 supplemented their data-driven approach with rules of syllabification.",
+    "in_previous_development_pool": false,
+    "accepted": [],
+    "rejected": [
+      {
+        "raw": {
+          "dataset": "English CELEX",
+          "metric": "accuracy",
+          "value": "99.47 ± 0.04%",
+          "evidence_quote": "In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'English CELE...ance on English CELEX.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      {
+        "raw": {
+          "dataset": "Dutch",
+          "metric": "accuracy",
+          "value": "99.47 ± 0.04%",
+          "evidence_quote": "For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'Dutch', 'met...e HMM-SVM of BIBREF12.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      {
+        "raw": {
+          "dataset": "Manipuri",
+          "metric": "accuracy",
+          "value": "94.9 ± 0.3%",
+          "evidence_quote": "Our reported accuracy of $94.9 \\pm 0.3\\%$ on the Manipuri dataset is furthest from state of the art."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'Manipuri', '...from state of the art.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      }
+    ],
+    "shacl_conforms": true
+  },
+  {
+    "chunk_id": "qasper:1901.04899:s0:p0",
+    "paper_id": "1901.04899",
+    "text": "Introduction. Understanding passenger intents and extracting relevant slots are important building blocks towards developing a contextual dialogue system responsible for handling certain vehicle-passenger interactions in autonomous vehicles (AV). When the passengers give instructions to AMIE (Automated-vehicle Multimodal In-cabin Experience), the agent should parse such commands properly and trigger the appropriate functionality of the AV system. In our AMIE scenarios, we describe usages and support various natural commands for interacting with the vehicle. We collected a multimodal in-cabin data-set with multi-turn dialogues between the passengers and AMIE using a Wizard-of-Oz scheme. We explored various recent Recurrent Neural Networks (RNN) based techniques and built our own hierarchical models to recognize passenger intents along with relevant slots associated with the action to be performed in AV scenarios. Our experimental results achieved F1-score of 0.91 on utterance-level intent recognition and 0.96 on slot extraction models.",
+    "in_previous_development_pool": false,
+    "accepted": [],
+    "rejected": [
+      {
+        "raw": {
+          "dataset": "multimodal in-cabin data-set",
+          "metric": "F1-score",
+          "value": "0.91",
+          "evidence_quote": "Our experimental results achieved F1-score of 0.91 on utterance-level intent recognition and 0:96 on slot extraction models."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'multimodal i...lot extraction models.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      {
+        "raw": {
+          "dataset": "multimodal in-cabin data-set",
+          "metric": "F1-score",
+          "value": "0.96",
+          "evidence_quote": "Our experimental results achieved F1-score of 0.91 on utterance-level intent recognition and 0:96 on slot extraction models."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'multimodal i...lot extraction models.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      }
+    ],
+    "shacl_conforms": true
+  },
+  {
+    "chunk_id": "qasper:1911.03154:s13:p1",
+    "paper_id": "1911.03154",
+    "text": "Experiments ::: Results. We show the model's efficacy in trading off quality and latency on other language pair and spoken language in Fig. FIGREF41. The TN controller obtains better performance on all translation tasks, especially at the low latency region. For example, on IWSLT16 EN$\\rightarrow $ DE translation, it is +$2.5$ to +$3.3$ BLEU ahead of the LE method. TN also obtains promising translation quality with acceptable latency: with a lag of $<7$ tokens, TN obtains 96.95%, 97.20% and 94.03% BLEU with respect to consecutive greedy decoding for IWSLT16 EN$\\rightarrow $DE, IWSLT16 DE$\\rightarrow $EN and NIST ZH$\\rightarrow $EN translation, respectively.",
+    "in_previous_development_pool": false,
+    "accepted": [],
+    "rejected": [
+      {
+        "raw": {
+          "dataset": "IWSLT16 EN→DE",
+          "metric": "BLEU",
+          "value": "+2.5",
+          "evidence_quote": "For example, on IWSLT16 EN→DE translation, it is +2.5 to +3.3 BLEU ahead of the LE method."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'IWSLT16 EN...head of the LE method.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      {
+        "raw": {
+          "dataset": "IWSLT16 EN→DE",
+          "metric": "BLEU",
+          "value": "+3.3",
+          "evidence_quote": "For example, on IWSLT16 EN→DE translation, it is +2.5 to +3.3 BLEU ahead of the LE method."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'IWSLT16 EN...head of the LE method.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      {
+        "raw": {
+          "dataset": "IWSLT16 EN→DE",
+          "metric": "BLEU",
+          "value": "96.95%",
+          "evidence_quote": "with a lag of <7 tokens, TN obtains 96.95%, 97.20% and 94.03% BLEU with respect to consecutive greedy decoding for IWSLT16 EN→DE, IWSLT16 DE→EN and NIST ZH→EN translation, respectively."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'IWSLT16 EN...slation, respectively.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      {
+        "raw": {
+          "dataset": "IWSLT16 DE→EN",
+          "metric": "BLEU",
+          "value": "97.20%",
+          "evidence_quote": "with a lag of <7 tokens, TN obtains 96.95%, 97.20% and 94.03% BLEU with respect to consecutive greedy decoding for IWSLT16 EN→DE, IWSLT16 DE→EN and NIST ZH→EN translation, respectively."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'IWSLT16 DE...slation, respectively.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      },
+      {
+        "raw": {
+          "dataset": "NIST ZH→EN",
+          "metric": "BLEU",
+          "value": "94.03%",
+          "evidence_quote": "with a lag of <7 tokens, TN obtains 96.95%, 97.20% and 94.03% BLEU with respect to consecutive greedy decoding for IWSLT16 EN→DE, IWSLT16 DE→EN and NIST ZH→EN translation, respectively."
+        },
+        "reason": "1 validation error for ExtractedResult\n  Value error, At least one of method or model is required [type=value_error, input_value={'dataset': 'NIST ZH→EN...slation, respectively.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+      }
+    ],
+    "shacl_conforms": true
+  }
+]

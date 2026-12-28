@@ -1,0 +1,200 @@
+[
+  {
+    "case": "synthetic_complete",
+    "question": "Does Model A outperform Model B on Dataset X in accuracy?",
+    "paper": "fixture",
+    "gold_ids": [],
+    "response": {
+      "question": "Does Model A outperform Model B on Dataset X in accuracy?",
+      "status": "insufficient_evidence",
+      "answer": "Các điều kiện có bằng chứng, nhưng chưa xác minh được câu trả lời tổng hợp.",
+      "citations": [],
+      "mode": "constrained",
+      "effective_mode": "constrained",
+      "decomposition_source": "fixed_fixture",
+      "candidate_ids": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "fixture-b",
+          "document_id": "fixture",
+          "filename": "fixture.pdf",
+          "page": 2,
+          "text": "Model B achieves 88% accuracy on Dataset X.",
+          "method": "hybrid",
+          "score": 0.8495910971758605,
+          "bm25_score": 0.0,
+          "semantic_score": 0.7552971243858337,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        },
+        {
+          "chunk_id": "fixture-a",
+          "document_id": "fixture",
+          "filename": "fixture.pdf",
+          "page": 1,
+          "text": "Model A achieves 91% accuracy on Dataset X.",
+          "method": "hybrid",
+          "score": 0.5926567447601738,
+          "bm25_score": 0.0,
+          "semantic_score": 0.6581509113311768,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "paths": {
+        "fixture-a": [
+          {
+            "subject": "https://example.org/document-qa#chunk-fixture-b",
+            "predicate": "https://example.org/document-qa#mentionsConcept",
+            "object": "https://example.org/document-qa#verified-fixture-pilot-dataset-x-26c17ee25e",
+            "source_chunk_id": "fixture-b",
+            "reliability": 0.75,
+            "constrained": true,
+            "origin": "exact_validated_entity_mention",
+            "source_quote": "Dataset X"
+          },
+          {
+            "subject": "https://example.org/document-qa#chunk-fixture-a",
+            "predicate": "https://example.org/document-qa#mentionsConcept",
+            "object": "https://example.org/document-qa#verified-fixture-pilot-dataset-x-26c17ee25e",
+            "source_chunk_id": "fixture-a",
+            "reliability": 0.75,
+            "constrained": true,
+            "origin": "exact_validated_entity_mention",
+            "source_quote": "Dataset X"
+          }
+        ]
+      },
+      "conditions": [
+        {
+          "id": "a",
+          "question": "What accuracy does Model A obtain on Dataset X?",
+          "status": "supported",
+          "answer": "91% [1]",
+          "citations": [
+            {
+              "filename": "fixture.pdf",
+              "page": 1,
+              "chunk_id": "fixture-a",
+              "quote": "Model A achieves 91% accuracy on Dataset X."
+            }
+          ],
+          "reason": "Tất cả claim được bộ xác minh chấp nhận."
+        },
+        {
+          "id": "b",
+          "question": "What accuracy does Model B obtain on Dataset X?",
+          "status": "supported",
+          "answer": "88% [1]",
+          "citations": [
+            {
+              "filename": "fixture.pdf",
+              "page": 2,
+              "chunk_id": "fixture-b",
+              "quote": "Model B achieves 88% accuracy on Dataset X."
+            }
+          ],
+          "reason": "Tất cả claim được bộ xác minh chấp nhận."
+        }
+      ],
+      "missing_condition_ids": [],
+      "evidence_coverage": 1.0,
+      "synthesis_coverage": null,
+      "refusal_reason": "Cited sentence describes Model B's accuracy (88%), not Model A's performance. The claim asks about Model A, but evidence refers to Model B."
+    },
+    "elapsed_seconds": 50.510069800075144
+  },
+  {
+    "case": "synthetic_missing",
+    "question": "Does Model A outperform Model B on Dataset X in accuracy?",
+    "paper": "fixture",
+    "gold_ids": [],
+    "response": {
+      "question": "Does Model A outperform Model B on Dataset X in accuracy?",
+      "status": "insufficient_evidence",
+      "answer": "Tài liệu chưa cung cấp đủ bằng chứng cho tất cả điều kiện của câu hỏi.",
+      "citations": [],
+      "mode": "constrained",
+      "effective_mode": "constrained",
+      "decomposition_source": "fixed_fixture",
+      "candidate_ids": [
+        "fixture-a"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "fixture-a",
+          "document_id": "fixture",
+          "filename": "fixture.pdf",
+          "page": 1,
+          "text": "Model A achieves 91% accuracy on Dataset X.",
+          "method": "hybrid",
+          "score": 0.847459290591817,
+          "bm25_score": 0.0,
+          "semantic_score": 0.6581509113311768,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "paths": {},
+      "conditions": [
+        {
+          "id": "a",
+          "question": "What accuracy does Model A obtain on Dataset X?",
+          "status": "supported",
+          "answer": "91% [1]",
+          "citations": [
+            {
+              "filename": "fixture.pdf",
+              "page": 1,
+              "chunk_id": "fixture-a",
+              "quote": "Model A achieves 91% accuracy on Dataset X."
+            }
+          ],
+          "reason": "Tất cả claim được bộ xác minh chấp nhận."
+        },
+        {
+          "id": "b",
+          "question": "What accuracy does Model B obtain on Dataset X?",
+          "status": "missing",
+          "answer": "",
+          "citations": [],
+          "reason": "Không tìm được claim có citation hợp lệ."
+        }
+      ],
+      "missing_condition_ids": [
+        "b"
+      ],
+      "evidence_coverage": 0.5,
+      "synthesis_coverage": null,
+      "refusal_reason": "Một hoặc nhiều điều kiện chưa có claim được xác minh."
+    },
+    "elapsed_seconds": 12.495237399940379
+  }
+]

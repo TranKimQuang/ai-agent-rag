@@ -1,0 +1,196 @@
+[
+  {
+    "chunk_id": "qasper:1907.08501:s0:p3",
+    "paper_id": "1907.08501",
+    "text": "INTRODUCTION. In a nutshell, users that applied DQA found the correct answer with an F1-score of 79.5%, compared to a maximum of 59.2% for the best performing QALD system. Furthermore, for the subset of questions where the QALD system could not provide a correct answer, users found the answer with 70% F1-score with DQA. We further analyze the characteristics of questions where the QALD or DQA, respectively, approach is better suited.",
+    "in_previous_development_pool": true,
+    "candidate_windows": [
+      {
+        "id": 1,
+        "first_sentence": 1,
+        "last_sentence": 2,
+        "metrics": [
+          "F1-score"
+        ],
+        "values": [
+          "79.5%",
+          "59.2%"
+        ],
+        "names": [
+          "INTRODUCTION",
+          "DQA",
+          "F1-score",
+          "QALD"
+        ]
+      },
+      {
+        "id": 2,
+        "first_sentence": 1,
+        "last_sentence": 3,
+        "metrics": [
+          "F1-score"
+        ],
+        "values": [
+          "70%"
+        ],
+        "names": [
+          "INTRODUCTION",
+          "DQA",
+          "F1-score",
+          "QALD"
+        ]
+      }
+    ],
+    "accepted": [
+      {
+        "method": "DQA",
+        "model": "DQA",
+        "dataset": "QALD",
+        "metric": "F1-score",
+        "value": "79.5%",
+        "evidence_quote": "INTRODUCTION. In a nutshell, users that applied DQA found the correct answer with an F1-score of 79.5%, compared to a maximum of 59.2% for the best performing QALD system."
+      },
+      {
+        "method": "DQA",
+        "model": "DQA",
+        "dataset": "QALD",
+        "metric": "F1-score",
+        "value": "59.2%",
+        "evidence_quote": "INTRODUCTION. In a nutshell, users that applied DQA found the correct answer with an F1-score of 79.5%, compared to a maximum of 59.2% for the best performing QALD system."
+      },
+      {
+        "method": "DQA",
+        "model": "DQA",
+        "dataset": "QALD",
+        "metric": "F1-score",
+        "value": "70%",
+        "evidence_quote": "INTRODUCTION. In a nutshell, users that applied DQA found the correct answer with an F1-score of 79.5%, compared to a maximum of 59.2% for the best performing QALD system. Furthermore, for the subset of questions where the QALD system could not provide a correct answer, users found the answer with 70% F1-score with DQA."
+      }
+    ],
+    "rejected": [],
+    "shacl_conforms": true
+  },
+  {
+    "chunk_id": "qasper:1910.10408:s14:p4",
+    "paper_id": "1910.10408",
+    "text": "Results ::: Large data condition. Controlling output length. In order to achieve LR$^\\text{src}$ as close as possible to 1.0, we set the target length during generation equal to the source length when using the length encoding methods. However, one advantage of length encoding is the possibility to set the target length to modify the average output length. We illustrate this option by using the Tok+Enc Rel system for En-It, and translating with the tokens normal or short and different scaling factors for the target length. The results, listed in Table TABREF27, show that we are able to approach an LR$^{src}$ of 1.0 with both tokens and the BLEU score is not affected with token normal (35.45) or improves with token short (35.11).",
+    "in_previous_development_pool": true,
+    "candidate_windows": [
+      {
+        "id": 1,
+        "first_sentence": 4,
+        "last_sentence": 6,
+        "metrics": [
+          "BLEU"
+        ],
+        "values": [
+          "1.0",
+          "35.45",
+          "35.11"
+        ],
+        "names": [
+          "Tok+Enc",
+          "En-It",
+          "LR",
+          "BLEU"
+        ]
+      }
+    ],
+    "accepted": [
+      {
+        "method": "Tok+Enc",
+        "model": "En-It",
+        "dataset": "LR",
+        "metric": "BLEU",
+        "value": "35.45",
+        "evidence_quote": "However, one advantage of length encoding is the possibility to set the target length to modify the average output length. We illustrate this option by using the Tok+Enc Rel system for En-It, and translating with the tokens normal or short and different scaling factors for the target length. The results, listed in Table TABREF27, show that we are able to approach an LR$^{src}$ of 1.0 with both tokens and the BLEU score is not affected with token normal (35.45) or improves with token short (35.11)."
+      },
+      {
+        "method": "Tok+Enc",
+        "model": "En-It",
+        "dataset": "BLEU",
+        "metric": "BLEU",
+        "value": "35.11",
+        "evidence_quote": "However, one advantage of length encoding is the possibility to set the target length to modify the average output length. We illustrate this option by using the Tok+Enc Rel system for En-It, and translating with the tokens normal or short and different scaling factors for the target length. The results, listed in Table TABREF27, show that we are able to approach an LR$^{src}$ of 1.0 with both tokens and the BLEU score is not affected with token normal (35.45) or improves with token short (35.11)."
+      }
+    ],
+    "rejected": [],
+    "shacl_conforms": true
+  },
+  {
+    "chunk_id": "qasper:1909.06762:s20:p2",
+    "paper_id": "1909.06762",
+    "text": "Results. In the second block of Table TABREF30, we can see that our framework trained with both the distant supervision and the Gumbel-Softmax beats all existing models on two datasets. Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric. It indicates that the effectiveness of our KB-retriever module and our framework can retrieve more correct entity from KB. In CamRest dataset, the same trend of improvement has been witnessed, which further show the effectiveness of our framework.",
+    "in_previous_development_pool": false,
+    "candidate_windows": [
+      {
+        "id": 1,
+        "first_sentence": 3,
+        "last_sentence": 5,
+        "metrics": [
+          "BLEU",
+          "F1"
+        ],
+        "values": [
+          "2.5%",
+          "1.8%",
+          "3.5%"
+        ],
+        "names": [
+          "BLEU",
+          "F1",
+          "InCar",
+          "Gumbel-Softmax"
+        ]
+      }
+    ],
+    "accepted": [],
+    "rejected": [
+      {
+        "raw": {
+          "window": 1,
+          "metric_index": 1,
+          "value_index": 1,
+          "method": "Our model",
+          "model": "Our model",
+          "dataset": "InCar"
+        },
+        "reason": "generic pronoun cannot identify a method or model"
+      },
+      {
+        "raw": {
+          "window": 1,
+          "metric_index": 1,
+          "value_index": 2,
+          "method": "Our model",
+          "model": "Our model",
+          "dataset": "InCar"
+        },
+        "reason": "generic pronoun cannot identify a method or model"
+      },
+      {
+        "raw": {
+          "window": 1,
+          "metric_index": 1,
+          "value_index": 3,
+          "method": "Our model",
+          "model": "Our model",
+          "dataset": "InCar"
+        },
+        "reason": "generic pronoun cannot identify a method or model"
+      },
+      {
+        "raw": {
+          "window": 1,
+          "metric_index": 2,
+          "value_index": 1,
+          "method": "Our model",
+          "model": "Our model",
+          "dataset": "InCar"
+        },
+        "reason": "generic pronoun cannot identify a method or model"
+      }
+    ],
+    "shacl_conforms": true
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "device": "cuda",
+  "train_questions": 131,
+  "internal_questions": 21,
+  "train_negatives": 393,
+  "filter_counts": {
+    "adjacent_gold": 256,
+    "annotated_gold": 191,
+    "explicit_answer_span": 46,
+    "unmapped_evidence": 19
+  }
+}

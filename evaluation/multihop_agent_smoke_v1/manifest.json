@@ -1,0 +1,5 @@
+{
+  "model": "qwen3:4b",
+  "cases": 3,
+  "note": "Two synthetic fixed-decomposition fixtures and one development comparison. No final or independent packet use."
+}

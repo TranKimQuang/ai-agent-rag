@@ -1,0 +1,23 @@
+{
+  "dataset_sha256": "19a0309dd6cab3aa2cbc8fb4974dd9b2c316a12f3eaa85546b4519efb20061b6",
+  "review_sha256": "cb41e0fb1ecdb5a0990e5b1af43d961813bdf018335a87fee969cf3fdbd5dab7",
+  "final_sha256": "2a69d4709d4d2e2af98ab3cc58a6762f6c6aee8529e81a09a848f52c1b794796",
+  "ontology_sha256": "d541e49294581b5ff7898956a9525a8a185019820f35b014dfaf22a7ff540539",
+  "mode_names": [
+    "hybrid_ce",
+    "selective",
+    "decomposed",
+    "unconstrained",
+    "constrained",
+    "constrained_no_coverage"
+  ],
+  "model": "qwen3:4b",
+  "pool": 25,
+  "limit": 5,
+  "graph": "source-grounded current runtime; no verified result triples for new papers",
+  "device": "cuda",
+  "review_status": {
+    "pending": 55
+  },
+  "scope": "One locked diagnostic on candidate 55 with original QASPER labels, not certified human gold. No parameter tuning."
+}

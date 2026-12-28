@@ -1,0 +1,140 @@
+{
+  "source": "evaluation\\multihop_graph_quality_candidate_pilot_v1\\extraction_records.json",
+  "summary": {
+    "contexts": 3,
+    "accepted": 0,
+    "rejected": 9,
+    "note": "Deterministic replay of saved Qwen output with explicit dataset role guard; no new model calls."
+  },
+  "cases": [
+    {
+      "chunk_id": "qasper:1907.08501:s0:p3",
+      "dataset_hints": [
+        [],
+        []
+      ],
+      "accepted": [],
+      "rejected": [
+        {
+          "raw": {
+            "window": 1,
+            "metric_index": 1,
+            "value_index": 1,
+            "method": "DQA",
+            "model": "DQA",
+            "dataset": "QALD"
+          },
+          "reason": "dataset lacks an explicit role cue or typed ontology label"
+        },
+        {
+          "raw": {
+            "window": 1,
+            "metric_index": 1,
+            "value_index": 2,
+            "method": "DQA",
+            "model": "DQA",
+            "dataset": "QALD"
+          },
+          "reason": "dataset lacks an explicit role cue or typed ontology label"
+        },
+        {
+          "raw": {
+            "window": 2,
+            "metric_index": 1,
+            "value_index": 1,
+            "method": "DQA",
+            "model": "DQA",
+            "dataset": "QALD"
+          },
+          "reason": "dataset lacks an explicit role cue or typed ontology label"
+        }
+      ]
+    },
+    {
+      "chunk_id": "qasper:1910.10408:s14:p4",
+      "dataset_hints": [
+        []
+      ],
+      "accepted": [],
+      "rejected": [
+        {
+          "raw": {
+            "window": 1,
+            "metric_index": 1,
+            "value_index": 2,
+            "method": "Tok+Enc",
+            "model": "En-It",
+            "dataset": "LR"
+          },
+          "reason": "dataset lacks an explicit role cue or typed ontology label"
+        },
+        {
+          "raw": {
+            "window": 1,
+            "metric_index": 1,
+            "value_index": 3,
+            "method": "Tok+Enc",
+            "model": "En-It",
+            "dataset": "BLEU"
+          },
+          "reason": "dataset lacks an explicit role cue or typed ontology label"
+        }
+      ]
+    },
+    {
+      "chunk_id": "qasper:1909.06762:s20:p2",
+      "dataset_hints": [
+        [
+          "InCar"
+        ]
+      ],
+      "accepted": [],
+      "rejected": [
+        {
+          "raw": {
+            "window": 1,
+            "metric_index": 1,
+            "value_index": 1,
+            "method": "Our model",
+            "model": "Our model",
+            "dataset": "InCar"
+          },
+          "reason": "generic pronoun cannot identify a method or model"
+        },
+        {
+          "raw": {
+            "window": 1,
+            "metric_index": 1,
+            "value_index": 2,
+            "method": "Our model",
+            "model": "Our model",
+            "dataset": "InCar"
+          },
+          "reason": "generic pronoun cannot identify a method or model"
+        },
+        {
+          "raw": {
+            "window": 1,
+            "metric_index": 1,
+            "value_index": 3,
+            "method": "Our model",
+            "model": "Our model",
+            "dataset": "InCar"
+          },
+          "reason": "generic pronoun cannot identify a method or model"
+        },
+        {
+          "raw": {
+            "window": 1,
+            "metric_index": 2,
+            "value_index": 1,
+            "method": "Our model",
+            "model": "Our model",
+            "dataset": "InCar"
+          },
+          "reason": "generic pronoun cannot identify a method or model"
+        }
+      ]
+    }
+  ]
+}

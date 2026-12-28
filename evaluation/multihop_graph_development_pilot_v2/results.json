@@ -1,0 +1,1059 @@
+{
+  "dataset": "evaluation\\qasper_document_scoped_development_v10\\qasper_development.json",
+  "dataset_sha256": "64708249727afe4264dacafd34d315a4d645573b67ff1bb9559fa1c9b9f5815a",
+  "ontology_sha256": "d541e49294581b5ff7898956a9525a8a185019820f35b014dfaf22a7ff540539",
+  "config": {
+    "pool": 25,
+    "top_k": 5,
+    "seeds": 5,
+    "max_hops": 3,
+    "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "decomposition": "llm",
+    "multi_gold_subset": true,
+    "complete_path_sources_required": true,
+    "simple_fallback": "hybrid_cross_encoder",
+    "note": "Development diagnostic; no final or independent evaluation; selective reference native pool 20."
+  },
+  "summary": {
+    "hybrid_cross_encoder": {
+      "questions": 8,
+      "recall@5": 0.38958333333333334,
+      "mrr@5": 0.3666666666666667,
+      "ndcg@5": 0.2907392509015748,
+      "full_gold_coverage": 0
+    },
+    "selective_reference": {
+      "questions": 8,
+      "recall@5": 0.4875,
+      "mrr@5": 0.7125,
+      "ndcg@5": 0.5007461961702607,
+      "full_gold_coverage": 0.125
+    },
+    "decomposition_no_graph": {
+      "questions": 8,
+      "recall@5": 0.38958333333333334,
+      "mrr@5": 0.3666666666666667,
+      "ndcg@5": 0.2907392509015748,
+      "full_gold_coverage": 0
+    },
+    "unconstrained_graph": {
+      "questions": 8,
+      "recall@5": 0.38958333333333334,
+      "mrr@5": 0.3666666666666667,
+      "ndcg@5": 0.2907392509015748,
+      "full_gold_coverage": 0
+    },
+    "ontology_constrained_graph": {
+      "questions": 8,
+      "recall@5": 0.38958333333333334,
+      "mrr@5": 0.3666666666666667,
+      "ndcg@5": 0.2907392509015748,
+      "full_gold_coverage": 0
+    },
+    "constrained_no_coverage": {
+      "questions": 8,
+      "recall@5": 0.38958333333333334,
+      "mrr@5": 0.3666666666666667,
+      "ndcg@5": 0.2907392509015748,
+      "full_gold_coverage": 0
+    }
+  },
+  "multi_condition_summary": {
+    "hybrid_cross_encoder": {
+      "questions": 1,
+      "recall@5": 0.2,
+      "mrr@5": 0.2,
+      "ndcg@5": 0.13120507751234178,
+      "full_gold_coverage": 0
+    },
+    "selective_reference": {
+      "questions": 1,
+      "recall@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.5087403079104241,
+      "full_gold_coverage": 0
+    },
+    "decomposition_no_graph": {
+      "questions": 1,
+      "recall@5": 0.2,
+      "mrr@5": 0.2,
+      "ndcg@5": 0.13120507751234178,
+      "full_gold_coverage": 0
+    },
+    "unconstrained_graph": {
+      "questions": 1,
+      "recall@5": 0.2,
+      "mrr@5": 0.2,
+      "ndcg@5": 0.13120507751234178,
+      "full_gold_coverage": 0
+    },
+    "ontology_constrained_graph": {
+      "questions": 1,
+      "recall@5": 0.2,
+      "mrr@5": 0.2,
+      "ndcg@5": 0.13120507751234178,
+      "full_gold_coverage": 0
+    },
+    "constrained_no_coverage": {
+      "questions": 1,
+      "recall@5": 0.2,
+      "mrr@5": 0.2,
+      "ndcg@5": 0.13120507751234178,
+      "full_gold_coverage": 0
+    }
+  },
+  "elapsed_seconds": 212.42049669998232,
+  "cases": [
+    {
+      "id": "412aff0b2113b7d61c914edf90b90f2994390088",
+      "paper": "1907.08501",
+      "query": "Do they test performance of their approaches using human judgements?",
+      "gold": [
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s4:p5"
+      ],
+      "conditions": [
+        {
+          "id": "question",
+          "query": "Do they test performance of their approaches using human judgements?"
+        }
+      ],
+      "decomposition_source": "rule_fallback",
+      "pool": [
+        "qasper:1907.08501:s5:p5",
+        "qasper:1907.08501:s5:p1",
+        "qasper:1907.08501:s6:p0",
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s0:p2",
+        "qasper:1907.08501:s5:p3",
+        "qasper:1907.08501:s0:p1",
+        "qasper:1907.08501:s4:p1",
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s5:p2",
+        "qasper:1907.08501:s4:p0",
+        "qasper:1907.08501:s5:p4",
+        "qasper:1907.08501:s1:p0",
+        "qasper:1907.08501:s0:p4",
+        "qasper:1907.08501:s0:p3",
+        "qasper:1907.08501:s4:p2",
+        "qasper:1907.08501:s5:p7",
+        "qasper:1907.08501:s2:p3",
+        "qasper:1907.08501:s1:p3",
+        "qasper:1907.08501:s1:p2",
+        "qasper:1907.08501:s4:p5",
+        "qasper:1907.08501:s1:p1",
+        "qasper:1907.08501:s3:p0",
+        "qasper:1907.08501:s0:p0",
+        "qasper:1907.08501:s5:p0"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s5:p5",
+          "qasper:1907.08501:s5:p1",
+          "qasper:1907.08501:s5:p3",
+          "qasper:1907.08501:s0:p3"
+        ],
+        "selective_reference": [
+          "qasper:1907.08501:s5:p5",
+          "qasper:1907.08501:s5:p1",
+          "qasper:1907.08501:s6:p0",
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s0:p2"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s5:p5",
+          "qasper:1907.08501:s5:p1",
+          "qasper:1907.08501:s5:p3",
+          "qasper:1907.08501:s0:p3"
+        ],
+        "unconstrained_graph": [
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s5:p5",
+          "qasper:1907.08501:s5:p1",
+          "qasper:1907.08501:s5:p3",
+          "qasper:1907.08501:s0:p3"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s5:p5",
+          "qasper:1907.08501:s5:p1",
+          "qasper:1907.08501:s5:p3",
+          "qasper:1907.08501:s0:p3"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s5:p5",
+          "qasper:1907.08501:s5:p1",
+          "qasper:1907.08501:s5:p3",
+          "qasper:1907.08501:s0:p3"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [],
+        "unconstrained_graph": [],
+        "ontology_constrained_graph": [],
+        "constrained_no_coverage": []
+      },
+      "elapsed_seconds": 49.95708179997746
+    },
+    {
+      "id": "9651fbd887439bf12590244c75e714f15f50f73d",
+      "paper": "1911.06171",
+      "query": "What experimental phenomena are presented?",
+      "gold": [
+        "qasper:1911.06171:s12:p0",
+        "qasper:1911.06171:s12:p1",
+        "qasper:1911.06171:s12:p2",
+        "qasper:1911.06171:s12:p3"
+      ],
+      "conditions": [
+        {
+          "id": "question",
+          "query": "What experimental phenomena are presented?"
+        }
+      ],
+      "decomposition_source": "rule_fallback",
+      "pool": [
+        "qasper:1911.06171:s12:p0",
+        "qasper:1911.06171:s12:p2",
+        "qasper:1911.06171:s0:p3",
+        "qasper:1911.06171:s12:p5",
+        "qasper:1911.06171:s12:p1",
+        "qasper:1911.06171:s12:p4",
+        "qasper:1911.06171:s12:p3",
+        "qasper:1911.06171:s10:p2",
+        "qasper:1911.06171:s13:p0",
+        "qasper:1911.06171:s10:p4",
+        "qasper:1911.06171:s7:p0",
+        "qasper:1911.06171:s11:p0",
+        "qasper:1911.06171:s10:p0",
+        "qasper:1911.06171:s0:p2",
+        "qasper:1911.06171:s0:p0",
+        "qasper:1911.06171:s7:p1",
+        "qasper:1911.06171:s14:p0",
+        "qasper:1911.06171:s2:p2",
+        "qasper:1911.06171:s5:p0",
+        "qasper:1911.06171:s13:p4",
+        "qasper:1911.06171:s10:p1",
+        "qasper:1911.06171:s10:p3",
+        "qasper:1911.06171:s10:p6",
+        "qasper:1911.06171:s9:p0",
+        "qasper:1911.06171:s4:p0"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p3"
+        ],
+        "selective_reference": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s0:p3",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p1"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p3"
+        ],
+        "unconstrained_graph": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p3"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p3"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p3"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [],
+        "unconstrained_graph": [],
+        "ontology_constrained_graph": [],
+        "constrained_no_coverage": []
+      },
+      "elapsed_seconds": 22.780970699968748
+    },
+    {
+      "id": "df8cc1f395486a12db98df805248eb37c087458b",
+      "paper": "1812.06705",
+      "query": "On what datasets is the new model evaluated on?",
+      "gold": [
+        "qasper:1812.06705:s7:p1",
+        "qasper:1812.06705:s7:p2",
+        "qasper:1812.06705:s7:p3",
+        "qasper:1812.06705:s7:p4",
+        "qasper:1812.06705:s7:p5"
+      ],
+      "conditions": [
+        {
+          "id": "dataset",
+          "query": "On what datasets is the new model evaluated on? Evidence focus: dataset or experimental data."
+        },
+        {
+          "id": "method",
+          "query": "On what datasets is the new model evaluated on? Evidence focus: model or method and its role."
+        }
+      ],
+      "decomposition_source": "rule_fallback",
+      "pool": [
+        "qasper:1812.06705:s7:p5",
+        "qasper:1812.06705:s7:p0",
+        "qasper:1812.06705:s7:p2",
+        "qasper:1812.06705:s0:p1",
+        "qasper:1812.06705:s8:p6",
+        "qasper:1812.06705:s10:p0",
+        "qasper:1812.06705:s5:p1",
+        "qasper:1812.06705:s6:p0",
+        "qasper:1812.06705:s0:p3",
+        "qasper:1812.06705:s0:p0",
+        "qasper:1812.06705:s2:p0",
+        "qasper:1812.06705:s4:p3",
+        "qasper:1812.06705:s1:p0",
+        "qasper:1812.06705:s7:p1",
+        "qasper:1812.06705:s7:p3",
+        "qasper:1812.06705:s8:p7",
+        "qasper:1812.06705:s8:p0",
+        "qasper:1812.06705:s4:p2",
+        "qasper:1812.06705:s5:p0",
+        "qasper:1812.06705:s3:p0",
+        "qasper:1812.06705:s4:p1",
+        "qasper:1812.06705:s3:p1",
+        "qasper:1812.06705:s9:p0",
+        "qasper:1812.06705:s3:p3",
+        "qasper:1812.06705:s3:p2"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s6:p0",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s8:p6",
+          "qasper:1812.06705:s7:p5"
+        ],
+        "selective_reference": [
+          "qasper:1812.06705:s7:p5",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s7:p2",
+          "qasper:1812.06705:s0:p1",
+          "qasper:1812.06705:s8:p6"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s0:p3",
+          "qasper:1812.06705:s3:p1",
+          "qasper:1812.06705:s7:p2"
+        ],
+        "unconstrained_graph": [
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s0:p3",
+          "qasper:1812.06705:s3:p1",
+          "qasper:1812.06705:s7:p2"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s0:p3",
+          "qasper:1812.06705:s3:p1",
+          "qasper:1812.06705:s7:p2"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s6:p0",
+          "qasper:1812.06705:s3:p1",
+          "qasper:1812.06705:s7:p2"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [
+          {
+            "chunk_id": "qasper:1812.06705:s5:p1",
+            "relevance": 0.020321974519799994,
+            "coverage_gain": 0.0008768257181831231,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.011440133701344935,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s7:p0",
+            "relevance": 0.007358605257136421,
+            "coverage_gain": 0.009083275377251763,
+            "relation_reliability": 0.0,
+            "redundancy": 0.06818181818181818,
+            "score": 0.003363124595509652,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s0:p3",
+            "relevance": 0.004308256263812193,
+            "coverage_gain": 0.01623378429293653,
+            "relation_reliability": 0.0,
+            "redundancy": 0.1507537688442211,
+            "score": -0.00029801220923338957,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s3:p1",
+            "relevance": 6.963516674992213e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0641025641025641,
+            "score": -0.0031668288634157478,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s7:p2",
+            "relevance": 0.000603525286095067,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.075,
+            "score": -0.003418061092647713,
+            "path": []
+          }
+        ],
+        "unconstrained_graph": [
+          {
+            "chunk_id": "qasper:1812.06705:s5:p1",
+            "relevance": 0.020321974519799994,
+            "coverage_gain": 0.0008768257181831231,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.011440133701344935,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s7:p0",
+            "relevance": 0.007358605257136421,
+            "coverage_gain": 0.009083275377251763,
+            "relation_reliability": 0.0,
+            "redundancy": 0.06818181818181818,
+            "score": 0.003363124595509652,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s0:p3",
+            "relevance": 0.004308256263812193,
+            "coverage_gain": 0.01623378429293653,
+            "relation_reliability": 0.0,
+            "redundancy": 0.1507537688442211,
+            "score": -0.00029801220923338957,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s3:p1",
+            "relevance": 6.963516674992213e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0641025641025641,
+            "score": -0.0031668288634157478,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s7:p2",
+            "relevance": 0.000603525286095067,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.075,
+            "score": -0.003418061092647713,
+            "path": []
+          }
+        ],
+        "ontology_constrained_graph": [
+          {
+            "chunk_id": "qasper:1812.06705:s5:p1",
+            "relevance": 0.020321974519799994,
+            "coverage_gain": 0.0008768257181831231,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.011440133701344935,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s7:p0",
+            "relevance": 0.007358605257136421,
+            "coverage_gain": 0.009083275377251763,
+            "relation_reliability": 0.0,
+            "redundancy": 0.06818181818181818,
+            "score": 0.003363124595509652,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s0:p3",
+            "relevance": 0.004308256263812193,
+            "coverage_gain": 0.01623378429293653,
+            "relation_reliability": 0.0,
+            "redundancy": 0.1507537688442211,
+            "score": -0.00029801220923338957,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s3:p1",
+            "relevance": 6.963516674992213e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0641025641025641,
+            "score": -0.0031668288634157478,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s7:p2",
+            "relevance": 0.000603525286095067,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.075,
+            "score": -0.003418061092647713,
+            "path": []
+          }
+        ],
+        "constrained_no_coverage": [
+          {
+            "chunk_id": "qasper:1812.06705:s5:p1",
+            "relevance": 0.020321974519799994,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.011177085985889998,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s7:p0",
+            "relevance": 0.007358605257136421,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.06818181818181818,
+            "score": 0.0006381419823341234,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s6:p0",
+            "relevance": 0.015249652769187654,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.19480519480519481,
+            "score": -0.0013529507172065323,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s3:p1",
+            "relevance": 6.963516674992213e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0641025641025641,
+            "score": -0.0031668288634157478,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1812.06705:s7:p2",
+            "relevance": 0.000603525286095067,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.075,
+            "score": -0.003418061092647713,
+            "path": []
+          }
+        ]
+      },
+      "elapsed_seconds": 25.17014649999328
+    },
+    {
+      "id": "2a1e6a69e06da2328fc73016ee057378821e0754",
+      "paper": "1808.09920",
+      "query": "How did they detect entity mentions?",
+      "gold": [
+        "qasper:1808.09920:s3:p0",
+        "qasper:1808.09920:s3:p1",
+        "qasper:1808.09920:s3:p2",
+        "qasper:1808.09920:s3:p3"
+      ],
+      "conditions": [
+        {
+          "id": "question",
+          "query": "How did they detect entity mentions?"
+        }
+      ],
+      "decomposition_source": "rule_fallback",
+      "pool": [
+        "qasper:1808.09920:s3:p3",
+        "qasper:1808.09920:s1:p0",
+        "qasper:1808.09920:s3:p4",
+        "qasper:1808.09920:s3:p1",
+        "qasper:1808.09920:s8:p7",
+        "qasper:1808.09920:s3:p2",
+        "qasper:1808.09920:s3:p0",
+        "qasper:1808.09920:s5:p3",
+        "qasper:1808.09920:s8:p5",
+        "qasper:1808.09920:s3:p6",
+        "qasper:1808.09920:s2:p0",
+        "qasper:1808.09920:s13:p0",
+        "qasper:1808.09920:s3:p5",
+        "qasper:1808.09920:s8:p3",
+        "qasper:1808.09920:s11:p0",
+        "qasper:1808.09920:s3:p8",
+        "qasper:1808.09920:s10:p0",
+        "qasper:1808.09920:s0:p3",
+        "qasper:1808.09920:s8:p8",
+        "qasper:1808.09920:s5:p7",
+        "qasper:1808.09920:s8:p1",
+        "qasper:1808.09920:s9:p2",
+        "qasper:1808.09920:s5:p0",
+        "qasper:1808.09920:s0:p1",
+        "qasper:1808.09920:s13:p4"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s8:p7",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p6"
+        ],
+        "selective_reference": [
+          "qasper:1808.09920:s3:p3",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p1",
+          "qasper:1808.09920:s8:p7"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s8:p7",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p6"
+        ],
+        "unconstrained_graph": [
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s8:p7",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p6"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s8:p7",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p6"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s8:p7",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p6"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [],
+        "unconstrained_graph": [],
+        "ontology_constrained_graph": [],
+        "constrained_no_coverage": []
+      },
+      "elapsed_seconds": 22.916092699975707
+    },
+    {
+      "id": "90bc60320584ebba11af980ed92a309f0c1b5507",
+      "paper": "1910.10408",
+      "query": "How do they enrich the positional embedding with length information",
+      "gold": [
+        "qasper:1910.10408:s6:p0",
+        "qasper:1910.10408:s6:p1",
+        "qasper:1910.10408:s6:p2",
+        "qasper:1910.10408:s6:p3"
+      ],
+      "conditions": [
+        {
+          "id": "question",
+          "query": "How do they enrich the positional embedding with length information"
+        }
+      ],
+      "decomposition_source": "rule_fallback",
+      "pool": [
+        "qasper:1910.10408:s3:p0",
+        "qasper:1910.10408:s16:p1",
+        "qasper:1910.10408:s1:p0",
+        "qasper:1910.10408:s4:p0",
+        "qasper:1910.10408:s6:p0",
+        "qasper:1910.10408:s7:p0",
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s5:p0",
+        "qasper:1910.10408:s14:p5",
+        "qasper:1910.10408:s0:p1",
+        "qasper:1910.10408:s14:p4",
+        "qasper:1910.10408:s17:p0",
+        "qasper:1910.10408:s13:p0",
+        "qasper:1910.10408:s13:p3",
+        "qasper:1910.10408:s6:p3",
+        "qasper:1910.10408:s14:p3",
+        "qasper:1910.10408:s14:p0",
+        "qasper:1910.10408:s10:p1",
+        "qasper:1910.10408:s13:p2",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s2:p0",
+        "qasper:1910.10408:s6:p2",
+        "qasper:1910.10408:s8:p0",
+        "qasper:1910.10408:s6:p1"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ],
+        "selective_reference": [
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s16:p1",
+          "qasper:1910.10408:s1:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ],
+        "unconstrained_graph": [
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [],
+        "unconstrained_graph": [],
+        "ontology_constrained_graph": [],
+        "constrained_no_coverage": []
+      },
+      "elapsed_seconds": 22.558932599960826
+    },
+    {
+      "id": "df510c85c277afc67799abcb503caa248c448ad2",
+      "paper": "1905.06906",
+      "query": "Does the fact that GCNs can perform well on this tell us that the task is simpler than previously thought?",
+      "gold": [
+        "qasper:1905.06906:s10:p0",
+        "qasper:1905.06906:s10:p2"
+      ],
+      "conditions": [
+        {
+          "id": "question",
+          "query": "Does the fact that GCNs can perform well on this tell us that the task is simpler than previously thought?"
+        }
+      ],
+      "decomposition_source": "rule_fallback",
+      "pool": [
+        "qasper:1905.06906:s10:p0",
+        "qasper:1905.06906:s10:p3",
+        "qasper:1905.06906:s4:p0",
+        "qasper:1905.06906:s10:p1",
+        "qasper:1905.06906:s5:p0",
+        "qasper:1905.06906:s10:p2",
+        "qasper:1905.06906:s0:p2",
+        "qasper:1905.06906:s7:p4",
+        "qasper:1905.06906:s8:p2",
+        "qasper:1905.06906:s8:p1",
+        "qasper:1905.06906:s8:p3",
+        "qasper:1905.06906:s4:p7",
+        "qasper:1905.06906:s9:p0",
+        "qasper:1905.06906:s7:p7",
+        "qasper:1905.06906:s2:p0",
+        "qasper:1905.06906:s7:p5",
+        "qasper:1905.06906:s7:p2",
+        "qasper:1905.06906:s4:p5",
+        "qasper:1905.06906:s0:p0",
+        "qasper:1905.06906:s3:p0",
+        "qasper:1905.06906:s11:p0",
+        "qasper:1905.06906:s7:p0",
+        "qasper:1905.06906:s1:p0",
+        "qasper:1905.06906:s4:p1",
+        "qasper:1905.06906:s1:p1"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1905.06906:s11:p0",
+          "qasper:1905.06906:s0:p2",
+          "qasper:1905.06906:s5:p0",
+          "qasper:1905.06906:s10:p3",
+          "qasper:1905.06906:s10:p0"
+        ],
+        "selective_reference": [
+          "qasper:1905.06906:s10:p0",
+          "qasper:1905.06906:s10:p3",
+          "qasper:1905.06906:s4:p0",
+          "qasper:1905.06906:s10:p1",
+          "qasper:1905.06906:s5:p0"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1905.06906:s11:p0",
+          "qasper:1905.06906:s0:p2",
+          "qasper:1905.06906:s5:p0",
+          "qasper:1905.06906:s10:p3",
+          "qasper:1905.06906:s10:p0"
+        ],
+        "unconstrained_graph": [
+          "qasper:1905.06906:s11:p0",
+          "qasper:1905.06906:s0:p2",
+          "qasper:1905.06906:s5:p0",
+          "qasper:1905.06906:s10:p3",
+          "qasper:1905.06906:s10:p0"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1905.06906:s11:p0",
+          "qasper:1905.06906:s0:p2",
+          "qasper:1905.06906:s5:p0",
+          "qasper:1905.06906:s10:p3",
+          "qasper:1905.06906:s10:p0"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1905.06906:s11:p0",
+          "qasper:1905.06906:s0:p2",
+          "qasper:1905.06906:s5:p0",
+          "qasper:1905.06906:s10:p3",
+          "qasper:1905.06906:s10:p0"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [],
+        "unconstrained_graph": [],
+        "ontology_constrained_graph": [],
+        "constrained_no_coverage": []
+      },
+      "elapsed_seconds": 23.517044700100087
+    },
+    {
+      "id": "d95180d72d329a27ddf2fd5cc6919f469632a895",
+      "paper": "1905.06906",
+      "query": "Are there conceptual benefits to using GCNs over more complex architectures like attention?",
+      "gold": [
+        "qasper:1905.06906:s10:p0",
+        "qasper:1905.06906:s10:p2",
+        "qasper:1905.06906:s4:p0"
+      ],
+      "conditions": [
+        {
+          "id": "question",
+          "query": "Are there conceptual benefits to using GCNs over more complex architectures like attention?"
+        }
+      ],
+      "decomposition_source": "rule_fallback",
+      "pool": [
+        "qasper:1905.06906:s10:p2",
+        "qasper:1905.06906:s4:p0",
+        "qasper:1905.06906:s10:p0",
+        "qasper:1905.06906:s0:p2",
+        "qasper:1905.06906:s0:p0",
+        "qasper:1905.06906:s11:p0",
+        "qasper:1905.06906:s5:p0",
+        "qasper:1905.06906:s10:p3",
+        "qasper:1905.06906:s0:p1",
+        "qasper:1905.06906:s10:p1",
+        "qasper:1905.06906:s7:p0",
+        "qasper:1905.06906:s1:p1",
+        "qasper:1905.06906:s4:p5",
+        "qasper:1905.06906:s8:p2",
+        "qasper:1905.06906:s7:p7",
+        "qasper:1905.06906:s4:p7",
+        "qasper:1905.06906:s7:p5",
+        "qasper:1905.06906:s8:p0",
+        "qasper:1905.06906:s7:p4",
+        "qasper:1905.06906:s1:p0",
+        "qasper:1905.06906:s8:p1",
+        "qasper:1905.06906:s4:p3",
+        "qasper:1905.06906:s7:p3",
+        "qasper:1905.06906:s4:p1",
+        "qasper:1905.06906:s7:p2"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1905.06906:s11:p0",
+          "qasper:1905.06906:s0:p2",
+          "qasper:1905.06906:s10:p2",
+          "qasper:1905.06906:s4:p0",
+          "qasper:1905.06906:s5:p0"
+        ],
+        "selective_reference": [
+          "qasper:1905.06906:s10:p2",
+          "qasper:1905.06906:s4:p0",
+          "qasper:1905.06906:s10:p0",
+          "qasper:1905.06906:s0:p2",
+          "qasper:1905.06906:s0:p0"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1905.06906:s11:p0",
+          "qasper:1905.06906:s0:p2",
+          "qasper:1905.06906:s10:p2",
+          "qasper:1905.06906:s4:p0",
+          "qasper:1905.06906:s5:p0"
+        ],
+        "unconstrained_graph": [
+          "qasper:1905.06906:s11:p0",
+          "qasper:1905.06906:s0:p2",
+          "qasper:1905.06906:s10:p2",
+          "qasper:1905.06906:s4:p0",
+          "qasper:1905.06906:s5:p0"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1905.06906:s11:p0",
+          "qasper:1905.06906:s0:p2",
+          "qasper:1905.06906:s10:p2",
+          "qasper:1905.06906:s4:p0",
+          "qasper:1905.06906:s5:p0"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1905.06906:s11:p0",
+          "qasper:1905.06906:s0:p2",
+          "qasper:1905.06906:s10:p2",
+          "qasper:1905.06906:s4:p0",
+          "qasper:1905.06906:s5:p0"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [],
+        "unconstrained_graph": [],
+        "ontology_constrained_graph": [],
+        "constrained_no_coverage": []
+      },
+      "elapsed_seconds": 23.182610300020315
+    },
+    {
+      "id": "ee31c8a94e07b3207ca28caef3fbaf9a38d94964",
+      "paper": "1909.06762",
+      "query": "What were the evaluation metrics?",
+      "gold": [
+        "qasper:1909.06762:s20:p0",
+        "qasper:1909.06762:s25:p0"
+      ],
+      "conditions": [
+        {
+          "id": "question",
+          "query": "What were the evaluation metrics?"
+        }
+      ],
+      "decomposition_source": "rule_fallback",
+      "pool": [
+        "qasper:1909.06762:s25:p1",
+        "qasper:1909.06762:s25:p0",
+        "qasper:1909.06762:s20:p1",
+        "qasper:1909.06762:s16:p1",
+        "qasper:1909.06762:s20:p2",
+        "qasper:1909.06762:s24:p0",
+        "qasper:1909.06762:s19:p6",
+        "qasper:1909.06762:s21:p1",
+        "qasper:1909.06762:s27:p0",
+        "qasper:1909.06762:s16:p2",
+        "qasper:1909.06762:s8:p0",
+        "qasper:1909.06762:s19:p0",
+        "qasper:1909.06762:s18:p2",
+        "qasper:1909.06762:s13:p1",
+        "qasper:1909.06762:s17:p0",
+        "qasper:1909.06762:s26:p2",
+        "qasper:1909.06762:s0:p2",
+        "qasper:1909.06762:s17:p1",
+        "qasper:1909.06762:s15:p0",
+        "qasper:1909.06762:s7:p2",
+        "qasper:1909.06762:s14:p0",
+        "qasper:1909.06762:s20:p0",
+        "qasper:1909.06762:s16:p0",
+        "qasper:1909.06762:s12:p3",
+        "qasper:1909.06762:s26:p1"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1909.06762:s25:p1",
+          "qasper:1909.06762:s25:p0",
+          "qasper:1909.06762:s18:p2",
+          "qasper:1909.06762:s20:p2",
+          "qasper:1909.06762:s20:p1"
+        ],
+        "selective_reference": [
+          "qasper:1909.06762:s25:p1",
+          "qasper:1909.06762:s25:p0",
+          "qasper:1909.06762:s20:p1",
+          "qasper:1909.06762:s16:p1",
+          "qasper:1909.06762:s20:p2"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1909.06762:s25:p1",
+          "qasper:1909.06762:s25:p0",
+          "qasper:1909.06762:s18:p2",
+          "qasper:1909.06762:s20:p2",
+          "qasper:1909.06762:s20:p1"
+        ],
+        "unconstrained_graph": [
+          "qasper:1909.06762:s25:p1",
+          "qasper:1909.06762:s25:p0",
+          "qasper:1909.06762:s18:p2",
+          "qasper:1909.06762:s20:p2",
+          "qasper:1909.06762:s20:p1"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1909.06762:s25:p1",
+          "qasper:1909.06762:s25:p0",
+          "qasper:1909.06762:s18:p2",
+          "qasper:1909.06762:s20:p2",
+          "qasper:1909.06762:s20:p1"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1909.06762:s25:p1",
+          "qasper:1909.06762:s25:p0",
+          "qasper:1909.06762:s18:p2",
+          "qasper:1909.06762:s20:p2",
+          "qasper:1909.06762:s20:p1"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [],
+        "unconstrained_graph": [],
+        "ontology_constrained_graph": [],
+        "constrained_no_coverage": []
+      },
+      "elapsed_seconds": 22.33438430004753
+    }
+  ]
+}

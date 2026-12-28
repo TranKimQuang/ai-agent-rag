@@ -43,6 +43,17 @@ def make_pdf(text: str) -> bytes:
 
 
 @pytest.mark.anyio
+async def test_experimental_multihop_rejects_missing_or_stale_document(client: httpx.AsyncClient) -> None:
+    response = await client.post("/experiments/multihop/ask", json={"question": "What is BM25?"})
+    assert response.status_code == 409
+    indexed = await client.post("/documents", content=make_pdf("BM25 ranks passages."),
+        headers={"content-type": "application/pdf", "x-filename": "test.pdf"})
+    assert indexed.status_code == 201
+    stale = await client.post("/experiments/multihop/ask", json={"question": "What is BM25?", "document_id": "old-document"})
+    assert stale.status_code == 409
+
+
+@pytest.mark.anyio
 async def test_ingest_and_search_pdf(client: httpx.AsyncClient) -> None:
     pdf = make_pdf("BM25 finds relevant keyword passages in a RAG system.")
     response = await client.post(

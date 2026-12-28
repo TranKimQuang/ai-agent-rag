@@ -1,0 +1,1293 @@
+{
+  "dataset": "evaluation\\qasper_document_scoped_development_v10\\qasper_development.json",
+  "dataset_sha256": "64708249727afe4264dacafd34d315a4d645573b67ff1bb9559fa1c9b9f5815a",
+  "ontology_sha256": "d541e49294581b5ff7898956a9525a8a185019820f35b014dfaf22a7ff540539",
+  "config": {
+    "pool": 25,
+    "top_k": 5,
+    "seeds": 5,
+    "max_hops": 3,
+    "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "decomposition": "llm",
+    "multi_gold_subset": true,
+    "complete_path_sources_required": true,
+    "simple_fallback": "hybrid_cross_encoder",
+    "note": "Development diagnostic; no final or independent evaluation; selective reference native pool 20."
+  },
+  "summary": {
+    "hybrid_cross_encoder": {
+      "questions": 5,
+      "recall@5": 0.29,
+      "mrr@5": 0.38,
+      "ndcg@5": 0.25302335553936695,
+      "full_gold_coverage": 0
+    },
+    "selective_reference": {
+      "questions": 5,
+      "recall@5": 0.38,
+      "mrr@5": 0.64,
+      "ndcg@5": 0.4011939138724171,
+      "full_gold_coverage": 0
+    },
+    "decomposition_no_graph": {
+      "questions": 5,
+      "recall@5": 0.29,
+      "mrr@5": 0.38,
+      "ndcg@5": 0.25302335553936695,
+      "full_gold_coverage": 0
+    },
+    "unconstrained_graph": {
+      "questions": 5,
+      "recall@5": 0.29,
+      "mrr@5": 0.38,
+      "ndcg@5": 0.25302335553936695,
+      "full_gold_coverage": 0
+    },
+    "ontology_constrained_graph": {
+      "questions": 5,
+      "recall@5": 0.29,
+      "mrr@5": 0.38,
+      "ndcg@5": 0.25302335553936695,
+      "full_gold_coverage": 0
+    },
+    "constrained_no_coverage": {
+      "questions": 5,
+      "recall@5": 0.29,
+      "mrr@5": 0.38,
+      "ndcg@5": 0.25302335553936695,
+      "full_gold_coverage": 0
+    }
+  },
+  "multi_condition_summary": {
+    "hybrid_cross_encoder": {
+      "questions": 3,
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 0.4,
+      "ndcg@5": 0.29586977048125435,
+      "full_gold_coverage": 0
+    },
+    "selective_reference": {
+      "questions": 3,
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 0.4,
+      "ndcg@5": 0.3129072250628141,
+      "full_gold_coverage": 0
+    },
+    "decomposition_no_graph": {
+      "questions": 3,
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 0.4,
+      "ndcg@5": 0.29586977048125435,
+      "full_gold_coverage": 0
+    },
+    "unconstrained_graph": {
+      "questions": 3,
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 0.4,
+      "ndcg@5": 0.29586977048125435,
+      "full_gold_coverage": 0
+    },
+    "ontology_constrained_graph": {
+      "questions": 3,
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 0.4,
+      "ndcg@5": 0.29586977048125435,
+      "full_gold_coverage": 0
+    },
+    "constrained_no_coverage": {
+      "questions": 3,
+      "recall@5": 0.3333333333333333,
+      "mrr@5": 0.4,
+      "ndcg@5": 0.29586977048125435,
+      "full_gold_coverage": 0
+    }
+  },
+  "elapsed_seconds": 50.09264490008354,
+  "cases": [
+    {
+      "id": "412aff0b2113b7d61c914edf90b90f2994390088",
+      "paper": "1907.08501",
+      "query": "Do they test performance of their approaches using human judgements?",
+      "gold": [
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s4:p5"
+      ],
+      "conditions": [
+        {
+          "id": "condition_1",
+          "query": "What is the reported method for testing performance of their approaches?"
+        },
+        {
+          "id": "condition_2",
+          "query": "What is the reported use of human judgements in the testing process?"
+        }
+      ],
+      "decomposition_source": "ollama",
+      "decomposition_error": null,
+      "pool": [
+        "qasper:1907.08501:s5:p5",
+        "qasper:1907.08501:s5:p1",
+        "qasper:1907.08501:s6:p0",
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s0:p2",
+        "qasper:1907.08501:s5:p3",
+        "qasper:1907.08501:s0:p1",
+        "qasper:1907.08501:s4:p1",
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s5:p2",
+        "qasper:1907.08501:s4:p0",
+        "qasper:1907.08501:s5:p4",
+        "qasper:1907.08501:s1:p0",
+        "qasper:1907.08501:s0:p4",
+        "qasper:1907.08501:s0:p3",
+        "qasper:1907.08501:s4:p2",
+        "qasper:1907.08501:s5:p7",
+        "qasper:1907.08501:s2:p3",
+        "qasper:1907.08501:s1:p3",
+        "qasper:1907.08501:s1:p2",
+        "qasper:1907.08501:s4:p5",
+        "qasper:1907.08501:s1:p1",
+        "qasper:1907.08501:s3:p0",
+        "qasper:1907.08501:s0:p0",
+        "qasper:1907.08501:s5:p0"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s5:p5",
+          "qasper:1907.08501:s5:p1",
+          "qasper:1907.08501:s5:p3",
+          "qasper:1907.08501:s0:p3"
+        ],
+        "selective_reference": [
+          "qasper:1907.08501:s5:p5",
+          "qasper:1907.08501:s5:p1",
+          "qasper:1907.08501:s6:p0",
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s0:p2"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1907.08501:s6:p0",
+          "qasper:1907.08501:s4:p1",
+          "qasper:1907.08501:s4:p2",
+          "qasper:1907.08501:s1:p1",
+          "qasper:1907.08501:s2:p3"
+        ],
+        "unconstrained_graph": [
+          "qasper:1907.08501:s6:p0",
+          "qasper:1907.08501:s5:p0",
+          "qasper:1907.08501:s0:p3",
+          "qasper:1907.08501:s5:p2",
+          "qasper:1907.08501:s4:p1"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1907.08501:s6:p0",
+          "qasper:1907.08501:s5:p0",
+          "qasper:1907.08501:s0:p3",
+          "qasper:1907.08501:s5:p2",
+          "qasper:1907.08501:s4:p1"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1907.08501:s4:p3",
+          "qasper:1907.08501:s4:p1",
+          "qasper:1907.08501:s1:p1",
+          "qasper:1907.08501:s5:p0",
+          "qasper:1907.08501:s5:p5"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [
+          {
+            "chunk_id": "qasper:1907.08501:s6:p0",
+            "relevance": 2.8287222992606228e-05,
+            "coverage_gain": 0.0013811136862098626,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.00042989207850889223,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s4:p1",
+            "relevance": 1.3308267161394817e-05,
+            "coverage_gain": 3.3169702510801187e-06,
+            "relation_reliability": 0.0,
+            "redundancy": 0.07766990291262135,
+            "score": -0.0038751805076169764,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s4:p2",
+            "relevance": 1.6678867892100318e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.09803921568627451,
+            "score": -0.00489278740697307,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s1:p1",
+            "relevance": 1.4337545082261547e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.1111111111111111,
+            "score": -0.005547669905760312,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s2:p3",
+            "relevance": 1.1286182410879673e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.11278195488721804,
+            "score": -0.005632890344034918,
+            "path": []
+          }
+        ],
+        "unconstrained_graph": [
+          {
+            "chunk_id": "qasper:1907.08501:s6:p0",
+            "relevance": 2.8287222992606228e-05,
+            "coverage_gain": 0.0013811136862098626,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.00042989207850889223,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s5:p0",
+            "relevance": 1.234626029819784e-05,
+            "coverage_gain": 1.1863463068971993e-07,
+            "relation_reliability": 0.55,
+            "redundancy": 0.13043478260869565,
+            "score": 0.04848508690311844,
+            "path": [
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1907.08501:s6:p0",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#paper-entity-document-1907.08501-Metric-f1",
+                "source_chunk_id": "qasper:1907.08501:s6:p0",
+                "reliability": 0.55,
+                "constrained": true
+              },
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1907.08501:s5:p0",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#paper-entity-document-1907.08501-Metric-f1",
+                "source_chunk_id": "qasper:1907.08501:s5:p0",
+                "reliability": 0.55,
+                "constrained": true
+              }
+            ]
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s0:p3",
+            "relevance": 3.104874997949051e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.55,
+            "redundancy": 0.16037735849056603,
+            "score": 0.04699820888796043,
+            "path": [
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1907.08501:s6:p0",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#paper-entity-document-1907.08501-Metric-f1",
+                "source_chunk_id": "qasper:1907.08501:s6:p0",
+                "reliability": 0.55,
+                "constrained": true
+              },
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1907.08501:s0:p3",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#paper-entity-document-1907.08501-Metric-f1",
+                "source_chunk_id": "qasper:1907.08501:s0:p3",
+                "reliability": 0.55,
+                "constrained": true
+              }
+            ]
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s5:p2",
+            "relevance": 1.3592427685451153e-05,
+            "coverage_gain": 2.1081670342167693e-06,
+            "relation_reliability": 0.55,
+            "redundancy": 0.25252525252525254,
+            "score": 0.04238184565907464,
+            "path": [
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1907.08501:s6:p0",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#paper-entity-document-1907.08501-Metric-f1",
+                "source_chunk_id": "qasper:1907.08501:s6:p0",
+                "reliability": 0.55,
+                "constrained": true
+              },
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1907.08501:s5:p2",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#paper-entity-document-1907.08501-Metric-f1",
+                "source_chunk_id": "qasper:1907.08501:s5:p2",
+                "reliability": 0.55,
+                "constrained": true
+              }
+            ]
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s4:p1",
+            "relevance": 1.3308267161394817e-05,
+            "coverage_gain": 1.0901685861736294e-06,
+            "relation_reliability": 0.0,
+            "redundancy": 0.09803921568627451,
+            "score": -0.004894314186799106,
+            "path": []
+          }
+        ],
+        "ontology_constrained_graph": [
+          {
+            "chunk_id": "qasper:1907.08501:s6:p0",
+            "relevance": 2.8287222992606228e-05,
+            "coverage_gain": 0.0013811136862098626,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.00042989207850889223,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s5:p0",
+            "relevance": 1.234626029819784e-05,
+            "coverage_gain": 1.1863463068971993e-07,
+            "relation_reliability": 0.55,
+            "redundancy": 0.13043478260869565,
+            "score": 0.04848508690311844,
+            "path": [
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1907.08501:s6:p0",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#paper-entity-document-1907.08501-Metric-f1",
+                "source_chunk_id": "qasper:1907.08501:s6:p0",
+                "reliability": 0.55,
+                "constrained": true
+              },
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1907.08501:s5:p0",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#paper-entity-document-1907.08501-Metric-f1",
+                "source_chunk_id": "qasper:1907.08501:s5:p0",
+                "reliability": 0.55,
+                "constrained": true
+              }
+            ]
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s0:p3",
+            "relevance": 3.104874997949051e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.55,
+            "redundancy": 0.16037735849056603,
+            "score": 0.04699820888796043,
+            "path": [
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1907.08501:s6:p0",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#paper-entity-document-1907.08501-Metric-f1",
+                "source_chunk_id": "qasper:1907.08501:s6:p0",
+                "reliability": 0.55,
+                "constrained": true
+              },
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1907.08501:s0:p3",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#paper-entity-document-1907.08501-Metric-f1",
+                "source_chunk_id": "qasper:1907.08501:s0:p3",
+                "reliability": 0.55,
+                "constrained": true
+              }
+            ]
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s5:p2",
+            "relevance": 1.3592427685451153e-05,
+            "coverage_gain": 2.1081670342167693e-06,
+            "relation_reliability": 0.55,
+            "redundancy": 0.25252525252525254,
+            "score": 0.04238184565907464,
+            "path": [
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1907.08501:s6:p0",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#paper-entity-document-1907.08501-Metric-f1",
+                "source_chunk_id": "qasper:1907.08501:s6:p0",
+                "reliability": 0.55,
+                "constrained": true
+              },
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1907.08501:s5:p2",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#paper-entity-document-1907.08501-Metric-f1",
+                "source_chunk_id": "qasper:1907.08501:s5:p2",
+                "reliability": 0.55,
+                "constrained": true
+              }
+            ]
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s4:p1",
+            "relevance": 1.3308267161394817e-05,
+            "coverage_gain": 1.0901685861736294e-06,
+            "relation_reliability": 0.0,
+            "redundancy": 0.09803921568627451,
+            "score": -0.004894314186799106,
+            "path": []
+          }
+        ],
+        "constrained_no_coverage": [
+          {
+            "chunk_id": "qasper:1907.08501:s4:p3",
+            "relevance": 4.997115795819547e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 2.748413687700751e-05,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s4:p1",
+            "relevance": 1.3308267161394817e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.06896551724137931,
+            "score": -0.003440956315130198,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s1:p1",
+            "relevance": 1.4337545082261547e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0967741935483871,
+            "score": -0.004830824027624111,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s5:p0",
+            "relevance": 1.234626029819784e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.09803921568627451,
+            "score": -0.004895170341149717,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1907.08501:s5:p5",
+            "relevance": 4.316699475019478e-05,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.11403508771929824,
+            "score": -0.005678012538852305,
+            "path": []
+          }
+        ]
+      },
+      "elapsed_seconds": 31.93829459999688
+    },
+    {
+      "id": "9651fbd887439bf12590244c75e714f15f50f73d",
+      "paper": "1911.06171",
+      "query": "What experimental phenomena are presented?",
+      "gold": [
+        "qasper:1911.06171:s12:p0",
+        "qasper:1911.06171:s12:p1",
+        "qasper:1911.06171:s12:p2",
+        "qasper:1911.06171:s12:p3"
+      ],
+      "conditions": [
+        {
+          "id": "condition_1",
+          "query": "What experimental phenomena are described in the paper?"
+        },
+        {
+          "id": "condition_2",
+          "query": "What experimental phenomena are reported in the paper?"
+        }
+      ],
+      "decomposition_source": "ollama",
+      "decomposition_error": null,
+      "pool": [
+        "qasper:1911.06171:s12:p0",
+        "qasper:1911.06171:s12:p2",
+        "qasper:1911.06171:s0:p3",
+        "qasper:1911.06171:s12:p5",
+        "qasper:1911.06171:s12:p1",
+        "qasper:1911.06171:s12:p4",
+        "qasper:1911.06171:s12:p3",
+        "qasper:1911.06171:s10:p2",
+        "qasper:1911.06171:s13:p0",
+        "qasper:1911.06171:s10:p4",
+        "qasper:1911.06171:s7:p0",
+        "qasper:1911.06171:s11:p0",
+        "qasper:1911.06171:s10:p0",
+        "qasper:1911.06171:s0:p2",
+        "qasper:1911.06171:s0:p0",
+        "qasper:1911.06171:s7:p1",
+        "qasper:1911.06171:s14:p0",
+        "qasper:1911.06171:s2:p2",
+        "qasper:1911.06171:s5:p0",
+        "qasper:1911.06171:s13:p4",
+        "qasper:1911.06171:s10:p1",
+        "qasper:1911.06171:s10:p3",
+        "qasper:1911.06171:s10:p6",
+        "qasper:1911.06171:s9:p0",
+        "qasper:1911.06171:s4:p0"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p3"
+        ],
+        "selective_reference": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s0:p3",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p1"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p1"
+        ],
+        "unconstrained_graph": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p1"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p1"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1911.06171:s12:p0",
+          "qasper:1911.06171:s12:p4",
+          "qasper:1911.06171:s12:p2",
+          "qasper:1911.06171:s12:p5",
+          "qasper:1911.06171:s12:p1"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [
+          {
+            "chunk_id": "qasper:1911.06171:s12:p0",
+            "relevance": 0.8606015323834736,
+            "coverage_gain": 0.6425655416550622,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.6661005053074291,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p4",
+            "relevance": 0.8400235776236701,
+            "coverage_gain": 0.021179339559861454,
+            "relation_reliability": 0.0,
+            "redundancy": 0.09615384615384616,
+            "score": 0.4635590772532847,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p2",
+            "relevance": 0.7449104203441728,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.1282051282051282,
+            "score": 0.4032904747790387,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p5",
+            "relevance": 0.67833418291522,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.112,
+            "score": 0.367483800603371,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p1",
+            "relevance": 0.6145550581263286,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.15,
+            "score": 0.33050528196948076,
+            "path": []
+          }
+        ],
+        "unconstrained_graph": [
+          {
+            "chunk_id": "qasper:1911.06171:s12:p0",
+            "relevance": 0.8606015323834736,
+            "coverage_gain": 0.6425655416550622,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.6661005053074291,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p4",
+            "relevance": 0.8400235776236701,
+            "coverage_gain": 0.021179339559861454,
+            "relation_reliability": 0.0,
+            "redundancy": 0.09615384615384616,
+            "score": 0.4635590772532847,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p2",
+            "relevance": 0.7449104203441728,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.1282051282051282,
+            "score": 0.4032904747790387,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p5",
+            "relevance": 0.67833418291522,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.112,
+            "score": 0.367483800603371,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p1",
+            "relevance": 0.6145550581263286,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.15,
+            "score": 0.33050528196948076,
+            "path": []
+          }
+        ],
+        "ontology_constrained_graph": [
+          {
+            "chunk_id": "qasper:1911.06171:s12:p0",
+            "relevance": 0.8606015323834736,
+            "coverage_gain": 0.6425655416550622,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.6661005053074291,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p4",
+            "relevance": 0.8400235776236701,
+            "coverage_gain": 0.021179339559861454,
+            "relation_reliability": 0.0,
+            "redundancy": 0.09615384615384616,
+            "score": 0.4635590772532847,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p2",
+            "relevance": 0.7449104203441728,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.1282051282051282,
+            "score": 0.4032904747790387,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p5",
+            "relevance": 0.67833418291522,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.112,
+            "score": 0.367483800603371,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p1",
+            "relevance": 0.6145550581263286,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.15,
+            "score": 0.33050528196948076,
+            "path": []
+          }
+        ],
+        "constrained_no_coverage": [
+          {
+            "chunk_id": "qasper:1911.06171:s12:p0",
+            "relevance": 0.8606015323834736,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.47333084281091053,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p4",
+            "relevance": 0.8400235776236701,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.09615384615384616,
+            "score": 0.4572052753853263,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p2",
+            "relevance": 0.7449104203441728,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.1282051282051282,
+            "score": 0.4032904747790387,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p5",
+            "relevance": 0.67833418291522,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.112,
+            "score": 0.367483800603371,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1911.06171:s12:p1",
+            "relevance": 0.6145550581263286,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.15,
+            "score": 0.33050528196948076,
+            "path": []
+          }
+        ]
+      },
+      "elapsed_seconds": 4.939242399996147
+    },
+    {
+      "id": "df8cc1f395486a12db98df805248eb37c087458b",
+      "paper": "1812.06705",
+      "query": "On what datasets is the new model evaluated on?",
+      "gold": [
+        "qasper:1812.06705:s7:p1",
+        "qasper:1812.06705:s7:p2",
+        "qasper:1812.06705:s7:p3",
+        "qasper:1812.06705:s7:p4",
+        "qasper:1812.06705:s7:p5"
+      ],
+      "conditions": [
+        {
+          "id": "question",
+          "query": "On what datasets is the new model evaluated on?"
+        }
+      ],
+      "decomposition_source": "ollama_simple",
+      "decomposition_error": null,
+      "pool": [
+        "qasper:1812.06705:s7:p5",
+        "qasper:1812.06705:s7:p0",
+        "qasper:1812.06705:s7:p2",
+        "qasper:1812.06705:s0:p1",
+        "qasper:1812.06705:s8:p6",
+        "qasper:1812.06705:s10:p0",
+        "qasper:1812.06705:s5:p1",
+        "qasper:1812.06705:s6:p0",
+        "qasper:1812.06705:s0:p3",
+        "qasper:1812.06705:s0:p0",
+        "qasper:1812.06705:s2:p0",
+        "qasper:1812.06705:s4:p3",
+        "qasper:1812.06705:s1:p0",
+        "qasper:1812.06705:s7:p1",
+        "qasper:1812.06705:s7:p3",
+        "qasper:1812.06705:s8:p7",
+        "qasper:1812.06705:s8:p0",
+        "qasper:1812.06705:s4:p2",
+        "qasper:1812.06705:s5:p0",
+        "qasper:1812.06705:s3:p0",
+        "qasper:1812.06705:s4:p1",
+        "qasper:1812.06705:s3:p1",
+        "qasper:1812.06705:s9:p0",
+        "qasper:1812.06705:s3:p3",
+        "qasper:1812.06705:s3:p2"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s6:p0",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s8:p6",
+          "qasper:1812.06705:s7:p5"
+        ],
+        "selective_reference": [
+          "qasper:1812.06705:s7:p5",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s7:p2",
+          "qasper:1812.06705:s0:p1",
+          "qasper:1812.06705:s8:p6"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s6:p0",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s8:p6",
+          "qasper:1812.06705:s7:p5"
+        ],
+        "unconstrained_graph": [
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s6:p0",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s8:p6",
+          "qasper:1812.06705:s7:p5"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s6:p0",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s8:p6",
+          "qasper:1812.06705:s7:p5"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1812.06705:s5:p1",
+          "qasper:1812.06705:s6:p0",
+          "qasper:1812.06705:s7:p0",
+          "qasper:1812.06705:s8:p6",
+          "qasper:1812.06705:s7:p5"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [],
+        "unconstrained_graph": [],
+        "ontology_constrained_graph": [],
+        "constrained_no_coverage": []
+      },
+      "elapsed_seconds": 4.371982999960892
+    },
+    {
+      "id": "2a1e6a69e06da2328fc73016ee057378821e0754",
+      "paper": "1808.09920",
+      "query": "How did they detect entity mentions?",
+      "gold": [
+        "qasper:1808.09920:s3:p0",
+        "qasper:1808.09920:s3:p1",
+        "qasper:1808.09920:s3:p2",
+        "qasper:1808.09920:s3:p3"
+      ],
+      "conditions": [
+        {
+          "id": "question",
+          "query": "How did they detect entity mentions?"
+        }
+      ],
+      "decomposition_source": "ollama_simple",
+      "decomposition_error": null,
+      "pool": [
+        "qasper:1808.09920:s3:p3",
+        "qasper:1808.09920:s1:p0",
+        "qasper:1808.09920:s3:p4",
+        "qasper:1808.09920:s3:p1",
+        "qasper:1808.09920:s8:p7",
+        "qasper:1808.09920:s3:p2",
+        "qasper:1808.09920:s3:p0",
+        "qasper:1808.09920:s5:p3",
+        "qasper:1808.09920:s8:p5",
+        "qasper:1808.09920:s3:p6",
+        "qasper:1808.09920:s2:p0",
+        "qasper:1808.09920:s13:p0",
+        "qasper:1808.09920:s3:p5",
+        "qasper:1808.09920:s8:p3",
+        "qasper:1808.09920:s11:p0",
+        "qasper:1808.09920:s3:p8",
+        "qasper:1808.09920:s10:p0",
+        "qasper:1808.09920:s0:p3",
+        "qasper:1808.09920:s8:p8",
+        "qasper:1808.09920:s5:p7",
+        "qasper:1808.09920:s8:p1",
+        "qasper:1808.09920:s9:p2",
+        "qasper:1808.09920:s5:p0",
+        "qasper:1808.09920:s0:p1",
+        "qasper:1808.09920:s13:p4"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s8:p7",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p6"
+        ],
+        "selective_reference": [
+          "qasper:1808.09920:s3:p3",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p1",
+          "qasper:1808.09920:s8:p7"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s8:p7",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p6"
+        ],
+        "unconstrained_graph": [
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s8:p7",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p6"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s8:p7",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p6"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1808.09920:s3:p4",
+          "qasper:1808.09920:s3:p0",
+          "qasper:1808.09920:s8:p7",
+          "qasper:1808.09920:s1:p0",
+          "qasper:1808.09920:s3:p6"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [],
+        "unconstrained_graph": [],
+        "ontology_constrained_graph": [],
+        "constrained_no_coverage": []
+      },
+      "elapsed_seconds": 3.439418299938552
+    },
+    {
+      "id": "90bc60320584ebba11af980ed92a309f0c1b5507",
+      "paper": "1910.10408",
+      "query": "How do they enrich the positional embedding with length information",
+      "gold": [
+        "qasper:1910.10408:s6:p0",
+        "qasper:1910.10408:s6:p1",
+        "qasper:1910.10408:s6:p2",
+        "qasper:1910.10408:s6:p3"
+      ],
+      "conditions": [
+        {
+          "id": "condition_1",
+          "query": "What is the reported method for incorporating sequence length into positional embeddings?"
+        },
+        {
+          "id": "condition_2",
+          "query": "What is the reported technique for adding length information to positional embeddings?"
+        }
+      ],
+      "decomposition_source": "ollama",
+      "decomposition_error": null,
+      "pool": [
+        "qasper:1910.10408:s3:p0",
+        "qasper:1910.10408:s16:p1",
+        "qasper:1910.10408:s1:p0",
+        "qasper:1910.10408:s4:p0",
+        "qasper:1910.10408:s6:p0",
+        "qasper:1910.10408:s7:p0",
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s5:p0",
+        "qasper:1910.10408:s14:p5",
+        "qasper:1910.10408:s0:p1",
+        "qasper:1910.10408:s14:p4",
+        "qasper:1910.10408:s17:p0",
+        "qasper:1910.10408:s13:p0",
+        "qasper:1910.10408:s13:p3",
+        "qasper:1910.10408:s6:p3",
+        "qasper:1910.10408:s14:p3",
+        "qasper:1910.10408:s14:p0",
+        "qasper:1910.10408:s10:p1",
+        "qasper:1910.10408:s13:p2",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s2:p0",
+        "qasper:1910.10408:s6:p2",
+        "qasper:1910.10408:s8:p0",
+        "qasper:1910.10408:s6:p1"
+      ],
+      "rankings": {
+        "hybrid_cross_encoder": [
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ],
+        "selective_reference": [
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s16:p1",
+          "qasper:1910.10408:s1:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ],
+        "decomposition_no_graph": [
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ],
+        "unconstrained_graph": [
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ],
+        "ontology_constrained_graph": [
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ],
+        "constrained_no_coverage": [
+          "qasper:1910.10408:s0:p3",
+          "qasper:1910.10408:s3:p0",
+          "qasper:1910.10408:s2:p0",
+          "qasper:1910.10408:s4:p0",
+          "qasper:1910.10408:s6:p0"
+        ]
+      },
+      "selected": {
+        "decomposition_no_graph": [
+          {
+            "chunk_id": "qasper:1910.10408:s3:p0",
+            "relevance": 0.8609595041210153,
+            "coverage_gain": 0.7620981681546288,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.7021571777129471,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s0:p3",
+            "relevance": 0.8843635152068033,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.21311475409836064,
+            "score": 0.47574419565882387,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s2:p0",
+            "relevance": 0.7333742789169319,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.171875,
+            "score": 0.39476210340431256,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s4:p0",
+            "relevance": 0.34329602706763734,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.2826086956521739,
+            "score": 0.17468238010459186,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s6:p0",
+            "relevance": 0.2779094503421122,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.23809523809523808,
+            "score": 0.1409454357833998,
+            "path": []
+          }
+        ],
+        "unconstrained_graph": [
+          {
+            "chunk_id": "qasper:1910.10408:s3:p0",
+            "relevance": 0.8609595041210153,
+            "coverage_gain": 0.7620981681546288,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.7021571777129471,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s0:p3",
+            "relevance": 0.8843635152068033,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.55,
+            "redundancy": 0.21311475409836064,
+            "score": 0.5307441956588239,
+            "path": [
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1910.10408:s3:p0",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#TextSummarization",
+                "source_chunk_id": "qasper:1910.10408:s3:p0",
+                "reliability": 0.55,
+                "constrained": true
+              },
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1910.10408:s0:p3",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#TextSummarization",
+                "source_chunk_id": "qasper:1910.10408:s0:p3",
+                "reliability": 0.55,
+                "constrained": true
+              }
+            ]
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s2:p0",
+            "relevance": 0.7333742789169319,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.171875,
+            "score": 0.39476210340431256,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s4:p0",
+            "relevance": 0.34329602706763734,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.2826086956521739,
+            "score": 0.17468238010459186,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s6:p0",
+            "relevance": 0.2779094503421122,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.23809523809523808,
+            "score": 0.1409454357833998,
+            "path": []
+          }
+        ],
+        "ontology_constrained_graph": [
+          {
+            "chunk_id": "qasper:1910.10408:s3:p0",
+            "relevance": 0.8609595041210153,
+            "coverage_gain": 0.7620981681546288,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.7021571777129471,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s0:p3",
+            "relevance": 0.8843635152068033,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.55,
+            "redundancy": 0.21311475409836064,
+            "score": 0.5307441956588239,
+            "path": [
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1910.10408:s3:p0",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#TextSummarization",
+                "source_chunk_id": "qasper:1910.10408:s3:p0",
+                "reliability": 0.55,
+                "constrained": true
+              },
+              {
+                "subject": "https://example.org/document-qa#chunk-qasper:1910.10408:s0:p3",
+                "predicate": "https://example.org/document-qa#mentionsConcept",
+                "object": "https://example.org/document-qa#TextSummarization",
+                "source_chunk_id": "qasper:1910.10408:s0:p3",
+                "reliability": 0.55,
+                "constrained": true
+              }
+            ]
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s2:p0",
+            "relevance": 0.7333742789169319,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.171875,
+            "score": 0.39476210340431256,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s4:p0",
+            "relevance": 0.34329602706763734,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.2826086956521739,
+            "score": 0.17468238010459186,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s6:p0",
+            "relevance": 0.2779094503421122,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.23809523809523808,
+            "score": 0.1409454357833998,
+            "path": []
+          }
+        ],
+        "constrained_no_coverage": [
+          {
+            "chunk_id": "qasper:1910.10408:s0:p3",
+            "relevance": 0.8843635152068033,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.0,
+            "score": 0.4863999333637419,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s3:p0",
+            "relevance": 0.8609595041210153,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.21311475409836064,
+            "score": 0.46287198956164044,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s2:p0",
+            "relevance": 0.7333742789169319,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.171875,
+            "score": 0.39476210340431256,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s4:p0",
+            "relevance": 0.34329602706763734,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.2826086956521739,
+            "score": 0.17468238010459186,
+            "path": []
+          },
+          {
+            "chunk_id": "qasper:1910.10408:s6:p0",
+            "relevance": 0.2779094503421122,
+            "coverage_gain": 0.0,
+            "relation_reliability": 0.0,
+            "redundancy": 0.23809523809523808,
+            "score": 0.1409454357833998,
+            "path": []
+          }
+        ]
+      },
+      "elapsed_seconds": 5.40075050003361
+    }
+  ]
+}

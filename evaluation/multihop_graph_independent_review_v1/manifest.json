@@ -1,0 +1,14 @@
+{
+  "dataset_sha256": "19a0309dd6cab3aa2cbc8fb4974dd9b2c316a12f3eaa85546b4519efb20061b6",
+  "review_csv_sha256": "cb41e0fb1ecdb5a0990e5b1af43d961813bdf018335a87fee969cf3fdbd5dab7",
+  "paper_count": 55,
+  "question_count": 55,
+  "counts": {
+    "table": 7,
+    "multihop": 28,
+    "simple": 10,
+    "unanswerable": 10
+  },
+  "prior_paper_overlap": 0,
+  "status": "candidate selection frozen; evaluation blocked pending independent review"
+}

@@ -1,0 +1,95 @@
+{
+  "questions": 74,
+  "calibration_questions": 37,
+  "calibration_papers": 31,
+  "metrics": {
+    "base_minilm": {
+      "recall@5": 0.6441441441441441,
+      "mrr@5": 0.3995495495495496,
+      "ndcg@5": 0.4517312609140297,
+      "hit@1": 16
+    },
+    "fine_tuned_minilm": {
+      "recall@5": 0.6268018018018018,
+      "mrr@5": 0.47792792792792793,
+      "ndcg@5": 0.5003302040159651,
+      "hit@1": 26
+    },
+    "ltr_text": {
+      "recall@5": 0.3461711711711712,
+      "mrr@5": 0.22995495495495497,
+      "ndcg@5": 0.237230075050166,
+      "hit@1": 10
+    },
+    "ltr_text_ontology": {
+      "recall@5": 0.28265765765765766,
+      "mrr@5": 0.19594594594594594,
+      "ndcg@5": 0.20000381275999968,
+      "hit@1": 8
+    }
+  },
+  "paired_recall": {
+    "ltr_text_minus_fine_tuned_minilm": {
+      "mean_difference": -0.28063063063063065,
+      "ci95": [
+        -0.40714285714285714,
+        -0.159375
+      ],
+      "paper_clusters": 20
+    },
+    "ltr_text_ontology_minus_ltr_text": {
+      "mean_difference": -0.06351351351351352,
+      "ci95": [
+        -0.11643835616438356,
+        -0.01948051948051948
+      ],
+      "paper_clusters": 20
+    },
+    "ltr_text_ontology_minus_fine_tuned_minilm": {
+      "mean_difference": -0.3441441441441441,
+      "ci95": [
+        -0.4888888888888889,
+        -0.20394736842105263
+      ],
+      "paper_clusters": 20
+    },
+    "ltr_text_ontology_minus_base_minilm": {
+      "mean_difference": -0.3614864864864865,
+      "ci95": [
+        -0.5266203703703703,
+        -0.18640350877192982
+      ],
+      "paper_clusters": 20
+    }
+  },
+  "learned_weights": {
+    "text": {
+      "questions": 34,
+      "pairs": 129,
+      "coefficients": {
+        "base_ce": 0.870482196702959,
+        "tuned_ce": 2.8538526865247094,
+        "hybrid_rank": -3.1414915002537103,
+        "lexical_overlap": -1.5053067263964262
+      }
+    },
+    "text_ontology": {
+      "questions": 34,
+      "pairs": 129,
+      "coefficients": {
+        "base_ce": 0.6055114490858972,
+        "tuned_ce": 2.9809582480496557,
+        "hybrid_rank": -3.0252966741386773,
+        "lexical_overlap": -1.7245982564901097,
+        "ontology_score": -0.31319296531742846,
+        "relation_score": -0.6300069899601061,
+        "result_context": -0.4544873444127093,
+        "exact_concept_overlap": 0.6847330296317595,
+        "requested_type_match": 1.5765630594673747,
+        "result_path": 0.3707252745078641
+      }
+    }
+  },
+  "features_total_mean_seconds_per_question": 0.3696581202722784,
+  "note": "Development-only ablation with identical pools and frozen model. Ontology paths are heuristic features, not verified claims."
+}

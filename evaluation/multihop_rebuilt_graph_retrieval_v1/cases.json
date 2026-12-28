@@ -1,0 +1,2475 @@
+[
+  {
+    "id": "bdc6664cec2b94b0b3769bc70a60914795f39574",
+    "query": "How do they measure performance?",
+    "paper": "1907.08501",
+    "gold": [
+      "qasper:1907.08501:s4:p5"
+    ],
+    "pool": [
+      "qasper:1907.08501:s0:p2",
+      "qasper:1907.08501:s4:p0",
+      "qasper:1907.08501:s1:p1",
+      "qasper:1907.08501:s4:p4",
+      "qasper:1907.08501:s1:p2",
+      "qasper:1907.08501:s5:p0",
+      "qasper:1907.08501:s0:p3",
+      "qasper:1907.08501:s4:p5",
+      "qasper:1907.08501:s4:p1",
+      "qasper:1907.08501:s3:p0",
+      "qasper:1907.08501:s5:p5",
+      "qasper:1907.08501:s5:p1",
+      "qasper:1907.08501:s4:p3",
+      "qasper:1907.08501:s5:p4",
+      "qasper:1907.08501:s1:p4",
+      "qasper:1907.08501:s6:p1",
+      "qasper:1907.08501:s5:p7",
+      "qasper:1907.08501:s5:p6",
+      "qasper:1907.08501:s5:p2",
+      "qasper:1907.08501:s2:p2",
+      "qasper:1907.08501:s0:p4",
+      "qasper:1907.08501:s2:p1",
+      "qasper:1907.08501:s6:p0",
+      "qasper:1907.08501:s0:p5",
+      "qasper:1907.08501:s2:p0"
+    ],
+    "expanded_pool": [
+      "qasper:1907.08501:s0:p2",
+      "qasper:1907.08501:s4:p0",
+      "qasper:1907.08501:s1:p1",
+      "qasper:1907.08501:s4:p4",
+      "qasper:1907.08501:s1:p2",
+      "qasper:1907.08501:s5:p0",
+      "qasper:1907.08501:s0:p3",
+      "qasper:1907.08501:s4:p5",
+      "qasper:1907.08501:s4:p1",
+      "qasper:1907.08501:s3:p0",
+      "qasper:1907.08501:s5:p5",
+      "qasper:1907.08501:s5:p1",
+      "qasper:1907.08501:s4:p3",
+      "qasper:1907.08501:s5:p4",
+      "qasper:1907.08501:s1:p4",
+      "qasper:1907.08501:s6:p1",
+      "qasper:1907.08501:s5:p7",
+      "qasper:1907.08501:s5:p6",
+      "qasper:1907.08501:s5:p2",
+      "qasper:1907.08501:s2:p2",
+      "qasper:1907.08501:s0:p4",
+      "qasper:1907.08501:s2:p1",
+      "qasper:1907.08501:s6:p0",
+      "qasper:1907.08501:s0:p5",
+      "qasper:1907.08501:s2:p0"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1907.08501:s0:p2",
+        "qasper:1907.08501:s4:p0",
+        "qasper:1907.08501:s1:p1",
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s1:p2"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s0:p3",
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s5:p0",
+        "qasper:1907.08501:s6:p0"
+      ],
+      "selective_reference": [
+        "qasper:1907.08501:s0:p2",
+        "qasper:1907.08501:s4:p0",
+        "qasper:1907.08501:s1:p1",
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s1:p2"
+      ],
+      "absolute_same_pool": [
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s0:p3",
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s5:p0",
+        "qasper:1907.08501:s6:p0"
+      ],
+      "combined_same_pool": [
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s0:p3",
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s5:p0",
+        "qasper:1907.08501:s6:p0"
+      ],
+      "combined_candidate": [
+        "qasper:1907.08501:s4:p4",
+        "qasper:1907.08501:s0:p3",
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s5:p0",
+        "qasper:1907.08501:s6:p0"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "9653c89a93ac5c717a0a26cf80e9aa98a5ccf910",
+    "query": "Which four QA systems do they use?",
+    "paper": "1907.08501",
+    "gold": [
+      "qasper:1907.08501:s4:p2"
+    ],
+    "pool": [
+      "qasper:1907.08501:s1:p3",
+      "qasper:1907.08501:s3:p0",
+      "qasper:1907.08501:s0:p2",
+      "qasper:1907.08501:s1:p4",
+      "qasper:1907.08501:s1:p2",
+      "qasper:1907.08501:s4:p0",
+      "qasper:1907.08501:s6:p0",
+      "qasper:1907.08501:s0:p4",
+      "qasper:1907.08501:s4:p2",
+      "qasper:1907.08501:s4:p3",
+      "qasper:1907.08501:s1:p0",
+      "qasper:1907.08501:s5:p0",
+      "qasper:1907.08501:s4:p5",
+      "qasper:1907.08501:s5:p5",
+      "qasper:1907.08501:s0:p1",
+      "qasper:1907.08501:s5:p6",
+      "qasper:1907.08501:s4:p4",
+      "qasper:1907.08501:s5:p7",
+      "qasper:1907.08501:s6:p1",
+      "qasper:1907.08501:s1:p1",
+      "qasper:1907.08501:s0:p0",
+      "qasper:1907.08501:s0:p5",
+      "qasper:1907.08501:s5:p2",
+      "qasper:1907.08501:s5:p3",
+      "qasper:1907.08501:s2:p0"
+    ],
+    "expanded_pool": [
+      "qasper:1907.08501:s1:p3",
+      "qasper:1907.08501:s3:p0",
+      "qasper:1907.08501:s0:p2",
+      "qasper:1907.08501:s1:p4",
+      "qasper:1907.08501:s1:p2",
+      "qasper:1907.08501:s4:p0",
+      "qasper:1907.08501:s6:p0",
+      "qasper:1907.08501:s0:p4",
+      "qasper:1907.08501:s4:p2",
+      "qasper:1907.08501:s4:p3",
+      "qasper:1907.08501:s1:p0",
+      "qasper:1907.08501:s5:p0",
+      "qasper:1907.08501:s4:p5",
+      "qasper:1907.08501:s5:p5",
+      "qasper:1907.08501:s0:p1",
+      "qasper:1907.08501:s5:p6",
+      "qasper:1907.08501:s4:p4",
+      "qasper:1907.08501:s5:p7",
+      "qasper:1907.08501:s6:p1",
+      "qasper:1907.08501:s1:p1",
+      "qasper:1907.08501:s0:p0",
+      "qasper:1907.08501:s0:p5",
+      "qasper:1907.08501:s5:p2",
+      "qasper:1907.08501:s5:p3",
+      "qasper:1907.08501:s2:p0"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1907.08501:s1:p3",
+        "qasper:1907.08501:s3:p0",
+        "qasper:1907.08501:s0:p2",
+        "qasper:1907.08501:s1:p4",
+        "qasper:1907.08501:s1:p2"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1907.08501:s3:p0",
+        "qasper:1907.08501:s1:p3",
+        "qasper:1907.08501:s4:p2",
+        "qasper:1907.08501:s6:p0",
+        "qasper:1907.08501:s1:p4"
+      ],
+      "selective_reference": [
+        "qasper:1907.08501:s1:p3",
+        "qasper:1907.08501:s3:p0",
+        "qasper:1907.08501:s0:p2",
+        "qasper:1907.08501:s1:p4",
+        "qasper:1907.08501:s1:p2"
+      ],
+      "absolute_same_pool": [
+        "qasper:1907.08501:s3:p0",
+        "qasper:1907.08501:s1:p3",
+        "qasper:1907.08501:s4:p2",
+        "qasper:1907.08501:s6:p0",
+        "qasper:1907.08501:s1:p4"
+      ],
+      "combined_same_pool": [
+        "qasper:1907.08501:s3:p0",
+        "qasper:1907.08501:s1:p3",
+        "qasper:1907.08501:s4:p2",
+        "qasper:1907.08501:s6:p0",
+        "qasper:1907.08501:s1:p4"
+      ],
+      "combined_candidate": [
+        "qasper:1907.08501:s3:p0",
+        "qasper:1907.08501:s1:p3",
+        "qasper:1907.08501:s4:p2",
+        "qasper:1907.08501:s6:p0",
+        "qasper:1907.08501:s1:p4"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "412aff0b2113b7d61c914edf90b90f2994390088",
+    "query": "Do they test performance of their approaches using human judgements?",
+    "paper": "1907.08501",
+    "gold": [
+      "qasper:1907.08501:s4:p4",
+      "qasper:1907.08501:s4:p5"
+    ],
+    "pool": [
+      "qasper:1907.08501:s5:p5",
+      "qasper:1907.08501:s5:p1",
+      "qasper:1907.08501:s6:p0",
+      "qasper:1907.08501:s4:p3",
+      "qasper:1907.08501:s0:p2",
+      "qasper:1907.08501:s5:p3",
+      "qasper:1907.08501:s0:p1",
+      "qasper:1907.08501:s4:p1",
+      "qasper:1907.08501:s4:p4",
+      "qasper:1907.08501:s5:p2",
+      "qasper:1907.08501:s4:p0",
+      "qasper:1907.08501:s5:p4",
+      "qasper:1907.08501:s1:p0",
+      "qasper:1907.08501:s0:p4",
+      "qasper:1907.08501:s0:p3",
+      "qasper:1907.08501:s4:p2",
+      "qasper:1907.08501:s5:p7",
+      "qasper:1907.08501:s2:p3",
+      "qasper:1907.08501:s1:p3",
+      "qasper:1907.08501:s1:p2",
+      "qasper:1907.08501:s4:p5",
+      "qasper:1907.08501:s1:p1",
+      "qasper:1907.08501:s3:p0",
+      "qasper:1907.08501:s0:p0",
+      "qasper:1907.08501:s5:p0"
+    ],
+    "expanded_pool": [
+      "qasper:1907.08501:s5:p5",
+      "qasper:1907.08501:s5:p1",
+      "qasper:1907.08501:s6:p0",
+      "qasper:1907.08501:s4:p3",
+      "qasper:1907.08501:s0:p2",
+      "qasper:1907.08501:s5:p3",
+      "qasper:1907.08501:s0:p1",
+      "qasper:1907.08501:s4:p1",
+      "qasper:1907.08501:s4:p4",
+      "qasper:1907.08501:s5:p2",
+      "qasper:1907.08501:s4:p0",
+      "qasper:1907.08501:s5:p4",
+      "qasper:1907.08501:s1:p0",
+      "qasper:1907.08501:s0:p4",
+      "qasper:1907.08501:s0:p3",
+      "qasper:1907.08501:s4:p2",
+      "qasper:1907.08501:s5:p7",
+      "qasper:1907.08501:s2:p3",
+      "qasper:1907.08501:s1:p3",
+      "qasper:1907.08501:s1:p2",
+      "qasper:1907.08501:s4:p5",
+      "qasper:1907.08501:s1:p1",
+      "qasper:1907.08501:s3:p0",
+      "qasper:1907.08501:s0:p0",
+      "qasper:1907.08501:s5:p0"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1907.08501:s5:p5",
+        "qasper:1907.08501:s5:p1",
+        "qasper:1907.08501:s6:p0",
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s0:p2"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s5:p5",
+        "qasper:1907.08501:s5:p1",
+        "qasper:1907.08501:s5:p3",
+        "qasper:1907.08501:s0:p3"
+      ],
+      "selective_reference": [
+        "qasper:1907.08501:s5:p5",
+        "qasper:1907.08501:s5:p1",
+        "qasper:1907.08501:s6:p0",
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s0:p2"
+      ],
+      "absolute_same_pool": [
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s5:p5",
+        "qasper:1907.08501:s5:p1",
+        "qasper:1907.08501:s5:p3",
+        "qasper:1907.08501:s0:p3"
+      ],
+      "combined_same_pool": [
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s5:p5",
+        "qasper:1907.08501:s5:p1",
+        "qasper:1907.08501:s5:p3",
+        "qasper:1907.08501:s0:p3"
+      ],
+      "combined_candidate": [
+        "qasper:1907.08501:s4:p3",
+        "qasper:1907.08501:s5:p5",
+        "qasper:1907.08501:s5:p1",
+        "qasper:1907.08501:s5:p3",
+        "qasper:1907.08501:s0:p3"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "22c36082b00f677e054f0f0395ed685808965a02",
+    "query": "Do they conduct any human evaluation?",
+    "paper": "1910.10408",
+    "gold": [
+      "qasper:1910.10408:s0:p4"
+    ],
+    "pool": [
+      "qasper:1910.10408:s15:p0",
+      "qasper:1910.10408:s15:p1",
+      "qasper:1910.10408:s11:p1",
+      "qasper:1910.10408:s0:p1",
+      "qasper:1910.10408:s11:p0",
+      "qasper:1910.10408:s12:p0",
+      "qasper:1910.10408:s9:p2",
+      "qasper:1910.10408:s17:p0",
+      "qasper:1910.10408:s8:p0",
+      "qasper:1910.10408:s9:p1",
+      "qasper:1910.10408:s13:p0",
+      "qasper:1910.10408:s14:p1",
+      "qasper:1910.10408:s9:p0",
+      "qasper:1910.10408:s10:p1",
+      "qasper:1910.10408:s13:p1",
+      "qasper:1910.10408:s16:p1",
+      "qasper:1910.10408:s2:p0",
+      "qasper:1910.10408:s16:p0",
+      "qasper:1910.10408:s0:p4",
+      "qasper:1910.10408:s0:p3",
+      "qasper:1910.10408:s5:p0",
+      "qasper:1910.10408:s14:p5",
+      "qasper:1910.10408:s16:p2",
+      "qasper:1910.10408:s4:p0",
+      "qasper:1910.10408:s0:p0"
+    ],
+    "expanded_pool": [
+      "qasper:1910.10408:s15:p0",
+      "qasper:1910.10408:s15:p1",
+      "qasper:1910.10408:s11:p1",
+      "qasper:1910.10408:s0:p1",
+      "qasper:1910.10408:s11:p0",
+      "qasper:1910.10408:s12:p0",
+      "qasper:1910.10408:s9:p2",
+      "qasper:1910.10408:s17:p0",
+      "qasper:1910.10408:s8:p0",
+      "qasper:1910.10408:s9:p1",
+      "qasper:1910.10408:s13:p0",
+      "qasper:1910.10408:s14:p1",
+      "qasper:1910.10408:s9:p0",
+      "qasper:1910.10408:s10:p1",
+      "qasper:1910.10408:s13:p1",
+      "qasper:1910.10408:s16:p1",
+      "qasper:1910.10408:s2:p0",
+      "qasper:1910.10408:s16:p0",
+      "qasper:1910.10408:s0:p4",
+      "qasper:1910.10408:s0:p3",
+      "qasper:1910.10408:s5:p0",
+      "qasper:1910.10408:s14:p5",
+      "qasper:1910.10408:s16:p2",
+      "qasper:1910.10408:s4:p0",
+      "qasper:1910.10408:s0:p0"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s15:p1",
+        "qasper:1910.10408:s11:p1",
+        "qasper:1910.10408:s0:p1",
+        "qasper:1910.10408:s11:p0"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s15:p1",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s11:p1",
+        "qasper:1910.10408:s11:p0"
+      ],
+      "selective_reference": [
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s15:p1",
+        "qasper:1910.10408:s11:p1",
+        "qasper:1910.10408:s0:p1",
+        "qasper:1910.10408:s11:p0"
+      ],
+      "absolute_same_pool": [
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s15:p1",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s11:p1",
+        "qasper:1910.10408:s11:p0"
+      ],
+      "combined_same_pool": [
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s15:p1",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s11:p1",
+        "qasper:1910.10408:s11:p0"
+      ],
+      "combined_candidate": [
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s15:p1",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s11:p1",
+        "qasper:1910.10408:s11:p0"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "85a7dbf6c2e21bfb7a3a938381890ac0ec2a19e0",
+    "query": "What dataset do they use for experiments?",
+    "paper": "1910.10408",
+    "gold": [
+      "qasper:1910.10408:s9:p0"
+    ],
+    "pool": [
+      "qasper:1910.10408:s12:p0",
+      "qasper:1910.10408:s11:p0",
+      "qasper:1910.10408:s9:p2",
+      "qasper:1910.10408:s9:p0",
+      "qasper:1910.10408:s9:p1",
+      "qasper:1910.10408:s11:p1",
+      "qasper:1910.10408:s0:p1",
+      "qasper:1910.10408:s8:p0",
+      "qasper:1910.10408:s16:p0",
+      "qasper:1910.10408:s15:p0",
+      "qasper:1910.10408:s10:p0",
+      "qasper:1910.10408:s10:p1",
+      "qasper:1910.10408:s7:p0",
+      "qasper:1910.10408:s14:p5",
+      "qasper:1910.10408:s13:p0",
+      "qasper:1910.10408:s13:p1",
+      "qasper:1910.10408:s16:p2",
+      "qasper:1910.10408:s17:p0",
+      "qasper:1910.10408:s0:p4",
+      "qasper:1910.10408:s16:p1",
+      "qasper:1910.10408:s4:p0",
+      "qasper:1910.10408:s15:p1",
+      "qasper:1910.10408:s0:p2",
+      "qasper:1910.10408:s14:p0",
+      "qasper:1910.10408:s0:p3"
+    ],
+    "expanded_pool": [
+      "qasper:1910.10408:s12:p0",
+      "qasper:1910.10408:s11:p0",
+      "qasper:1910.10408:s9:p2",
+      "qasper:1910.10408:s9:p0",
+      "qasper:1910.10408:s9:p1",
+      "qasper:1910.10408:s11:p1",
+      "qasper:1910.10408:s0:p1",
+      "qasper:1910.10408:s8:p0",
+      "qasper:1910.10408:s16:p0",
+      "qasper:1910.10408:s15:p0",
+      "qasper:1910.10408:s10:p0",
+      "qasper:1910.10408:s10:p1",
+      "qasper:1910.10408:s7:p0",
+      "qasper:1910.10408:s14:p5",
+      "qasper:1910.10408:s13:p0",
+      "qasper:1910.10408:s13:p1",
+      "qasper:1910.10408:s16:p2",
+      "qasper:1910.10408:s17:p0",
+      "qasper:1910.10408:s0:p4",
+      "qasper:1910.10408:s16:p1",
+      "qasper:1910.10408:s4:p0",
+      "qasper:1910.10408:s15:p1",
+      "qasper:1910.10408:s0:p2",
+      "qasper:1910.10408:s14:p0",
+      "qasper:1910.10408:s0:p3"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1910.10408:s12:p0",
+        "qasper:1910.10408:s11:p0",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s9:p1"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s12:p0",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s9:p1",
+        "qasper:1910.10408:s10:p1"
+      ],
+      "selective_reference": [
+        "qasper:1910.10408:s12:p0",
+        "qasper:1910.10408:s11:p0",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s9:p1"
+      ],
+      "absolute_same_pool": [
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s12:p0",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s9:p1",
+        "qasper:1910.10408:s10:p1"
+      ],
+      "combined_same_pool": [
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s12:p0",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s9:p1",
+        "qasper:1910.10408:s10:p1"
+      ],
+      "combined_candidate": [
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s12:p0",
+        "qasper:1910.10408:s9:p2",
+        "qasper:1910.10408:s9:p1",
+        "qasper:1910.10408:s10:p1"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "90bc60320584ebba11af980ed92a309f0c1b5507",
+    "query": "How do they enrich the positional embedding with length information",
+    "paper": "1910.10408",
+    "gold": [
+      "qasper:1910.10408:s6:p0",
+      "qasper:1910.10408:s6:p1",
+      "qasper:1910.10408:s6:p2",
+      "qasper:1910.10408:s6:p3"
+    ],
+    "pool": [
+      "qasper:1910.10408:s3:p0",
+      "qasper:1910.10408:s16:p1",
+      "qasper:1910.10408:s1:p0",
+      "qasper:1910.10408:s4:p0",
+      "qasper:1910.10408:s6:p0",
+      "qasper:1910.10408:s7:p0",
+      "qasper:1910.10408:s0:p3",
+      "qasper:1910.10408:s5:p0",
+      "qasper:1910.10408:s14:p5",
+      "qasper:1910.10408:s0:p1",
+      "qasper:1910.10408:s14:p4",
+      "qasper:1910.10408:s17:p0",
+      "qasper:1910.10408:s13:p0",
+      "qasper:1910.10408:s13:p3",
+      "qasper:1910.10408:s6:p3",
+      "qasper:1910.10408:s14:p3",
+      "qasper:1910.10408:s14:p0",
+      "qasper:1910.10408:s10:p1",
+      "qasper:1910.10408:s13:p2",
+      "qasper:1910.10408:s0:p4",
+      "qasper:1910.10408:s0:p2",
+      "qasper:1910.10408:s2:p0",
+      "qasper:1910.10408:s6:p2",
+      "qasper:1910.10408:s8:p0",
+      "qasper:1910.10408:s6:p1"
+    ],
+    "expanded_pool": [
+      "qasper:1910.10408:s3:p0",
+      "qasper:1910.10408:s16:p1",
+      "qasper:1910.10408:s1:p0",
+      "qasper:1910.10408:s4:p0",
+      "qasper:1910.10408:s6:p0",
+      "qasper:1910.10408:s7:p0",
+      "qasper:1910.10408:s0:p3",
+      "qasper:1910.10408:s5:p0",
+      "qasper:1910.10408:s14:p5",
+      "qasper:1910.10408:s0:p1",
+      "qasper:1910.10408:s14:p4",
+      "qasper:1910.10408:s17:p0",
+      "qasper:1910.10408:s13:p0",
+      "qasper:1910.10408:s13:p3",
+      "qasper:1910.10408:s6:p3",
+      "qasper:1910.10408:s14:p3",
+      "qasper:1910.10408:s14:p0",
+      "qasper:1910.10408:s10:p1",
+      "qasper:1910.10408:s13:p2",
+      "qasper:1910.10408:s0:p4",
+      "qasper:1910.10408:s0:p2",
+      "qasper:1910.10408:s2:p0",
+      "qasper:1910.10408:s6:p2",
+      "qasper:1910.10408:s8:p0",
+      "qasper:1910.10408:s6:p1"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1910.10408:s3:p0",
+        "qasper:1910.10408:s16:p1",
+        "qasper:1910.10408:s1:p0",
+        "qasper:1910.10408:s4:p0",
+        "qasper:1910.10408:s6:p0"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s3:p0",
+        "qasper:1910.10408:s2:p0",
+        "qasper:1910.10408:s4:p0",
+        "qasper:1910.10408:s6:p0"
+      ],
+      "selective_reference": [
+        "qasper:1910.10408:s3:p0",
+        "qasper:1910.10408:s16:p1",
+        "qasper:1910.10408:s1:p0",
+        "qasper:1910.10408:s4:p0",
+        "qasper:1910.10408:s6:p0"
+      ],
+      "absolute_same_pool": [
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s3:p0",
+        "qasper:1910.10408:s2:p0",
+        "qasper:1910.10408:s4:p0",
+        "qasper:1910.10408:s6:p0"
+      ],
+      "combined_same_pool": [
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s3:p0",
+        "qasper:1910.10408:s2:p0",
+        "qasper:1910.10408:s4:p0",
+        "qasper:1910.10408:s6:p0"
+      ],
+      "combined_candidate": [
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s3:p0",
+        "qasper:1910.10408:s2:p0",
+        "qasper:1910.10408:s4:p0",
+        "qasper:1910.10408:s6:p0"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "f52b2ca49d98a37a6949288ec5f281a3217e5ae8",
+    "query": "How do they condition the output to a given target-source class?",
+    "paper": "1910.10408",
+    "gold": [
+      "qasper:1910.10408:s5:p0"
+    ],
+    "pool": [
+      "qasper:1910.10408:s14:p4",
+      "qasper:1910.10408:s0:p3",
+      "qasper:1910.10408:s5:p0",
+      "qasper:1910.10408:s10:p1",
+      "qasper:1910.10408:s6:p3",
+      "qasper:1910.10408:s15:p0",
+      "qasper:1910.10408:s16:p1",
+      "qasper:1910.10408:s0:p1",
+      "qasper:1910.10408:s0:p4",
+      "qasper:1910.10408:s9:p2",
+      "qasper:1910.10408:s7:p0",
+      "qasper:1910.10408:s14:p0",
+      "qasper:1910.10408:s12:p0",
+      "qasper:1910.10408:s14:p5",
+      "qasper:1910.10408:s13:p0",
+      "qasper:1910.10408:s13:p2",
+      "qasper:1910.10408:s14:p3",
+      "qasper:1910.10408:s0:p2",
+      "qasper:1910.10408:s4:p0",
+      "qasper:1910.10408:s11:p0",
+      "qasper:1910.10408:s2:p0",
+      "qasper:1910.10408:s6:p2",
+      "qasper:1910.10408:s13:p1",
+      "qasper:1910.10408:s11:p1",
+      "qasper:1910.10408:s6:p1"
+    ],
+    "expanded_pool": [
+      "qasper:1910.10408:s14:p4",
+      "qasper:1910.10408:s0:p3",
+      "qasper:1910.10408:s5:p0",
+      "qasper:1910.10408:s10:p1",
+      "qasper:1910.10408:s6:p3",
+      "qasper:1910.10408:s15:p0",
+      "qasper:1910.10408:s16:p1",
+      "qasper:1910.10408:s0:p1",
+      "qasper:1910.10408:s0:p4",
+      "qasper:1910.10408:s9:p2",
+      "qasper:1910.10408:s7:p0",
+      "qasper:1910.10408:s14:p0",
+      "qasper:1910.10408:s12:p0",
+      "qasper:1910.10408:s14:p5",
+      "qasper:1910.10408:s13:p0",
+      "qasper:1910.10408:s13:p2",
+      "qasper:1910.10408:s14:p3",
+      "qasper:1910.10408:s0:p2",
+      "qasper:1910.10408:s4:p0",
+      "qasper:1910.10408:s11:p0",
+      "qasper:1910.10408:s2:p0",
+      "qasper:1910.10408:s6:p2",
+      "qasper:1910.10408:s13:p1",
+      "qasper:1910.10408:s11:p1",
+      "qasper:1910.10408:s6:p1"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1910.10408:s14:p4",
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s5:p0",
+        "qasper:1910.10408:s10:p1",
+        "qasper:1910.10408:s6:p3"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1910.10408:s14:p4",
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s9:p2"
+      ],
+      "selective_reference": [
+        "qasper:1910.10408:s14:p4",
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s5:p0",
+        "qasper:1910.10408:s10:p1",
+        "qasper:1910.10408:s6:p3"
+      ],
+      "absolute_same_pool": [
+        "qasper:1910.10408:s14:p4",
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s9:p2"
+      ],
+      "combined_same_pool": [
+        "qasper:1910.10408:s14:p4",
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s9:p2"
+      ],
+      "combined_candidate": [
+        "qasper:1910.10408:s14:p4",
+        "qasper:1910.10408:s0:p3",
+        "qasper:1910.10408:s15:p0",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s9:p2"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "228425783a4830e576fb98696f76f4c7c0a1b906",
+    "query": "Which languages do they focus on?",
+    "paper": "1910.10408",
+    "gold": [
+      "qasper:1910.10408:s0:p4"
+    ],
+    "pool": [
+      "qasper:1910.10408:s9:p0",
+      "qasper:1910.10408:s0:p4",
+      "qasper:1910.10408:s13:p0",
+      "qasper:1910.10408:s0:p2",
+      "qasper:1910.10408:s0:p0",
+      "qasper:1910.10408:s0:p1",
+      "qasper:1910.10408:s15:p1",
+      "qasper:1910.10408:s17:p0",
+      "qasper:1910.10408:s14:p5",
+      "qasper:1910.10408:s1:p0",
+      "qasper:1910.10408:s11:p1",
+      "qasper:1910.10408:s2:p0",
+      "qasper:1910.10408:s15:p0",
+      "qasper:1910.10408:s14:p0",
+      "qasper:1910.10408:s7:p0",
+      "qasper:1910.10408:s11:p0",
+      "qasper:1910.10408:s12:p0",
+      "qasper:1910.10408:s6:p0",
+      "qasper:1910.10408:s16:p1",
+      "qasper:1910.10408:s16:p2",
+      "qasper:1910.10408:s14:p1",
+      "qasper:1910.10408:s5:p0",
+      "qasper:1910.10408:s13:p3",
+      "qasper:1910.10408:s0:p3",
+      "qasper:1910.10408:s16:p0"
+    ],
+    "expanded_pool": [
+      "qasper:1910.10408:s9:p0",
+      "qasper:1910.10408:s0:p4",
+      "qasper:1910.10408:s13:p0",
+      "qasper:1910.10408:s0:p2",
+      "qasper:1910.10408:s0:p0",
+      "qasper:1910.10408:s0:p1",
+      "qasper:1910.10408:s15:p1",
+      "qasper:1910.10408:s17:p0",
+      "qasper:1910.10408:s14:p5",
+      "qasper:1910.10408:s1:p0",
+      "qasper:1910.10408:s11:p1",
+      "qasper:1910.10408:s2:p0",
+      "qasper:1910.10408:s15:p0",
+      "qasper:1910.10408:s14:p0",
+      "qasper:1910.10408:s7:p0",
+      "qasper:1910.10408:s11:p0",
+      "qasper:1910.10408:s12:p0",
+      "qasper:1910.10408:s6:p0",
+      "qasper:1910.10408:s16:p1",
+      "qasper:1910.10408:s16:p2",
+      "qasper:1910.10408:s14:p1",
+      "qasper:1910.10408:s5:p0",
+      "qasper:1910.10408:s13:p3",
+      "qasper:1910.10408:s0:p3",
+      "qasper:1910.10408:s16:p0"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s13:p0",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s0:p0"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s16:p2",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s13:p0"
+      ],
+      "selective_reference": [
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s13:p0",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s0:p0"
+      ],
+      "absolute_same_pool": [
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s16:p2",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s13:p0"
+      ],
+      "combined_same_pool": [
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s16:p2",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s13:p0"
+      ],
+      "combined_candidate": [
+        "qasper:1910.10408:s9:p0",
+        "qasper:1910.10408:s0:p4",
+        "qasper:1910.10408:s16:p2",
+        "qasper:1910.10408:s0:p2",
+        "qasper:1910.10408:s13:p0"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "ee31c8a94e07b3207ca28caef3fbaf9a38d94964",
+    "query": "What were the evaluation metrics?",
+    "paper": "1909.06762",
+    "gold": [
+      "qasper:1909.06762:s20:p0",
+      "qasper:1909.06762:s25:p0"
+    ],
+    "pool": [
+      "qasper:1909.06762:s25:p1",
+      "qasper:1909.06762:s25:p0",
+      "qasper:1909.06762:s20:p1",
+      "qasper:1909.06762:s16:p1",
+      "qasper:1909.06762:s20:p2",
+      "qasper:1909.06762:s24:p0",
+      "qasper:1909.06762:s19:p6",
+      "qasper:1909.06762:s21:p1",
+      "qasper:1909.06762:s27:p0",
+      "qasper:1909.06762:s16:p2",
+      "qasper:1909.06762:s8:p0",
+      "qasper:1909.06762:s19:p0",
+      "qasper:1909.06762:s18:p2",
+      "qasper:1909.06762:s13:p1",
+      "qasper:1909.06762:s17:p0",
+      "qasper:1909.06762:s26:p2",
+      "qasper:1909.06762:s0:p2",
+      "qasper:1909.06762:s17:p1",
+      "qasper:1909.06762:s15:p0",
+      "qasper:1909.06762:s7:p2",
+      "qasper:1909.06762:s14:p0",
+      "qasper:1909.06762:s20:p0",
+      "qasper:1909.06762:s16:p0",
+      "qasper:1909.06762:s12:p3",
+      "qasper:1909.06762:s26:p1"
+    ],
+    "expanded_pool": [
+      "qasper:1909.06762:s25:p1",
+      "qasper:1909.06762:s25:p0",
+      "qasper:1909.06762:s20:p1",
+      "qasper:1909.06762:s16:p1",
+      "qasper:1909.06762:s20:p2",
+      "qasper:1909.06762:s24:p0",
+      "qasper:1909.06762:s19:p6",
+      "qasper:1909.06762:s21:p1",
+      "qasper:1909.06762:s27:p0",
+      "qasper:1909.06762:s16:p2",
+      "qasper:1909.06762:s8:p0",
+      "qasper:1909.06762:s19:p0",
+      "qasper:1909.06762:s18:p2",
+      "qasper:1909.06762:s13:p1",
+      "qasper:1909.06762:s17:p0",
+      "qasper:1909.06762:s26:p2",
+      "qasper:1909.06762:s0:p2",
+      "qasper:1909.06762:s17:p1",
+      "qasper:1909.06762:s15:p0",
+      "qasper:1909.06762:s7:p2",
+      "qasper:1909.06762:s14:p0",
+      "qasper:1909.06762:s20:p0",
+      "qasper:1909.06762:s16:p0",
+      "qasper:1909.06762:s0:p3",
+      "qasper:1909.06762:s18:p0"
+    ],
+    "additions": [
+      "qasper:1909.06762:s0:p3",
+      "qasper:1909.06762:s18:p0"
+    ],
+    "rankings": {
+      "hybrid": [
+        "qasper:1909.06762:s25:p1",
+        "qasper:1909.06762:s25:p0",
+        "qasper:1909.06762:s20:p1",
+        "qasper:1909.06762:s16:p1",
+        "qasper:1909.06762:s20:p2"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1909.06762:s25:p1",
+        "qasper:1909.06762:s25:p0",
+        "qasper:1909.06762:s18:p2",
+        "qasper:1909.06762:s20:p2",
+        "qasper:1909.06762:s20:p1"
+      ],
+      "selective_reference": [
+        "qasper:1909.06762:s25:p1",
+        "qasper:1909.06762:s25:p0",
+        "qasper:1909.06762:s20:p1",
+        "qasper:1909.06762:s16:p1",
+        "qasper:1909.06762:s20:p2"
+      ],
+      "absolute_same_pool": [
+        "qasper:1909.06762:s25:p1",
+        "qasper:1909.06762:s25:p0",
+        "qasper:1909.06762:s18:p2",
+        "qasper:1909.06762:s20:p2",
+        "qasper:1909.06762:s20:p1"
+      ],
+      "combined_same_pool": [
+        "qasper:1909.06762:s25:p1",
+        "qasper:1909.06762:s20:p2",
+        "qasper:1909.06762:s20:p1",
+        "qasper:1909.06762:s20:p0",
+        "qasper:1909.06762:s19:p6"
+      ],
+      "combined_candidate": [
+        "qasper:1909.06762:s25:p1",
+        "qasper:1909.06762:s25:p0",
+        "qasper:1909.06762:s18:p2",
+        "qasper:1909.06762:s20:p2",
+        "qasper:1909.06762:s20:p1"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 4,
+    "discovery_path_count": 6,
+    "added_paths": {
+      "qasper:1909.06762:s0:p3": [
+        {
+          "subject": "https://example.org/document-qa#relative-1909.06762-eb04eb079b9aba3b7f7a",
+          "predicate": "https://example.org/document-qa#hasEvidence",
+          "object": "https://example.org/document-qa#chunk-qasper:1909.06762:s20:p2",
+          "source_chunk_id": "qasper:1909.06762:s20:p2",
+          "reliability": 1.0,
+          "constrained": true,
+          "origin": "locally_validated_result",
+          "source_quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric."
+        },
+        {
+          "subject": "https://example.org/document-qa#relative-1909.06762-eb04eb079b9aba3b7f7a",
+          "predicate": "https://example.org/document-qa#resultUsesDataset",
+          "object": "https://example.org/document-qa#relative-entity-1909.06762-1728950a949dbfb2b5b9",
+          "source_chunk_id": "qasper:1909.06762:s20:p2",
+          "reliability": 0.9,
+          "constrained": true,
+          "origin": "locally_validated_result",
+          "source_quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric."
+        },
+        {
+          "subject": "https://example.org/document-qa#chunk-qasper:1909.06762:s0:p3",
+          "predicate": "https://example.org/document-qa#mentionsConcept",
+          "object": "https://example.org/document-qa#relative-entity-1909.06762-1728950a949dbfb2b5b9",
+          "source_chunk_id": "qasper:1909.06762:s0:p3",
+          "reliability": 0.75,
+          "constrained": true,
+          "origin": "exact_validated_entity_mention",
+          "source_quote": "InCar"
+        }
+      ],
+      "qasper:1909.06762:s18:p0": [
+        {
+          "subject": "https://example.org/document-qa#relative-1909.06762-eb04eb079b9aba3b7f7a",
+          "predicate": "https://example.org/document-qa#hasEvidence",
+          "object": "https://example.org/document-qa#chunk-qasper:1909.06762:s20:p2",
+          "source_chunk_id": "qasper:1909.06762:s20:p2",
+          "reliability": 1.0,
+          "constrained": true,
+          "origin": "locally_validated_result",
+          "source_quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric."
+        },
+        {
+          "subject": "https://example.org/document-qa#relative-1909.06762-eb04eb079b9aba3b7f7a",
+          "predicate": "https://example.org/document-qa#resultUsesDataset",
+          "object": "https://example.org/document-qa#relative-entity-1909.06762-1728950a949dbfb2b5b9",
+          "source_chunk_id": "qasper:1909.06762:s20:p2",
+          "reliability": 0.9,
+          "constrained": true,
+          "origin": "locally_validated_result",
+          "source_quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric."
+        },
+        {
+          "subject": "https://example.org/document-qa#chunk-qasper:1909.06762:s18:p0",
+          "predicate": "https://example.org/document-qa#mentionsConcept",
+          "object": "https://example.org/document-qa#relative-entity-1909.06762-1728950a949dbfb2b5b9",
+          "source_chunk_id": "qasper:1909.06762:s18:p0",
+          "reliability": 0.75,
+          "constrained": true,
+          "origin": "exact_validated_entity_mention",
+          "source_quote": "InCar"
+        }
+      ]
+    }
+  },
+  {
+    "id": "66d743b735ba75589486e6af073e955b6bb9d2a4",
+    "query": "What were the baseline systems?",
+    "paper": "1909.06762",
+    "gold": [
+      "qasper:1909.06762:s19:p0",
+      "qasper:1909.06762:s19:p1",
+      "qasper:1909.06762:s19:p2",
+      "qasper:1909.06762:s19:p3",
+      "qasper:1909.06762:s19:p4",
+      "qasper:1909.06762:s19:p5"
+    ],
+    "pool": [
+      "qasper:1909.06762:s19:p0",
+      "qasper:1909.06762:s19:p6",
+      "qasper:1909.06762:s19:p3",
+      "qasper:1909.06762:s20:p2",
+      "qasper:1909.06762:s19:p4",
+      "qasper:1909.06762:s19:p2",
+      "qasper:1909.06762:s5:p0",
+      "qasper:1909.06762:s25:p1",
+      "qasper:1909.06762:s8:p0",
+      "qasper:1909.06762:s27:p0",
+      "qasper:1909.06762:s20:p1",
+      "qasper:1909.06762:s19:p1",
+      "qasper:1909.06762:s12:p2",
+      "qasper:1909.06762:s19:p5",
+      "qasper:1909.06762:s20:p0",
+      "qasper:1909.06762:s12:p4",
+      "qasper:1909.06762:s0:p3",
+      "qasper:1909.06762:s12:p3",
+      "qasper:1909.06762:s0:p1",
+      "qasper:1909.06762:s12:p1",
+      "qasper:1909.06762:s16:p2",
+      "qasper:1909.06762:s3:p0",
+      "qasper:1909.06762:s24:p0",
+      "qasper:1909.06762:s14:p1",
+      "qasper:1909.06762:s16:p1"
+    ],
+    "expanded_pool": [
+      "qasper:1909.06762:s19:p0",
+      "qasper:1909.06762:s19:p6",
+      "qasper:1909.06762:s19:p3",
+      "qasper:1909.06762:s20:p2",
+      "qasper:1909.06762:s19:p4",
+      "qasper:1909.06762:s19:p2",
+      "qasper:1909.06762:s5:p0",
+      "qasper:1909.06762:s25:p1",
+      "qasper:1909.06762:s8:p0",
+      "qasper:1909.06762:s27:p0",
+      "qasper:1909.06762:s20:p1",
+      "qasper:1909.06762:s19:p1",
+      "qasper:1909.06762:s12:p2",
+      "qasper:1909.06762:s19:p5",
+      "qasper:1909.06762:s20:p0",
+      "qasper:1909.06762:s12:p4",
+      "qasper:1909.06762:s0:p3",
+      "qasper:1909.06762:s12:p3",
+      "qasper:1909.06762:s0:p1",
+      "qasper:1909.06762:s12:p1",
+      "qasper:1909.06762:s16:p2",
+      "qasper:1909.06762:s3:p0",
+      "qasper:1909.06762:s24:p0",
+      "qasper:1909.06762:s14:p1",
+      "qasper:1909.06762:s18:p0"
+    ],
+    "additions": [
+      "qasper:1909.06762:s18:p0"
+    ],
+    "rankings": {
+      "hybrid": [
+        "qasper:1909.06762:s19:p0",
+        "qasper:1909.06762:s19:p6",
+        "qasper:1909.06762:s19:p3",
+        "qasper:1909.06762:s20:p2",
+        "qasper:1909.06762:s19:p4"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1909.06762:s19:p2",
+        "qasper:1909.06762:s19:p4",
+        "qasper:1909.06762:s19:p3",
+        "qasper:1909.06762:s19:p1",
+        "qasper:1909.06762:s19:p5"
+      ],
+      "selective_reference": [
+        "qasper:1909.06762:s19:p0",
+        "qasper:1909.06762:s19:p6",
+        "qasper:1909.06762:s19:p3",
+        "qasper:1909.06762:s20:p2",
+        "qasper:1909.06762:s19:p4"
+      ],
+      "absolute_same_pool": [
+        "qasper:1909.06762:s19:p2",
+        "qasper:1909.06762:s19:p4",
+        "qasper:1909.06762:s19:p3",
+        "qasper:1909.06762:s19:p1",
+        "qasper:1909.06762:s19:p5"
+      ],
+      "combined_same_pool": [
+        "qasper:1909.06762:s19:p2",
+        "qasper:1909.06762:s19:p4",
+        "qasper:1909.06762:s19:p3",
+        "qasper:1909.06762:s19:p6",
+        "qasper:1909.06762:s19:p1"
+      ],
+      "combined_candidate": [
+        "qasper:1909.06762:s19:p2",
+        "qasper:1909.06762:s19:p4",
+        "qasper:1909.06762:s19:p3",
+        "qasper:1909.06762:s19:p1",
+        "qasper:1909.06762:s19:p5"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 5,
+    "discovery_path_count": 6,
+    "added_paths": {
+      "qasper:1909.06762:s18:p0": [
+        {
+          "subject": "https://example.org/document-qa#relative-1909.06762-eb04eb079b9aba3b7f7a",
+          "predicate": "https://example.org/document-qa#hasEvidence",
+          "object": "https://example.org/document-qa#chunk-qasper:1909.06762:s20:p2",
+          "source_chunk_id": "qasper:1909.06762:s20:p2",
+          "reliability": 1.0,
+          "constrained": true,
+          "origin": "locally_validated_result",
+          "source_quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric."
+        },
+        {
+          "subject": "https://example.org/document-qa#relative-1909.06762-eb04eb079b9aba3b7f7a",
+          "predicate": "https://example.org/document-qa#resultUsesDataset",
+          "object": "https://example.org/document-qa#relative-entity-1909.06762-1728950a949dbfb2b5b9",
+          "source_chunk_id": "qasper:1909.06762:s20:p2",
+          "reliability": 0.9,
+          "constrained": true,
+          "origin": "locally_validated_result",
+          "source_quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric."
+        },
+        {
+          "subject": "https://example.org/document-qa#chunk-qasper:1909.06762:s18:p0",
+          "predicate": "https://example.org/document-qa#mentionsConcept",
+          "object": "https://example.org/document-qa#relative-entity-1909.06762-1728950a949dbfb2b5b9",
+          "source_chunk_id": "qasper:1909.06762:s18:p0",
+          "reliability": 0.75,
+          "constrained": true,
+          "origin": "exact_validated_entity_mention",
+          "source_quote": "InCar"
+        }
+      ]
+    }
+  },
+  {
+    "id": "b9f852256113ef468d60e95912800fab604966f6",
+    "query": "Which dialog datasets did they experiment with?",
+    "paper": "1909.06762",
+    "gold": [
+      "qasper:1909.06762:s0:p3"
+    ],
+    "pool": [
+      "qasper:1909.06762:s0:p1",
+      "qasper:1909.06762:s26:p0",
+      "qasper:1909.06762:s20:p2",
+      "qasper:1909.06762:s0:p3",
+      "qasper:1909.06762:s0:p0",
+      "qasper:1909.06762:s20:p1",
+      "qasper:1909.06762:s20:p3",
+      "qasper:1909.06762:s5:p0",
+      "qasper:1909.06762:s0:p2",
+      "qasper:1909.06762:s19:p6",
+      "qasper:1909.06762:s18:p0",
+      "qasper:1909.06762:s20:p0",
+      "qasper:1909.06762:s19:p3",
+      "qasper:1909.06762:s19:p2",
+      "qasper:1909.06762:s16:p0",
+      "qasper:1909.06762:s14:p1",
+      "qasper:1909.06762:s25:p1",
+      "qasper:1909.06762:s13:p0",
+      "qasper:1909.06762:s14:p0",
+      "qasper:1909.06762:s9:p0",
+      "qasper:1909.06762:s22:p0",
+      "qasper:1909.06762:s18:p2",
+      "qasper:1909.06762:s19:p0",
+      "qasper:1909.06762:s8:p0",
+      "qasper:1909.06762:s25:p0"
+    ],
+    "expanded_pool": [
+      "qasper:1909.06762:s0:p1",
+      "qasper:1909.06762:s26:p0",
+      "qasper:1909.06762:s20:p2",
+      "qasper:1909.06762:s0:p3",
+      "qasper:1909.06762:s0:p0",
+      "qasper:1909.06762:s20:p1",
+      "qasper:1909.06762:s20:p3",
+      "qasper:1909.06762:s5:p0",
+      "qasper:1909.06762:s0:p2",
+      "qasper:1909.06762:s19:p6",
+      "qasper:1909.06762:s18:p0",
+      "qasper:1909.06762:s20:p0",
+      "qasper:1909.06762:s19:p3",
+      "qasper:1909.06762:s19:p2",
+      "qasper:1909.06762:s16:p0",
+      "qasper:1909.06762:s14:p1",
+      "qasper:1909.06762:s25:p1",
+      "qasper:1909.06762:s13:p0",
+      "qasper:1909.06762:s14:p0",
+      "qasper:1909.06762:s9:p0",
+      "qasper:1909.06762:s22:p0",
+      "qasper:1909.06762:s18:p2",
+      "qasper:1909.06762:s19:p0",
+      "qasper:1909.06762:s8:p0",
+      "qasper:1909.06762:s25:p0"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1909.06762:s0:p1",
+        "qasper:1909.06762:s26:p0",
+        "qasper:1909.06762:s20:p2",
+        "qasper:1909.06762:s0:p3",
+        "qasper:1909.06762:s0:p0"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1909.06762:s18:p0",
+        "qasper:1909.06762:s0:p3",
+        "qasper:1909.06762:s26:p0",
+        "qasper:1909.06762:s19:p6",
+        "qasper:1909.06762:s20:p2"
+      ],
+      "selective_reference": [
+        "qasper:1909.06762:s0:p1",
+        "qasper:1909.06762:s26:p0",
+        "qasper:1909.06762:s20:p2",
+        "qasper:1909.06762:s0:p3",
+        "qasper:1909.06762:s0:p0"
+      ],
+      "absolute_same_pool": [
+        "qasper:1909.06762:s18:p0",
+        "qasper:1909.06762:s0:p3",
+        "qasper:1909.06762:s26:p0",
+        "qasper:1909.06762:s19:p6",
+        "qasper:1909.06762:s20:p2"
+      ],
+      "combined_same_pool": [
+        "qasper:1909.06762:s18:p0",
+        "qasper:1909.06762:s0:p3",
+        "qasper:1909.06762:s19:p6",
+        "qasper:1909.06762:s20:p2",
+        "qasper:1909.06762:s20:p1"
+      ],
+      "combined_candidate": [
+        "qasper:1909.06762:s18:p0",
+        "qasper:1909.06762:s0:p3",
+        "qasper:1909.06762:s26:p0",
+        "qasper:1909.06762:s19:p6",
+        "qasper:1909.06762:s20:p2"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 6,
+    "discovery_path_count": 6,
+    "added_paths": {}
+  },
+  {
+    "id": "c6e63e3b807474e29bfe32542321d015009e7148",
+    "query": "What are the supported natural commands?",
+    "paper": "1901.04899",
+    "gold": [
+      "qasper:1901.04899:s1:p0"
+    ],
+    "pool": [
+      "qasper:1901.04899:s0:p0",
+      "qasper:1901.04899:s1:p2",
+      "qasper:1901.04899:s1:p0",
+      "qasper:1901.04899:s2:p0",
+      "qasper:1901.04899:s3:p0",
+      "qasper:1901.04899:s1:p1"
+    ],
+    "expanded_pool": [
+      "qasper:1901.04899:s0:p0",
+      "qasper:1901.04899:s1:p2",
+      "qasper:1901.04899:s1:p0",
+      "qasper:1901.04899:s2:p0",
+      "qasper:1901.04899:s3:p0",
+      "qasper:1901.04899:s1:p1"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s1:p2",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s2:p0",
+        "qasper:1901.04899:s3:p0"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p1",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p2"
+      ],
+      "selective_reference": [
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s1:p2",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s2:p0",
+        "qasper:1901.04899:s3:p0"
+      ],
+      "absolute_same_pool": [
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p1",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p2"
+      ],
+      "combined_same_pool": [
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p1",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p2"
+      ],
+      "combined_candidate": [
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p1",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p2"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "4ef2fd79d598accc54c084f0cca8ad7c1b3f892a",
+    "query": "What is the size of their collected dataset?",
+    "paper": "1901.04899",
+    "gold": [
+      "qasper:1901.04899:s1:p0"
+    ],
+    "pool": [
+      "qasper:1901.04899:s1:p0",
+      "qasper:1901.04899:s1:p1",
+      "qasper:1901.04899:s0:p0",
+      "qasper:1901.04899:s3:p0",
+      "qasper:1901.04899:s1:p2",
+      "qasper:1901.04899:s2:p0"
+    ],
+    "expanded_pool": [
+      "qasper:1901.04899:s1:p0",
+      "qasper:1901.04899:s1:p1",
+      "qasper:1901.04899:s0:p0",
+      "qasper:1901.04899:s3:p0",
+      "qasper:1901.04899:s1:p2",
+      "qasper:1901.04899:s2:p0"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p1",
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p2"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p1",
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p2"
+      ],
+      "selective_reference": [
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p1",
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p2"
+      ],
+      "absolute_same_pool": [
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p1",
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p2"
+      ],
+      "combined_same_pool": [
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p1",
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p2"
+      ],
+      "combined_candidate": [
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p1",
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p2"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "40e3639b79e2051bf6bce300d06548e7793daee0",
+    "query": "Did they compare against other systems?",
+    "paper": "1901.04899",
+    "gold": [
+      "qasper:1901.04899:s2:p0"
+    ],
+    "pool": [
+      "qasper:1901.04899:s1:p0",
+      "qasper:1901.04899:s3:p0",
+      "qasper:1901.04899:s1:p2",
+      "qasper:1901.04899:s2:p0",
+      "qasper:1901.04899:s0:p0",
+      "qasper:1901.04899:s1:p1"
+    ],
+    "expanded_pool": [
+      "qasper:1901.04899:s1:p0",
+      "qasper:1901.04899:s3:p0",
+      "qasper:1901.04899:s1:p2",
+      "qasper:1901.04899:s2:p0",
+      "qasper:1901.04899:s0:p0",
+      "qasper:1901.04899:s1:p1"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p2",
+        "qasper:1901.04899:s2:p0",
+        "qasper:1901.04899:s0:p0"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p2",
+        "qasper:1901.04899:s1:p1"
+      ],
+      "selective_reference": [
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p2",
+        "qasper:1901.04899:s2:p0",
+        "qasper:1901.04899:s0:p0"
+      ],
+      "absolute_same_pool": [
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p2",
+        "qasper:1901.04899:s1:p1"
+      ],
+      "combined_same_pool": [
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p2",
+        "qasper:1901.04899:s1:p1"
+      ],
+      "combined_candidate": [
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p2",
+        "qasper:1901.04899:s1:p1"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "8383e52b2adbbfb533fbe8179bc8dae11b3ed6da",
+    "query": "What intents does the paper explore?",
+    "paper": "1901.04899",
+    "gold": [
+      "qasper:1901.04899:s1:p0"
+    ],
+    "pool": [
+      "qasper:1901.04899:s0:p0",
+      "qasper:1901.04899:s1:p2",
+      "qasper:1901.04899:s2:p0",
+      "qasper:1901.04899:s1:p0",
+      "qasper:1901.04899:s3:p0",
+      "qasper:1901.04899:s1:p1"
+    ],
+    "expanded_pool": [
+      "qasper:1901.04899:s0:p0",
+      "qasper:1901.04899:s1:p2",
+      "qasper:1901.04899:s2:p0",
+      "qasper:1901.04899:s1:p0",
+      "qasper:1901.04899:s3:p0",
+      "qasper:1901.04899:s1:p1"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s1:p2",
+        "qasper:1901.04899:s2:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s3:p0"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s2:p0",
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p2"
+      ],
+      "selective_reference": [
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s1:p2",
+        "qasper:1901.04899:s2:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s3:p0"
+      ],
+      "absolute_same_pool": [
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s2:p0",
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p2"
+      ],
+      "combined_same_pool": [
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s2:p0",
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p2"
+      ],
+      "combined_candidate": [
+        "qasper:1901.04899:s3:p0",
+        "qasper:1901.04899:s2:p0",
+        "qasper:1901.04899:s0:p0",
+        "qasper:1901.04899:s1:p0",
+        "qasper:1901.04899:s1:p2"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "317a6f211ecf48c58f008c12fbd5d41901db3e36",
+    "query": "Has there been previous work on SNMT?",
+    "paper": "1911.03154",
+    "gold": [
+      "qasper:1911.03154:s0:p1"
+    ],
+    "pool": [
+      "qasper:1911.03154:s2:p0",
+      "qasper:1911.03154:s9:p0",
+      "qasper:1911.03154:s3:p2",
+      "qasper:1911.03154:s14:p2",
+      "qasper:1911.03154:s13:p0",
+      "qasper:1911.03154:s2:p5",
+      "qasper:1911.03154:s10:p0",
+      "qasper:1911.03154:s14:p1",
+      "qasper:1911.03154:s3:p4",
+      "qasper:1911.03154:s16:p0",
+      "qasper:1911.03154:s2:p4",
+      "qasper:1911.03154:s3:p5",
+      "qasper:1911.03154:s4:p1",
+      "qasper:1911.03154:s12:p0",
+      "qasper:1911.03154:s7:p2",
+      "qasper:1911.03154:s16:p1",
+      "qasper:1911.03154:s7:p5",
+      "qasper:1911.03154:s14:p0",
+      "qasper:1911.03154:s2:p6",
+      "qasper:1911.03154:s14:p4",
+      "qasper:1911.03154:s0:p1",
+      "qasper:1911.03154:s3:p6",
+      "qasper:1911.03154:s13:p1",
+      "qasper:1911.03154:s6:p4",
+      "qasper:1911.03154:s8:p0"
+    ],
+    "expanded_pool": [
+      "qasper:1911.03154:s2:p0",
+      "qasper:1911.03154:s9:p0",
+      "qasper:1911.03154:s3:p2",
+      "qasper:1911.03154:s14:p2",
+      "qasper:1911.03154:s13:p0",
+      "qasper:1911.03154:s2:p5",
+      "qasper:1911.03154:s10:p0",
+      "qasper:1911.03154:s14:p1",
+      "qasper:1911.03154:s3:p4",
+      "qasper:1911.03154:s16:p0",
+      "qasper:1911.03154:s2:p4",
+      "qasper:1911.03154:s3:p5",
+      "qasper:1911.03154:s4:p1",
+      "qasper:1911.03154:s12:p0",
+      "qasper:1911.03154:s7:p2",
+      "qasper:1911.03154:s16:p1",
+      "qasper:1911.03154:s7:p5",
+      "qasper:1911.03154:s14:p0",
+      "qasper:1911.03154:s2:p6",
+      "qasper:1911.03154:s14:p4",
+      "qasper:1911.03154:s0:p1",
+      "qasper:1911.03154:s3:p6",
+      "qasper:1911.03154:s13:p1",
+      "qasper:1911.03154:s6:p4",
+      "qasper:1911.03154:s8:p0"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1911.03154:s2:p0",
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s3:p2",
+        "qasper:1911.03154:s14:p2",
+        "qasper:1911.03154:s13:p0"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1911.03154:s3:p2",
+        "qasper:1911.03154:s2:p0",
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s2:p5",
+        "qasper:1911.03154:s14:p0"
+      ],
+      "selective_reference": [
+        "qasper:1911.03154:s2:p0",
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s3:p2",
+        "qasper:1911.03154:s14:p2",
+        "qasper:1911.03154:s13:p0"
+      ],
+      "absolute_same_pool": [
+        "qasper:1911.03154:s3:p2",
+        "qasper:1911.03154:s2:p0",
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s2:p5",
+        "qasper:1911.03154:s14:p0"
+      ],
+      "combined_same_pool": [
+        "qasper:1911.03154:s3:p2",
+        "qasper:1911.03154:s2:p0",
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s2:p5",
+        "qasper:1911.03154:s14:p0"
+      ],
+      "combined_candidate": [
+        "qasper:1911.03154:s3:p2",
+        "qasper:1911.03154:s2:p0",
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s2:p5",
+        "qasper:1911.03154:s14:p0"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "a726046eec1e2efa5fe3926963863bf755e64682",
+    "query": "Which languages do they experiment on?",
+    "paper": "1911.03154",
+    "gold": [
+      "qasper:1911.03154:s0:p2"
+    ],
+    "pool": [
+      "qasper:1911.03154:s14:p3",
+      "qasper:1911.03154:s0:p1",
+      "qasper:1911.03154:s9:p0",
+      "qasper:1911.03154:s13:p1",
+      "qasper:1911.03154:s6:p0",
+      "qasper:1911.03154:s13:p0",
+      "qasper:1911.03154:s15:p0",
+      "qasper:1911.03154:s4:p2",
+      "qasper:1911.03154:s4:p1",
+      "qasper:1911.03154:s0:p2",
+      "qasper:1911.03154:s0:p0",
+      "qasper:1911.03154:s16:p0",
+      "qasper:1911.03154:s12:p2",
+      "qasper:1911.03154:s10:p0",
+      "qasper:1911.03154:s12:p3",
+      "qasper:1911.03154:s6:p1",
+      "qasper:1911.03154:s6:p2",
+      "qasper:1911.03154:s12:p4",
+      "qasper:1911.03154:s14:p0",
+      "qasper:1911.03154:s12:p0",
+      "qasper:1911.03154:s12:p1",
+      "qasper:1911.03154:s3:p6",
+      "qasper:1911.03154:s16:p1",
+      "qasper:1911.03154:s3:p4",
+      "qasper:1911.03154:s5:p0"
+    ],
+    "expanded_pool": [
+      "qasper:1911.03154:s14:p3",
+      "qasper:1911.03154:s0:p1",
+      "qasper:1911.03154:s9:p0",
+      "qasper:1911.03154:s13:p1",
+      "qasper:1911.03154:s6:p0",
+      "qasper:1911.03154:s13:p0",
+      "qasper:1911.03154:s15:p0",
+      "qasper:1911.03154:s4:p2",
+      "qasper:1911.03154:s4:p1",
+      "qasper:1911.03154:s0:p2",
+      "qasper:1911.03154:s0:p0",
+      "qasper:1911.03154:s16:p0",
+      "qasper:1911.03154:s12:p2",
+      "qasper:1911.03154:s10:p0",
+      "qasper:1911.03154:s12:p3",
+      "qasper:1911.03154:s6:p1",
+      "qasper:1911.03154:s6:p2",
+      "qasper:1911.03154:s12:p4",
+      "qasper:1911.03154:s14:p0",
+      "qasper:1911.03154:s12:p0",
+      "qasper:1911.03154:s12:p1",
+      "qasper:1911.03154:s3:p6",
+      "qasper:1911.03154:s16:p1",
+      "qasper:1911.03154:s3:p4",
+      "qasper:1911.03154:s5:p0"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1911.03154:s14:p3",
+        "qasper:1911.03154:s0:p1",
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s13:p1",
+        "qasper:1911.03154:s6:p0"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s13:p1",
+        "qasper:1911.03154:s14:p3",
+        "qasper:1911.03154:s15:p0",
+        "qasper:1911.03154:s14:p0"
+      ],
+      "selective_reference": [
+        "qasper:1911.03154:s14:p3",
+        "qasper:1911.03154:s0:p1",
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s13:p1",
+        "qasper:1911.03154:s6:p0"
+      ],
+      "absolute_same_pool": [
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s13:p1",
+        "qasper:1911.03154:s14:p3",
+        "qasper:1911.03154:s15:p0",
+        "qasper:1911.03154:s14:p0"
+      ],
+      "combined_same_pool": [
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s13:p1",
+        "qasper:1911.03154:s14:p3",
+        "qasper:1911.03154:s15:p0",
+        "qasper:1911.03154:s14:p0"
+      ],
+      "combined_candidate": [
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s13:p1",
+        "qasper:1911.03154:s14:p3",
+        "qasper:1911.03154:s15:p0",
+        "qasper:1911.03154:s14:p0"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "6d9fbd42b54313cfdc2665809886330f209e9286",
+    "query": "What corpora is used?",
+    "paper": "1911.03154",
+    "gold": [
+      "qasper:1911.03154:s0:p2"
+    ],
+    "pool": [
+      "qasper:1911.03154:s14:p2",
+      "qasper:1911.03154:s7:p3",
+      "qasper:1911.03154:s1:p2",
+      "qasper:1911.03154:s7:p6",
+      "qasper:1911.03154:s2:p5",
+      "qasper:1911.03154:s14:p4",
+      "qasper:1911.03154:s2:p3",
+      "qasper:1911.03154:s7:p1",
+      "qasper:1911.03154:s9:p0",
+      "qasper:1911.03154:s5:p2",
+      "qasper:1911.03154:s7:p5",
+      "qasper:1911.03154:s2:p1",
+      "qasper:1911.03154:s7:p2",
+      "qasper:1911.03154:s2:p8",
+      "qasper:1911.03154:s12:p0",
+      "qasper:1911.03154:s5:p1",
+      "qasper:1911.03154:s1:p3",
+      "qasper:1911.03154:s12:p3",
+      "qasper:1911.03154:s2:p2",
+      "qasper:1911.03154:s4:p1",
+      "qasper:1911.03154:s8:p0",
+      "qasper:1911.03154:s14:p1",
+      "qasper:1911.03154:s17:p0",
+      "qasper:1911.03154:s6:p4",
+      "qasper:1911.03154:s6:p2"
+    ],
+    "expanded_pool": [
+      "qasper:1911.03154:s14:p2",
+      "qasper:1911.03154:s7:p3",
+      "qasper:1911.03154:s1:p2",
+      "qasper:1911.03154:s7:p6",
+      "qasper:1911.03154:s2:p5",
+      "qasper:1911.03154:s14:p4",
+      "qasper:1911.03154:s2:p3",
+      "qasper:1911.03154:s7:p1",
+      "qasper:1911.03154:s9:p0",
+      "qasper:1911.03154:s5:p2",
+      "qasper:1911.03154:s7:p5",
+      "qasper:1911.03154:s2:p1",
+      "qasper:1911.03154:s7:p2",
+      "qasper:1911.03154:s2:p8",
+      "qasper:1911.03154:s12:p0",
+      "qasper:1911.03154:s5:p1",
+      "qasper:1911.03154:s1:p3",
+      "qasper:1911.03154:s12:p3",
+      "qasper:1911.03154:s2:p2",
+      "qasper:1911.03154:s4:p1",
+      "qasper:1911.03154:s8:p0",
+      "qasper:1911.03154:s14:p1",
+      "qasper:1911.03154:s17:p0",
+      "qasper:1911.03154:s6:p4",
+      "qasper:1911.03154:s6:p2"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1911.03154:s14:p2",
+        "qasper:1911.03154:s7:p3",
+        "qasper:1911.03154:s1:p2",
+        "qasper:1911.03154:s7:p6",
+        "qasper:1911.03154:s2:p5"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s14:p2",
+        "qasper:1911.03154:s4:p1",
+        "qasper:1911.03154:s12:p3",
+        "qasper:1911.03154:s7:p1"
+      ],
+      "selective_reference": [
+        "qasper:1911.03154:s14:p2",
+        "qasper:1911.03154:s7:p3",
+        "qasper:1911.03154:s1:p2",
+        "qasper:1911.03154:s7:p6",
+        "qasper:1911.03154:s2:p5"
+      ],
+      "absolute_same_pool": [
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s14:p2",
+        "qasper:1911.03154:s4:p1",
+        "qasper:1911.03154:s12:p3",
+        "qasper:1911.03154:s7:p1"
+      ],
+      "combined_same_pool": [
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s14:p2",
+        "qasper:1911.03154:s4:p1",
+        "qasper:1911.03154:s12:p3",
+        "qasper:1911.03154:s7:p1"
+      ],
+      "combined_candidate": [
+        "qasper:1911.03154:s9:p0",
+        "qasper:1911.03154:s14:p2",
+        "qasper:1911.03154:s4:p1",
+        "qasper:1911.03154:s12:p3",
+        "qasper:1911.03154:s7:p1"
+      ]
+    },
+    "absolute_path_count": 0,
+    "combined_path_count": 0,
+    "discovery_path_count": 0,
+    "added_paths": {}
+  },
+  {
+    "id": "ba56afe426906c4cfc414bca4c66ceb4a0a68121",
+    "query": "What are the datasets used for the task?",
+    "paper": "1909.13362",
+    "gold": [
+      "qasper:1909.13362:s8:p0",
+      "qasper:1909.13362:s8:p1"
+    ],
+    "pool": [
+      "qasper:1909.13362:s8:p2",
+      "qasper:1909.13362:s6:p0",
+      "qasper:1909.13362:s9:p0",
+      "qasper:1909.13362:s8:p1",
+      "qasper:1909.13362:s0:p5",
+      "qasper:1909.13362:s10:p0",
+      "qasper:1909.13362:s12:p0",
+      "qasper:1909.13362:s2:p0",
+      "qasper:1909.13362:s14:p0",
+      "qasper:1909.13362:s7:p0",
+      "qasper:1909.13362:s13:p0",
+      "qasper:1909.13362:s0:p4",
+      "qasper:1909.13362:s3:p0",
+      "qasper:1909.13362:s1:p0",
+      "qasper:1909.13362:s8:p0",
+      "qasper:1909.13362:s15:p0",
+      "qasper:1909.13362:s1:p4",
+      "qasper:1909.13362:s12:p1",
+      "qasper:1909.13362:s3:p1",
+      "qasper:1909.13362:s11:p0",
+      "qasper:1909.13362:s1:p1",
+      "qasper:1909.13362:s5:p0",
+      "qasper:1909.13362:s0:p6",
+      "qasper:1909.13362:s2:p1",
+      "qasper:1909.13362:s0:p3"
+    ],
+    "expanded_pool": [
+      "qasper:1909.13362:s8:p2",
+      "qasper:1909.13362:s6:p0",
+      "qasper:1909.13362:s9:p0",
+      "qasper:1909.13362:s8:p1",
+      "qasper:1909.13362:s0:p5",
+      "qasper:1909.13362:s10:p0",
+      "qasper:1909.13362:s12:p0",
+      "qasper:1909.13362:s2:p0",
+      "qasper:1909.13362:s14:p0",
+      "qasper:1909.13362:s7:p0",
+      "qasper:1909.13362:s13:p0",
+      "qasper:1909.13362:s0:p4",
+      "qasper:1909.13362:s3:p0",
+      "qasper:1909.13362:s1:p0",
+      "qasper:1909.13362:s8:p0",
+      "qasper:1909.13362:s15:p0",
+      "qasper:1909.13362:s1:p4",
+      "qasper:1909.13362:s12:p1",
+      "qasper:1909.13362:s3:p1",
+      "qasper:1909.13362:s11:p0",
+      "qasper:1909.13362:s1:p1",
+      "qasper:1909.13362:s5:p0",
+      "qasper:1909.13362:s0:p6",
+      "qasper:1909.13362:s2:p1",
+      "qasper:1909.13362:s0:p3"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1909.13362:s8:p2",
+        "qasper:1909.13362:s6:p0",
+        "qasper:1909.13362:s9:p0",
+        "qasper:1909.13362:s8:p1",
+        "qasper:1909.13362:s0:p5"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1909.13362:s8:p2",
+        "qasper:1909.13362:s9:p0",
+        "qasper:1909.13362:s10:p0",
+        "qasper:1909.13362:s8:p0",
+        "qasper:1909.13362:s8:p1"
+      ],
+      "selective_reference": [
+        "qasper:1909.13362:s8:p2",
+        "qasper:1909.13362:s6:p0",
+        "qasper:1909.13362:s9:p0",
+        "qasper:1909.13362:s8:p1",
+        "qasper:1909.13362:s0:p5"
+      ],
+      "absolute_same_pool": [
+        "qasper:1909.13362:s8:p2",
+        "qasper:1909.13362:s9:p0",
+        "qasper:1909.13362:s10:p0",
+        "qasper:1909.13362:s8:p0",
+        "qasper:1909.13362:s8:p1"
+      ],
+      "combined_same_pool": [
+        "qasper:1909.13362:s8:p2",
+        "qasper:1909.13362:s9:p0",
+        "qasper:1909.13362:s10:p0",
+        "qasper:1909.13362:s8:p0",
+        "qasper:1909.13362:s8:p1"
+      ],
+      "combined_candidate": [
+        "qasper:1909.13362:s8:p2",
+        "qasper:1909.13362:s9:p0",
+        "qasper:1909.13362:s10:p0",
+        "qasper:1909.13362:s8:p0",
+        "qasper:1909.13362:s8:p1"
+      ]
+    },
+    "absolute_path_count": 1,
+    "combined_path_count": 1,
+    "discovery_path_count": 1,
+    "added_paths": {}
+  },
+  {
+    "id": "14634943d96ea036725898ab2e652c2948bd33eb",
+    "query": "What is the accuracy of the model for the six languages tested?",
+    "paper": "1909.13362",
+    "gold": [
+      "qasper:1909.13362:s12:p0"
+    ],
+    "pool": [
+      "qasper:1909.13362:s8:p0",
+      "qasper:1909.13362:s14:p0",
+      "qasper:1909.13362:s0:p5",
+      "qasper:1909.13362:s13:p0",
+      "qasper:1909.13362:s9:p0",
+      "qasper:1909.13362:s8:p2",
+      "qasper:1909.13362:s12:p1",
+      "qasper:1909.13362:s9:p1",
+      "qasper:1909.13362:s8:p1",
+      "qasper:1909.13362:s13:p1",
+      "qasper:1909.13362:s12:p0",
+      "qasper:1909.13362:s15:p0",
+      "qasper:1909.13362:s0:p1",
+      "qasper:1909.13362:s1:p4",
+      "qasper:1909.13362:s0:p4",
+      "qasper:1909.13362:s0:p6",
+      "qasper:1909.13362:s10:p0",
+      "qasper:1909.13362:s4:p3",
+      "qasper:1909.13362:s0:p2",
+      "qasper:1909.13362:s4:p1",
+      "qasper:1909.13362:s2:p0",
+      "qasper:1909.13362:s11:p0",
+      "qasper:1909.13362:s3:p1",
+      "qasper:1909.13362:s7:p0",
+      "qasper:1909.13362:s4:p0"
+    ],
+    "expanded_pool": [
+      "qasper:1909.13362:s8:p0",
+      "qasper:1909.13362:s14:p0",
+      "qasper:1909.13362:s0:p5",
+      "qasper:1909.13362:s13:p0",
+      "qasper:1909.13362:s9:p0",
+      "qasper:1909.13362:s8:p2",
+      "qasper:1909.13362:s12:p1",
+      "qasper:1909.13362:s9:p1",
+      "qasper:1909.13362:s8:p1",
+      "qasper:1909.13362:s13:p1",
+      "qasper:1909.13362:s12:p0",
+      "qasper:1909.13362:s15:p0",
+      "qasper:1909.13362:s0:p1",
+      "qasper:1909.13362:s1:p4",
+      "qasper:1909.13362:s0:p4",
+      "qasper:1909.13362:s0:p6",
+      "qasper:1909.13362:s10:p0",
+      "qasper:1909.13362:s4:p3",
+      "qasper:1909.13362:s0:p2",
+      "qasper:1909.13362:s4:p1",
+      "qasper:1909.13362:s2:p0",
+      "qasper:1909.13362:s11:p0",
+      "qasper:1909.13362:s3:p1",
+      "qasper:1909.13362:s7:p0",
+      "qasper:1909.13362:s4:p0"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1909.13362:s8:p0",
+        "qasper:1909.13362:s14:p0",
+        "qasper:1909.13362:s0:p5",
+        "qasper:1909.13362:s13:p0",
+        "qasper:1909.13362:s9:p0"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1909.13362:s8:p0",
+        "qasper:1909.13362:s0:p5",
+        "qasper:1909.13362:s14:p0",
+        "qasper:1909.13362:s12:p1",
+        "qasper:1909.13362:s9:p0"
+      ],
+      "selective_reference": [
+        "qasper:1909.13362:s8:p0",
+        "qasper:1909.13362:s14:p0",
+        "qasper:1909.13362:s0:p5",
+        "qasper:1909.13362:s13:p0",
+        "qasper:1909.13362:s9:p0"
+      ],
+      "absolute_same_pool": [
+        "qasper:1909.13362:s8:p0",
+        "qasper:1909.13362:s0:p5",
+        "qasper:1909.13362:s14:p0",
+        "qasper:1909.13362:s12:p1",
+        "qasper:1909.13362:s9:p0"
+      ],
+      "combined_same_pool": [
+        "qasper:1909.13362:s8:p0",
+        "qasper:1909.13362:s0:p5",
+        "qasper:1909.13362:s14:p0",
+        "qasper:1909.13362:s12:p1",
+        "qasper:1909.13362:s9:p0"
+      ],
+      "combined_candidate": [
+        "qasper:1909.13362:s8:p0",
+        "qasper:1909.13362:s0:p5",
+        "qasper:1909.13362:s14:p0",
+        "qasper:1909.13362:s12:p1",
+        "qasper:1909.13362:s9:p0"
+      ]
+    },
+    "absolute_path_count": 1,
+    "combined_path_count": 1,
+    "discovery_path_count": 1,
+    "added_paths": {}
+  },
+  {
+    "id": "d71cb7f3aa585e256ca14eebdc358edfc3a9539c",
+    "query": "Which models achieve state-of-the-art performances?",
+    "paper": "1909.13362",
+    "gold": [
+      "qasper:1909.13362:s8:p2"
+    ],
+    "pool": [
+      "qasper:1909.13362:s12:p1",
+      "qasper:1909.13362:s8:p2",
+      "qasper:1909.13362:s14:p0",
+      "qasper:1909.13362:s12:p0",
+      "qasper:1909.13362:s9:p1",
+      "qasper:1909.13362:s13:p1",
+      "qasper:1909.13362:s11:p0",
+      "qasper:1909.13362:s9:p0",
+      "qasper:1909.13362:s13:p0",
+      "qasper:1909.13362:s3:p0",
+      "qasper:1909.13362:s5:p0",
+      "qasper:1909.13362:s2:p0",
+      "qasper:1909.13362:s4:p3",
+      "qasper:1909.13362:s1:p4",
+      "qasper:1909.13362:s0:p4",
+      "qasper:1909.13362:s3:p1",
+      "qasper:1909.13362:s1:p0",
+      "qasper:1909.13362:s1:p1",
+      "qasper:1909.13362:s2:p2",
+      "qasper:1909.13362:s4:p0",
+      "qasper:1909.13362:s0:p5",
+      "qasper:1909.13362:s6:p0",
+      "qasper:1909.13362:s0:p2",
+      "qasper:1909.13362:s10:p0",
+      "qasper:1909.13362:s1:p3"
+    ],
+    "expanded_pool": [
+      "qasper:1909.13362:s12:p1",
+      "qasper:1909.13362:s8:p2",
+      "qasper:1909.13362:s14:p0",
+      "qasper:1909.13362:s12:p0",
+      "qasper:1909.13362:s9:p1",
+      "qasper:1909.13362:s13:p1",
+      "qasper:1909.13362:s11:p0",
+      "qasper:1909.13362:s9:p0",
+      "qasper:1909.13362:s13:p0",
+      "qasper:1909.13362:s3:p0",
+      "qasper:1909.13362:s5:p0",
+      "qasper:1909.13362:s2:p0",
+      "qasper:1909.13362:s4:p3",
+      "qasper:1909.13362:s1:p4",
+      "qasper:1909.13362:s0:p4",
+      "qasper:1909.13362:s3:p1",
+      "qasper:1909.13362:s1:p0",
+      "qasper:1909.13362:s1:p1",
+      "qasper:1909.13362:s2:p2",
+      "qasper:1909.13362:s4:p0",
+      "qasper:1909.13362:s0:p5",
+      "qasper:1909.13362:s6:p0",
+      "qasper:1909.13362:s0:p2",
+      "qasper:1909.13362:s8:p0",
+      "qasper:1909.13362:s8:p1"
+    ],
+    "additions": [
+      "qasper:1909.13362:s8:p0",
+      "qasper:1909.13362:s8:p1"
+    ],
+    "rankings": {
+      "hybrid": [
+        "qasper:1909.13362:s12:p1",
+        "qasper:1909.13362:s8:p2",
+        "qasper:1909.13362:s14:p0",
+        "qasper:1909.13362:s12:p0",
+        "qasper:1909.13362:s9:p1"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1909.13362:s14:p0",
+        "qasper:1909.13362:s12:p1",
+        "qasper:1909.13362:s8:p2",
+        "qasper:1909.13362:s13:p1",
+        "qasper:1909.13362:s3:p0"
+      ],
+      "selective_reference": [
+        "qasper:1909.13362:s12:p1",
+        "qasper:1909.13362:s8:p2",
+        "qasper:1909.13362:s14:p0",
+        "qasper:1909.13362:s12:p0",
+        "qasper:1909.13362:s9:p1"
+      ],
+      "absolute_same_pool": [
+        "qasper:1909.13362:s14:p0",
+        "qasper:1909.13362:s12:p1",
+        "qasper:1909.13362:s8:p2",
+        "qasper:1909.13362:s9:p1",
+        "qasper:1909.13362:s12:p0"
+      ],
+      "combined_same_pool": [
+        "qasper:1909.13362:s14:p0",
+        "qasper:1909.13362:s12:p1",
+        "qasper:1909.13362:s8:p2",
+        "qasper:1909.13362:s9:p1",
+        "qasper:1909.13362:s12:p0"
+      ],
+      "combined_candidate": [
+        "qasper:1909.13362:s14:p0",
+        "qasper:1909.13362:s12:p1",
+        "qasper:1909.13362:s8:p2",
+        "qasper:1909.13362:s13:p1",
+        "qasper:1909.13362:s3:p0"
+      ]
+    },
+    "absolute_path_count": 9,
+    "combined_path_count": 9,
+    "discovery_path_count": 11,
+    "added_paths": {
+      "qasper:1909.13362:s8:p0": [
+        {
+          "subject": "https://example.org/document-qa#verified-1909.13362-pilot-result-qasper-1909-13362-s12-p1-3cbede63a2-1",
+          "predicate": "https://example.org/document-qa#hasEvidence",
+          "object": "https://example.org/document-qa#chunk-qasper:1909.13362:s12:p1",
+          "source_chunk_id": "qasper:1909.13362:s12:p1",
+          "reliability": 1.0,
+          "constrained": true,
+          "origin": "locally_validated_result",
+          "source_quote": "When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12."
+        },
+        {
+          "subject": "https://example.org/document-qa#verified-1909.13362-pilot-result-qasper-1909-13362-s12-p1-3cbede63a2-1",
+          "predicate": "https://example.org/document-qa#resultUsesDataset",
+          "object": "https://example.org/document-qa#verified-1909.13362-pilot-dutch-45f16144c1",
+          "source_chunk_id": "qasper:1909.13362:s12:p1",
+          "reliability": 0.9,
+          "constrained": true,
+          "origin": "locally_validated_result",
+          "source_quote": "When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12."
+        },
+        {
+          "subject": "https://example.org/document-qa#chunk-qasper:1909.13362:s8:p0",
+          "predicate": "https://example.org/document-qa#mentionsConcept",
+          "object": "https://example.org/document-qa#verified-1909.13362-pilot-dutch-45f16144c1",
+          "source_chunk_id": "qasper:1909.13362:s8:p0",
+          "reliability": 0.75,
+          "constrained": true,
+          "origin": "exact_validated_entity_mention",
+          "source_quote": "Dutch"
+        }
+      ],
+      "qasper:1909.13362:s8:p1": [
+        {
+          "subject": "https://example.org/document-qa#verified-1909.13362-pilot-result-qasper-1909-13362-s12-p1-3cbede63a2-1",
+          "predicate": "https://example.org/document-qa#hasEvidence",
+          "object": "https://example.org/document-qa#chunk-qasper:1909.13362:s12:p1",
+          "source_chunk_id": "qasper:1909.13362:s12:p1",
+          "reliability": 1.0,
+          "constrained": true,
+          "origin": "locally_validated_result",
+          "source_quote": "When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12."
+        },
+        {
+          "subject": "https://example.org/document-qa#verified-1909.13362-pilot-result-qasper-1909-13362-s12-p1-3cbede63a2-1",
+          "predicate": "https://example.org/document-qa#resultUsesDataset",
+          "object": "https://example.org/document-qa#verified-1909.13362-pilot-dutch-45f16144c1",
+          "source_chunk_id": "qasper:1909.13362:s12:p1",
+          "reliability": 0.9,
+          "constrained": true,
+          "origin": "locally_validated_result",
+          "source_quote": "When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12."
+        },
+        {
+          "subject": "https://example.org/document-qa#chunk-qasper:1909.13362:s8:p1",
+          "predicate": "https://example.org/document-qa#mentionsConcept",
+          "object": "https://example.org/document-qa#verified-1909.13362-pilot-dutch-45f16144c1",
+          "source_chunk_id": "qasper:1909.13362:s8:p1",
+          "reliability": 0.75,
+          "constrained": true,
+          "origin": "exact_validated_entity_mention",
+          "source_quote": "Dutch"
+        }
+      ]
+    }
+  },
+  {
+    "id": "f6556d2a8b42b133eaa361f562745edbe56c0b51",
+    "query": "Is the LSTM bidirectional?",
+    "paper": "1909.13362",
+    "gold": [
+      "qasper:1909.13362:s2:p1",
+      "qasper:1909.13362:s2:p2"
+    ],
+    "pool": [
+      "qasper:1909.13362:s2:p1",
+      "qasper:1909.13362:s2:p0",
+      "qasper:1909.13362:s2:p2",
+      "qasper:1909.13362:s12:p0",
+      "qasper:1909.13362:s9:p1",
+      "qasper:1909.13362:s7:p0",
+      "qasper:1909.13362:s11:p0",
+      "qasper:1909.13362:s0:p3",
+      "qasper:1909.13362:s5:p0",
+      "qasper:1909.13362:s8:p2",
+      "qasper:1909.13362:s4:p3",
+      "qasper:1909.13362:s3:p1",
+      "qasper:1909.13362:s13:p0",
+      "qasper:1909.13362:s13:p1",
+      "qasper:1909.13362:s1:p4",
+      "qasper:1909.13362:s12:p1",
+      "qasper:1909.13362:s4:p1",
+      "qasper:1909.13362:s4:p5",
+      "qasper:1909.13362:s1:p0",
+      "qasper:1909.13362:s0:p4",
+      "qasper:1909.13362:s0:p1",
+      "qasper:1909.13362:s1:p3",
+      "qasper:1909.13362:s14:p0",
+      "qasper:1909.13362:s10:p0",
+      "qasper:1909.13362:s1:p1"
+    ],
+    "expanded_pool": [
+      "qasper:1909.13362:s2:p1",
+      "qasper:1909.13362:s2:p0",
+      "qasper:1909.13362:s2:p2",
+      "qasper:1909.13362:s12:p0",
+      "qasper:1909.13362:s9:p1",
+      "qasper:1909.13362:s7:p0",
+      "qasper:1909.13362:s11:p0",
+      "qasper:1909.13362:s0:p3",
+      "qasper:1909.13362:s5:p0",
+      "qasper:1909.13362:s8:p2",
+      "qasper:1909.13362:s4:p3",
+      "qasper:1909.13362:s3:p1",
+      "qasper:1909.13362:s13:p0",
+      "qasper:1909.13362:s13:p1",
+      "qasper:1909.13362:s1:p4",
+      "qasper:1909.13362:s12:p1",
+      "qasper:1909.13362:s4:p1",
+      "qasper:1909.13362:s4:p5",
+      "qasper:1909.13362:s1:p0",
+      "qasper:1909.13362:s0:p4",
+      "qasper:1909.13362:s0:p1",
+      "qasper:1909.13362:s1:p3",
+      "qasper:1909.13362:s14:p0",
+      "qasper:1909.13362:s10:p0",
+      "qasper:1909.13362:s1:p1"
+    ],
+    "additions": [],
+    "rankings": {
+      "hybrid": [
+        "qasper:1909.13362:s2:p1",
+        "qasper:1909.13362:s2:p0",
+        "qasper:1909.13362:s2:p2",
+        "qasper:1909.13362:s12:p0",
+        "qasper:1909.13362:s9:p1"
+      ],
+      "hybrid_cross_encoder": [
+        "qasper:1909.13362:s2:p2",
+        "qasper:1909.13362:s2:p1",
+        "qasper:1909.13362:s2:p0",
+        "qasper:1909.13362:s11:p0",
+        "qasper:1909.13362:s9:p1"
+      ],
+      "selective_reference": [
+        "qasper:1909.13362:s2:p1",
+        "qasper:1909.13362:s2:p0",
+        "qasper:1909.13362:s2:p2",
+        "qasper:1909.13362:s12:p0",
+        "qasper:1909.13362:s9:p1"
+      ],
+      "absolute_same_pool": [
+        "qasper:1909.13362:s2:p2",
+        "qasper:1909.13362:s2:p1",
+        "qasper:1909.13362:s2:p0",
+        "qasper:1909.13362:s12:p1",
+        "qasper:1909.13362:s11:p0"
+      ],
+      "combined_same_pool": [
+        "qasper:1909.13362:s2:p2",
+        "qasper:1909.13362:s2:p1",
+        "qasper:1909.13362:s2:p0",
+        "qasper:1909.13362:s12:p1",
+        "qasper:1909.13362:s11:p0"
+      ],
+      "combined_candidate": [
+        "qasper:1909.13362:s2:p2",
+        "qasper:1909.13362:s2:p1",
+        "qasper:1909.13362:s2:p0",
+        "qasper:1909.13362:s11:p0",
+        "qasper:1909.13362:s9:p1"
+      ]
+    },
+    "absolute_path_count": 1,
+    "combined_path_count": 1,
+    "discovery_path_count": 1,
+    "added_paths": {}
+  }
+]

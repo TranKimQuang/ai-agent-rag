@@ -1,0 +1,76 @@
+{
+  "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "checkpoint": "output\\model-cache\\minilm-hard-negatives-v1\\best-checkpoint",
+  "device": "cuda",
+  "epochs": 2,
+  "best_epoch": 2,
+  "batch_pairs": 4,
+  "max_tokens": 512,
+  "learning_rate": 2e-05,
+  "training_pairs": 393,
+  "training_seconds": 41.35989540000446,
+  "cuda_peak_allocated_bytes": 1021222912,
+  "internal_history": [
+    {
+      "epoch": 0,
+      "internal": {
+        "recall@5": 0.7222222222222222,
+        "mrr@5": 0.5412698412698412,
+        "ndcg@5": 0.5801168173072403
+      }
+    },
+    {
+      "epoch": 1,
+      "pairwise_loss": 1.090739929042004,
+      "internal": {
+        "recall@5": 0.7301587301587301,
+        "mrr@5": 0.5952380952380952,
+        "ndcg@5": 0.6211116692504478
+      }
+    },
+    {
+      "epoch": 2,
+      "pairwise_loss": 0.3881247964225512,
+      "internal": {
+        "recall@5": 0.7777777777777778,
+        "mrr@5": 0.580952380952381,
+        "ndcg@5": 0.6219584578602573
+      }
+    }
+  ],
+  "development_questions": 74,
+  "baseline_matches_saved": 74,
+  "metrics": {
+    "baseline": {
+      "recall@5": 0.6441441441441441,
+      "mrr@5": 0.3995495495495496,
+      "ndcg@5": 0.4517312609140297
+    },
+    "fine_tuned": {
+      "recall@5": 0.6268018018018018,
+      "mrr@5": 0.47792792792792793,
+      "ndcg@5": 0.5003302040159651
+    }
+  },
+  "paired_recall_bootstrap": {
+    "mean_difference": -0.017342342342342342,
+    "ci95": [
+      -0.12346491228070175,
+      0.09741784037558686
+    ],
+    "paper_clusters": 20
+  },
+  "win_tie_loss": [
+    12,
+    49,
+    13
+  ],
+  "warm_median_seconds": {
+    "baseline": 0.16070100001525134,
+    "fine_tuned": 0.16096120001748204
+  },
+  "dataset_sha256": "64708249727afe4264dacafd34d315a4d645573b67ff1bb9559fa1c9b9f5815a",
+  "pool_sha256": "a05a5fde3bdf27c46c1bcd69a2585b700bfdd9901e62133625ba542820563700",
+  "note": "Development diagnostic using frozen Hybrid pool; checkpoint chosen only on separate internal paper split. No final or independent evaluation."
+}

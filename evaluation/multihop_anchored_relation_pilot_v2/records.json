@@ -1,0 +1,768 @@
+[
+  {
+    "context_id": "qasper:1907.08501:s0:p3",
+    "paper_id": "1907.08501",
+    "entity_input": "frozen_development_replay",
+    "entities": [
+      {
+        "label": "INTRODUCTION",
+        "role": "model",
+        "sentence": 1
+      },
+      {
+        "label": "INTRODUCTION",
+        "role": "method",
+        "sentence": 1
+      },
+      {
+        "label": "QALD",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "DQA",
+        "role": "model",
+        "sentence": 2
+      }
+    ],
+    "expected": null,
+    "cards": [],
+    "link_attempted": false,
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true
+  },
+  {
+    "context_id": "qasper:1910.10408:s14:p4",
+    "paper_id": "1910.10408",
+    "entity_input": "frozen_development_replay",
+    "entities": [
+      {
+        "label": "length encoding",
+        "role": "method",
+        "sentence": 3
+      },
+      {
+        "label": "LR",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "Tok+Enc Rel",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "Enc Rel",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "Tok+Enc",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "Rel",
+        "role": "model",
+        "sentence": 5
+      }
+    ],
+    "expected": null,
+    "cards": [],
+    "link_attempted": false,
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true
+  },
+  {
+    "context_id": "qasper:1909.06762:s20:p2",
+    "paper_id": "1909.06762",
+    "entity_input": "frozen_development_replay",
+    "entities": [
+      {
+        "label": "distant supervision",
+        "role": "method",
+        "sentence": 2
+      },
+      {
+        "label": "Gumbel-Softmax",
+        "role": "method",
+        "sentence": 2
+      },
+      {
+        "label": "InCar",
+        "role": "dataset",
+        "sentence": 4
+      },
+      {
+        "label": "KB-retriever",
+        "role": "model",
+        "sentence": 6
+      },
+      {
+        "label": "CamRest",
+        "role": "dataset",
+        "sentence": 7
+      }
+    ],
+    "expected": null,
+    "cards": [
+      {
+        "id": 1,
+        "sentence": 5,
+        "metric": "F1",
+        "value": "2.5%",
+        "relative_cue": true,
+        "quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric.",
+        "approach_ids": [
+          2
+        ],
+        "dataset_ids": [
+          3
+        ],
+        "prior_cue": false
+      },
+      {
+        "id": 2,
+        "sentence": 5,
+        "metric": "F1",
+        "value": "1.8%",
+        "relative_cue": true,
+        "quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric.",
+        "approach_ids": [
+          2
+        ],
+        "dataset_ids": [
+          3
+        ],
+        "prior_cue": false
+      },
+      {
+        "id": 3,
+        "sentence": 5,
+        "metric": "F1",
+        "value": "3.5%",
+        "relative_cue": true,
+        "quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric.",
+        "approach_ids": [
+          2
+        ],
+        "dataset_ids": [
+          3
+        ],
+        "prior_cue": false
+      }
+    ],
+    "link_attempted": true,
+    "decisions": [
+      {
+        "observation_id": 1,
+        "approach_id": 2,
+        "dataset_id": 3,
+        "kind": "relative",
+        "condition": "navigate domain"
+      },
+      {
+        "observation_id": 2,
+        "approach_id": 2,
+        "dataset_id": 3,
+        "kind": "relative",
+        "condition": "weather domain"
+      },
+      {
+        "observation_id": 3,
+        "approach_id": 2,
+        "dataset_id": 3,
+        "kind": "relative",
+        "condition": "calendar domain"
+      }
+    ],
+    "held_observations": [
+      {
+        "observation_id": 1,
+        "approach_id": 2,
+        "dataset_id": 3,
+        "kind": "relative",
+        "condition": "navigate domain",
+        "approach": "Gumbel-Softmax",
+        "dataset": "InCar",
+        "metric": "F1",
+        "value": "2.5%",
+        "quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric.",
+        "reason": "relative result not representable as absolute metric"
+      },
+      {
+        "observation_id": 2,
+        "approach_id": 2,
+        "dataset_id": 3,
+        "kind": "relative",
+        "condition": "weather domain",
+        "approach": "Gumbel-Softmax",
+        "dataset": "InCar",
+        "metric": "F1",
+        "value": "1.8%",
+        "quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric.",
+        "reason": "relative result not representable as absolute metric"
+      },
+      {
+        "observation_id": 3,
+        "approach_id": 2,
+        "dataset_id": 3,
+        "kind": "relative",
+        "condition": "calendar domain",
+        "approach": "Gumbel-Softmax",
+        "dataset": "InCar",
+        "metric": "F1",
+        "value": "3.5%",
+        "quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric.",
+        "reason": "relative result not representable as absolute metric"
+      }
+    ],
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true
+  },
+  {
+    "context_id": "qasper:1909.13362:s12:p1",
+    "paper_id": "1909.13362",
+    "entity_input": "frozen_development_replay",
+    "entities": [
+      {
+        "label": "Base",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "HMM-SVM",
+        "role": "model",
+        "sentence": 4
+      },
+      {
+        "label": "Dutch",
+        "role": "dataset",
+        "sentence": 4
+      },
+      {
+        "label": "Basque",
+        "role": "dataset",
+        "sentence": 5
+      },
+      {
+        "label": "Manipuri",
+        "role": "dataset",
+        "sentence": 6
+      }
+    ],
+    "expected": null,
+    "cards": [
+      {
+        "id": 1,
+        "sentence": 4,
+        "metric": "accuracy",
+        "value": "99.47",
+        "relative_cue": false,
+        "quote": "When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12.",
+        "approach_ids": [
+          1
+        ],
+        "dataset_ids": [
+          3
+        ],
+        "prior_cue": false
+      },
+      {
+        "id": 2,
+        "sentence": 4,
+        "metric": "accuracy",
+        "value": "99.16",
+        "relative_cue": false,
+        "quote": "When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12.",
+        "approach_ids": [
+          1,
+          2
+        ],
+        "dataset_ids": [
+          3
+        ],
+        "prior_cue": true
+      }
+    ],
+    "link_attempted": true,
+    "decisions": [
+      {
+        "observation_id": 1,
+        "approach_id": 1,
+        "dataset_id": 3,
+        "kind": "absolute",
+        "condition": "Dutch"
+      },
+      {
+        "observation_id": 2,
+        "approach_id": 2,
+        "dataset_id": 3,
+        "kind": "prior_work",
+        "condition": "Dutch"
+      }
+    ],
+    "held_observations": [
+      {
+        "observation_id": 2,
+        "approach_id": 2,
+        "dataset_id": 3,
+        "kind": "prior_work",
+        "condition": "Dutch",
+        "reason": "value follows an explicit prior-work cue"
+      }
+    ],
+    "accepted": [
+      {
+        "method": null,
+        "model": "Base",
+        "dataset": "Dutch",
+        "metric": "accuracy",
+        "value": "99.47",
+        "evidence_quote": "When comparing our model with previous syllabifiers, we consider the Base model exclusively. In Table TABREF26, a side-by-side comparison of our Base model to a selection of published syllabifiers shows that Base is near state-of-the art performance on English CELEX. For the Dutch dataset, we report an accuracy of $99.47 \\pm 0.04\\%$, which improves on the previously best-known accuracy of $99.16\\%$ from the HMM-SVM of BIBREF12."
+      }
+    ],
+    "rejected": [],
+    "shacl_conforms": true
+  },
+  {
+    "context_id": "qasper:1901.04899:s0:p0",
+    "paper_id": "1901.04899",
+    "entity_input": "frozen_development_replay",
+    "entities": [
+      {
+        "label": "AV",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "Automated-vehicle Multimodal",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "In-cabin Experience",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "Multimodal In",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "AMIE",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "Wizard-of-Oz",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "Recurrent Neural Networks",
+        "role": "model",
+        "sentence": 6
+      }
+    ],
+    "expected": null,
+    "cards": [],
+    "link_attempted": false,
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true
+  },
+  {
+    "context_id": "qasper:1911.03154:s13:p1",
+    "paper_id": "1911.03154",
+    "entity_input": "frozen_development_replay",
+    "entities": [
+      {
+        "label": "TN",
+        "role": "model",
+        "sentence": 4
+      },
+      {
+        "label": "LE",
+        "role": "method",
+        "sentence": 5
+      },
+      {
+        "label": "greedy decoding",
+        "role": "method",
+        "sentence": 6
+      }
+    ],
+    "expected": null,
+    "cards": [],
+    "link_attempted": false,
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true
+  },
+  {
+    "context_id": "1911.02116:s13:p1",
+    "paper_id": "1911.02116",
+    "entity_input": "source_labelled_control",
+    "entities": [
+      {
+        "label": "XLM-7",
+        "role": "model",
+        "sentence": 4
+      },
+      {
+        "label": "XLM-100",
+        "role": "model",
+        "sentence": 4
+      },
+      {
+        "label": "XNLI",
+        "role": "dataset",
+        "sentence": 1
+      }
+    ],
+    "expected": [
+      [
+        "XLM-7",
+        "XNLI",
+        "71.8%"
+      ],
+      [
+        "XLM-100",
+        "XNLI",
+        "67.7%"
+      ]
+    ],
+    "cards": [
+      {
+        "id": 1,
+        "sentence": 4,
+        "metric": "accuracy",
+        "value": "71.8%",
+        "relative_cue": false,
+        "quote": "Initially, as we go from 7 to 15 languages, the model is able to take advantage of positive transfer and this improves performance, especially on low resource languages. Beyond this point the curse of multilinguality kicks in and degrades performance across all languages. Specifically, the overall XNLI accuracy decreases from 71.8% to 67.7% as we go from XLM-7 to XLM-100.",
+        "approach_ids": [
+          1
+        ],
+        "dataset_ids": [
+          3
+        ],
+        "prior_cue": false
+      },
+      {
+        "id": 2,
+        "sentence": 4,
+        "metric": "accuracy",
+        "value": "67.7%",
+        "relative_cue": false,
+        "quote": "Initially, as we go from 7 to 15 languages, the model is able to take advantage of positive transfer and this improves performance, especially on low resource languages. Beyond this point the curse of multilinguality kicks in and degrades performance across all languages. Specifically, the overall XNLI accuracy decreases from 71.8% to 67.7% as we go from XLM-7 to XLM-100.",
+        "approach_ids": [
+          2
+        ],
+        "dataset_ids": [
+          3
+        ],
+        "prior_cue": false
+      }
+    ],
+    "link_attempted": true,
+    "decisions": [
+      {
+        "observation_id": 1,
+        "approach_id": 1,
+        "dataset_id": 3,
+        "kind": "absolute",
+        "condition": "XLM-7"
+      },
+      {
+        "observation_id": 2,
+        "approach_id": 2,
+        "dataset_id": 3,
+        "kind": "absolute",
+        "condition": "XLM-100"
+      }
+    ],
+    "held_observations": [],
+    "accepted": [
+      {
+        "method": null,
+        "model": "XLM-7",
+        "dataset": "XNLI",
+        "metric": "accuracy",
+        "value": "71.8%",
+        "evidence_quote": "Initially, as we go from 7 to 15 languages, the model is able to take advantage of positive transfer and this improves performance, especially on low resource languages. Beyond this point the curse of multilinguality kicks in and degrades performance across all languages. Specifically, the overall XNLI accuracy decreases from 71.8% to 67.7% as we go from XLM-7 to XLM-100."
+      },
+      {
+        "method": null,
+        "model": "XLM-100",
+        "dataset": "XNLI",
+        "metric": "accuracy",
+        "value": "67.7%",
+        "evidence_quote": "Initially, as we go from 7 to 15 languages, the model is able to take advantage of positive transfer and this improves performance, especially on low resource languages. Beyond this point the curse of multilinguality kicks in and degrades performance across all languages. Specifically, the overall XNLI accuracy decreases from 71.8% to 67.7% as we go from XLM-7 to XLM-100."
+      }
+    ],
+    "rejected": [],
+    "shacl_conforms": true,
+    "target_hits": 2,
+    "off_target": 0
+  },
+  {
+    "context_id": "1701.02877:s4:p1",
+    "paper_id": "1701.02877",
+    "entity_input": "source_labelled_control",
+    "entities": [
+      {
+        "label": "SENNA",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "ACE UN",
+        "role": "dataset",
+        "sentence": 2
+      },
+      {
+        "label": "CoNLL Test A",
+        "role": "dataset",
+        "sentence": 2
+      }
+    ],
+    "expected": [
+      [
+        "SENNA",
+        "ACE UN",
+        "9.35%"
+      ],
+      [
+        "SENNA",
+        "CoNLL Test A",
+        "71.48%"
+      ]
+    ],
+    "cards": [
+      {
+        "id": 1,
+        "sentence": 2,
+        "metric": "F1",
+        "value": "9.35%",
+        "relative_cue": false,
+        "quote": "F1 scores over size-normalised corpora vary widely (Table UID9 ). For example, the SENNA scores range from 9.35% F1 (ACE UN) to 71.48% (CoNLL Test A).",
+        "approach_ids": [
+          1
+        ],
+        "dataset_ids": [
+          2
+        ],
+        "prior_cue": false
+      },
+      {
+        "id": 2,
+        "sentence": 2,
+        "metric": "F1",
+        "value": "71.48%",
+        "relative_cue": false,
+        "quote": "F1 scores over size-normalised corpora vary widely (Table UID9 ). For example, the SENNA scores range from 9.35% F1 (ACE UN) to 71.48% (CoNLL Test A).",
+        "approach_ids": [
+          1
+        ],
+        "dataset_ids": [
+          3
+        ],
+        "prior_cue": false
+      }
+    ],
+    "link_attempted": true,
+    "decisions": [
+      {
+        "observation_id": 1,
+        "approach_id": 1,
+        "dataset_id": 2,
+        "kind": "absolute",
+        "condition": "ACE UN"
+      },
+      {
+        "observation_id": 2,
+        "approach_id": 1,
+        "dataset_id": 3,
+        "kind": "absolute",
+        "condition": "CoNLL Test A"
+      }
+    ],
+    "held_observations": [],
+    "accepted": [
+      {
+        "method": null,
+        "model": "SENNA",
+        "dataset": "ACE UN",
+        "metric": "F1",
+        "value": "9.35%",
+        "evidence_quote": "F1 scores over size-normalised corpora vary widely (Table UID9 ). For example, the SENNA scores range from 9.35% F1 (ACE UN) to 71.48% (CoNLL Test A)."
+      },
+      {
+        "method": null,
+        "model": "SENNA",
+        "dataset": "CoNLL Test A",
+        "metric": "F1",
+        "value": "71.48%",
+        "evidence_quote": "F1 scores over size-normalised corpora vary widely (Table UID9 ). For example, the SENNA scores range from 9.35% F1 (ACE UN) to 71.48% (CoNLL Test A)."
+      }
+    ],
+    "rejected": [],
+    "shacl_conforms": true,
+    "target_hits": 2,
+    "off_target": 0
+  },
+  {
+    "context_id": "1701.02877:s4:p3",
+    "paper_id": "1701.02877",
+    "entity_input": "source_labelled_control",
+    "entities": [
+      {
+        "label": "SENNA",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "OntoNotes",
+        "role": "dataset",
+        "sentence": 2
+      },
+      {
+        "label": "CoNLL Test A",
+        "role": "dataset",
+        "sentence": 3
+      },
+      {
+        "label": "Test B",
+        "role": "dataset",
+        "sentence": 3
+      }
+    ],
+    "expected": [
+      [
+        "SENNA",
+        "OntoNotes",
+        "78.04"
+      ],
+      [
+        "SENNA",
+        "CoNLL Test A",
+        "92.39"
+      ],
+      [
+        "SENNA",
+        "Test B",
+        "86.44"
+      ]
+    ],
+    "cards": [
+      {
+        "id": 1,
+        "sentence": 3,
+        "metric": "F1",
+        "value": "78.04",
+        "relative_cue": false,
+        "quote": "The CoNLL results, on the other hand, are the highest across all corpora irrespective of the NERC method. What is very interesting to see is that they are much higher than the results on the biggest training corpus, OntoNotes NW. For instance, SENNA has an F1 of 78.04 on OntoNotes, compared to an F1 of 92.39 and 86.44 for CoNLL Test A and Test B respectively.",
+        "approach_ids": [
+          1
+        ],
+        "dataset_ids": [
+          2
+        ],
+        "prior_cue": false
+      },
+      {
+        "id": 2,
+        "sentence": 3,
+        "metric": "F1",
+        "value": "92.39",
+        "relative_cue": false,
+        "quote": "The CoNLL results, on the other hand, are the highest across all corpora irrespective of the NERC method. What is very interesting to see is that they are much higher than the results on the biggest training corpus, OntoNotes NW. For instance, SENNA has an F1 of 78.04 on OntoNotes, compared to an F1 of 92.39 and 86.44 for CoNLL Test A and Test B respectively.",
+        "approach_ids": [
+          1
+        ],
+        "dataset_ids": [
+          3
+        ],
+        "prior_cue": false
+      },
+      {
+        "id": 3,
+        "sentence": 3,
+        "metric": "F1",
+        "value": "86.44",
+        "relative_cue": false,
+        "quote": "The CoNLL results, on the other hand, are the highest across all corpora irrespective of the NERC method. What is very interesting to see is that they are much higher than the results on the biggest training corpus, OntoNotes NW. For instance, SENNA has an F1 of 78.04 on OntoNotes, compared to an F1 of 92.39 and 86.44 for CoNLL Test A and Test B respectively.",
+        "approach_ids": [
+          1
+        ],
+        "dataset_ids": [
+          4
+        ],
+        "prior_cue": false
+      }
+    ],
+    "link_attempted": true,
+    "decisions": [
+      {
+        "observation_id": 1,
+        "approach_id": 1,
+        "dataset_id": 2,
+        "kind": "absolute",
+        "condition": "OntoNotes"
+      },
+      {
+        "observation_id": 2,
+        "approach_id": 1,
+        "dataset_id": 3,
+        "kind": "absolute",
+        "condition": "CoNLL Test A"
+      },
+      {
+        "observation_id": 3,
+        "approach_id": 1,
+        "dataset_id": 4,
+        "kind": "absolute",
+        "condition": "CoNLL Test B"
+      }
+    ],
+    "held_observations": [],
+    "accepted": [
+      {
+        "method": null,
+        "model": "SENNA",
+        "dataset": "OntoNotes",
+        "metric": "F1",
+        "value": "78.04",
+        "evidence_quote": "The CoNLL results, on the other hand, are the highest across all corpora irrespective of the NERC method. What is very interesting to see is that they are much higher than the results on the biggest training corpus, OntoNotes NW. For instance, SENNA has an F1 of 78.04 on OntoNotes, compared to an F1 of 92.39 and 86.44 for CoNLL Test A and Test B respectively."
+      },
+      {
+        "method": null,
+        "model": "SENNA",
+        "dataset": "CoNLL Test A",
+        "metric": "F1",
+        "value": "92.39",
+        "evidence_quote": "The CoNLL results, on the other hand, are the highest across all corpora irrespective of the NERC method. What is very interesting to see is that they are much higher than the results on the biggest training corpus, OntoNotes NW. For instance, SENNA has an F1 of 78.04 on OntoNotes, compared to an F1 of 92.39 and 86.44 for CoNLL Test A and Test B respectively."
+      }
+    ],
+    "rejected": [
+      {
+        "raw": {
+          "observation_id": 3,
+          "approach_id": 1,
+          "dataset_id": 4,
+          "kind": "absolute",
+          "condition": "CoNLL Test B"
+        },
+        "reason": "condition absent from value sentence"
+      }
+    ],
+    "shacl_conforms": true,
+    "target_hits": 2,
+    "off_target": 0
+  }
+]

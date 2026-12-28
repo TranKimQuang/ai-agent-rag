@@ -799,12 +799,14 @@ class OllamaClaimSupportVerifier:
         *,
         transport=None,
         max_attempts: int = 2,
+        explicit_decision: bool = False,
     ) -> None:
         if max_attempts < 1:
             raise ValueError("max_attempts must be at least 1")
         self.model = model
         self.transport = transport
         self.max_attempts = max_attempts
+        self.explicit_decision = explicit_decision
 
     def verify(
         self,
@@ -883,6 +885,15 @@ class OllamaClaimSupportVerifier:
                 },
             ],
         }
+        if self.explicit_decision:
+            payload["messages"][0]["content"] += (
+                " Decision rule: supported MUST be true when the cited text directly answers the exact question "
+                "and entails the claim, including a short value or entity answer. supported MUST be false only when "
+                "the evidence does not support the answer. The boolean and reason must agree. "
+                "Example: question 'What accuracy did system X achieve?', claim '91%', citation 'System X achieved "
+                "91% accuracy.' => supported=true. If the citation instead says system Y achieved 91%, => supported=false. "
+                "Do not confuse a short correct answer with a repetition of the question."
+            )
         last_error: Exception | None = None
         for _attempt in range(self.max_attempts):
             try:

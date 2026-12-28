@@ -1,0 +1,1125 @@
+[
+  {
+    "chunk_id": "qasper:1907.08501:s0:p3",
+    "paper_id": "1907.08501",
+    "rubric": {
+      "DQA": [
+        "method",
+        "model"
+      ],
+      "QALD": [
+        "method",
+        "model"
+      ]
+    },
+    "raw_entities": [
+      {
+        "label": "INTRODUCTION",
+        "role": "model",
+        "sentence": 1
+      },
+      {
+        "label": "INTRODUCTION",
+        "role": "method",
+        "sentence": 1
+      },
+      {
+        "label": "QALD",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "DQA",
+        "role": "model",
+        "sentence": 2
+      }
+    ],
+    "entities": [
+      {
+        "label": "INTRODUCTION",
+        "role": "model",
+        "sentence": 1
+      },
+      {
+        "label": "INTRODUCTION",
+        "role": "method",
+        "sentence": 1
+      },
+      {
+        "label": "QALD",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "DQA",
+        "role": "model",
+        "sentence": 2
+      }
+    ],
+    "rejected_entities": [],
+    "link_attempted": false,
+    "entity_candidates": [
+      {
+        "id": 1,
+        "label": "INTRODUCTION",
+        "sentence": 1
+      },
+      {
+        "id": 2,
+        "label": "F1-score",
+        "sentence": 2
+      },
+      {
+        "id": 3,
+        "label": "QALD",
+        "sentence": 2
+      },
+      {
+        "id": 4,
+        "label": "DQA",
+        "sentence": 2
+      }
+    ],
+    "raw_role_choices": [
+      {
+        "id": 1,
+        "role": "model"
+      },
+      {
+        "id": 1,
+        "role": "method"
+      },
+      {
+        "id": 2,
+        "role": "other"
+      },
+      {
+        "id": 3,
+        "role": "model"
+      },
+      {
+        "id": 4,
+        "role": "model"
+      }
+    ],
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true,
+    "raw_entities_target_hits": 2,
+    "raw_entities_target_wrong_role": 0,
+    "entities_target_hits": 2,
+    "entities_target_wrong_role": 0
+  },
+  {
+    "chunk_id": "qasper:1910.10408:s14:p4",
+    "paper_id": "1910.10408",
+    "rubric": {
+      "Tok+Enc Rel": [
+        "model"
+      ],
+      "En-It": [
+        "evaluation_context"
+      ],
+      "length encoding": [
+        "method"
+      ]
+    },
+    "raw_entities": [
+      {
+        "label": "length encoding",
+        "role": "method",
+        "sentence": 3
+      },
+      {
+        "label": "LR",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "Tok+Enc Rel",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "Enc Rel",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "Tok+Enc",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "En-It",
+        "role": "dataset",
+        "sentence": 5
+      },
+      {
+        "label": "Rel",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "BLEU",
+        "role": "method",
+        "sentence": 6
+      }
+    ],
+    "entities": [
+      {
+        "label": "length encoding",
+        "role": "method",
+        "sentence": 3
+      },
+      {
+        "label": "LR",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "Tok+Enc Rel",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "Enc Rel",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "Tok+Enc",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "Rel",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "BLEU",
+        "role": "method",
+        "sentence": 6
+      }
+    ],
+    "rejected_entities": [
+      {
+        "label": "En-It",
+        "role": "dataset",
+        "sentence": 5,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      }
+    ],
+    "link_attempted": false,
+    "entity_candidates": [
+      {
+        "id": 1,
+        "label": "length encoding",
+        "sentence": 3
+      },
+      {
+        "id": 2,
+        "label": "LR",
+        "sentence": 3
+      },
+      {
+        "id": 3,
+        "label": "Tok+Enc Rel",
+        "sentence": 5
+      },
+      {
+        "id": 4,
+        "label": "Enc Rel",
+        "sentence": 5
+      },
+      {
+        "id": 5,
+        "label": "Tok+Enc",
+        "sentence": 5
+      },
+      {
+        "id": 6,
+        "label": "En-It",
+        "sentence": 5
+      },
+      {
+        "id": 7,
+        "label": "Rel",
+        "sentence": 5
+      },
+      {
+        "id": 8,
+        "label": "BLEU",
+        "sentence": 6
+      }
+    ],
+    "raw_role_choices": [
+      {
+        "id": 1,
+        "role": "method"
+      },
+      {
+        "id": 2,
+        "role": "model"
+      },
+      {
+        "id": 3,
+        "role": "model"
+      },
+      {
+        "id": 4,
+        "role": "model"
+      },
+      {
+        "id": 5,
+        "role": "model"
+      },
+      {
+        "id": 6,
+        "role": "dataset"
+      },
+      {
+        "id": 7,
+        "role": "model"
+      },
+      {
+        "id": 8,
+        "role": "method"
+      }
+    ],
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true,
+    "raw_entities_target_hits": 2,
+    "raw_entities_target_wrong_role": 1,
+    "entities_target_hits": 2,
+    "entities_target_wrong_role": 0
+  },
+  {
+    "chunk_id": "qasper:1909.06762:s20:p2",
+    "paper_id": "1909.06762",
+    "rubric": {
+      "InCar": [
+        "dataset"
+      ],
+      "CamRest": [
+        "dataset"
+      ],
+      "Gumbel-Softmax": [
+        "method"
+      ]
+    },
+    "raw_entities": [
+      {
+        "label": "distant supervision",
+        "role": "method",
+        "sentence": 2
+      },
+      {
+        "label": "Gumbel-Softmax",
+        "role": "method",
+        "sentence": 2
+      },
+      {
+        "label": "our",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "InCar",
+        "role": "dataset",
+        "sentence": 4
+      },
+      {
+        "label": "KB-retriever",
+        "role": "model",
+        "sentence": 6
+      },
+      {
+        "label": "CamRest",
+        "role": "dataset",
+        "sentence": 7
+      }
+    ],
+    "entities": [
+      {
+        "label": "distant supervision",
+        "role": "method",
+        "sentence": 2
+      },
+      {
+        "label": "Gumbel-Softmax",
+        "role": "method",
+        "sentence": 2
+      },
+      {
+        "label": "our",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "InCar",
+        "role": "dataset",
+        "sentence": 4
+      },
+      {
+        "label": "KB-retriever",
+        "role": "model",
+        "sentence": 6
+      },
+      {
+        "label": "CamRest",
+        "role": "dataset",
+        "sentence": 7
+      }
+    ],
+    "rejected_entities": [],
+    "link_attempted": true,
+    "entity_candidates": [
+      {
+        "id": 1,
+        "label": "distant supervision",
+        "sentence": 2
+      },
+      {
+        "id": 2,
+        "label": "Gumbel-Softmax",
+        "sentence": 2
+      },
+      {
+        "id": 3,
+        "label": "our",
+        "sentence": 2
+      },
+      {
+        "id": 4,
+        "label": "BLEU",
+        "sentence": 3
+      },
+      {
+        "id": 5,
+        "label": "F1",
+        "sentence": 3
+      },
+      {
+        "id": 6,
+        "label": "InCar",
+        "sentence": 4
+      },
+      {
+        "id": 7,
+        "label": "KB-retriever",
+        "sentence": 6
+      },
+      {
+        "id": 8,
+        "label": "KB",
+        "sentence": 6
+      },
+      {
+        "id": 9,
+        "label": "CamRest",
+        "sentence": 7
+      }
+    ],
+    "raw_role_choices": [
+      {
+        "id": 1,
+        "role": "method"
+      },
+      {
+        "id": 2,
+        "role": "method"
+      },
+      {
+        "id": 3,
+        "role": "model"
+      },
+      {
+        "id": 4,
+        "role": "other"
+      },
+      {
+        "id": 5,
+        "role": "other"
+      },
+      {
+        "id": 6,
+        "role": "dataset"
+      },
+      {
+        "id": 7,
+        "role": "model"
+      },
+      {
+        "id": 8,
+        "role": "other"
+      },
+      {
+        "id": 9,
+        "role": "dataset"
+      }
+    ],
+    "raw_links": [
+      {
+        "window": 1,
+        "metric_index": 1,
+        "value_index": 1,
+        "method_id": 2,
+        "model_id": 3,
+        "dataset_id": 4
+      }
+    ],
+    "accepted": [
+      {
+        "method": "Gumbel-Softmax",
+        "model": "our",
+        "dataset": "InCar",
+        "metric": "BLEU",
+        "value": "2.5%",
+        "evidence_quote": "Our model outperforms each baseline on both BLEU and F1 metrics. In InCar dataset, Our model with Gumbel-Softmax has the highest BLEU compared with baselines, which which shows that our framework can generate more fluent response. Especially, our framework has achieved 2.5% improvement on navigate domain, 1.8% improvement on weather domain and 3.5% improvement on calendar domain on F1 metric."
+      }
+    ],
+    "rejected": [],
+    "shacl_conforms": true,
+    "raw_entities_target_hits": 3,
+    "raw_entities_target_wrong_role": 0,
+    "entities_target_hits": 3,
+    "entities_target_wrong_role": 0
+  },
+  {
+    "chunk_id": "qasper:1909.13362:s12:p1",
+    "paper_id": "1909.13362",
+    "rubric": {
+      "Base": [
+        "model"
+      ],
+      "Dutch": [
+        "dataset"
+      ],
+      "Manipuri": [
+        "dataset"
+      ],
+      "HMM-SVM": [
+        "method",
+        "model"
+      ]
+    },
+    "raw_entities": [
+      {
+        "label": "Base",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "CELEX",
+        "role": "dataset",
+        "sentence": 3
+      },
+      {
+        "label": "HMM-SVM",
+        "role": "model",
+        "sentence": 4
+      },
+      {
+        "label": "Dutch",
+        "role": "dataset",
+        "sentence": 4
+      },
+      {
+        "label": "Basque",
+        "role": "dataset",
+        "sentence": 5
+      },
+      {
+        "label": "Manipuri",
+        "role": "dataset",
+        "sentence": 6
+      }
+    ],
+    "entities": [
+      {
+        "label": "Base",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "HMM-SVM",
+        "role": "model",
+        "sentence": 4
+      },
+      {
+        "label": "Dutch",
+        "role": "dataset",
+        "sentence": 4
+      },
+      {
+        "label": "Basque",
+        "role": "dataset",
+        "sentence": 5
+      },
+      {
+        "label": "Manipuri",
+        "role": "dataset",
+        "sentence": 6
+      }
+    ],
+    "rejected_entities": [
+      {
+        "label": "CELEX",
+        "role": "dataset",
+        "sentence": 3,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      }
+    ],
+    "link_attempted": true,
+    "entity_candidates": [
+      {
+        "id": 1,
+        "label": "Base",
+        "sentence": 2
+      },
+      {
+        "id": 2,
+        "label": "In Table",
+        "sentence": 3
+      },
+      {
+        "id": 3,
+        "label": "CELEX",
+        "sentence": 3
+      },
+      {
+        "id": 4,
+        "label": "best-known",
+        "sentence": 4
+      },
+      {
+        "id": 5,
+        "label": "HMM-SVM",
+        "sentence": 4
+      },
+      {
+        "id": 6,
+        "label": "Dutch",
+        "sentence": 4
+      },
+      {
+        "id": 7,
+        "label": "Basque",
+        "sentence": 5
+      },
+      {
+        "id": 8,
+        "label": "Manipuri",
+        "sentence": 6
+      }
+    ],
+    "raw_role_choices": [
+      {
+        "id": 1,
+        "role": "model"
+      },
+      {
+        "id": 2,
+        "role": "other"
+      },
+      {
+        "id": 3,
+        "role": "dataset"
+      },
+      {
+        "id": 4,
+        "role": "other"
+      },
+      {
+        "id": 5,
+        "role": "model"
+      },
+      {
+        "id": 6,
+        "role": "dataset"
+      },
+      {
+        "id": 7,
+        "role": "dataset"
+      },
+      {
+        "id": 8,
+        "role": "dataset"
+      }
+    ],
+    "raw_links": [
+      {
+        "window": 1,
+        "metric_index": 1,
+        "value_index": 1,
+        "method_id": 1,
+        "model_id": null,
+        "dataset_id": 3
+      },
+      {
+        "window": 1,
+        "metric_index": 1,
+        "value_index": 2,
+        "method_id": 1,
+        "model_id": null,
+        "dataset_id": 3
+      },
+      {
+        "window": 2,
+        "metric_index": 1,
+        "value_index": 1,
+        "method_id": 1,
+        "model_id": null,
+        "dataset_id": 3
+      },
+      {
+        "window": 2,
+        "metric_index": 1,
+        "value_index": 2,
+        "method_id": 1,
+        "model_id": null,
+        "dataset_id": 3
+      }
+    ],
+    "accepted": [],
+    "rejected": [
+      {
+        "raw": {
+          "window": 1,
+          "metric_index": 1,
+          "value_index": 1,
+          "method_id": 1,
+          "model_id": null,
+          "dataset_id": 3
+        },
+        "reason": "entity ID has wrong role"
+      },
+      {
+        "raw": {
+          "window": 1,
+          "metric_index": 1,
+          "value_index": 2,
+          "method_id": 1,
+          "model_id": null,
+          "dataset_id": 3
+        },
+        "reason": "entity ID has wrong role"
+      },
+      {
+        "raw": {
+          "window": 2,
+          "metric_index": 1,
+          "value_index": 1,
+          "method_id": 1,
+          "model_id": null,
+          "dataset_id": 3
+        },
+        "reason": "entity ID has wrong role"
+      },
+      {
+        "raw": {
+          "window": 2,
+          "metric_index": 1,
+          "value_index": 2,
+          "method_id": 1,
+          "model_id": null,
+          "dataset_id": 3
+        },
+        "reason": "entity ID has wrong role"
+      }
+    ],
+    "shacl_conforms": true,
+    "raw_entities_target_hits": 4,
+    "raw_entities_target_wrong_role": 0,
+    "entities_target_hits": 4,
+    "entities_target_wrong_role": 0
+  },
+  {
+    "chunk_id": "qasper:1901.04899:s0:p0",
+    "paper_id": "1901.04899",
+    "rubric": {
+      "AMIE": [
+        "model",
+        "method"
+      ],
+      "Wizard-of-Oz": [
+        "method"
+      ],
+      "Recurrent Neural Networks": [
+        "model",
+        "method"
+      ]
+    },
+    "raw_entities": [
+      {
+        "label": "AV",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "Automated-vehicle Multimodal",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "In-cabin Experience",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "Multimodal In",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "AMIE",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "Wizard-of-Oz",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "Recurrent Neural Networks",
+        "role": "model",
+        "sentence": 6
+      }
+    ],
+    "entities": [
+      {
+        "label": "AV",
+        "role": "model",
+        "sentence": 2
+      },
+      {
+        "label": "Automated-vehicle Multimodal",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "In-cabin Experience",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "Multimodal In",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "AMIE",
+        "role": "model",
+        "sentence": 3
+      },
+      {
+        "label": "Wizard-of-Oz",
+        "role": "model",
+        "sentence": 5
+      },
+      {
+        "label": "Recurrent Neural Networks",
+        "role": "model",
+        "sentence": 6
+      }
+    ],
+    "rejected_entities": [],
+    "link_attempted": false,
+    "entity_candidates": [
+      {
+        "id": 1,
+        "label": "AV",
+        "sentence": 2
+      },
+      {
+        "id": 2,
+        "label": "Automated-vehicle Multimodal",
+        "sentence": 3
+      },
+      {
+        "id": 3,
+        "label": "In-cabin Experience",
+        "sentence": 3
+      },
+      {
+        "id": 4,
+        "label": "Multimodal In",
+        "sentence": 3
+      },
+      {
+        "id": 5,
+        "label": "AMIE",
+        "sentence": 3
+      },
+      {
+        "id": 6,
+        "label": "Wizard-of-Oz",
+        "sentence": 5
+      },
+      {
+        "id": 7,
+        "label": "Recurrent Neural Networks",
+        "sentence": 6
+      },
+      {
+        "id": 8,
+        "label": "RNN",
+        "sentence": 6
+      },
+      {
+        "id": 9,
+        "label": "F1-score",
+        "sentence": 7
+      }
+    ],
+    "raw_role_choices": [
+      {
+        "id": 1,
+        "role": "model"
+      },
+      {
+        "id": 2,
+        "role": "model"
+      },
+      {
+        "id": 3,
+        "role": "model"
+      },
+      {
+        "id": 4,
+        "role": "model"
+      },
+      {
+        "id": 5,
+        "role": "model"
+      },
+      {
+        "id": 6,
+        "role": "model"
+      },
+      {
+        "id": 7,
+        "role": "model"
+      }
+    ],
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true,
+    "raw_entities_target_hits": 2,
+    "raw_entities_target_wrong_role": 1,
+    "entities_target_hits": 2,
+    "entities_target_wrong_role": 1
+  },
+  {
+    "chunk_id": "qasper:1911.03154:s13:p1",
+    "paper_id": "1911.03154",
+    "rubric": {
+      "TN": [
+        "model",
+        "method"
+      ],
+      "LE": [
+        "method",
+        "model"
+      ]
+    },
+    "raw_entities": [
+      {
+        "label": "TN",
+        "role": "model",
+        "sentence": 4
+      },
+      {
+        "label": "IWSLT16",
+        "role": "dataset",
+        "sentence": 5
+      },
+      {
+        "label": "BLEU",
+        "role": "method",
+        "sentence": 5
+      },
+      {
+        "label": "DE",
+        "role": "dataset",
+        "sentence": 5
+      },
+      {
+        "label": "EN",
+        "role": "dataset",
+        "sentence": 5
+      },
+      {
+        "label": "LE",
+        "role": "method",
+        "sentence": 5
+      },
+      {
+        "label": "greedy decoding",
+        "role": "method",
+        "sentence": 6
+      },
+      {
+        "label": "NIST",
+        "role": "dataset",
+        "sentence": 6
+      },
+      {
+        "label": "ZH",
+        "role": "dataset",
+        "sentence": 6
+      }
+    ],
+    "entities": [
+      {
+        "label": "TN",
+        "role": "model",
+        "sentence": 4
+      },
+      {
+        "label": "BLEU",
+        "role": "method",
+        "sentence": 5
+      },
+      {
+        "label": "LE",
+        "role": "method",
+        "sentence": 5
+      },
+      {
+        "label": "greedy decoding",
+        "role": "method",
+        "sentence": 6
+      }
+    ],
+    "rejected_entities": [
+      {
+        "label": "IWSLT16",
+        "role": "dataset",
+        "sentence": 5,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      },
+      {
+        "label": "DE",
+        "role": "dataset",
+        "sentence": 5,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      },
+      {
+        "label": "EN",
+        "role": "dataset",
+        "sentence": 5,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      },
+      {
+        "label": "NIST",
+        "role": "dataset",
+        "sentence": 6,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      },
+      {
+        "label": "ZH",
+        "role": "dataset",
+        "sentence": 6,
+        "reason": "dataset role lacks source cue or typed ontology label"
+      }
+    ],
+    "link_attempted": false,
+    "entity_candidates": [
+      {
+        "id": 1,
+        "label": "TN",
+        "sentence": 4
+      },
+      {
+        "id": 2,
+        "label": "IWSLT16",
+        "sentence": 5
+      },
+      {
+        "id": 3,
+        "label": "BLEU",
+        "sentence": 5
+      },
+      {
+        "id": 4,
+        "label": "DE",
+        "sentence": 5
+      },
+      {
+        "id": 5,
+        "label": "EN",
+        "sentence": 5
+      },
+      {
+        "id": 6,
+        "label": "LE",
+        "sentence": 5
+      },
+      {
+        "id": 7,
+        "label": "greedy decoding",
+        "sentence": 6
+      },
+      {
+        "id": 8,
+        "label": "NIST",
+        "sentence": 6
+      },
+      {
+        "id": 9,
+        "label": "ZH",
+        "sentence": 6
+      }
+    ],
+    "raw_role_choices": [
+      {
+        "id": 1,
+        "role": "model"
+      },
+      {
+        "id": 2,
+        "role": "dataset"
+      },
+      {
+        "id": 3,
+        "role": "method"
+      },
+      {
+        "id": 4,
+        "role": "dataset"
+      },
+      {
+        "id": 5,
+        "role": "dataset"
+      },
+      {
+        "id": 6,
+        "role": "method"
+      },
+      {
+        "id": 7,
+        "role": "method"
+      },
+      {
+        "id": 8,
+        "role": "dataset"
+      },
+      {
+        "id": 9,
+        "role": "dataset"
+      }
+    ],
+    "accepted": [],
+    "rejected": [],
+    "shacl_conforms": true,
+    "raw_entities_target_hits": 2,
+    "raw_entities_target_wrong_role": 0,
+    "entities_target_hits": 2,
+    "entities_target_wrong_role": 0
+  }
+]

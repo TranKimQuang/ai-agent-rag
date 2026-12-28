@@ -1,0 +1,135 @@
+{
+  "note": "AI-authored intent/count rubric; synthetic fixtures are not model outputs or human labels. Development replay reuses actual Qwen outputs.",
+  "summary": {
+    "development_v3_replay": {
+      "n": 5,
+      "raw_count_matches": 2,
+      "guarded_count_matches": 5
+    },
+    "synthetic_guard_fixture": {
+      "n": 4,
+      "raw_count_matches": 3,
+      "guarded_count_matches": 4
+    }
+  },
+  "cases": [
+    {
+      "query": "Do they test performance of their approaches using human judgements?",
+      "origin": "development_v3_replay",
+      "expected_count": 1,
+      "raw": [
+        "What is the reported method for testing performance of their approaches?",
+        "What is the reported use of human judgements in the testing process?"
+      ],
+      "guarded": [
+        "Do they test performance of their approaches using human judgements?"
+      ],
+      "reason": "single_target"
+    },
+    {
+      "query": "What experimental phenomena are presented?",
+      "origin": "development_v3_replay",
+      "expected_count": 1,
+      "raw": [
+        "What experimental phenomena are described in the paper?",
+        "What experimental phenomena are reported in the paper?"
+      ],
+      "guarded": [
+        "What experimental phenomena are presented?"
+      ],
+      "reason": "single_target"
+    },
+    {
+      "query": "On what datasets is the new model evaluated on?",
+      "origin": "development_v3_replay",
+      "expected_count": 1,
+      "raw": [
+        "On what datasets is the new model evaluated on?"
+      ],
+      "guarded": [
+        "On what datasets is the new model evaluated on?"
+      ],
+      "reason": "single_target"
+    },
+    {
+      "query": "How did they detect entity mentions?",
+      "origin": "development_v3_replay",
+      "expected_count": 1,
+      "raw": [
+        "How did they detect entity mentions?"
+      ],
+      "guarded": [
+        "How did they detect entity mentions?"
+      ],
+      "reason": "single_target"
+    },
+    {
+      "query": "How do they enrich the positional embedding with length information",
+      "origin": "development_v3_replay",
+      "expected_count": 1,
+      "raw": [
+        "What is the reported method for incorporating sequence length into positional embeddings?",
+        "What is the reported technique for adding length information to positional embeddings?"
+      ],
+      "guarded": [
+        "How do they enrich the positional embedding with length information"
+      ],
+      "reason": "single_target"
+    },
+    {
+      "query": "Does model A outperform baseline B on dataset X in F1?",
+      "origin": "synthetic_guard_fixture",
+      "expected_count": 2,
+      "raw": [
+        "What is the F1 of model A on dataset X?",
+        "What is the F1 of baseline B on dataset X?"
+      ],
+      "guarded": [
+        "What is the F1 of model A on dataset X?",
+        "What is the F1 of baseline B on dataset X?"
+      ],
+      "reason": "distinct_conditions"
+    },
+    {
+      "query": "Which datasets and evaluation metrics do the authors report?",
+      "origin": "synthetic_guard_fixture",
+      "expected_count": 2,
+      "raw": [
+        "Which datasets do the authors report?",
+        "Which evaluation metrics do the authors report?"
+      ],
+      "guarded": [
+        "Which datasets do the authors report?",
+        "Which evaluation metrics do the authors report?"
+      ],
+      "reason": "distinct_conditions"
+    },
+    {
+      "query": "Does BERT outperform RoBERTa on MNLI?",
+      "origin": "synthetic_guard_fixture",
+      "expected_count": 2,
+      "raw": [
+        "What is the performance of BERT on MNLI?",
+        "What is the performance of RoBERTa on MNLI?"
+      ],
+      "guarded": [
+        "What is the performance of BERT on MNLI?",
+        "What is the performance of RoBERTa on MNLI?"
+      ],
+      "reason": "distinct_conditions"
+    },
+    {
+      "query": "What is the accuracy of BERT?",
+      "origin": "synthetic_guard_fixture",
+      "expected_count": 1,
+      "raw": [
+        "What is the accuracy of GPT-4?",
+        "What is the accuracy of BERT?"
+      ],
+      "guarded": [
+        "What is the accuracy of BERT?"
+      ],
+      "reason": "single_target"
+    }
+  ]
+}

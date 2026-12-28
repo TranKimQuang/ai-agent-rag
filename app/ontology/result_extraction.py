@@ -249,6 +249,37 @@ def parse_extraction_with_audit(content: str, context: str) -> ExtractionAudit:
     return ExtractionAudit(results=accepted, rejected=rejected)
 
 
+def parse_sentence_extraction(content: str, context: str) -> ExtractionAudit:
+    """Resolve model-selected sentence indices against the original source text."""
+    payload = json.loads(content)
+    if not isinstance(payload, dict) or set(payload) != {"results"}:
+        raise ValueError("top-level JSON must contain only results")
+    items = payload["results"]
+    if not isinstance(items, list) or len(items) > 12:
+        raise ValueError("results must be a list with at most 12 items")
+    spans = _sentence_spans(context)
+    accepted = []
+    rejected = []
+    for raw in items:
+        try:
+            if not isinstance(raw, dict):
+                raise TypeError("result is not an object")
+            first, last = raw.get("first_sentence"), raw.get("last_sentence")
+            if type(first) is not int or type(last) is not int or not 1 <= first <= last <= len(spans) or last - first >= 3:
+                raise ValueError("invalid source sentence range")
+            if "evidence_quote" in raw:
+                raise ValueError("model must select sentence IDs without supplying a quote")
+            fields = {key: value for key, value in raw.items() if key not in {"first_sentence", "last_sentence"}}
+            fields["evidence_quote"] = context[spans[first - 1][0]:spans[last - 1][1]]
+            item = normalize_result_fields(ExtractedResult.model_validate(fields))
+            item = expand_result_evidence(item, context)
+            validate_result_for_context(item, context)
+            accepted.append(item)
+        except (ValidationError, ValueError, TypeError) as exc:
+            rejected.append(RejectedExtraction(raw=raw if isinstance(raw, dict) else {"raw_value": raw}, reason=str(exc)))
+    return ExtractionAudit(results=accepted, rejected=rejected)
+
+
 class OllamaResultExtractor:
     """Extract only complete, locally evidenced result tuples through Ollama."""
 
@@ -258,23 +289,40 @@ class OllamaResultExtractor:
         *,
         transport=None,
         max_attempts: int = 2,
+        require_role_fields: bool = False,
+        sentence_evidence: bool = False,
     ) -> None:
         if max_attempts < 1:
             raise ValueError("max_attempts must be at least 1")
         self.model = model
         self.transport = transport
         self.max_attempts = max_attempts
+        self.require_role_fields = require_role_fields
+        self.sentence_evidence = sentence_evidence
 
     def extract(self, context: str) -> ResultExtraction:
         audit = self.extract_with_audit(context)
         return ResultExtraction(results=audit.results)
 
     def extract_with_audit(self, context: str) -> ExtractionAudit:
+        schema = ResultExtraction.model_json_schema()
+        if self.require_role_fields or self.sentence_evidence:
+            result_schema = schema["$defs"]["ExtractedResult"]
+            result_schema["required"] = list(result_schema["properties"])
+            result_schema["properties"]["method"].pop("default", None)
+            result_schema["properties"]["model"].pop("default", None)
+        if self.sentence_evidence:
+            spans = _sentence_spans(context)
+            properties = result_schema["properties"]
+            properties.pop("evidence_quote")
+            for name in ("first_sentence", "last_sentence"):
+                properties[name] = {"type": "integer", "minimum": 1, "maximum": len(spans)}
+            result_schema["required"] = list(properties)
         payload = {
             "model": self.model,
             "stream": False,
             "think": False,
-            "format": ResultExtraction.model_json_schema(),
+            "format": schema,
             "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 1400},
             "keep_alive": "5m",
             "messages": [
@@ -304,6 +352,19 @@ class OllamaResultExtractor:
                 {"role": "user", "content": context},
             ],
         }
+        if self.sentence_evidence:
+            payload["messages"][0]["content"] = (
+                "Extract explicit experimental results from the numbered source sentences. "
+                "Return one tuple per named method or model, evaluation dataset, metric and exact numeric value. "
+                "Supply method and model keys; use null for an absent role. At least one role must be a specific named entity. "
+                "Copy all labels and values exactly from the source. For evidence, select first_sentence and last_sentence "
+                "as a contiguous range of one to three source sentences that explicitly binds every field to that value. "
+                "Never copy a quote, infer missing fields, substitute a training dataset, or associate a value with a different comparison side. "
+                "Skip generic model names, prior-work citations, hyperparameters, and incomplete tuples. Return JSON only."
+            )
+            payload["messages"][1]["content"] = "\n".join(
+                f"[{index}] {context[start:end]}" for index, (start, end) in enumerate(spans, 1)
+            )
         last_error: Exception | None = None
         previous_content: str | None = None
         for _attempt in range(self.max_attempts):
@@ -322,7 +383,8 @@ class OllamaResultExtractor:
                 if body.get("done") is not True or body.get("done_reason") == "length":
                     raise ValueError("Incomplete extraction")
                 previous_content = body["message"]["content"]
-                audit = parse_extraction_with_audit(previous_content, context)
+                parser = parse_sentence_extraction if self.sentence_evidence else parse_extraction_with_audit
+                audit = parser(previous_content, context)
                 if not audit.rejected or _attempt == self.max_attempts - 1:
                     return audit
                 raise ValueError(
@@ -346,8 +408,9 @@ class OllamaResultExtractor:
                                     "The previous JSON failed local validation: "
                                     f"{exc}. Correct only those validation problems. "
                                     "Drop any item that cannot be made complete using only the "
-                                    "context. For retained items, use an exact context substring "
-                                    "of at most three sentences for evidence_quote, include a "
+                                    "context. For retained items, "
+                                    + ("select one to three contiguous sentence IDs, " if self.sentence_evidence else "use an exact context substring of at most three sentences for evidence_quote, ")
+                                    + "include a "
                                     "specific named method or model, and "
                                     "return JSON only."
                                 ),

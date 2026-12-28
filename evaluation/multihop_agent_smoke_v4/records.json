@@ -1,0 +1,181 @@
+[
+  {
+    "case": "development_comparison",
+    "question": "Does the new objective perform better than the original objective bert is trained on?",
+    "paper": "1812.06705",
+    "gold_ids": [
+      "qasper:1812.06705:s8:p6"
+    ],
+    "response": {
+      "question": "Does the new objective perform better than the original objective bert is trained on?",
+      "status": "insufficient_evidence",
+      "answer": "Tài liệu chưa cung cấp đủ bằng chứng cho tất cả điều kiện của câu hỏi.",
+      "citations": [],
+      "mode": "constrained",
+      "effective_mode": "hybrid_ce",
+      "decomposition_source": "ollama_simple",
+      "candidate_ids": [
+        "qasper:1812.06705:s6:p0",
+        "qasper:1812.06705:s4:p3",
+        "qasper:1812.06705:s7:p2",
+        "qasper:1812.06705:s8:p6",
+        "qasper:1812.06705:s5:p0",
+        "qasper:1812.06705:s0:p3",
+        "qasper:1812.06705:s8:p7",
+        "qasper:1812.06705:s1:p0",
+        "qasper:1812.06705:s4:p0",
+        "qasper:1812.06705:s0:p0",
+        "qasper:1812.06705:s5:p1",
+        "qasper:1812.06705:s10:p0",
+        "qasper:1812.06705:s8:p0",
+        "qasper:1812.06705:s3:p5",
+        "qasper:1812.06705:s9:p0",
+        "qasper:1812.06705:s2:p0",
+        "qasper:1812.06705:s0:p1",
+        "qasper:1812.06705:s8:p1",
+        "qasper:1812.06705:s8:p2",
+        "qasper:1812.06705:s4:p2",
+        "qasper:1812.06705:s0:p2",
+        "qasper:1812.06705:s7:p0",
+        "qasper:1812.06705:s3:p4",
+        "qasper:1812.06705:s4:p1",
+        "qasper:1812.06705:s0:p4"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "qasper:1812.06705:s0:p3",
+          "document_id": "1812.06705",
+          "filename": "qasper-1812.06705.json",
+          "page": 4,
+          "text": "Introduction. This paper focuses on the replacement-based methods, by proposing a novel data augmentation method called conditional BERT contextual augmentation. The method applies contextual augmentation by conditional BERT, which is fine-tuned on BERT. We adopt BERT as our pre-trained language model with two reasons. First, BERT is based on Transformer. Transformer provides us with a more structured memory for handling long-term dependencies in text. Second, BERT, as a deep bidirectional model, is strictly more powerful than the shallow concatenation of a left-to-right and right-to left model. So we apply BERT to contextual augmentation for labeled sentences, by offering a wider range of substitute words predicted by the masked language model task. However, the masked language model predicts the masked word based only on its context, so the predicted word maybe incompatible with the annotated labels of the original sentences. In order to address this issue, we introduce a new fine-tuning objective: the \"conditional masked language model\"(C-MLM). The conditional masked language model randomly masks some of the tokens from an input, and the objective is to predict a label-compatible word based on both its context and sentence label. Unlike Kobayashi's work, the C-MLM objective allows a deep bidirectional representations by jointly conditioning on both left and right context in all layers. In order to evaluate how well our augmentation method improves performance of deep neural network models, following Kobayashi BIBREF6 , we experiment it on two most common neural network structures, LSTM-RNN and CNN, on text classification tasks. Through the experiments on six various different text classification tasks, we demonstrate that the proposed conditional BERT model augments sentence better than baselines, and conditional BERT contextual augmentation method can be easily applied to both convolutional or recurrent neural networks classifier. We further explore our conditional MLM task’s connection with style transfer task and demonstrate that our conditional BERT can also be applied to style transfer too.",
+          "method": "hybrid_cross_encoder",
+          "score": 0.9488718945864307,
+          "bm25_score": 12.712391158800155,
+          "semantic_score": 0.22525450587272644,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "ConvolutionalNeuralNetwork",
+            "LanguageModel",
+            "LongShortTermMemory",
+            "NeuralNetwork",
+            "RecurrentNeuralNetwork"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": null
+        },
+        {
+          "chunk_id": "qasper:1812.06705:s0:p2",
+          "document_id": "1812.06705",
+          "filename": "qasper-1812.06705.json",
+          "page": 3,
+          "text": "Introduction. BERT, which stands for Bidirectional Encoder Representations from Transformers, pre-trained deep bidirectional representations by jointly conditioning on both left and right context in all layers. BERT addressed the unidirectional constraint by proposing a “masked language model\" (MLM) objective by masking some percentage of the input tokens at random, and predicting the masked words based on its context. This is very similar to how contextual augmentation predict the replacement words. But BERT was proposed to pre-train text representations, so MLM task is performed in an unsupervised way, taking no label variance into consideration.",
+          "method": "hybrid_cross_encoder",
+          "score": 0.7248338999921776,
+          "bm25_score": 8.733497463942001,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "LanguageModel"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": null
+        },
+        {
+          "chunk_id": "qasper:1812.06705:s4:p2",
+          "document_id": "1812.06705",
+          "filename": "qasper-1812.06705.json",
+          "page": 17,
+          "text": "Conditional BERT. The conditional masked language model randomly masks some of the tokens from the labeled sentence, and the objective is to predict the original vocabulary index of the masked word based on both its context and its label. Given a masked token ${t_i}$ , the context ${\\textbf {\\textit {S}}\\backslash \\lbrace t_i \\rbrace }$ and label ${y}$ are both considered, aiming to calculate ${p(\\cdot |y,\\textbf {\\textit {S}}\\backslash \\lbrace t_i \\rbrace )}$ , instead of calculating ${p(\\cdot |\\textbf {\\textit {S}}\\backslash \\lbrace t_i \\rbrace )}$ . Unlike MLM pre-training, the conditional MLM objective allows the representation to fuse the context information and the label information, which allows us to further train a label-conditional deep bidirectional representations.",
+          "method": "hybrid_cross_encoder",
+          "score": 0.6570324582037259,
+          "bm25_score": 10.365372994661696,
+          "semantic_score": null,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [
+            "LanguageModel"
+          ],
+          "expanded_query": null,
+          "ontology_explanation": null
+        },
+        {
+          "chunk_id": "qasper:1812.06705:s6:p0",
+          "document_id": "1812.06705",
+          "filename": "qasper-1812.06705.json",
+          "page": 21,
+          "text": "Experiment. In this section, we present conditional BERT parameter settings and, following Kobayashi BIBREF6 , we apply different augmentation methods on two types of neural models through six text classification tasks. The pre-trained BERT model we used in our experiment is BERT $_{BASE}$ , with number of layers (i.e., Transformer blocks) $L = 12$ , the hidden size $ H = 768$ , and the number of self-attention heads $A = 12$ , total parameters $= 110M$ . Detailed pre-train parameters setting can be found in original paper BIBREF11 . For each task, we perform the following steps independently. First, we evaluate the augmentation ability of original BERT model pre-trained on MLM task. We use pre-trained BERT to augment dataset, by predicted masked words only condition on context for each sentence. Second, we fine-tune the original BERT model to a conditional BERT. Well-trained conditional BERT augments each sentence in dataset by predicted masked words condition on both context and label. Third, we compare the performance of the two methods with Kobayashi's BIBREF6 contextual augmentation results. Note that the original BERT’s segmentation embeddings layer is compatible with two-label dataset. When the task-specific dataset is with more than two different labels, we should re-train a label size compatible label embeddings layer instead of directly fine-tuning the pre-trained one.",
+          "method": "hybrid_cross_encoder",
+          "score": 0.4555227562087327,
+          "bm25_score": 9.107271025300589,
+          "semantic_score": 0.30585139989852905,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        },
+        {
+          "chunk_id": "qasper:1812.06705:s5:p0",
+          "document_id": "1812.06705",
+          "filename": "qasper-1812.06705.json",
+          "page": 19,
+          "text": "Conditional BERT Contextual Augmentation. After the conditional BERT is well-trained, we utilize it to augment sentences. Given a labeled sentence from the corpus, we randomly mask a few words in the sentence. Through conditional BERT, various words compatibly with the label of the sentence are predicted by conditional BERT. After substituting the masked words with predicted words, a new sentences is generated, which shares similar context and same label with original sentence. Then new sentences are added to original corpus. We elaborate the entire process in algorithm \"Conditional BERT Contextual Augmentation\" .",
+          "method": "hybrid_cross_encoder",
+          "score": 0.29233095895370975,
+          "bm25_score": 7.934128983679794,
+          "semantic_score": 0.2767179012298584,
+          "ontology_score": null,
+          "ontology_confidence": null,
+          "ontology_gate_applied": null,
+          "effective_ontology_weight": null,
+          "ontology_gate_features": {},
+          "evidence_path": [],
+          "query_concepts": [],
+          "chunk_concepts": [],
+          "expanded_query": null,
+          "ontology_explanation": null
+        }
+      ],
+      "paths": {},
+      "conditions": [
+        {
+          "id": "question",
+          "question": "Does the new objective perform better than the original objective bert is trained on?",
+          "status": "missing",
+          "answer": "",
+          "citations": [],
+          "reason": "The cited sentence describes conditional MLM's ability to fuse context and label information for label-conditional representations, but the claim asks if the new objective performs better than the original BERT objective. The evidence does not compare performance metrics or state superiority over BERT's original objective."
+        }
+      ],
+      "missing_condition_ids": [
+        "question"
+      ],
+      "evidence_coverage": 0.0,
+      "synthesis_coverage": null,
+      "refusal_reason": "Một hoặc nhiều điều kiện chưa có claim được xác minh."
+    },
+    "elapsed_seconds": 72.73185889993329
+  }
+]

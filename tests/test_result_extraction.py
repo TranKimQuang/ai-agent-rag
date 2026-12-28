@@ -15,9 +15,33 @@ from app.ontology.result_extraction import (
     load_shapes,
     normalize_result_fields,
     parse_extraction_with_audit,
+    parse_sentence_extraction,
 )
 
 CONTEXT = "Model A obtains 91.2% accuracy on Dataset X."
+
+
+def test_sentence_extraction_uses_original_span_and_rejects_invalid_ranges() -> None:
+    context = "Model A is evaluated on Dataset X.\nThe accuracy is 91.2%. A separate observation follows."
+    item = {"method": None, "model": "Model A", "dataset": "Dataset X", "metric": "accuracy", "value": "91.2%", "first_sentence": 1, "last_sentence": 2}
+    audit = parse_sentence_extraction(json.dumps({"results": [item, {**item, "last_sentence": 8}, {**item, "first_sentence": 2}, {**item, "value": "99%"}]}), context)
+    assert len(audit.results) == 2
+    assert audit.results[0].evidence_quote == context[:context.index(" A separate")]
+    assert audit.results[1].evidence_quote == audit.results[0].evidence_quote
+    assert len(audit.rejected) == 2
+
+
+def test_sentence_extractor_requests_numbered_source_and_returns_exact_quote() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        payload = json.loads(request.content)
+        properties = payload["format"]["$defs"]["ExtractedResult"]["properties"]
+        assert "evidence_quote" not in properties
+        assert payload["messages"][1]["content"] == f"[1] {CONTEXT}"
+        content = json.dumps({"results": [{"method": None, "model": "Model A", "dataset": "Dataset X", "metric": "accuracy", "value": "91.2%", "first_sentence": 1, "last_sentence": 1}]})
+        return httpx.Response(200, json={"done": True, "done_reason": "stop", "message": {"content": content}})
+
+    extractor = OllamaResultExtractor(transport=httpx.MockTransport(handler), sentence_evidence=True)
+    assert extractor.extract(CONTEXT).results[0].evidence_quote == CONTEXT
 
 
 def test_extraction_requires_exact_local_evidence() -> None:
@@ -274,3 +298,17 @@ def test_normalizer_recovers_explicit_feature_addition_method() -> None:
     )
     normalized = normalize_result_fields(item)
     assert normalized.method == "adding trigrams and character n-gram features"
+
+
+def test_experimental_schema_requests_both_role_keys_without_changing_default() -> None:
+    schemas = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        schemas.append(json.loads(request.content)["format"]["$defs"]["ExtractedResult"])
+        return httpx.Response(200, json={"done": True, "done_reason": "stop", "message": {"content": '{"results": []}'}})
+
+    transport = httpx.MockTransport(handler)
+    OllamaResultExtractor(transport=transport).extract(CONTEXT)
+    OllamaResultExtractor(transport=transport, require_role_fields=True).extract(CONTEXT)
+    assert "method" not in schemas[0]["required"]
+    assert {"method", "model"} <= set(schemas[1]["required"])
