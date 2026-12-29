@@ -1,6 +1,6 @@
 # Prototype LLM local
 
-Runtime demo mặc định dùng Qwen3:8b local và claim-level verifier. Không gọi API trả phí.
+Runtime mặc định của /ask định tuyến theo độ phức tạp: fast path trích xuất khi phù hợp, Qwen3:4b cho câu đơn giản và Qwen3:8b cho câu phức tạp. Claim-level verifier dùng cùng cơ chế định tuyến. Các model chạy qua Ollama local.
 Ollama chỉ được gọi ở 127.0.0.1:11434; không dùng proxy hệ thống.
 
 ## Chuẩn bị
@@ -8,6 +8,7 @@ Ollama chỉ được gọi ở 127.0.0.1:11434; không dùng proxy hệ thống
 Cài Ollama từ https://ollama.com/download/windows rồi mở terminal mới:
 
 ```powershell
+ollama pull qwen3:4b
 ollama pull qwen3:8b
 ollama list
 ```
@@ -22,8 +23,7 @@ Không cài CUDA toolkit hoặc PostgreSQL cho bước này.
 Qwen3:4b vẫn là cấu hình chạy nhanh hơn khi cần kiểm tra giao diện. Trong phép
 so sánh cố định ngày 07/12/2026, 4B từ chối sai 3/3 câu có đáp án, còn 8B trả
 lời đúng cả 3 câu với citation trực tiếp; cả hai đều từ chối đúng câu không có
-bằng chứng. Vì đồ án ưu tiên độ đúng và citation, 8B là mặc định. Đặt
-`OLLAMA_MODEL=qwen3:4b` nếu chấp nhận chất lượng thấp hơn để giảm độ trễ.
+bằng chứng. Đây là smoke test lịch sử, không phải kết quả 55 câu. Cấu hình mặc định hiện định tuyến 4B/8B. Trên máy hạn chế RAM, có thể đặt cả `OLLAMA_SIMPLE_MODEL` và `OLLAMA_MODEL` thành `qwen3:4b` trước khi chạy API.
 
 ## Smoke test độc lập
 
@@ -49,6 +49,7 @@ Cấu hình mặc định tương đương:
 
 ```powershell
 $env:ANSWER_BACKEND = 'ollama'
+$env:OLLAMA_SIMPLE_MODEL = 'qwen3:4b'
 $env:OLLAMA_MODEL = 'qwen3:8b'
 $env:ANSWER_SUPPORT_CHECK = 'ollama_claim'
 ```
@@ -61,7 +62,7 @@ kiểm tra xác định cho riêng claim đó và chỉ gửi các claim diễn 
 lại sang verifier. Nếu mọi claim đều nguyên văn thì lượt LLM verifier thứ hai được
 bỏ qua hoàn toàn. Với claim diễn giải Việt-Anh, Agent thử thêm mDeBERTa XNLI trên
 CPU và chỉ bỏ qua verifier khi entailment đạt ít nhất 0,98; trường hợp chưa chắc vẫn
-chuyển sang Qwen3:8b. Câu hỏi lặp lại nguyên văn trên cùng tài liệu và cùng limit
+chuyển sang verifier Ollama được định tuyến theo intent (4B hoặc 8B). Câu hỏi lặp lại nguyên văn trên cùng tài liệu và cùng limit
 được lấy từ cache trong RAM (tối đa 128 kết quả đã kiểm chứng); cache bị xóa khi
 nạp tài liệu mới. Các model Hugging Face đã tải được ưu tiên mở từ cache local,
 chỉ truy cập mạng nếu model thực sự chưa có. Muốn dùng chế độ trích xuất nhanh,
@@ -96,3 +97,19 @@ Mất kết nối, JSON lỗi, timeout hoặc sinh dở: HTTP 503; không giả 
   Đây mới là phép thử nhỏ trên evidence tổng hợp, chưa phải đánh giá LLM trên
   QASPER và chưa đo peak RAM/VRAM.
 - Không thay đổi hay chạy lại retrieval held-out để lựa chọn model.
+
+## Cấu hình thực nghiệm bổ sung ngày 28/12/2026
+
+`POST /experiments/multihop/ask` dùng `OLLAMA_SIMPLE_MODEL` (mặc định Qwen3:4b) cho phân rã, sinh câu trả lời, kiểm chứng claim và tổng hợp. Thực nghiệm đối chứng 55 câu thực thi Qwen3:4b cố định trên cả sáu mode, dùng cùng Hybrid-25 và tối đa năm chunk. Cấu hình này tách khỏi cơ chế 4B/8B của /ask.
+
+Để chạy demo 4B-only do hạn chế phần cứng:
+
+```powershell
+$env:ANSWER_BACKEND = 'ollama'
+$env:OLLAMA_SIMPLE_MODEL = 'qwen3:4b'
+$env:OLLAMA_MODEL = 'qwen3:4b'
+$env:ANSWER_SUPPORT_CHECK = 'ollama_claim'
+.\.venv\Scripts\python.exe -m uvicorn app.main:app
+```
+
+Artifact: `evaluation/multihop_55_comparison_v1/manifest.json`, `answer_summary.json`. 55/55 câu hoàn thành, 120 lượt duy nhất, không lỗi thực thi; final test cũ giữ nguyên.

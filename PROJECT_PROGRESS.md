@@ -1,25 +1,26 @@
 # THEO DÕI TIẾN ĐỘ ĐỒ ÁN AI AGENT + RAG
 
-Cập nhật gần nhất: mốc bàn giao và sửa lỗi demo 27/12/2026
+Cập nhật gần nhất: 28/12/2026 — hoàn thành đối chứng 55 câu và đồng bộ tài liệu bàn giao.
 
 ### Hướng nghiên cứu bổ sung theo phản hồi mới của giảng viên
 
 - [x] Đọc lại email, sử dụng Graphify rà Result Graph và retriever, thiết kế `MULTIHOP_GRAPHRAG_METHOD.md`.
 - [x] Triển khai prototype độc lập: đồ thị theo paper, phân rã câu hỏi, đường đi 2–3 bước có provenance, xếp hạng tập bằng chứng và ablation.
 - [x] Thêm adapter Result tuple có kiểm tra quote/SHACL và bộ đọc ô số bảng PDF có locator. Chưa xác nhận coverage bảng thực tế trên paper chưa gặp.
-- [x] Chuẩn bị 55 câu/55 paper mới, đóng băng lựa chọn trước mô hình; chưa có nhãn độc lập, chưa đánh giá.
+- [x] Chuẩn bị 55 câu/55 paper mới, đóng băng lựa chọn trước mô hình. Đã hoàn thành đối chứng retrieval và Answer Agent trên nhãn QASPER gốc; chưa có nhãn adjudication độc lập.
 - [x] Pilot development v1 (20 câu) chưa cải thiện; v2 (8 câu) gặp lỗi kết nối local LLM nên fallback rule. V3 (5 câu nhiều gold) gọi Qwen3:4b thành công, các biến thể graph hòa Hybrid + CE (Recall@5 0,29); phát hiện phân rã lặp nghĩa. Lưu toàn bộ kết quả, chưa chọn phương pháp.
 - [x] Thêm tùy chọn candidate_budget dành riêng cho đối chứng Selective cùng pool 25; mặc định vẫn 20 với Top-5, kiểm thử bảo toàn hành vi.
-- [ ] Xác nhận phân rã, chất lượng tri thức và table evidence, review độc lập, đối chứng end-to-end theo protocol trước khi cân nhắc tích hợp UI.
+- [x] Đối chứng end-to-end 55 câu theo protocol, 6 mode, Qwen3:4b cố định, 390 kiểm thử đạt.
+- [ ] Review độc lập đáp án, điều kiện, citation, path correctness và table cell; kết quả âm hiện chưa đạt điều kiện tích hợp UI.
 - [x] Giữ nguyên final test, held-out và runtime mặc định đã khóa.
 
 ### Chốt triển khai và kết quả thực nghiệm
 
 - [x] Giữ cấu hình Selective Ontology và Answer Agent đã khóa; final test 28 câu giữ nguyên.
-- [x] Tổng hợp đầy đủ các đối chứng hậu final, bao gồm cross-encoder, dataset-role, PPR, query-to-fact, ReLiK, Discourse/BGE, oracle, audit evidence và MiniCheck Claim Recall trong `FINAL_EXPERIMENT_SUMMARY.md` mục 11–14.
-- [x] Kiểm tra 332 test tự động và các checksum của artifact đã khóa.
+- [x] Tổng hợp đầy đủ các đối chứng hậu final, bao gồm cross-encoder, dataset-role, PPR, query-to-fact, ReLiK, Discourse/BGE, oracle, audit evidence và MiniCheck Claim Recall trong `FINAL_EXPERIMENT_SUMMARY.md` mục 11–15.
+- [x] Kiểm tra 390 test tự động và các checksum của artifact đã khóa.
 - [x] Kết luận: ranking là nút thắt chủ yếu trong mẫu development; ontology chưa chứng minh lợi ích khái quát ổn định. Các biến thể hậu final giữ ở phạm vi nghiên cứu.
-- [x] Đồng bộ kết luận mới vào bản Word/PDF bàn giao 27/12/2026; sửa lỗi số trang, kiểm tra đủ nội dung và đóng gói checksum.
+- [x] Đồng bộ báo cáo Word/PDF, phương pháp, kết quả 55 câu và tài liệu cấu hình 4B/8B; cập nhật gói nộp ngày 28/12/2026, giữ bản sao và final test cũ.
 - [x] Sửa lỗi nối dòng PDF gây ngắt cụm từ, ưu tiên citation có câu liệt kê trực tiếp; thêm xóa lịch sử theo PDF và bảng evidence path có tên dễ đọc, giữ URI RDF gốc.
 - [x] 335 test tự động đạt sau cập nhật demo; kiểm tra trực tiếp bảng evidence path. Đây là sửa lỗi triển khai sau mốc khóa, không chạy lại hoặc thay đổi kết quả final.
 - [ ] Bàn giao video demo và chuẩn bị bảo vệ.

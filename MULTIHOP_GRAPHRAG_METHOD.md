@@ -38,7 +38,7 @@ Bản parquet QASPER cục bộ có caption và filename ảnh bảng/figure, kh
 - Ontology-constrained graph.
 - Ablation bỏ coverage (cùng độ sâu và pool).
 
-Pilot chỉ đo retrieval. Chính thức: cùng pool, cùng max chunk/token, cùng model Qwen và verifier, không chọn tham số trên tập độc lập. Cần thêm Answer F1 và citation precision, condition coverage, đầy đủ evidence trên câu hỏi nhiều bước, path correctness có nhãn độc lập, latency và paired bootstrap theo paper. Giữ các kết quả âm.
+Pilot ban đầu chỉ đo retrieval. Đối chứng bổ sung 55 câu đã hoàn thành với cùng Hybrid-25/top-5, MiniLM gốc và Qwen3:4b cố định. Đã lưu retrieval, Answer F1, citation-ID precision proxy, condition coverage theo model, complete gold, latency và paired bootstrap theo paper. Review path correctness, citation support và điều kiện bởi người độc lập vẫn chưa hoàn tất.
 
 ## Tập bổ sung
 
@@ -53,7 +53,7 @@ Pilot chỉ đo retrieval. Chính thức: cùng pool, cùng max chunk/token, cù
 - scripts/benchmark_multihop_graph.py: retrieval diagnostic có đối chứng.
 - scripts/prepare_multihop_review.py: chọn packet review độc lập.
 
-Chưa tích hợp UI hay Answer Agent runtime. Bước tiếp theo là đánh giá chất lượng phân rã và tri thức, hoàn tất review bảng và nhãn độc lập, rồi tái sử dụng claim verifier để xác minh từng điều kiện, báo rõ điều kiện còn thiếu.
+Đã tích hợp Answer Agent thử nghiệm tại POST /experiments/multihop/ask và xác minh từng điều kiện, báo ID còn thiếu. Endpoint dùng OLLAMA_SIMPLE_MODEL (mặc định Qwen3:4b) cho toàn bộ quy trình; đối chứng cố định 4B. /ask mặc định vẫn định tuyến 4B/8B và dùng Selective Ontology. Chưa tích hợp UI do kết quả 55 câu chưa chứng minh lợi ích riêng của graph. Review bảng và nhãn độc lập vẫn còn thiếu.
 
 
 ### Pilot thực tế

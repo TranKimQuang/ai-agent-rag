@@ -8,11 +8,13 @@ Research status and reproducibility:
 - `FINAL_EXPERIMENT_SUMMARY.md`: consolidated results, including the locked final
   retrieval test, extraction pilot, independent claim verification and prior
   unsuccessful retrieval experiments, oracle diagnostics, evidence-label audit,
-  and MiniCheck Claim Recall (sections 11–14).
+  MiniCheck Claim Recall, and the 55-paper Multi-hop GraphRAG diagnostic (sections 11–15).
 - `PROJECT_PROGRESS.md`: chronological implementation and submission history.
 - `PROJECT_FINISH_PLAN.md`: scope of the submitted thesis milestone and next
   technical closure.
 - `SELECTIVE_ONTOLOGY_METHOD.md`: locked gate definition and pseudo-code.
+- `MULTIHOP_GRAPHRAG_METHOD.md`: experimental method, ablation and 55-paper results.
+- `LOCAL_LLM.md`: model routing and reproducible local configuration.
 
 Technical freeze (27 December 2026): the locked final retrieval test and runtime
 configuration are preserved. Post-final retrieval variants are research artifacts;
@@ -238,8 +240,12 @@ pytest -q
 answer generation, and citation validation. Its locked retrieval path uses Hybrid + Ontology
 re-ranking without query expansion. The runtime default is Selective Ontology with weight
 `0.05` and gate threshold `0.85`, matching the validation-locked final configuration.
-The demo runtime now defaults to local `qwen3:8b` generation and claim-level citation
-verification. It does not call a paid or remote API. Set `ANSWER_BACKEND=extractive` and
+The default `/ask` runtime uses a local intent router: extractive fast path when applicable,
+`OLLAMA_SIMPLE_MODEL=qwen3:4b` for simple questions and `OLLAMA_MODEL=qwen3:8b` for complex questions.
+Claim-level verification uses the same intent routing; the optional whole-answer verifier defaults to the simple model.
+For a 4B-only demo on limited hardware, set both model variables to `qwen3:4b` before launching the API.
+The 55-question experiment used Qwen3:4b for every mode, including generation and verification.
+All these paths use local Ollama; no paid generation API is required. Set `ANSWER_BACKEND=extractive` and
 `ANSWER_SUPPORT_CHECK=off` when a deterministic no-LLM test mode is needed.
 
 For local LLM answers, `ANSWER_SUPPORT_CHECK=ollama` keeps the original
@@ -344,6 +350,6 @@ The condition-level prototype is exposed separately from the default Answer Agen
 
 The six modes are `hybrid_ce`, `selective`, `decomposed`, `unconstrained`, `constrained`, and `constrained_no_coverage`. They share a 25-candidate Hybrid budget and at most five evidence chunks. Experimental generation, verification and synthesis use the configured `OLLAMA_SIMPLE_MODEL` (default `qwen3:4b`). The response exposes subquestions, per-condition citations, missing-condition IDs, graph paths and synthesis coverage. A simple question falls back to Hybrid+Cross-encoder. Only source text is passed to claim verification; graph paths are reported separately.
 
-The experimental API uses exact source-grounded mention paths for ordinary uploaded PDFs; validated result graphs can be supplied to the offline experimental retriever. Full automatic validated result extraction and table-cell integration for every PDF remain limited. The method has passed controlled smoke checks; independent multi-paper evaluation is pending. See `MULTIHOP_GRAPHRAG_METHOD.md`.
+The experimental API uses exact source-grounded mention paths for ordinary uploaded PDFs; validated result graphs can be supplied to the offline experimental retriever. Full automatic validated result extraction and table-cell integration for every PDF remain limited. The method has passed controlled smoke checks and a 55-paper diagnostic; independent human adjudication is pending. See `MULTIHOP_GRAPHRAG_METHOD.md`.
 
 The 55-paper diagnostic is complete: see [Multi-hop method and results](MULTIHOP_GRAPHRAG_METHOD.md) and `evaluation/multihop_55_comparison_v1/`. With the shared 25-candidate pool and top-5 limit, constrained GraphRAG matches Hybrid+CE Recall@5 (0.4378) and has lower overall Answer F1 (0.2445 vs 0.2647). Selective has F1 0.2868 in this diagnostic. The graph contribution has not demonstrated a reliable gain. The 55 questions use original QASPER labels; independent review, table-cell evidence and human path correctness remain pending. The existing final test and production default remain frozen.

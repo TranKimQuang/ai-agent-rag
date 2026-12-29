@@ -2,13 +2,13 @@
 
 Ngày khóa phạm vi: 20/10/2026
 
-Cập nhật mốc khóa kỹ thuật 27/12/2026.
+Cập nhật mốc đối chứng bổ sung 28/12/2026.
 
 - Phương pháp chính, Answer Agent, ontology, human evaluation và đối chứng claim-level đã triển khai và đánh giá.
-- Giữ nguyên cấu hình final và artifact đã khóa. Các thực nghiệm mở rộng sau báo cáo đã hoàn thành, kết quả tổng hợp tại `FINAL_EXPERIMENT_SUMMARY.md` mục 8–14.
+- Giữ nguyên cấu hình final và artifact đã khóa. Các thực nghiệm mở rộng sau báo cáo đã hoàn thành, kết quả tổng hợp tại `FINAL_EXPERIMENT_SUMMARY.md` mục 8–15.
 - Các đối chứng mới chưa chứng minh lợi ích ontology ổn định trên tập độc lập; giữ các kết quả để giải thích giới hạn và bảo vệ đồ án.
-- 332 test tự động đã đạt. Đóng các hướng tuning trên tập đã mở.
-- Công việc bàn giao còn lại: cập nhật kết luận mới vào báo cáo, video demo và chuẩn bị bảo vệ.
+- 390 test tự động đã đạt. Đối chứng 55/55 câu hoàn thành, graph chưa thể hiện lợi ích riêng. Đóng các hướng tuning trên tập đã mở.
+- Đã cập nhật báo cáo Word/PDF, kết quả 55 câu và cấu hình 4B/8B. Công việc còn lại: gửi hồ sơ cập nhật, chuẩn bị bảo vệ; review độc lập 55 câu và table evidence vẫn là giới hạn chưa hoàn tất. Video demo quản lý riêng.
 
 Các checklist và số liệu phía dưới được giữ để đối chiếu lịch sử.
 
